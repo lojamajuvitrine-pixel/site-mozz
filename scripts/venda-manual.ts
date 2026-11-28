@@ -215,7 +215,7 @@ async function main() {
     formaPagamentoId: forma!.id,
     vendedorId: vendedor!.id,
     observacoes: "Venda fechada fora do site (WhatsApp) - lancada pelo assistente",
-    semLojaSite: true
+    semLojaSite: false // 28/11/2026 (Brunno): vendas do WhatsApp sairam do site - mesma loja do site
     }) as { data?: { id?: number } };
         break;
       } catch (erro) {
