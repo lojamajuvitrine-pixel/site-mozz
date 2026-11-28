@@ -29,6 +29,7 @@ export type LinhaCheckout = {
   subtotal: number | null;
   total: number | null;
   pago: boolean;
+  origem?: string | null;
 };
 
 type Filtro = "abertos" | "pagos" | "todos";
@@ -154,6 +155,7 @@ export default function PainelCarrinhosAbandonados({ linhas }: { linhas: LinhaCh
                 <p className="text-[13.5px]">
                   <span className="md:hidden text-mozz-gray">Parou em: </span>
                   {NOME_ETAPA[l.etapa]}
+                  <span className="block text-[12.5px] text-mozz-gray">Origem: {l.origem ?? "não registrada"}</span>
                   {l.endereco?.cidade && (
                     <span className="block text-[12.5px] text-mozz-gray">
                       {l.endereco.cidade}/{l.endereco.uf}

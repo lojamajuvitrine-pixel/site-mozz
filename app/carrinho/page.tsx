@@ -388,7 +388,8 @@ export default function PaginaCarrinho() {
       })),
       subtotal: totalComDesconto,
       total: etapa === "dados" ? totalComDesconto : totalFinal,
-      numeroPedido
+      numeroPedido,
+      origem: lerOrigemVisita()
     };
     fetch("/api/checkout/salvar", {
       method: "POST",

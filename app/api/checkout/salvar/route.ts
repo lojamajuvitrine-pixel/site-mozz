@@ -85,7 +85,12 @@ export async function POST(request: NextRequest) {
       p_itens: itens,
       p_subtotal: numero(body.subtotal),
       p_total: numero(body.total),
-      p_numero_pedido: texto(body.numeroPedido, 40)
+      p_numero_pedido: texto(body.numeroPedido, 40),
+      // origem da visita (28/11/2026) - a funcao do Supabase so' grava se ainda nao tiver uma
+      p_origem: (() => {
+        const o = texto(body.origem, 60);
+        return o && /^[a-z0-9_\-./]{1,60}$/.test(o) ? o : null;
+      })()
     });
 
     if (error) {
