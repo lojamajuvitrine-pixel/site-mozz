@@ -44,6 +44,42 @@ function acharPorNome<T>(lista: T[], nomeDe: (x: T) => string, procurado: string
   );
 }
 
+// A venda tambem entra no painel /admin/pedidos do site (28/11/2026, pedido do Brunno), com o
+// numero MANUAL-..., pra seguir o mesmo fluxo das vendas do site (etiqueta, rastreio, e-mail).
+// Se ja existir (rodou de novo), nao duplica.
+async function registrarNoPainel(
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  supabase: any,
+  v: {
+    numeroPedidoLoja: string;
+    cliente: { nome: string; cpf: string; email?: string };
+    endereco: unknown;
+    itens: Array<{ produtoId: number; quantidade: number; valor: number; nome?: string }>;
+    frete: number;
+    origem: string;
+  }
+) {
+  const subtotal = Math.round(v.itens.reduce((s, i) => s + i.quantidade * i.valor, 0) * 100) / 100;
+  const { error } = await supabase.from("pedidos").upsert(
+    {
+      numero_pedido: v.numeroPedidoLoja,
+      cpf: v.cliente.cpf,
+      nome: v.cliente.nome,
+      email: v.cliente.email || null,
+      itens: v.itens.map((i) => ({ id: i.produtoId, qtd: i.quantidade, nome: i.nome ?? "", valor: i.valor })),
+      subtotal,
+      frete: v.frete,
+      valor_total: Math.round((subtotal + v.frete) * 100) / 100,
+      forma_envio: "correios",
+      endereco: v.endereco,
+      status_envio: "aguardando_etiqueta",
+      origem: v.origem
+    } as never,
+    { onConflict: "numero_pedido", ignoreDuplicates: true }
+  );
+  if (error) console.error("Nao consegui registrar no painel do site:", error.message);
+}
+
 async function main() {
   const [id, modo] = process.argv.slice(2);
   if (!id || !/^[0-9a-f-]{36}$/i.test(id) || (modo !== "conferir" && modo !== "lancar")) {
@@ -68,9 +104,11 @@ async function main() {
   let endereco = venda.endereco;
   let itens = (venda.itens ?? null) as ItemManual[] | null;
   let frete = venda.frete as number | null;
+  let origemDaVenda = "whatsapp";
   if (venda.checkout_id) {
     const { data: c } = await supabase.from("checkouts").select("*").eq("id", venda.checkout_id).single();
     if (!c) throw new Error("Carrinho de origem nao encontrado");
+    origemDaVenda = c.origem ? `whatsapp (veio de ${c.origem})` : "whatsapp";
     cliente = cliente ?? { nome: c.nome, cpf: c.cpf, email: c.email ?? "", telefone: c.whatsapp ?? "" };
     endereco = endereco ?? c.endereco;
     frete = frete ?? Number(c.frete?.preco ?? 0);
@@ -196,6 +234,14 @@ async function main() {
   }
   const blingId = resposta?.data?.id ? String(resposta.data.id) : null;
   await salvar({ status: "lancado", bling_pedido_id: blingId, resultado: { resumo, numeroPedidoLoja } });
+  await registrarNoPainel(supabase, {
+    numeroPedidoLoja,
+    cliente: cliente!,
+    endereco,
+    itens: itensBling,
+    frete: frete ?? 0,
+    origem: origemDaVenda
+  });
   console.log(`Lancado no Bling: pedido ${blingId} (${numeroPedidoLoja})`);
 }
 
