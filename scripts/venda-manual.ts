@@ -1,0 +1,165 @@
+// Lanca no Bling uma venda fechada FORA do site (WhatsApp, link da maquina) - pedido do Brunno
+// em 28/11/2026. So' pras excecoes que ele pede pelo chat ao assistente.
+//
+// Como o repositorio e' publico, NADA de dado pessoal passa pelo GitHub: o assistente grava a
+// venda na tabela vendas_manuais do Supabase e dispara o workflow so' com o id da linha. O log
+// mostra so' primeiro nome, pecas e valores; o resultado completo volta pra propria linha.
+//
+// Uso: tsx scripts/venda-manual.ts <id> <conferir|lancar>
+//   conferir: monta o pedido e confere forma de pagamento/vendedora, sem criar nada no Bling
+//   lancar:   cria o pedido no Bling (so' uma vez por linha - nunca duplica)
+import { config as carregarEnv } from "dotenv";
+carregarEnv({ path: ".env.local" });
+
+import { readFileSync } from "fs";
+import { createClient } from "@supabase/supabase-js";
+import { criarPedidoVendaBling, listarFormasPagamentoBling, listarVendedoresBling } from "../lib/bling";
+import { resolverIdVariacaoBling, type Produto } from "../lib/produtos";
+
+type ItemManual = {
+  produtoId?: number; // id da variacao no Bling, se ja souber
+  produtoSite?: string; // id do produto no site (com cor + tamanho, resolve a variacao)
+  cor?: string;
+  tamanho?: string;
+  nome?: string;
+  quantidade: number;
+  valor: number;
+};
+
+function semAcento(t: string) {
+  return t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
+}
+
+function acharPorNome<T>(lista: T[], nomeDe: (x: T) => string, procurado: string | null): T | null {
+  if (!procurado) return null;
+  const alvo = semAcento(procurado);
+  return (
+    lista.find((x) => semAcento(nomeDe(x)) === alvo) ??
+    (lista.filter((x) => semAcento(nomeDe(x)).includes(alvo)).length === 1
+      ? lista.find((x) => semAcento(nomeDe(x)).includes(alvo))!
+      : null)
+  );
+}
+
+async function main() {
+  const [id, modo] = process.argv.slice(2);
+  if (!id || !/^[0-9a-f-]{36}$/i.test(id) || (modo !== "conferir" && modo !== "lancar")) {
+    throw new Error("Uso: venda-manual.ts <id> <conferir|lancar>");
+  }
+
+  const supabase = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, {
+    auth: { persistSession: false }
+  });
+  const salvar = (campos: Record<string, unknown>) =>
+    supabase.from("vendas_manuais").update({ ...campos, atualizado_em: new Date().toISOString() }).eq("id", id);
+
+  const { data: venda, error } = await supabase.from("vendas_manuais").select("*").eq("id", id).single();
+  if (error || !venda) throw new Error("Venda manual nao encontrada");
+  if (venda.status === "lancado") {
+    console.log(`Venda ${id} ja foi lancada no Bling (pedido ${venda.bling_pedido_id}) - nada a fazer.`);
+    return;
+  }
+
+  // Dados da cliente: da propria linha ou, se veio de um carrinho do site, do carrinho
+  let cliente = venda.cliente as { nome: string; cpf: string; email?: string; telefone?: string } | null;
+  let endereco = venda.endereco;
+  let itens = (venda.itens ?? null) as ItemManual[] | null;
+  let frete = venda.frete as number | null;
+  if (venda.checkout_id) {
+    const { data: c } = await supabase.from("checkouts").select("*").eq("id", venda.checkout_id).single();
+    if (!c) throw new Error("Carrinho de origem nao encontrado");
+    cliente = cliente ?? { nome: c.nome, cpf: c.cpf, email: c.email ?? "", telefone: c.whatsapp ?? "" };
+    endereco = endereco ?? c.endereco;
+    frete = frete ?? Number(c.frete?.preco ?? 0);
+    itens =
+      itens ??
+      (c.itens as Array<{ id: string; cor: string; tamanho: string; nome: string; quantidade: number; preco: number }>).map(
+        (i) => ({
+          produtoSite: String(i.id).split("--")[0],
+          cor: i.cor,
+          tamanho: i.tamanho,
+          nome: i.nome,
+          quantidade: i.quantidade,
+          valor: Number(i.preco)
+        })
+      );
+  }
+  const problemas: string[] = [];
+  if (!cliente?.nome || !cliente?.cpf) problemas.push("falta nome ou CPF da cliente");
+  if (!endereco?.cep || !endereco?.rua) problemas.push("falta endereco");
+  if (!itens || itens.length === 0) problemas.push("sem pecas");
+
+  // Resolve cada peca na variacao certa do Bling (mesma regra do checkout do site)
+  const catalogo = JSON.parse(readFileSync("data/produtos.json", "utf8")) as Produto[];
+  const itensBling = (itens ?? []).map((item) => {
+    let produtoId = item.produtoId ?? 0;
+    if (!produtoId && item.produtoSite) {
+      const produto = catalogo.find((p) => p.id === item.produtoSite);
+      if (produto && item.cor && item.tamanho) produtoId = resolverIdVariacaoBling(produto, item.cor, item.tamanho);
+    }
+    if (!produtoId) problemas.push(`nao achei a peca "${item.nome ?? item.produtoSite}" no Bling`);
+    return { produtoId, quantidade: item.quantidade, valor: item.valor, nome: item.nome };
+  });
+
+  const [formas, vendedores] = await Promise.all([listarFormasPagamentoBling(), listarVendedoresBling()]);
+  const forma = acharPorNome(formas, (f) => f.descricao, venda.forma_pagamento);
+  const vendedor = acharPorNome(vendedores, (v) => v.contato?.nome ?? "", venda.vendedor);
+  if (!forma) problemas.push(`forma de pagamento "${venda.forma_pagamento ?? ""}" nao encontrada no Bling`);
+  if (!vendedor) problemas.push(`vendedora "${venda.vendedor ?? ""}" nao encontrada no Bling`);
+
+  const totalItens = itensBling.reduce((s, i) => s + i.quantidade * i.valor, 0);
+  const resumo = {
+    cliente: cliente?.nome ?? null,
+    cidade: endereco ? `${endereco.cidade}/${endereco.uf}` : null,
+    itens: itensBling.map((i) => ({ nome: i.nome, produtoId: i.produtoId, quantidade: i.quantidade, valor: i.valor })),
+    frete: frete ?? 0,
+    total: Math.round((totalItens + (frete ?? 0)) * 100) / 100,
+    formaPagamento: forma ? forma.descricao : null,
+    vendedora: vendedor ? vendedor.contato?.nome : null
+  };
+  console.log(
+    `Resumo: ${String(cliente?.nome ?? "?").split(" ")[0]} | ${itensBling.length} peca(s) | total R$ ${resumo.total.toFixed(2)} | ${problemas.length} problema(s)`
+  );
+
+  if (modo === "conferir" || problemas.length > 0) {
+    await salvar({
+      status: problemas.length > 0 ? "com_problema" : "conferido",
+      resultado: {
+        resumo,
+        problemas,
+        formasDisponiveis: formas.map((f) => f.descricao),
+        vendedorasDisponiveis: vendedores.map((v) => v.contato?.nome).filter(Boolean)
+      }
+    });
+    if (modo === "lancar") throw new Error(`Nao lancado: ${problemas.length} problema(s) - ver a linha no Supabase`);
+    return;
+  }
+
+  const numeroPedidoLoja = `MANUAL-${id.slice(0, 8).toUpperCase()}`;
+  let resposta: { data?: { id?: number } };
+  try {
+    resposta = await criarPedidoVendaBling({
+    numeroPedidoLoja,
+    cliente: { nome: cliente!.nome, cpf: cliente!.cpf, email: cliente!.email ?? "", telefone: cliente!.telefone },
+    endereco,
+    itens: itensBling.map(({ produtoId, quantidade, valor }) => ({ produtoId, quantidade, valor })),
+    totalFrete: frete ?? 0,
+    formaPagamentoId: forma!.id,
+    vendedorId: vendedor!.id,
+    observacoes: "Venda fechada fora do site (WhatsApp) - lancada pelo assistente",
+    semLojaSite: true
+    }) as { data?: { id?: number } };
+  } catch (erro) {
+    // a mensagem do Bling pode citar dados da cliente - vai so' pra linha, nao pro log publico
+    await salvar({ status: "erro", resultado: { resumo, erro: erro instanceof Error ? erro.message : String(erro) } });
+    throw new Error("Bling recusou o pedido - detalhe gravado na linha do Supabase");
+  }
+  const blingId = resposta?.data?.id ? String(resposta.data.id) : null;
+  await salvar({ status: "lancado", bling_pedido_id: blingId, resultado: { resumo, numeroPedidoLoja } });
+  console.log(`Lancado no Bling: pedido ${blingId} (${numeroPedidoLoja})`);
+}
+
+main().catch(async (erro) => {
+  console.error(erro instanceof Error ? erro.message : erro);
+  process.exit(1);
+});

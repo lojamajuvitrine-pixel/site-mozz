@@ -411,7 +411,7 @@ async function buscarOuCriarContatoBling(params: {
         });
       } catch (erro) {
         console.warn(
-          `Bling: falha ao atualizar cadastro do contato ${encontrado.id} (CPF ${cpfLimpo}) - seguindo com o cadastro antigo:`,
+          `Bling: falha ao atualizar cadastro do contato ${encontrado.id} (CPF final ${cpfLimpo.slice(-2)}) - seguindo com o cadastro antigo:`,
           erro instanceof Error ? erro.message : erro,
         );
       }
@@ -432,6 +432,12 @@ export async function criarPedidoVendaBling(params: {
   endereco: EnderecoPedidoBling;
   itens: ItemPedidoBling[];
   totalFrete: number;
+  // Vendas fechadas fora do site (WhatsApp/link da maquina) - ver scripts/venda-manual.ts.
+  // Sem esses campos, continua tudo como antes (Mercado Pago, vendedora padrao, loja Site Mozz).
+  formaPagamentoId?: number;
+  vendedorId?: number;
+  observacoes?: string;
+  semLojaSite?: boolean;
 }) {
   const end = params.endereco;
   const contatoId = await buscarOuCriarContatoBling({
@@ -486,7 +492,8 @@ export async function criarPedidoVendaBling(params: {
       nome: params.cliente.nome,
     },
     situacao: { id: ID_SITUACAO_EM_ANDAMENTO },
-    vendedor: { id: ID_VENDEDOR_PADRAO_SITE },
+    vendedor: { id: params.vendedorId ?? ID_VENDEDOR_PADRAO_SITE },
+    ...(params.observacoes ? { observacoes: params.observacoes } : {}),
     itens: params.itens.map((item) => ({
       produto: { id: item.produtoId },
       quantidade: item.quantidade,
@@ -496,8 +503,8 @@ export async function criarPedidoVendaBling(params: {
       {
         dataVencimento: hoje,
         valor: totalPedido,
-        formaPagamento: { id: ID_FORMA_PAGAMENTO_MERCADO_PAGO },
-        observacoes: "Pago via Mercado Pago",
+        formaPagamento: { id: params.formaPagamentoId ?? ID_FORMA_PAGAMENTO_MERCADO_PAGO },
+        observacoes: params.formaPagamentoId ? "Venda fechada fora do site" : "Pago via Mercado Pago",
       },
     ],
     transporte: {
@@ -523,6 +530,13 @@ export async function criarPedidoVendaBling(params: {
   // sem a loja - a venda nunca deixa de entrar por causa disso.
   const ID_LOJA_SITE_MOZZ = 206369243;
 
+  if (params.semLojaSite) {
+    return blingFetch<{ data: unknown }>("/pedidos/vendas", {
+      method: "POST",
+      body: JSON.stringify(corpoPedido),
+    });
+  }
+
   try {
     return await blingFetch<{ data: unknown }>("/pedidos/vendas", {
       method: "POST",
@@ -544,4 +558,21 @@ export async function criarPedidoVendaBling(params: {
       body: JSON.stringify(corpoPedido),
     });
   }
+}
+
+
+// Listas usadas pelo lancamento de vendas manuais (scripts/venda-manual.ts) pra achar a
+// forma de pagamento e a vendedora pelo NOME, sem id fixo no codigo.
+export async function listarFormasPagamentoBling() {
+  const r = await blingFetch<{ data: Array<{ id: number; descricao: string; situacao?: number }> }>(
+    "/formas-pagamentos?limite=100",
+  );
+  return r.data ?? [];
+}
+
+export async function listarVendedoresBling() {
+  const r = await blingFetch<{ data: Array<{ id: number; contato?: { nome?: string }; situacao?: string }> }>(
+    "/vendedores?limite=100",
+  );
+  return r.data ?? [];
 }
