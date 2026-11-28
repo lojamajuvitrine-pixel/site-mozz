@@ -22,19 +22,26 @@ export default function FaixaCupom() {
 
   if (pathname?.startsWith("/admin")) return null;
 
-  const frete = freteGratis ? `Frete grátis acima de ${formatarPreco(freteGratis)}` : "Enviamos para todo o Brasil";
+  const naBlack = freteGratisSuspensoNaBlack();
+  const frete = naBlack
+    ? "Frete R$ 20 para todo o Brasil"
+    : freteGratis
+      ? `Frete grátis acima de ${formatarPreco(freteGratis)}`
+      : "Enviamos para todo o Brasil";
 
   return (
     <div className="bg-mozz-black text-white text-center px-2 py-2 leading-snug whitespace-nowrap overflow-hidden">
       <span className="sm:hidden text-[11px]">
         {frete}
         <span className="mx-1.5 opacity-60">·</span>
-        Pix {PERCENTUAL_DESCONTO_PIX}% OFF
+        Pix {PERCENTUAL_DESCONTO_PIX}% OFF{naBlack ? " exceto Black" : ""}
       </span>
       <span className="hidden sm:inline text-[12.5px]">
         {frete}
         <span className="mx-2 opacity-60">·</span>
-        Pix: {PERCENTUAL_DESCONTO_PIX}% OFF em todas as peças
+        {naBlack
+          ? `Pix: ${PERCENTUAL_DESCONTO_PIX}% OFF, exceto peças da Black Friday`
+          : `Pix: ${PERCENTUAL_DESCONTO_PIX}% OFF em todas as peças`}
       </span>
     </div>
   );
