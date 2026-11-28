@@ -263,13 +263,17 @@ async function prepararPedido(
   );
   let descontoCupom = 0;
   let codigoCupomAplicado: string | undefined;
-  if (cupomCodigo && subtotalElegivelCupom > 0) {
-    const resultado = await validarCupom(cupomCodigo, subtotalElegivelCupom, cliente.cpf);
+  // cupom pontual que vale tambem em peca da Black/promocao (ver valeEmPromocao em lib/cupons.ts)
+  let cupomValeEmPromocao = false;
+  if (cupomCodigo) {
+    const resultado = await validarCupom(cupomCodigo, subtotalElegivelCupom, cliente.cpf, subtotal);
     if (resultado.valido) {
       descontoCupom = resultado.desconto;
       codigoCupomAplicado = resultado.cupom.codigo;
+      cupomValeEmPromocao = !!resultado.cupom.valeEmPromocao;
     }
   }
+  const baseCupom = cupomValeEmPromocao ? subtotal : subtotalElegivelCupom;
   // Desconto do Pix (10%, 19/10/2026): NAO soma com cupom - vale o maior dos dois. Se o Pix
   // ganhar, o cupom nao e' aplicado (e por isso nao e' "gasto" no uso unico por CPF).
   // Desde 09/11/2026 o Pix so' desconta as pecas SEM promocao (preco riscado ou outlet nao tem
@@ -288,13 +292,13 @@ async function prepararPedido(
   // Fator de desconto por item: o Pix reduz igual as pecas SEM promocao; o cupom reduz so' as
   // pecas fora do outlet/Black November (ver subtotalElegivelCupom acima).
   const fatorPix = subtotalSemPromocao > 0 ? (subtotalSemPromocao - descontoPix) / subtotalSemPromocao : 1;
-  const fatorCupom = subtotalElegivelCupom > 0 ? (subtotalElegivelCupom - descontoCupom) / subtotalElegivelCupom : 1;
+  const fatorCupom = baseCupom > 0 ? (baseCupom - descontoCupom) / baseCupom : 1;
   const fatorDoItem = (produto: Produto) =>
     descontoPix > 0
       ? entraNoDescontoPix(produto)
         ? fatorPix
         : 1
-      : codigoCupomAplicado && !emPromocao(produto)
+      : codigoCupomAplicado && (cupomValeEmPromocao || !emPromocao(produto))
         ? fatorCupom
         : 1;
   const subtotalComDesconto =

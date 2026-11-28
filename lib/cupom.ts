@@ -39,7 +39,9 @@ async function cupomJaUsadoPeloCpf(codigo: string, cpfLimpo: string): Promise<bo
 export async function validarCupom(
   codigoDigitado: string,
   subtotal: number,
-  cpfDigitado?: string
+  cpfDigitado?: string,
+  // subtotal de TODAS as pecas (com promocao) - usado so' por cupom com valeEmPromocao
+  subtotalTotal?: number
 ): Promise<ResultadoCupom> {
   const codigo = codigoDigitado.trim().toUpperCase();
   if (!codigo) return { valido: false, motivo: "Digite um código de cupom" };
@@ -47,6 +49,8 @@ export async function validarCupom(
   const cupom = CUPONS.find((c) => c.codigo.toUpperCase() === codigo);
   if (!cupom) return { valido: false, motivo: "Cupom não encontrado" };
   if (!cupom.ativo) return { valido: false, motivo: "Cupom inativo" };
+  if (cupom.valeEmPromocao && typeof subtotalTotal === "number" && subtotalTotal > 0) subtotal = subtotalTotal;
+  if (!(subtotal > 0)) return { valido: false, motivo: `O cupom ${cupom.codigo} não vale para peças em promoção.` };
 
   if (cupom.validoAte) {
     const limite = new Date(`${cupom.validoAte}T23:59:59`);

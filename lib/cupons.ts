@@ -22,6 +22,9 @@ export type Cupom = {
   validoAte?: string;
   pedidoMinimo?: number;
   usoUnicoPorCpf?: boolean;
+  // true = vale tambem em pecas com promocao/Black (28/11/2026). Padrao: nao vale - o cupom so'
+  // desconta as pecas sem promocao. Usar so' em cupom pontual, com validoAte curto.
+  valeEmPromocao?: boolean;
   ativo: boolean;
 };
 
@@ -30,7 +33,11 @@ export const CUPONS: Cupom[] = [
   // (decisao do Brunno, igual ao da OQVestir). usoUnicoPorCpf faz cada CPF conseguir usar so'
   // uma vez (na pratica, "valido so' na primeira compra"). Sem pedidoMinimo nem validoAte.
   // Nao soma com o desconto do Pix: vale o maior dos dois (ver prepararPedido).
-  { codigo: "PRIMEIRACOMPRA", tipo: "percentual", valor: 15, usoUnicoPorCpf: true, ativo: true }
+  { codigo: "PRIMEIRACOMPRA", tipo: "percentual", valor: 15, usoUnicoPorCpf: true, ativo: true },
+
+  // 28/11/2026 (Brunno): 5% pontual pra uma cliente fechar pelo site duas pecas da Black.
+  // Vale em peca da Black, uma vez por CPF, so' ate 29/11.
+  { codigo: "MOZZANA5", tipo: "percentual", valor: 5, usoUnicoPorCpf: true, validoAte: "2026-11-29", valeEmPromocao: true, ativo: true }
 
   // exemplo de cupom de promocao comum (desativado) - qualquer pessoa pode usar, quantas
   // vezes quiser, enquanto estiver ativo:

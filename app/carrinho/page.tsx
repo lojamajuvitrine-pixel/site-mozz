@@ -31,7 +31,7 @@ import { buscarEnderecoPorCep } from "@/lib/cep";
 import PagamentoNoSite, { CHAVE_PUBLICA_MP } from "@/components/PagamentoNoSite";
 
 type ResultadoCupom =
-  | { valido: true; cupom: { codigo: string; tipo: "percentual" | "fixo"; valor: number }; desconto: number }
+  | { valido: true; cupom: { codigo: string; tipo: "percentual" | "fixo"; valor: number; valeEmPromocao?: boolean }; desconto: number }
   | { valido: false; motivo: string };
 
 // Mesmo valor de PERCENTUAL_MAXIMO_USO em lib/creditos.ts - duplicado aqui (em vez de importar
@@ -459,17 +459,18 @@ export default function PaginaCarrinho() {
   async function aplicarCupom(codigoForcado?: string) {
     const codigo = (codigoForcado ?? codigoCupom).trim();
     if (!codigo) return;
-    if (subtotalElegivelCupom <= 0) {
-      setCupomPendente(null);
-      setCupomAplicado({ valido: false, motivo: `O cupom ${codigo.toUpperCase()} não vale para peças ${nomeVitrinePromocional()}.` });
-      return;
-    }
     setValidandoCupom(true);
     try {
       const resposta = await fetch("/api/cupom/validar", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ codigo, subtotal: subtotalElegivelCupom, cpf })
+        // subtotalTotal: so' cupom marcado "vale em promocao" usa (o servidor decide - ver lib/cupom.ts)
+        body: JSON.stringify({
+          codigo,
+          subtotal: subtotalElegivelCupom,
+          subtotalTotal: itens.reduce((soma, i) => soma + i.produto.preco * i.quantidade, 0),
+          cpf
+        })
       });
       const dados = (await resposta.json()) as ResultadoCupom;
       if (!dados.valido && dados.motivo.startsWith("Preencha seu CPF")) {
@@ -698,7 +699,7 @@ export default function PaginaCarrinho() {
             Cupom {cupomAplicado.cupom.codigo} aplicado: -{formatarPreco(cupomAplicado.desconto)}
           </p>
         )}
-        {cupomAplicado?.valido && temPecaPromocional && (
+        {cupomAplicado?.valido && temPecaPromocional && !cupomAplicado.cupom.valeEmPromocao && (
           <p className="text-[13px] text-mozz-gray mt-1">
             O cupom {cupomAplicado.cupom.codigo} não vale para peças {nomeVitrinePromocional()}; ele foi aplicado só nas outras peças.
           </p>
