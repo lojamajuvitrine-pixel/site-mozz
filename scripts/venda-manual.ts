@@ -25,6 +25,10 @@ type ItemManual = {
   valor: number;
 };
 
+function dormir(ms: number) {
+  return new Promise((r) => setTimeout(r, ms));
+}
+
 function semAcento(t: string) {
   return t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
 }
@@ -54,7 +58,7 @@ async function main() {
 
   const { data: venda, error } = await supabase.from("vendas_manuais").select("*").eq("id", id).single();
   if (error || !venda) throw new Error("Venda manual nao encontrada");
-  if (venda.status === "lancado") {
+  if (venda.status === "lancado" || venda.bling_pedido_id) {
     console.log(`Venda ${id} ja foi lancada no Bling (pedido ${venda.bling_pedido_id}) - nada a fazer.`);
     return;
   }
@@ -121,7 +125,10 @@ async function main() {
     itensBling.push({ produtoId, quantidade: item.quantidade, valor: item.valor, nome: item.nome });
   }
 
-  const [formas, vendedores] = await Promise.all([listarFormasPagamentoBling(), listarVendedoresBling()]);
+  // Bling aceita so' 3 chamadas por segundo - tudo em sequencia, com pausa
+  const formas = await listarFormasPagamentoBling();
+  await dormir(1200);
+  const vendedores = await listarVendedoresBling();
   const forma = acharPorNome(formas, (f) => f.descricao, venda.forma_pagamento);
   const vendedor = acharPorNome(vendedores, (v) => v.contato?.nome ?? "", venda.vendedor);
   if (!forma) problemas.push(`forma de pagamento "${venda.forma_pagamento ?? ""}" nao encontrada no Bling`);
@@ -156,8 +163,11 @@ async function main() {
   }
 
   const numeroPedidoLoja = `MANUAL-${id.slice(0, 8).toUpperCase()}`;
-  let resposta: { data?: { id?: number } };
+  let resposta: { data?: { id?: number } } = {};
+  await dormir(1500);
   try {
+    for (let tentativa = 0; ; tentativa++) {
+      try {
     resposta = await criarPedidoVendaBling({
     numeroPedidoLoja,
     cliente: { nome: cliente!.nome, cpf: cliente!.cpf, email: cliente!.email ?? "", telefone: cliente!.telefone },
@@ -169,6 +179,16 @@ async function main() {
     observacoes: "Venda fechada fora do site (WhatsApp) - lancada pelo assistente",
     semLojaSite: true
     }) as { data?: { id?: number } };
+        break;
+      } catch (erro) {
+        // limite por segundo do Bling: espera e tenta de novo (o pedido nao foi criado)
+        if (tentativa < 3 && /erro 429/.test(erro instanceof Error ? erro.message : "")) {
+          await dormir(2500);
+          continue;
+        }
+        throw erro;
+      }
+    }
   } catch (erro) {
     // a mensagem do Bling pode citar dados da cliente - vai so' pra linha, nao pro log publico
     await salvar({ status: "erro", resultado: { resumo, erro: erro instanceof Error ? erro.message : String(erro) } });
