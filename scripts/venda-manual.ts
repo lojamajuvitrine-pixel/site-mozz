@@ -14,7 +14,6 @@ carregarEnv({ path: ".env.local" });
 import { readFileSync } from "fs";
 import { createClient } from "@supabase/supabase-js";
 import { criarPedidoVendaBling, listarFormasPagamentoBling, listarVendedoresBling } from "../lib/bling";
-import { resolverIdVariacaoBling, type Produto } from "../lib/produtos";
 
 type ItemManual = {
   produtoId?: number; // id da variacao no Bling, se ja souber
@@ -89,17 +88,38 @@ async function main() {
   if (!endereco?.cep || !endereco?.rua) problemas.push("falta endereco");
   if (!itens || itens.length === 0) problemas.push("sem pecas");
 
-  // Resolve cada peca na variacao certa do Bling (mesma regra do checkout do site)
-  const catalogo = JSON.parse(readFileSync("data/produtos.json", "utf8")) as Produto[];
-  const itensBling = (itens ?? []).map((item) => {
+  // Resolve cada peca na variacao certa do Bling: pela tabela de estoque (nome do SKU termina
+  // em " - <tamanho>" e tem a cor), com o catalogo do site como segunda opcao. Nao importa
+  // lib/produtos.ts porque ele depende do React (so' roda dentro do Next).
+  type ProdutoJson = {
+    id: string;
+    gruposBlingPorCorTamanho?: Record<string, Record<string, string[]>>;
+    gruposBlingPorTamanho?: Record<string, string[]>;
+  };
+  const catalogo = JSON.parse(readFileSync("data/produtos.json", "utf8")) as ProdutoJson[];
+  const itensBling: Array<{ produtoId: number; quantidade: number; valor: number; nome?: string }> = [];
+  for (const item of itens ?? []) {
     let produtoId = item.produtoId ?? 0;
-    if (!produtoId && item.produtoSite) {
-      const produto = catalogo.find((p) => p.id === item.produtoSite);
-      if (produto && item.cor && item.tamanho) produtoId = resolverIdVariacaoBling(produto, item.cor, item.tamanho);
+    if (!produtoId && item.produtoSite && item.tamanho) {
+      const { data: skus } = await supabase
+        .from("estoque_bling")
+        .select("id, nome")
+        .or(`id.eq.${Number(item.produtoSite)},id_pai.eq.${Number(item.produtoSite)}`);
+      const doTamanho = (skus ?? []).filter((k) =>
+        semAcento(String(k.nome)).endsWith(` - ${semAcento(item.tamanho!)}`)
+      );
+      const daCor = item.cor ? doTamanho.filter((k) => semAcento(String(k.nome)).includes(semAcento(item.cor!))) : [];
+      const escolhido = daCor.length === 1 ? daCor[0] : doTamanho.length === 1 ? doTamanho[0] : null;
+      if (escolhido) produtoId = Number(escolhido.id);
+      if (!produtoId) {
+        const p = catalogo.find((x) => x.id === item.produtoSite);
+        const ids = (item.cor && p?.gruposBlingPorCorTamanho?.[item.cor]?.[item.tamanho]) || p?.gruposBlingPorTamanho?.[item.tamanho];
+        if (ids && ids.length === 1) produtoId = Number(ids[0]);
+      }
     }
     if (!produtoId) problemas.push(`nao achei a peca "${item.nome ?? item.produtoSite}" no Bling`);
-    return { produtoId, quantidade: item.quantidade, valor: item.valor, nome: item.nome };
-  });
+    itensBling.push({ produtoId, quantidade: item.quantidade, valor: item.valor, nome: item.nome });
+  }
 
   const [formas, vendedores] = await Promise.all([listarFormasPagamentoBling(), listarVendedoresBling()]);
   const forma = acharPorNome(formas, (f) => f.descricao, venda.forma_pagamento);
