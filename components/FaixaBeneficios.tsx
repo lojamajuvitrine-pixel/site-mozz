@@ -30,9 +30,12 @@ export default function FaixaBeneficios() {
       ? { titulo: "Black: até 3x sem juros", detalhe: "frete R$ 20 para todo o Brasil", destaque: true }
       : { titulo: `Até ${MAX_PARCELAS_SEM_JUROS}x sem juros`, detalhe: `${PERCENTUAL_DESCONTO_PIX}% OFF no Pix · promoções: até ${MAX_PARCELAS_PROMOCAO}x`, destaque: true },
     { titulo: "Troca em 30 dias", detalhe: "1ª troca grátis", destaque: true },
-    freteGratisAcimaDe
-      ? { titulo: "Frete grátis", detalhe: `acima de ${formatarPreco(freteGratisAcimaDe)}`, destaque: false }
-      : { titulo: "Enviamos para todo o Brasil", detalhe: "calcule o frete pelo CEP", destaque: false },
+    // 28/11/2026 (Brunno): na Black, lembra que o Pix segue com 10% fora das pecas da Black
+    freteGratisSuspensoNaBlack()
+      ? { titulo: `${PERCENTUAL_DESCONTO_PIX}% OFF no Pix`, detalhe: "exceto peças da Black Friday", destaque: false }
+      : freteGratisAcimaDe
+        ? { titulo: "Frete grátis", detalhe: `acima de ${formatarPreco(freteGratisAcimaDe)}`, destaque: false }
+        : { titulo: "Enviamos para todo o Brasil", detalhe: "calcule o frete pelo CEP", destaque: false },
     { titulo: "Compra segura", detalhe: "pagamento pelo Mercado Pago", destaque: false }
   ];
 

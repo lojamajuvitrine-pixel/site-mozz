@@ -298,6 +298,9 @@ export default function SeletorProduto({ produto }: { produto: Produto }) {
             {formatarParcelamento(produto.preco, parcelasMaximasProduto(produto))}
           </p>
         )}
+        {produto.blackFriday && (
+          <p className="text-[13px] text-mozz-gray mt-1">Preço de Black: o valor já é o mesmo no Pix e no cartão.</p>
+        )}
         {entraNoDescontoPix(produto) && (
           <p className="text-[13.5px] text-mozz-black mt-1">
             {formatarPreco(produto.preco - calcularDescontoPix(produto.preco))} no Pix{" "}
