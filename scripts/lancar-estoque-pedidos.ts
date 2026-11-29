@@ -29,7 +29,7 @@ async function main() {
     } catch (erro) {
       falhas++;
       const msg = erro instanceof Error ? erro.message : String(erro);
-      console.log(`- ${rotulo}: FALHOU (${msg.replace(/\d{11}/g, "***").slice(0, 200)})`);
+      console.log(`- ${rotulo}: FALHOU (${msg.replace(/\d{11}/g, "***").slice(-260)})`);
     }
   }
   if (modo === "lancar") console.log(`Resumo: ${lancados} lancado(s), ${jaEstavam} ja estavam, ${falhas} falha(s)`);
