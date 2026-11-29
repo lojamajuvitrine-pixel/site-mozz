@@ -124,25 +124,54 @@ function BadgeContagem({ valor }: { valor: number }) {
   );
 }
 
-// Painel que abre ao passar o mouse em Feminino / Masculino (pacote 2, aprovado pelo Brunno em
-// 07/11/2026): coluna MARCAS (+ "Ver tudo") e coluna CATEGORIAS com tudo que tem peca em estoque
-// (calculado no servidor em components/MenuTopo.tsx). A categoria usa <a> comum, e nao <Link>,
-// de proposito: a pagina abre do zero e a vitrine (GradeProdutos) le ?categoria= da URL ao
-// carregar - com <Link> indo de /feminino?categoria=Saias pra /feminino?categoria=Vestidos a
-// vitrine ficaria montada com o filtro antigo.
-function PainelMenu({ marcas, categorias, caminho }: { marcas: Marca[]; categorias: string[]; caminho: string }) {
-  const linhasPorColuna = Math.min(Math.max(categorias.length, 1), 8);
+// Painel que abre ao passar o mouse em Feminino / Masculino (menu por departamentos, aprovado
+// pelo Brunno em 29/11/2026): ROUPAS (departamentos com peca em estoque), DESTAQUES e MARCAS.
+// Os links de departamento usam <a> comum, e nao <Link>, de proposito: a pagina abre do zero e a
+// vitrine (GradeProdutos) le ?departamento= da URL ao carregar.
+type ItemDestaque = { rotulo: string; href: string };
+
+function linkDepartamento(caminho: string, departamento: string): string {
+  return `${caminho}?departamento=${encodeURIComponent(departamento)}`;
+}
+
+function PainelMenu({
+  marcas,
+  departamentos,
+  destaques,
+  caminho
+}: {
+  marcas: Marca[];
+  departamentos: string[];
+  destaques: ItemDestaque[];
+  caminho: string;
+}) {
+  const titulo = "text-[11.5px] font-bold uppercase tracking-widest text-mozz-gray mb-3";
+  const item = "text-[14.5px] whitespace-nowrap hover:underline underline-offset-4";
   return (
     <div className="absolute left-0 top-full hidden group-hover:block pt-4 z-30">
       <div className="flex gap-14 bg-white border border-black/10 shadow-lg px-8 py-6 text-mozz-black font-normal">
-        <div className="min-w-[120px]">
-          <p className="text-[11.5px] font-bold uppercase tracking-widest text-mozz-gray mb-3">Marcas</p>
+        {departamentos.length > 0 && (
+          <div>
+            <p className={titulo}>Roupas</p>
+            <ul className="space-y-2.5">
+              {departamentos.map((d) => (
+                <li key={d}>
+                  <a href={linkDepartamento(caminho, d)} className={item}>
+                    {d}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        <div>
+          <p className={titulo}>Destaques</p>
           <ul className="space-y-2.5">
-            {marcas.map((marca) => (
-              <li key={marca.slug}>
-                <Link href={`/marca/${marca.slug}`} className="text-[14.5px] hover:underline underline-offset-4">
-                  {marca.nome}
-                </Link>
+            {destaques.map((d) => (
+              <li key={d.href}>
+                <a href={d.href} className={item}>
+                  {d.rotulo}
+                </a>
               </li>
             ))}
             <li className="pt-1">
@@ -152,40 +181,107 @@ function PainelMenu({ marcas, categorias, caminho }: { marcas: Marca[]; categori
             </li>
           </ul>
         </div>
-        {categorias.length > 0 && (
-          <div>
-            <p className="text-[11.5px] font-bold uppercase tracking-widest text-mozz-gray mb-3">Categorias</p>
-            <ul
-              className="grid grid-flow-col gap-x-10 gap-y-2.5"
-              style={{ gridTemplateRows: `repeat(${linhasPorColuna}, minmax(0, auto))` }}
-            >
-              {categorias.map((categoria) => (
-                <li key={categoria}>
-                  <a
-                    href={`${caminho}?categoria=${encodeURIComponent(categoria)}`}
-                    className="text-[14.5px] whitespace-nowrap hover:underline underline-offset-4"
-                  >
-                    {categoria}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
+        <div className="min-w-[110px]">
+          <p className={titulo}>Marcas</p>
+          <ul className="space-y-2.5">
+            {marcas.map((marca) => (
+              <li key={marca.slug}>
+                <Link href={`/marca/${marca.slug}`} className={item}>
+                  {marca.nome}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </div>
   );
 }
 
-export default function Nav({
-  categoriasFeminino = [],
-  categoriasMasculino = []
+function PainelMarcas() {
+  return (
+    <div className="absolute left-0 top-full hidden group-hover:block pt-4 z-30">
+      <div className="bg-white border border-black/10 shadow-lg px-8 py-6 text-mozz-black font-normal min-w-[180px]">
+        <ul className="space-y-2.5">
+          {TODAS_AS_MARCAS.map((marca) => (
+            <li key={marca.slug}>
+              <Link href={`/marca/${marca.slug}`} className="text-[14.5px] hover:underline underline-offset-4">
+                {marca.nome}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+// Secao com sanfona do menu do celular (29/11/2026). Links com <a> comum pelo mesmo motivo do
+// painel do computador (a vitrine le ?departamento= ao abrir a pagina).
+function SecaoMenuCelular({
+  titulo,
+  aberta,
+  aoAlternar,
+  itens,
+  aoEscolher,
+  classeTitulo
 }: {
-  categoriasFeminino?: string[];
-  categoriasMasculino?: string[];
+  titulo: string;
+  aberta: boolean;
+  aoAlternar: () => void;
+  itens: ItemDestaque[];
+  aoEscolher: () => void;
+  classeTitulo: string;
+}) {
+  return (
+    <div>
+      <button
+        type="button"
+        onClick={aoAlternar}
+        aria-expanded={aberta}
+        className={`${classeTitulo} w-full flex items-center justify-between text-left`}
+      >
+        {titulo}
+        <IconeChevron aberto={aberta} />
+      </button>
+      {aberta && (
+        <div className="pb-2 pl-3">
+          {itens.map((i) => (
+            <a key={i.href} href={i.href} onClick={aoEscolher} className="block py-2 text-[14.5px] font-semibold text-mozz-black/80">
+              {i.rotulo}
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default function Nav({
+  departamentosFeminino = [],
+  departamentosMasculino = [],
+  departamentosAcessorios = [],
+  temModaPraia = false
+}: {
+  departamentosFeminino?: string[];
+  departamentosMasculino?: string[];
+  departamentosAcessorios?: string[];
+  temModaPraia?: boolean;
 }) {
   const [menuAberto, setMenuAberto] = useState(false);
-  const [marcasAberto, setMarcasAberto] = useState(false);
+  // Menu do celular: uma secao aberta por vez (Feminino, Masculino, Marcas ou Acessorios)
+  const [secaoAberta, setSecaoAberta] = useState<string | null>(null);
+  const alternarSecao = (secao: string) => setSecaoAberta((atual) => (atual === secao ? null : secao));
+
+  const destaquesFeminino: ItemDestaque[] = [
+    ...(temModaPraia ? [{ rotulo: "Moda praia", href: linkDepartamento("/feminino", "Moda praia") }] : []),
+    { rotulo: "Acessórios", href: "/acessorios" },
+    { rotulo: "Novidades femininas", href: "/novidades?genero=feminino" }
+  ];
+  const destaquesMasculino: ItemDestaque[] = [
+    { rotulo: "Acessórios", href: "/acessorios" },
+    { rotulo: "Novidades masculinas", href: "/novidades?genero=masculino" }
+  ];
   const { favoritos } = useFavoritos();
   const { itens } = useCart();
   const pecasNaSacola = itens.reduce((soma, item) => soma + item.quantidade, 0);
@@ -221,29 +317,49 @@ export default function Nav({
 
         {/* Menu do topo em preto e negrito (pacote 2, 07/11/2026) - antes era cinza fino. */}
         <nav className="flex items-center gap-7 text-[15px] font-bold text-mozz-black">
+          <Link href="/novidades" className="py-1 hover:opacity-70 transition-opacity">
+            Novidades
+          </Link>
+
           <div className="relative group">
             <Link href="/feminino" className="block py-1 hover:opacity-70 transition-opacity">
               Feminino
             </Link>
-            <PainelMenu marcas={MARCAS_FEMININO} categorias={categoriasFeminino} caminho="/feminino" />
+            <PainelMenu
+              marcas={MARCAS_FEMININO}
+              departamentos={departamentosFeminino}
+              destaques={destaquesFeminino}
+              caminho="/feminino"
+            />
           </div>
 
           <div className="relative group">
             <Link href="/masculino" className="block py-1 hover:opacity-70 transition-opacity">
               Masculino
             </Link>
-            <PainelMenu marcas={MARCAS_MASCULINO} categorias={categoriasMasculino} caminho="/masculino" />
+            <PainelMenu
+              marcas={MARCAS_MASCULINO}
+              departamentos={departamentosMasculino}
+              destaques={destaquesMasculino}
+              caminho="/masculino"
+            />
           </div>
+
+          <div className="relative group">
+            <span className="block py-1 cursor-default">Marcas</span>
+            <PainelMarcas />
+          </div>
+
+          <Link href="/presentes" className="py-1 hover:opacity-70 transition-opacity">
+            Presentes
+          </Link>
 
           <Link
             href={caminhoVitrinePromocional()}
             className="py-1 hover:opacity-70 transition-opacity"
-            style={menuEhBlackFriday() ? { color: "#C9A24B" } : undefined}
+            style={{ color: menuEhBlackFriday() ? "#C9A24B" : "#B42318" }}
           >
             {rotuloMenuVitrine()}
-          </Link>
-          <Link href="/quem-somos" className="py-1 hover:opacity-70 transition-opacity">
-            Quem somos
           </Link>
         </nav>
 
@@ -329,45 +445,63 @@ export default function Nav({
             </div>
 
             <div className="px-5 divide-y divide-black/10">
-              <Link href="/feminino" onClick={fecharMenu} className={classeItemMenu}>
-                Feminino
+              <Link href="/novidades" onClick={fecharMenu} className={classeItemMenu}>
+                Novidades
               </Link>
-              <Link href="/masculino" onClick={fecharMenu} className={classeItemMenu}>
-                Masculino
+              <SecaoMenuCelular
+                titulo="Feminino"
+                aberta={secaoAberta === "feminino"}
+                aoAlternar={() => alternarSecao("feminino")}
+                itens={[
+                  ...departamentosFeminino.map((d) => ({ rotulo: d, href: linkDepartamento("/feminino", d) })),
+                  ...destaquesFeminino.filter((d) => d.href !== "/acessorios"),
+                  { rotulo: "Ver tudo feminino", href: "/feminino" }
+                ]}
+                aoEscolher={fecharMenu}
+                classeTitulo={classeItemMenu}
+              />
+              <SecaoMenuCelular
+                titulo="Masculino"
+                aberta={secaoAberta === "masculino"}
+                aoAlternar={() => alternarSecao("masculino")}
+                itens={[
+                  ...departamentosMasculino.map((d) => ({ rotulo: d, href: linkDepartamento("/masculino", d) })),
+                  ...destaquesMasculino.filter((d) => d.href !== "/acessorios"),
+                  { rotulo: "Ver tudo masculino", href: "/masculino" }
+                ]}
+                aoEscolher={fecharMenu}
+                classeTitulo={classeItemMenu}
+              />
+              <SecaoMenuCelular
+                titulo="Marcas"
+                aberta={secaoAberta === "marcas"}
+                aoAlternar={() => alternarSecao("marcas")}
+                itens={TODAS_AS_MARCAS.map((m) => ({ rotulo: m.nome, href: `/marca/${m.slug}` }))}
+                aoEscolher={fecharMenu}
+                classeTitulo={classeItemMenu}
+              />
+              <Link href="/presentes" onClick={fecharMenu} className={classeItemMenu}>
+                Presentes
               </Link>
-              <div>
-                <button
-                  type="button"
-                  onClick={() => setMarcasAberto((v) => !v)}
-                  aria-expanded={marcasAberto}
-                  className={`${classeItemMenu} w-full flex items-center justify-between text-left`}
-                >
-                  Marcas
-                  <IconeChevron aberto={marcasAberto} />
-                </button>
-                {marcasAberto && (
-                  <div className="pb-2 pl-3">
-                    {TODAS_AS_MARCAS.map((marca) => (
-                      <Link
-                        key={marca.slug}
-                        href={`/marca/${marca.slug}`}
-                        onClick={fecharMenu}
-                        className="block py-2 text-[14.5px] font-semibold text-mozz-black/80"
-                      >
-                        {marca.nome}
-                      </Link>
-                    ))}
-                  </div>
-                )}
-              </div>
               <Link
                 href={caminhoVitrinePromocional()}
                 onClick={fecharMenu}
                 className={classeItemMenu}
-                style={menuEhBlackFriday() ? { color: "#C9A24B" } : undefined}
+                style={{ color: menuEhBlackFriday() ? "#C9A24B" : "#B42318" }}
               >
                 {rotuloMenuVitrine()}
               </Link>
+              <SecaoMenuCelular
+                titulo="Acessórios"
+                aberta={secaoAberta === "acessorios"}
+                aoAlternar={() => alternarSecao("acessorios")}
+                itens={[
+                  ...departamentosAcessorios.map((d) => ({ rotulo: d, href: linkDepartamento("/acessorios", d) })),
+                  { rotulo: "Ver todos os acessórios", href: "/acessorios" }
+                ]}
+                aoEscolher={fecharMenu}
+                classeTitulo={classeItemMenu}
+              />
             </div>
 
             <div className="mt-auto px-5 pt-3 pb-6 border-t border-black/10">

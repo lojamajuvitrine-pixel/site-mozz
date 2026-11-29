@@ -1,21 +1,39 @@
 import Nav from "@/components/Nav";
-import { listarPorGenero } from "@/lib/produtos";
-import { categoriasComEstoque } from "@/lib/categorias";
+import { listarProdutos, generoDaMarca } from "@/lib/produtos";
+import {
+  DEPARTAMENTOS_ACESSORIOS,
+  DEPARTAMENTOS_FEMININO,
+  DEPARTAMENTOS_MASCULINO,
+  DEPARTAMENTO_MODA_PRAIA,
+  departamentosComEstoque
+} from "@/lib/departamentos";
 
-// Cabecalho do site (pacote 2, 07/11/2026): calcula no servidor as categorias que tem peca em
-// estoque em cada genero e entrega pro Nav montar o painel que abre ao passar o mouse em
-// Feminino / Masculino. Se o catalogo falhar por algum motivo, o menu continua funcionando so'
-// com as marcas (listas vazias), sem derrubar a pagina.
+// Cabecalho do site: calcula no servidor quais departamentos tem peca em estoque (menu por
+// departamentos aprovado pelo Brunno em 29/11/2026) e entrega pro Nav. Se o catalogo falhar, o
+// menu continua funcionando so' com os links fixos (listas vazias), sem derrubar a pagina.
 export default async function MenuTopo() {
-  let categoriasFeminino: string[] = [];
-  let categoriasMasculino: string[] = [];
+  let departamentosFeminino: string[] = [];
+  let departamentosMasculino: string[] = [];
+  let departamentosAcessorios: string[] = [];
+  let temModaPraia = false;
   try {
-    const [feminino, masculino] = await Promise.all([listarPorGenero("Feminino"), listarPorGenero("Masculino")]);
-    categoriasFeminino = categoriasComEstoque(feminino);
-    categoriasMasculino = categoriasComEstoque(masculino);
+    const produtos = await listarProdutos();
+    const feminino = produtos.filter((p) => generoDaMarca(p.marca) === "Feminino");
+    const masculino = produtos.filter((p) => generoDaMarca(p.marca) === "Masculino");
+    departamentosFeminino = departamentosComEstoque(feminino, DEPARTAMENTOS_FEMININO);
+    departamentosMasculino = departamentosComEstoque(masculino, DEPARTAMENTOS_MASCULINO);
+    departamentosAcessorios = departamentosComEstoque(produtos, DEPARTAMENTOS_ACESSORIOS);
+    temModaPraia = departamentosComEstoque(feminino, [DEPARTAMENTO_MODA_PRAIA]).length > 0;
   } catch (erro) {
-    console.error("[menu] nao consegui calcular as categorias do menu:", erro);
+    console.error("[menu] nao consegui calcular os departamentos do menu:", erro);
   }
 
-  return <Nav categoriasFeminino={categoriasFeminino} categoriasMasculino={categoriasMasculino} />;
+  return (
+    <Nav
+      departamentosFeminino={departamentosFeminino}
+      departamentosMasculino={departamentosMasculino}
+      departamentosAcessorios={departamentosAcessorios}
+      temModaPraia={temModaPraia}
+    />
+  );
 }

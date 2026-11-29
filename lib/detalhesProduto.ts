@@ -87,10 +87,12 @@ const TIPOS_POR_PALAVRA: Array<[string, string]> = [
   ["macaquinho", "Macaquinho"],
   ["macacao", "Macacão"],
   ["vestido", "Vestido"],
+  ["vestidinho", "Vestido"],
   ["slip dress", "Vestido"],
   ["overtop", "Top"],
   ["chemise", "Chemise"],
   ["kaftan", "Kaftan"],
+  ["caftan", "Kaftan"],
   ["saia", "Saia"],
   ["bermuda", "Bermuda"],
   ["short", "Short"],
@@ -134,6 +136,20 @@ const TIPOS_POR_PALAVRA: Array<[string, string]> = [
   ["chapeu", "Chapéu"],
   ["boina", "Boina"],
   ["carteira", "Carteira"],
+  // 29/11/2026: acessorios que antes caiam em "Outras pecas" (departamento Acessorios).
+  // "meia" depois de biquini/camiseta de proposito ("Biquini Meia Taca" continua biquini).
+  ["garrafa", "Garrafa"],
+  ["meia", "Meia"],
+  ["kimono", "Kimono"],
+  ["overshirt", "Camisa"],
+  ["shopper", "Bolsa"],
+  ["shopping bag", "Bolsa"],
+  ["necessaire", "Necessaire"],
+  ["pulseira", "Pulseira"],
+  ["esteira", "Esteira"],
+  // Foxton cadastra camiseta de manga media so' como "M/M Logo" - so' cai aqui se o nome nao
+  // tiver nenhum tipo antes (camisa/camiseta vem antes na lista)
+  ["m/m", "Camiseta"],
   // Ultima tentativa, de proposito: pega so' peca chamada literalmente so' de "Tricot ___"
   // sem nenhuma palavra de FORMATO (ex: "Tricot Básico Gola Careca") - qualquer produto com
   // "tricot" JUNTO de um formato reconhecido (ex: "Casaco De Tricot", "Regata de Tricot") ja
