@@ -389,7 +389,10 @@ export default function PaginaCarrinho() {
       subtotal: totalComDesconto,
       total: etapa === "dados" ? totalComDesconto : totalFinal,
       numeroPedido,
-      origem: lerOrigemVisita()
+      origem: lerOrigemVisita(),
+      // codigo do visitante no Google Analytics (29/11/2026) - se a venda fechar no WhatsApp,
+      // a conversao vai pro Google ligada ao anuncio clicado (app/api/conversao-venda-manual)
+      ga: lerIdsGoogleAnalytics()
     };
     fetch("/api/checkout/salvar", {
       method: "POST",

@@ -90,6 +90,15 @@ export async function POST(request: NextRequest) {
       p_origem: (() => {
         const o = texto(body.origem, 60);
         return o && /^[a-z0-9_\-./]{1,60}$/.test(o) ? o : null;
+      })(),
+      // codigo do visitante no Google Analytics (29/11/2026) - so' o formato dos cookies _ga
+      p_ga_client_id: (() => {
+        const c = texto(body.ga?.gaClientId, 40);
+        return c && /^\d{1,20}\.\d{1,20}$/.test(c) ? c : null;
+      })(),
+      p_ga_session_id: (() => {
+        const s = texto(body.ga?.gaSessionId, 20);
+        return s && /^\d{1,20}$/.test(s) ? s : null;
       })()
     });
 

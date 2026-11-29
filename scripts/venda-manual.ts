@@ -243,6 +243,23 @@ async function main() {
     origem: origemDaVenda
   });
   console.log(`Lancado no Bling: pedido ${blingId} (${numeroPedidoLoja})`);
+  await avisarGoogle(id);
+}
+
+// Avisa o Google que o carrinho do site virou venda (29/11/2026) - ver
+// app/api/conversao-venda-manual. Se falhar, a venda continua lancada; so' nao conta no Google.
+async function avisarGoogle(idVenda: string) {
+  try {
+    const resposta = await fetch("https://www.lojamozz.com.br/api/conversao-venda-manual", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id: idVenda })
+    });
+    const corpo = await resposta.json().catch(() => ({}));
+    console.log(`Google: ${corpo.enviado ? (corpo.comVisitante ? "venda enviada, ligada ao anuncio" : "venda enviada, sem ligar a anuncio") : corpo.ignorado || corpo.erro || resposta.status}`);
+  } catch (erro) {
+    console.error("Google: nao consegui avisar a venda", erro instanceof Error ? erro.message : erro);
+  }
 }
 
 main().catch(async (erro) => {
