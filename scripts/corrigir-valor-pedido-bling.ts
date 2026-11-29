@@ -25,8 +25,9 @@ async function main() {
     for (const i of v.resultado?.resumo?.itens ?? []) valores[String(i.produtoId)] = Number(i.valor);
     try {
       const r = await corrigirValoresItensPedidoBling(Number(v.bling_pedido_id), valores);
-      const ok = r.depois.every((d) => valores[String(d.produtoId)] === undefined || Math.abs(d.valor - valores[String(d.produtoId)]) < 0.01);
-      console.log(`${id.slice(0, 8)}: antes ${JSON.stringify(r.antes.map((a) => a.valor))} depois ${JSON.stringify(r.depois.map((d) => d.valor))} ${ok ? "OK" : "DIVERGENTE"}`);
+      const esperadoTotal = Math.round((r.totalDesejadoItens + Number(v.resultado?.resumo?.frete ?? 0)) * 100) / 100;
+      const ok = Math.abs(r.total - esperadoTotal) < 0.01;
+      console.log(`${id.slice(0, 8)}: itens ${JSON.stringify(r.depois.map((d) => d.valor))} desconto ${r.descontoAplicado} total ${r.total} esperado ${esperadoTotal} ${ok ? "OK" : "DIVERGENTE"}`);
       if (!ok) falhas++;
       await supabase.from("vendas_manuais").update({ resultado: { ...v.resultado, correcaoValor: { em: new Date().toISOString(), ...r, ok } } }).eq("id", id);
     } catch (erro) {

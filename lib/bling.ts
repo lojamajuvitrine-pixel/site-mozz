@@ -584,12 +584,27 @@ export async function listarVendedoresBling() {
 export async function corrigirValoresItensPedidoBling(
   idPedido: number,
   valorPorProduto: Record<string, number>
-): Promise<{ antes: Array<{ produtoId: number; valor: number }>; depois: Array<{ produtoId: number; valor: number }> }> {
+): Promise<{
+  antes: Array<{ produtoId: number; valor: number }>;
+  depois: Array<{ produtoId: number; valor: number }>;
+  descontoAplicado: number;
+  totalProdutos: number;
+  total: number;
+  totalDesejadoItens: number;
+}> {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const { data: p } = await blingFetch<{ data: any }>(`/pedidos/vendas/${idPedido}`);
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const itens = (p.itens ?? []) as any[];
   const antes = itens.map((i) => ({ produtoId: Number(i.produto?.id), valor: Number(i.valor) }));
+  // Com loja vinculada o Bling volta o valor do item pro preco da tabela da loja (testado em
+  // 29/11/2026) - entao a diferenca vai como DESCONTO do pedido, em reais.
+  const totalAtualItens = itens.reduce((s, i) => s + Number(i.valor) * Number(i.quantidade), 0);
+  const totalDesejadoItens = itens.reduce(
+    (s, i) => s + (valorPorProduto[String(i.produto?.id)] ?? Number(i.valor)) * Number(i.quantidade),
+    0
+  );
+  const descontoReais = Math.round((totalAtualItens - totalDesejadoItens) * 100) / 100;
   const corpo = {
     numero: p.numero,
     numeroLoja: p.numeroLoja,
@@ -600,12 +615,13 @@ export async function corrigirValoresItensPedidoBling(
     ...(p.loja?.id ? { loja: { id: p.loja.id } } : {}),
     ...(p.vendedor?.id ? { vendedor: { id: p.vendedor.id } } : {}),
     ...(p.observacoes ? { observacoes: p.observacoes } : {}),
+    ...(descontoReais > 0 ? { desconto: { valor: descontoReais, unidade: "REAL" } } : {}),
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     itens: itens.map((i: any) => ({
       ...(i.id ? { id: i.id } : {}),
       produto: { id: i.produto?.id },
       quantidade: i.quantidade,
-      valor: valorPorProduto[String(i.produto?.id)] ?? i.valor,
+      valor: i.valor,
       ...(i.desconto ? { desconto: i.desconto } : {}),
       ...(i.descricao ? { descricao: i.descricao } : {}),
       ...(i.codigo ? { codigo: i.codigo } : {}),
@@ -627,5 +643,12 @@ export async function corrigirValoresItensPedidoBling(
   const { data: depoisPedido } = await blingFetch<{ data: any }>(`/pedidos/vendas/${idPedido}`);
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const depois = ((depoisPedido.itens ?? []) as any[]).map((i) => ({ produtoId: Number(i.produto?.id), valor: Number(i.valor) }));
-  return { antes, depois };
+  return {
+    antes,
+    depois,
+    descontoAplicado: descontoReais,
+    totalProdutos: Number(depoisPedido.totalProdutos),
+    total: Number(depoisPedido.total),
+    totalDesejadoItens,
+  };
 }
