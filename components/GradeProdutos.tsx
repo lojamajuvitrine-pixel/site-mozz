@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import ProductCard from "./ProductCard";
 import { coresDoProduto, tamanhosDisponiveisDoColor, compararTamanhos, type Produto } from "@/lib/produtos";
 import { normalizarTexto } from "@/lib/cor";
@@ -336,10 +336,35 @@ export default function GradeProdutos({
 
   const pecas = useMemo(() => produtos.map(resumir), [produtos]);
 
-  // Categoria vinda do menu do topo (/feminino?categoria=Vestidos) - lida da URL ao abrir a
-  // pagina (o menu usa link comum, entao a pagina sempre abre do zero).
+  // Filtros guardados no endereco da pagina (29/11/2026, pedido do Brunno): ao abrir uma peca e
+  // voltar, a vitrine volta com os mesmos filtros, ordem, busca, quantidade carregada e no mesmo
+  // ponto da rolagem. Link do menu abre sem esses parametros, entao a vitrine abre limpa.
+  const restaurou = useRef(false);
+  const quantidadeParaRestaurar = useRef<number | null>(null);
+  const rolagemParaRestaurar = useRef<number | null>(null);
+  const [pronto, setPronto] = useState(false);
+
   useEffect(() => {
+    if (restaurou.current) return;
+    restaurou.current = true;
     const parametros = new URLSearchParams(window.location.search);
+    const lista = (chave: string) => (parametros.get(chave) ?? "").split("|").filter(Boolean);
+    const salvos: Filtros = { marcas: lista("f_marca"), categorias: lista("f_cat"), tamanhos: lista("f_tam"), cores: lista("f_cor") };
+    const temSalvos = Object.values(salvos).some((v) => v.length > 0);
+    if (temSalvos) setFiltros(salvos);
+    const ordem = parametros.get("ordem");
+    if (ordem === "menor-preco" || ordem === "maior-preco") setOrdenacao(ordem);
+    const termo = parametros.get("q");
+    if (termo && mostrarBusca) setBusca(termo);
+    try {
+      const guardado = JSON.parse(sessionStorage.getItem(`vitrine:${location.pathname}${location.search}`) ?? "null");
+      if (guardado && typeof guardado.qtd === "number") quantidadeParaRestaurar.current = guardado.qtd;
+      if (guardado && typeof guardado.y === "number") rolagemParaRestaurar.current = guardado.y;
+    } catch {
+      // sem sessionStorage (aba anonima restrita) - so' nao volta pro mesmo ponto da rolagem
+    }
+    setPronto(true);
+    if (temSalvos) return;
     const categoria = parametros.get("categoria");
     if (categoria && pecas.some((peca) => peca.categoria === categoria)) {
       setFiltros((atual) => ({ ...atual, categorias: [categoria] }));
@@ -405,8 +430,50 @@ export default function GradeProdutos({
   }, [pecasDaBusca, filtros, ordenacao]);
 
   useEffect(() => {
+    if (quantidadeParaRestaurar.current !== null && pronto) {
+      setQuantidadeVisivel(Math.max(QUANTIDADE_POR_PAGINA, quantidadeParaRestaurar.current));
+      quantidadeParaRestaurar.current = null;
+      return;
+    }
     setQuantidadeVisivel(QUANTIDADE_POR_PAGINA);
-  }, [filtros, ordenacao, busca]);
+  }, [filtros, ordenacao, busca, pronto]);
+
+  // Grava filtros/ordem/busca no endereco (sem recarregar e sem criar entrada nova no "voltar")
+  useEffect(() => {
+    if (!pronto) return;
+    const url = new URL(window.location.href);
+    const definir = (chave: string, valor: string) => (valor ? url.searchParams.set(chave, valor) : url.searchParams.delete(chave));
+    definir("f_marca", filtros.marcas.join("|"));
+    definir("f_cat", filtros.categorias.join("|"));
+    definir("f_tam", filtros.tamanhos.join("|"));
+    definir("f_cor", filtros.cores.join("|"));
+    definir("ordem", ordenacao === "relevancia" ? "" : ordenacao);
+    definir("q", mostrarBusca ? busca.trim() : "");
+    const novo = url.pathname + (url.search ? url.search : "") + url.hash;
+    if (novo !== window.location.pathname + window.location.search + window.location.hash) {
+      window.history.replaceState({ ...window.history.state }, "", novo);
+    }
+  }, [filtros, ordenacao, busca, pronto, mostrarBusca]);
+
+  // Volta pro mesmo ponto da rolagem depois que a lista restaurada aparece
+  useEffect(() => {
+    if (rolagemParaRestaurar.current === null || quantidadeParaRestaurar.current !== null || !pronto) return;
+    const y = rolagemParaRestaurar.current;
+    rolagemParaRestaurar.current = null;
+    requestAnimationFrame(() => window.scrollTo(0, y));
+  }, [quantidadeVisivel, pronto]);
+
+  // Guarda quanto ja' foi carregado e a rolagem ao sair pra uma peca (vale so' nesta aba)
+  function lembrarPosicao() {
+    try {
+      sessionStorage.setItem(
+        `vitrine:${location.pathname}${location.search}`,
+        JSON.stringify({ qtd: quantidadeVisivel, y: window.scrollY })
+      );
+    } catch {
+      // sem sessionStorage - ignora
+    }
+  }
 
   function alternar(faceta: Faceta, valor: string) {
     setFiltros((atual) => {
@@ -573,6 +640,7 @@ export default function GradeProdutos({
                   ? "grid grid-cols-2 md:grid-cols-4 xl:grid-cols-6 gap-3 md:gap-4"
                   : "grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-6"
               }
+              onClickCapture={lembrarPosicao}
             >
               {produtosVisiveis.map((peca) => {
                 const corInicial = corQueBate(peca, filtros);
