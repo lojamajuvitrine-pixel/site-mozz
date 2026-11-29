@@ -561,6 +561,29 @@ export async function criarPedidoVendaBling(params: {
 }
 
 
+// Lanca o estoque de um pedido de venda (29/11/2026, pedido do Brunno): os pedidos do site entram
+// "Em andamento", situacao que NAO baixa estoque no Bling - a peca vendida continuava aparecendo
+// no site. Agora o estoque sai na hora em que o pedido e' criado. Se o Bling disser que o estoque
+// desse pedido ja' foi lancado, nao e' erro (nao baixa duas vezes).
+export async function lancarEstoquePedidoBling(idPedido: number): Promise<"lancado" | "ja_lancado"> {
+  try {
+    await blingFetch<unknown>(`/pedidos/vendas/${idPedido}/lancar-estoque`, { method: "POST" });
+    return "lancado";
+  } catch (erro) {
+    const mensagem = erro instanceof Error ? erro.message : String(erro);
+    if (/j[aá]\s+(foi\s+)?lan[cç]ad|already/i.test(mensagem)) return "ja_lancado";
+    throw erro;
+  }
+}
+
+// Pedidos "Em andamento" da loja do site (pra lancar o estoque dos que ficaram pra tras)
+export async function listarPedidosSiteEmAndamentoBling(dataInicial: string) {
+  const r = await blingFetch<{ data: Array<{ id: number; numero: number; numeroLoja?: string; data?: string }> }>(
+    `/pedidos/vendas?idLoja=206369243&idsSituacoes[]=15&dataInicial=${dataInicial}&limite=100`,
+  );
+  return r.data ?? [];
+}
+
 // Listas usadas pelo lancamento de vendas manuais (scripts/venda-manual.ts) pra achar a
 // forma de pagamento e a vendedora pelo NOME, sem id fixo no codigo.
 export async function listarFormasPagamentoBling() {

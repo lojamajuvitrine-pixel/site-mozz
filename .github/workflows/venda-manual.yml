@@ -11,7 +11,7 @@ on:
         description: "id da linha em vendas_manuais"
         required: true
       modo:
-        description: "conferir, lancar ou corrigir-valor (id pode ser lista separada por virgula)"
+        description: "conferir, lancar, corrigir-valor, estoque-conferir ou estoque-lancar (nos de estoque, id = data inicial AAAA-MM-DD)"
         required: true
         default: conferir
 
@@ -48,6 +48,9 @@ jobs:
           ENVEOF
           if [ "$MODO" = "corrigir-valor" ]; then
             npx tsx scripts/corrigir-valor-pedido-bling.ts "$ID_VENDA"
+          elif [ "$MODO" = "estoque-conferir" ] || [ "$MODO" = "estoque-lancar" ]; then
+            # id = data inicial AAAA-MM-DD dos pedidos do site "Em andamento" a lancar estoque
+            npx tsx scripts/lancar-estoque-pedidos.ts "${MODO#estoque-}" "$ID_VENDA"
           else
             npx tsx scripts/venda-manual.ts "$ID_VENDA" "$MODO"
           fi

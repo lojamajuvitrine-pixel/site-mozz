@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createHmac, timingSafeEqual } from "crypto";
-import { criarPedidoVendaBling, type ItemPedidoBling } from "@/lib/bling";
+import { criarPedidoVendaBling, lancarEstoquePedidoBling, type ItemPedidoBling } from "@/lib/bling";
 import type { PedidoMetadata } from "@/lib/mercadopago";
 import { CUPONS } from "@/lib/cupons";
 import { clientePublico } from "@/lib/supabase/publico";
@@ -407,6 +407,17 @@ export async function POST(request: NextRequest) {
     });
 
     console.log(`Webhook Mercado Pago: pedido de venda criado no Bling pro pagamento ${paymentId}`, resultado);
+    // baixa o estoque na hora (29/11/2026) - "Em andamento" nao baixa sozinho no Bling. Se falhar,
+    // o pedido continua criado; so' o estoque fica pra lancar a mao.
+    const idPedidoBling = (resultado as { data?: { id?: number } })?.data?.id;
+    if (idPedidoBling) {
+      try {
+        const r = await lancarEstoquePedidoBling(idPedidoBling);
+        console.log(`Webhook Mercado Pago: estoque do pedido ${numeroPedidoLoja} ${r === "lancado" ? "lancado" : "ja estava lancado"} no Bling`);
+      } catch (erroEstoque) {
+        console.error(`Webhook Mercado Pago: nao consegui lancar o estoque do pedido ${numeroPedidoLoja} no Bling:`, erroEstoque instanceof Error ? erroEstoque.message : erroEstoque);
+      }
+    }
     await marcarControleBling("confirmar_criacao_bling", numeroPedidoLoja);
     await registrarUsoCupomSeNecessario(codigoCupomUsado, pedido.cpf);
     await processarCreditoSeNecessario(pedido, numeroPedidoLoja);

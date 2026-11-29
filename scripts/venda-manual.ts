@@ -13,7 +13,7 @@ carregarEnv({ path: ".env.local" });
 
 import { readFileSync } from "fs";
 import { createClient } from "@supabase/supabase-js";
-import { criarPedidoVendaBling, listarFormasPagamentoBling, listarVendedoresBling } from "../lib/bling";
+import { criarPedidoVendaBling, lancarEstoquePedidoBling, listarFormasPagamentoBling, listarVendedoresBling } from "../lib/bling";
 
 type ItemManual = {
   produtoId?: number; // id da variacao no Bling, se ja souber
@@ -233,6 +233,16 @@ async function main() {
     throw new Error("Bling recusou o pedido - detalhe gravado na linha do Supabase");
   }
   const blingId = resposta?.data?.id ? String(resposta.data.id) : null;
+  // baixa o estoque na hora (29/11/2026) - o pedido entra "Em andamento", que nao baixa sozinho
+  if (resposta?.data?.id) {
+    await dormir(1200);
+    try {
+      const r = await lancarEstoquePedidoBling(resposta.data.id);
+      console.log(`Estoque: ${r === "lancado" ? "lancado" : "ja estava lancado"}`);
+    } catch (erro) {
+      console.error("Estoque: nao consegui lancar - lancar a mao no Bling", erro instanceof Error ? erro.message.slice(0, 200) : erro);
+    }
+  }
   await salvar({ status: "lancado", bling_pedido_id: blingId, resultado: { resumo, numeroPedidoLoja } });
   await registrarNoPainel(supabase, {
     numeroPedidoLoja,
