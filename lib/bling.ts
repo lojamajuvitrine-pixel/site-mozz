@@ -576,3 +576,56 @@ export async function listarVendedoresBling() {
   );
   return r.data ?? [];
 }
+
+// Corrige o valor unitario dos itens de um pedido de venda ja' criado (29/11/2026): quando a
+// loja do pedido e' trocada a mao no Bling, ele recarrega o preco cheio da tabela da loja e a
+// NF acusa divergencia com a parcela. Le o pedido, troca so' o valor dos itens indicados e
+// regrava o resto como estava. Ver scripts/corrigir-valor-pedido-bling.ts.
+export async function corrigirValoresItensPedidoBling(
+  idPedido: number,
+  valorPorProduto: Record<string, number>
+): Promise<{ antes: Array<{ produtoId: number; valor: number }>; depois: Array<{ produtoId: number; valor: number }> }> {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const { data: p } = await blingFetch<{ data: any }>(`/pedidos/vendas/${idPedido}`);
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const itens = (p.itens ?? []) as any[];
+  const antes = itens.map((i) => ({ produtoId: Number(i.produto?.id), valor: Number(i.valor) }));
+  const corpo = {
+    numero: p.numero,
+    numeroLoja: p.numeroLoja,
+    data: p.data,
+    dataSaida: p.dataSaida,
+    dataPrevista: p.dataPrevista,
+    contato: { id: p.contato?.id },
+    ...(p.loja?.id ? { loja: { id: p.loja.id } } : {}),
+    ...(p.vendedor?.id ? { vendedor: { id: p.vendedor.id } } : {}),
+    ...(p.observacoes ? { observacoes: p.observacoes } : {}),
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    itens: itens.map((i: any) => ({
+      ...(i.id ? { id: i.id } : {}),
+      produto: { id: i.produto?.id },
+      quantidade: i.quantidade,
+      valor: valorPorProduto[String(i.produto?.id)] ?? i.valor,
+      ...(i.desconto ? { desconto: i.desconto } : {}),
+      ...(i.descricao ? { descricao: i.descricao } : {}),
+      ...(i.codigo ? { codigo: i.codigo } : {}),
+      ...(i.unidade ? { unidade: i.unidade } : {}),
+    })),
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    parcelas: (p.parcelas ?? []).map((pa: any) => ({
+      ...(pa.id ? { id: pa.id } : {}),
+      dataVencimento: pa.dataVencimento,
+      valor: pa.valor,
+      formaPagamento: { id: pa.formaPagamento?.id },
+      ...(pa.observacoes ? { observacoes: pa.observacoes } : {}),
+    })),
+    ...(p.transporte ? { transporte: p.transporte } : {}),
+  };
+  await blingFetch(`/pedidos/vendas/${idPedido}`, { method: "PUT", body: JSON.stringify(corpo) });
+  await new Promise((r) => setTimeout(r, 1200));
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const { data: depoisPedido } = await blingFetch<{ data: any }>(`/pedidos/vendas/${idPedido}`);
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const depois = ((depoisPedido.itens ?? []) as any[]).map((i) => ({ produtoId: Number(i.produto?.id), valor: Number(i.valor) }));
+  return { antes, depois };
+}
