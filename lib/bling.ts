@@ -571,7 +571,9 @@ export async function lancarEstoquePedidoBling(idPedido: number): Promise<"lanca
     return "lancado";
   } catch (erro) {
     const mensagem = erro instanceof Error ? erro.message : String(erro);
-    if (/j[aá]\s+(foi\s+)?lan[cç]ad|already/i.test(mensagem)) return "ja_lancado";
+    // o Bling manda o texto com acentos escapados ("j\u00e1 foi lan\u00e7ado"); codigo 66 = estoque ja'
+    // lancado ou nota fiscal ja' gerada (a nota tambem baixa o estoque)
+    if (/"code":\s*66\b|estoque j(?:a|á|\\u00e1) foi lan/i.test(mensagem)) return "ja_lancado";
     throw erro;
   }
 }
