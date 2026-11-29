@@ -5,6 +5,7 @@ import ProductCard from "./ProductCard";
 import { coresDoProduto, tamanhosDisponiveisDoColor, compararTamanhos, type Produto } from "@/lib/produtos";
 import { normalizarTexto } from "@/lib/cor";
 import { categoriaDoProduto, CATEGORIA_OUTRAS } from "@/lib/categorias";
+import { categoriasDoDepartamento } from "@/lib/departamentos";
 import { familiasDaCor, FAMILIA_ESTAMPADO, FAMILIA_OUTRAS } from "@/lib/coresFiltro";
 
 type Ordenacao = "relevancia" | "menor-preco" | "maior-preco";
@@ -338,9 +339,19 @@ export default function GradeProdutos({
   // Categoria vinda do menu do topo (/feminino?categoria=Vestidos) - lida da URL ao abrir a
   // pagina (o menu usa link comum, entao a pagina sempre abre do zero).
   useEffect(() => {
-    const categoria = new URLSearchParams(window.location.search).get("categoria");
+    const parametros = new URLSearchParams(window.location.search);
+    const categoria = parametros.get("categoria");
     if (categoria && pecas.some((peca) => peca.categoria === categoria)) {
       setFiltros((atual) => ({ ...atual, categorias: [categoria] }));
+      return;
+    }
+    // Departamento do menu (29/11/2026): marca todas as categorias dele que tem peca aqui.
+    const departamento = parametros.get("departamento");
+    if (departamento) {
+      const doDepartamento = categoriasDoDepartamento(departamento).filter((c) =>
+        pecas.some((peca) => peca.categoria === c)
+      );
+      if (doDepartamento.length > 0) setFiltros((atual) => ({ ...atual, categorias: doDepartamento }));
     }
   }, [pecas]);
 

@@ -29,7 +29,8 @@ export function nomeVitrinePromocional(): string {
 
 export function rotuloMenuVitrine(): string {
   if (campanhaBlackFridayNoAr()) return "Black Friday";
-  return blackNovemberAtiva() ? "Black November" : "Outlet";
+  // 29/11/2026 (Brunno): depois da Black o item do menu se chama "Sale" (leva pro /outlet)
+  return blackNovemberAtiva() ? "Black November" : "Sale";
 }
 
 // Ate' 30/11 o item do menu vira "Black Friday" e leva pra /black-friday (contagem + cadastro
