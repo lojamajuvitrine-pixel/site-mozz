@@ -284,7 +284,9 @@ async function blingFetch<T>(caminho: string, init?: RequestInit): Promise<T> {
     );
   }
 
-  return resposta.json() as Promise<T>;
+  // algumas acoes do Bling (ex.: lancar-estoque) respondem 204, sem corpo - nao e' erro
+  const texto = await resposta.text();
+  return (texto ? JSON.parse(texto) : {}) as T;
 }
 
 // GET /Api/v3/produtos - lista de produtos cadastrados no Bling.
