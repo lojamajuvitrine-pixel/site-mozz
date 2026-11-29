@@ -151,6 +151,16 @@ function montarTitulo(produto: Produto, corDaVariacao: string): string {
   const generoTexto =
     genero === "female" ? (feminina ? "Feminina" : "Feminino") : genero === "male" ? (feminina ? "Masculina" : "Masculino") : "";
 
+  // NV (29/11/2026, aprovado pelo Brunno): "NV Nati Vozza" logo depois do tipo da peca, na ordem
+  // em que a cliente busca ("calca nv", "blazer nati vozza", "nv nati vozza"). So' no feed do
+  // Google - o nome da peca no site nao muda. Tipos de duas palavras ficam juntos.
+  if (produto.marca === "NV") {
+    const tipoComposto = /^(Trench Coat|Twin Set|Camiseta T-shirt)\b/i.exec(nome);
+    const tipo = tipoComposto ? tipoComposto[0] : nome.split(" ")[0];
+    const resto = nome.slice(tipo.length).trim();
+    return limparTexto([tipo, "NV Nati Vozza", resto, cor, generoTexto].filter(Boolean).join(" "), 150);
+  }
+
   return limparTexto([nome, produto.marca, cor, generoTexto].filter(Boolean).join(" "), 150);
 }
 
@@ -279,7 +289,11 @@ function linhasDoProduto(produto: Produto): Array<Record<Coluna, string>> {
   const precoCheio = (produto.precoOriginal ?? produto.preco).toFixed(2);
   const precoAtual = produto.preco.toFixed(2);
   const genero = GENERO_POR_MARCA[produto.marca] ?? "unisex";
-  const descricao = limparTexto(textoDescricao(produto), 5000);
+  // NV: a descricao no Google comeca dizendo de quem e' a marca (29/11/2026)
+  const descricao = limparTexto(
+    (produto.marca === "NV" ? "NV, marca da Nati Vozza. " : "") + textoDescricao(produto),
+    5000
+  );
   const linkProduto = `${siteUrl}/produto/${produto.id}`;
 
   const linhas: Array<Record<Coluna, string>> = [];
