@@ -1109,10 +1109,10 @@
           "44"
         ],
         "tamanhosDisponiveis": [
-          "34",
-          "36",
+          "44",
           "42",
-          "44"
+          "34",
+          "36"
         ]
       },
       {
@@ -1649,8 +1649,8 @@
           "44"
         ],
         "tamanhosDisponiveis": [
-          "40",
-          "44"
+          "44",
+          "40"
         ]
       }
     ],
@@ -2124,8 +2124,8 @@
           "44"
         ],
         "tamanhosDisponiveis": [
-          "36",
-          "42"
+          "42",
+          "36"
         ]
       }
     ],
@@ -7882,8 +7882,8 @@
           "GG"
         ],
         "tamanhosDisponiveis": [
-          "G",
           "GG",
+          "G",
           "M"
         ]
       }
@@ -7959,7 +7959,7 @@
     "marca": "Foxton",
     "preco": 158,
     "novo": false,
-    "descricao": "",
+    "descricao": "Uma camiseta básica, bem-feita, para usar todos os dias. A malha de algodão é macia e fresca, e o caimento reto deixa o visual alinhado sem apertar. O logo da marca dá o toque de identidade sem exagero.\nO decote é redondo, as mangas são curtas e o acabamento é pespontado, com costuras aparentes que deixam a peça mais firme e caprichada e ajudam a manter a forma lavagem após lavagem.\nComo usar: com jeans e tênis, no dia a dia. Com bermuda de sarja ou de linho, no fim de semana. Por baixo de uma camisa aberta ou de uma jaqueta leve, para um visual em camadas.\nDetalhes da peça\nMalha de algodão\nDecote redondo\nMangas curtas\nCaimento reto\nAcabamento pespontado\nLogo da marca",
     "cores": [
       {
         "cor": "Preto",
@@ -15672,8 +15672,8 @@
           "XG"
         ],
         "tamanhosDisponiveis": [
-          "G",
-          "XG"
+          "XG",
+          "G"
         ]
       }
     ],
@@ -17300,8 +17300,8 @@
           "GG"
         ],
         "tamanhosDisponiveis": [
-          "G",
           "GG",
+          "G",
           "M",
           "P"
         ]
@@ -23512,11 +23512,18 @@
     "marca": "Foxton",
     "preco": 698,
     "novo": true,
-    "descricao": "",
+    "descricao": "Uma camisa para guardar por muitos verões. A Estival é feita em 100% linho de origem belga, um dos linhos mais valorizados do mundo pela resistência e pela qualidade da fibra.\nO tecido é construído fio a fio, entrelaçando fibras de cores diferentes. Isso cria um mescla com brilho suave e aparência única : de perto se nota a riqueza da trama, e de longe a camisa tem um tom vivo e sofisticado. É um linho firme, que mantém a forma e ganha ainda mais personalidade com o tempo.\nA modelagem é regular e contemporânea, com gola colarinho, botões na frente e nos punhos e um bolso no peito , detalhe que dá um ar mais clássico. O caimento é leve e fluido, perfeito para os dias quentes.\nComo usar: com calça de alfaiataria ou de linho e mocassim, num casamento de dia ou num jantar de verão. Com as mangas dobradas e jeans, no dia a dia. Por baixo de um blazer leve, quando a ocasião pede mais formalidade.\nDetalhes da peça\n100% linho de origem belga\nTecido fio a fio, com efeito mescla\nGola colarinho e bolso no peito\nBotões na frente e nos punhos\nModelagem regular, com caimento leve e fluido",
     "cores": [
       {
         "cor": "Caqui",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16714545399--unico--0.jpg",
+          "/produtos/16714545399--unico--1.jpg",
+          "/produtos/16714545399--unico--2.jpg",
+          "/produtos/16714545399--unico--3.jpg",
+          "/produtos/16714545399--unico--4.jpg",
+          "/produtos/16714545399--unico--5.jpg"
+        ],
         "tamanhos": [
           "P",
           "M",
@@ -23539,7 +23546,14 @@
       },
       {
         "cor": "Verde Oliva",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16721685119--unico--0.jpg",
+          "/produtos/16721685119--unico--1.jpg",
+          "/produtos/16721685119--unico--2.jpg",
+          "/produtos/16721685119--unico--3.jpg",
+          "/produtos/16721685119--unico--4.jpg",
+          "/produtos/16721685119--unico--5.jpg"
+        ],
         "tamanhos": [
           "G"
         ],
@@ -23549,7 +23563,14 @@
       },
       {
         "cor": "Branco",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16721683226--unico--0.jpg",
+          "/produtos/16721683226--unico--1.jpg",
+          "/produtos/16721683226--unico--2.jpg",
+          "/produtos/16721683226--unico--3.jpg",
+          "/produtos/16721683226--unico--4.jpg",
+          "/produtos/16721683226--unico--5.jpg"
+        ],
         "tamanhos": [
           "P",
           "M",
@@ -23564,7 +23585,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16714545399--unico--0.jpg",
     "temEstoque": true,
     "gruposBlingPorCorTamanho": {
       "Caqui": {
@@ -23613,11 +23634,17 @@
     "marca": "Foxton",
     "preco": 598,
     "novo": true,
-    "descricao": "",
+    "descricao": "A camisa de linho que todo homem quer ter no verão. A Lumiar tem modelagem clássica e casual: fica arrumada sem pesar e vai bem do almoço de trabalho ao fim de tarde na praia.\nO tecido é cambraia 100% linho, de fio longo e de alta qualidade, o que deixa a trama uniforme e sem emendas. O linho é um dos tecidos mais frescos que existem: deixa o corpo respirar, seca rápido e ganha um caimento mais bonito a cada uso. As marquinhas naturais do tecido fazem parte do charme.\nO abotoamento frontal é discreto e fácil de abrir e fechar, e as mangas curtas deixam o visual leve para os dias quentes.\nComo usar: com calça de linho ou sarja clara e mocassim, num visual elegante de verão. Com bermuda e tênis de couro, no fim de semana. Aberta, sobre uma camiseta branca, para um ar mais despojado.\nDetalhes da peça\nCambraia 100% linho\nMangas curtas\nAbotoamento frontal discreto\nModelagem casual clássica, com caimento leve",
     "cores": [
       {
         "cor": "0580",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16722922198--unico--0.jpg",
+          "/produtos/16722922198--unico--1.jpg",
+          "/produtos/16722922198--unico--2.jpg",
+          "/produtos/16722922198--unico--3.jpg",
+          "/produtos/16722922198--unico--4.jpg"
+        ],
         "tamanhos": [
           "M",
           "GG",
@@ -23630,7 +23657,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16722922198--unico--0.jpg",
     "temEstoque": true,
     "gruposBlingPorCorTamanho": {
       "0580": {
@@ -23652,12 +23679,17 @@
     "marca": "Foxton",
     "preco": 698,
     "novo": true,
-    "descricao": "A Camisa Manga Longa Linho Lumiar leva uma interpretação contemporânea à camisa, combinando cambraia de linho com a identidade própria de uma peça de manga longa. A construção cria uma presença clara no visual e favorece composições em que textura, proporção e material aparecem de forma natural, sem perder a elegância descontraída característica da Foxton\nSua ficha reúne ainda cores exclusivas Foxton e corantes nativos que preservam o brilho das cores e o acabamento do linho, proposta urbana, manga longa, 100% linho. Esses elementos não aparecem como detalhes isolados: juntos, formam a linguagem da peça e orientam sua utilização. A composição declarada permite conhecer com precisão os materiais empregados, enquanto modelagem, desenho ou acabamento, quando informados, ajudam a definir a melhor leitura da camisa dentro de uma produção completa",
-    "composicao": "declarada permite conhecer com precisão os materiais empregados, enquanto modelagem, desenho ou acabamento, quando informados, ajudam a definir a melhor leitura da camisa dentro de uma produção completa",
+    "descricao": "Elegante, fresca e com um detalhe que faz diferença. A Lumiar de manga longa é feita em cambraia 100% linho puro e tem botões em cor contrastante na frente e nos punhos , um toque contemporâneo que tira a camisa do óbvio.\nO fio de linho é de fibra longa e alta qualidade, o que deixa o tecido uniforme, sem emendas e com toque refinado. Mesmo de manga longa, ela é leve e deixa o corpo respirar, ótima para o calor. Para um visual mais relaxado, é só dobrar as mangas até o cotovelo.\nComo usar: com calça de linho no mesmo tom, num look completo de verão para casamento na praia, almoço de domingo ou evento ao ar livre. Para o dia a dia, combina com jeans claro ou sarja, e as mangas dobradas.\nDetalhes da peça\nCambraia 100% linho puro, de fio longo\nMangas longas com punho abotoado\nBotões em cor contrastante na frente e nos punhos\nCaimento leve, peça atemporal",
     "cores": [
       {
         "cor": "Aveia",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16722921210--unico--0.jpg",
+          "/produtos/16722921210--unico--1.jpg",
+          "/produtos/16722921210--unico--2.jpg",
+          "/produtos/16722921210--unico--3.jpg",
+          "/produtos/16722921210--unico--4.jpg"
+        ],
         "tamanhos": [
           "P"
         ],
@@ -23667,7 +23699,14 @@
       },
       {
         "cor": "Verde Oliva",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16718849298--unico--0.jpg",
+          "/produtos/16718849298--unico--1.jpg",
+          "/produtos/16718849298--unico--2.jpg",
+          "/produtos/16718849298--unico--3.jpg",
+          "/produtos/16718849298--unico--4.jpg",
+          "/produtos/16718849298--unico--5.jpg"
+        ],
         "tamanhos": [
           "M",
           "GG"
@@ -23741,7 +23780,7 @@
         ]
       }
     ],
-    "imagem": "/produtos/16718847767--unico--0.jpg",
+    "imagem": "/produtos/16722921210--unico--0.jpg",
     "temEstoque": true,
     "gruposBlingPorCorTamanho": {
       "Aveia": {
@@ -23885,11 +23924,19 @@
     "marca": "Foxton",
     "preco": 578,
     "novo": true,
-    "descricao": "",
+    "descricao": "Uma camiseta de tricô feita para o homem que gosta de estar bem vestido sem esforço. O ponto quadrile forma pequenos quadrados no tecido, com uma textura discreta que dá personalidade à peça sem chamar atenção demais.\nA mistura de algodão com acrílico deixa o tricô leve, macio ao toque e confortável o dia inteiro, mesmo nos dias mais quentes. As mangas curtas e o caimento reto deixam o visual arrumado, mas sem formalidade.\nComo usar: com calça de sarja ou alfaiataria e mocassim, para o trabalho. Com bermuda e tênis branco, no fim de semana. Num jantar, vai bem por baixo de um blazer.\nDetalhes da peça\nTricô em ponto quadrile\nMangas curtas\nCaimento reto\nComposição: 50% algodão, 50% acrílico",
+    "composicao": "50% algodão, 50% acrílico",
     "cores": [
       {
         "cor": "Preto",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16722918825--unico--0.jpg",
+          "/produtos/16722918825--unico--1.jpg",
+          "/produtos/16722918825--unico--2.jpg",
+          "/produtos/16722918825--unico--3.jpg",
+          "/produtos/16722918825--unico--4.jpg",
+          "/produtos/16722918825--unico--5.jpg"
+        ],
         "tamanhos": [
           "P",
           "G",
@@ -23903,7 +23950,14 @@
       },
       {
         "cor": "Verde Oliva",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16706316715--unico--0.jpg",
+          "/produtos/16706316715--unico--1.jpg",
+          "/produtos/16706316715--unico--2.jpg",
+          "/produtos/16706316715--unico--3.jpg",
+          "/produtos/16706316715--unico--4.jpg",
+          "/produtos/16706316715--unico--5.jpg"
+        ],
         "tamanhos": [
           "M",
           "G",
@@ -23914,7 +23968,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16722918825--unico--0.jpg",
     "temEstoque": true,
     "gruposBlingPorCorTamanho": {
       "Preto": {
@@ -28386,7 +28440,7 @@
     "id": "16710501215",
     "nome": "Vestido Emily",
     "marca": "NV",
-    "preco": 0,
+    "preco": 789,
     "novo": true,
     "descricao": "",
     "cores": [
@@ -28655,11 +28709,15 @@
     "marca": "Foxton",
     "preco": 298,
     "novo": true,
-    "descricao": "A  camisa Manga Curta Buzios  é confeccionada em  malha de algodão com superfície texturizada sem elasticidade . A peça solta ao corpo possui colarinho clássico, mangas curtas, logo da marca bordado na altura do tórax, recorte posterior e fechamento frontal por botões. - Superfície texturizada - Colarinho clássico - Mangas curtas - Logo bordado - Fechamento por botões",
+    "descricao": "O nome já diz bastante: é a camisa para dias de sol, viagem e fim de semana. A Búzios é feita em algodão de toque macio, fresco e gostoso de vestir do começo ao fim do dia.\nÉ aquela peça curinga que resolve o visual sem esforço. Com as mangas curtas, fica arrumada sem ficar formal e funciona tanto para um almoço de trabalho quanto para um passeio na orla.\nComo usar: com calça chino e tênis branco, num casual elegante para o dia a dia. Com bermuda de linho e alpargata, na praia ou na viagem de férias. Aberta, sobre uma camiseta lisa, para um visual mais solto.\nDetalhes da peça\nAlgodão de toque macio\nMangas curtas\nPeça versátil, do trabalho ao fim de semana",
     "cores": [
       {
         "cor": "Eucalipto",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16708997478--unico--0.jpg",
+          "/produtos/16708997478--unico--1.jpg",
+          "/produtos/16708997478--unico--2.jpg"
+        ],
         "tamanhos": [
           "P",
           "M",
@@ -28711,7 +28769,7 @@
         ]
       }
     ],
-    "imagem": "/produtos/16708215449--unico--0.jpg",
+    "imagem": "/produtos/16708997478--unico--0.jpg",
     "temEstoque": true,
     "gruposBlingPorCorTamanho": {
       "32321": {
@@ -30217,8 +30275,8 @@
           "G"
         ],
         "tamanhosDisponiveis": [
-          "G",
-          "M"
+          "M",
+          "G"
         ]
       }
     ],
@@ -30660,11 +30718,16 @@
     "marca": "Foxton",
     "preco": 148,
     "novo": true,
-    "descricao": "",
+    "descricao": "Uma camiseta básica, bem-feita, para usar todos os dias. A malha de algodão é macia e fresca, e o caimento reto deixa o visual alinhado sem apertar. O logo da marca dá o toque de identidade sem exagero.\nO decote é redondo, as mangas são curtas e o acabamento é pespontado, com costuras aparentes que deixam a peça mais firme e caprichada e ajudam a manter a forma lavagem após lavagem.\nComo usar: com jeans e tênis, no dia a dia. Com bermuda de sarja ou de linho, no fim de semana. Por baixo de uma camisa aberta ou de uma jaqueta leve, para um visual em camadas.\nDetalhes da peça\nMalha de algodão\nDecote redondo\nMangas curtas\nCaimento reto\nAcabamento pespontado\nLogo da marca",
     "cores": [
       {
         "cor": "Preto",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16708259696--unico--0.jpg",
+          "/produtos/16708259696--unico--1.jpg",
+          "/produtos/16708259696--unico--2.jpg",
+          "/produtos/16708259696--unico--3.jpg"
+        ],
         "tamanhos": [
           "P",
           "M",
@@ -30696,7 +30759,14 @@
       },
       {
         "cor": "Caqui",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16708253590--unico--0.jpg",
+          "/produtos/16708253590--unico--1.jpg",
+          "/produtos/16708253590--unico--2.jpg",
+          "/produtos/16708253590--unico--3.jpg",
+          "/produtos/16708253590--unico--4.jpg",
+          "/produtos/16708253590--unico--5.jpg"
+        ],
         "tamanhos": [
           "P",
           "M",
@@ -30709,7 +30779,12 @@
       },
       {
         "cor": "Branco",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16708251988--unico--0.jpg",
+          "/produtos/16708251988--unico--1.jpg",
+          "/produtos/16708251988--unico--2.jpg",
+          "/produtos/16708251988--unico--3.jpg"
+        ],
         "tamanhos": [
           "P",
           "M",
@@ -30727,7 +30802,11 @@
       },
       {
         "cor": "Verde Oliva",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16708250530--unico--0.jpg",
+          "/produtos/16708250530--unico--1.jpg",
+          "/produtos/16708250530--unico--2.jpg"
+        ],
         "tamanhos": [
           "P",
           "M",
@@ -30760,7 +30839,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16708259696--unico--0.jpg",
     "temEstoque": true,
     "gruposBlingPorCorTamanho": {
       "32321": {
@@ -31249,9 +31328,9 @@
           "GG"
         ],
         "tamanhosDisponiveis": [
-          "GG",
+          "P",
           "G",
-          "P"
+          "GG"
         ]
       },
       {
@@ -31271,8 +31350,8 @@
           "GG"
         ],
         "tamanhosDisponiveis": [
-          "GG",
-          "G"
+          "G",
+          "GG"
         ]
       },
       {
@@ -31864,10 +31943,10 @@
           "XG"
         ],
         "tamanhosDisponiveis": [
-          "XG",
-          "GG",
+          "P",
           "G",
-          "P"
+          "GG",
+          "XG"
         ]
       },
       {
@@ -34854,9 +34933,9 @@
           "G"
         ],
         "tamanhosDisponiveis": [
-          "G",
           "P",
-          "M"
+          "M",
+          "G"
         ]
       }
     ],
@@ -37236,8 +37315,8 @@
           "G"
         ],
         "tamanhosDisponiveis": [
-          "M",
-          "P"
+          "P",
+          "M"
         ]
       }
     ],
@@ -37944,8 +38023,8 @@
           "G"
         ],
         "tamanhosDisponiveis": [
-          "G",
-          "M"
+          "M",
+          "G"
         ]
       }
     ],
@@ -38292,6 +38371,28 @@
         ]
       }
     }
+  },
+  {
+    "id": "16742128009",
+    "nome": "Jaqueta de Couro Mot - Preto",
+    "marca": "Animale",
+    "preco": 3998,
+    "novo": true,
+    "descricao": "",
+    "cores": [
+      {
+        "cor": "Único",
+        "imagens": [],
+        "tamanhos": [
+          "36"
+        ],
+        "tamanhosDisponiveis": [
+          "36"
+        ]
+      }
+    ],
+    "imagem": null,
+    "temEstoque": true
   },
   {
     "id": "16705419048",
