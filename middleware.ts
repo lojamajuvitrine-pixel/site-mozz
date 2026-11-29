@@ -1,7 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_CONFIGURADO } from "@/lib/supabase/config";
-import { ehAdmin } from "@/lib/admin";
+import { ehAdmin, sessaoAbertaComSenha } from "@/lib/admin";
 import {
   BLACK_FRIDAY_ACESSO_ANTECIPADO,
   BLACK_FRIDAY_FIM,
@@ -86,9 +86,33 @@ export async function middleware(request: NextRequest) {
     data: { user }
   } = await supabase.auth.getUser();
 
-  const rotaAdmin = request.nextUrl.pathname.startsWith("/admin");
-  const rotaProtegida =
-    (request.nextUrl.pathname.startsWith("/conta") && request.nextUrl.pathname !== "/conta/entrar") || rotaAdmin;
+  const caminho = request.nextUrl.pathname;
+  // /admin/entrar e' a tela de login do painel (e-mail e senha) - livre. /admin/nova-senha
+  // aceita sessao aberta por codigo do e-mail (e' onde a senha e' criada/trocada).
+  const rotaAdmin = caminho.startsWith("/admin") && caminho !== "/admin/entrar";
+  const rotaNovaSenha = caminho === "/admin/nova-senha";
+
+  if (rotaAdmin && !user) {
+    const url = request.nextUrl.clone();
+    url.pathname = "/admin/entrar";
+    url.search = `?next=${encodeURIComponent(caminho)}`;
+    return NextResponse.redirect(url);
+  }
+
+  // Painel so' com sessao aberta por SENHA (29/11/2026, pedido do Brunno)
+  if (rotaAdmin && user && ehAdmin(user.email) && !rotaNovaSenha) {
+    const {
+      data: { session }
+    } = await supabase.auth.getSession();
+    if (!sessaoAbertaComSenha(session?.access_token)) {
+      const url = request.nextUrl.clone();
+      url.pathname = "/admin/entrar";
+      url.search = `?next=${encodeURIComponent(caminho)}`;
+      return NextResponse.redirect(url);
+    }
+  }
+
+  const rotaProtegida = caminho.startsWith("/conta") && caminho !== "/conta/entrar";
 
   if (!user && rotaProtegida) {
     const url = request.nextUrl.clone();

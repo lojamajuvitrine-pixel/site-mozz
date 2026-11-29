@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient as clienteSupabase } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/server";
-import { ehAdmin } from "@/lib/admin";
+import { ehAdmin, ehAdminComSenha } from "@/lib/admin";
 import { enviarEmailRastreioPedido, linkRastreioPadrao } from "@/lib/emailRastreio";
 
 // Botao do painel /admin/pedidos (24/11/2026): salva o codigo de rastreio de uma etiqueta feita
@@ -11,7 +11,7 @@ export async function POST(request: NextRequest) {
   const {
     data: { user }
   } = await supabaseUsuario.auth.getUser();
-  if (!ehAdmin(user?.email)) return NextResponse.json({ erro: "Não autorizado" }, { status: 401 });
+  if (!ehAdmin(user?.email) || !(await ehAdminComSenha(supabaseUsuario))) return NextResponse.json({ erro: "Não autorizado" }, { status: 401 });
 
   let corpo: { numeroPedido?: string; codigo?: string };
   try {

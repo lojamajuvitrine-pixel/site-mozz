@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
-import { ehAdmin } from "@/lib/admin";
+import { ehAdmin, ehAdminComSenha } from "@/lib/admin";
 import { clienteServicoBlackFriday } from "@/lib/blackFriday";
 
 // Salva (ou tira) o preco da Black Friday de uma peca - painel /admin/black-friday.
@@ -10,7 +10,7 @@ export async function POST(request: NextRequest) {
   const {
     data: { user }
   } = await supabaseUsuario.auth.getUser();
-  if (!ehAdmin(user?.email)) return NextResponse.json({ erro: "Não autorizado" }, { status: 401 });
+  if (!ehAdmin(user?.email) || !(await ehAdminComSenha(supabaseUsuario))) return NextResponse.json({ erro: "Não autorizado" }, { status: 401 });
 
   const body = (await request.json().catch(() => ({}))) as { produtoId?: string; preco?: number | null };
   if (!body.produtoId) return NextResponse.json({ erro: "produtoId obrigatório" }, { status: 400 });

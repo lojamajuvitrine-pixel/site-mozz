@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
-import { ehAdmin } from "@/lib/admin";
+import { ehAdmin, ehAdminComSenha } from "@/lib/admin";
 import {
   CODIGO_ACESSO_ANTECIPADO,
   LIBERAR_ENVIO_EMAIL_EM,
@@ -45,7 +45,7 @@ export async function POST() {
   const {
     data: { user }
   } = await supabaseUsuario.auth.getUser();
-  if (!ehAdmin(user?.email)) return NextResponse.json({ erro: "Não autorizado" }, { status: 401 });
+  if (!ehAdmin(user?.email) || !(await ehAdminComSenha(supabaseUsuario))) return NextResponse.json({ erro: "Não autorizado" }, { status: 401 });
 
   if (Date.now() < Date.parse(LIBERAR_ENVIO_EMAIL_EM)) {
     return NextResponse.json({ erro: "O envio libera em 26/11 a partir das 20h30." }, { status: 400 });

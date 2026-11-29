@@ -1,13 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
-import { ehAdmin } from "@/lib/admin";
+import { ehAdmin, ehAdminComSenha } from "@/lib/admin";
 
 async function clienteSeAdmin() {
   const supabase = createClient();
   const {
     data: { user }
   } = await supabase.auth.getUser();
-  if (!ehAdmin(user?.email)) return null;
+  if (!ehAdmin(user?.email) || !(await ehAdminComSenha(supabase))) return null;
   return supabase;
 }
 
