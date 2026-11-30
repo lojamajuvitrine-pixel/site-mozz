@@ -5470,9 +5470,7 @@
           "M",
           "G"
         ],
-        "tamanhosDisponiveis": [
-          "M"
-        ]
+        "tamanhosDisponiveis": []
       }
     ],
     "imagem": null,
@@ -6284,9 +6282,8 @@
           "44"
         ],
         "tamanhosDisponiveis": [
-          "44",
           "42",
-          "40"
+          "44"
         ]
       }
     ],
@@ -37149,8 +37146,7 @@
           "M"
         ],
         "tamanhosDisponiveis": [
-          "P",
-          "M"
+          "P"
         ]
       }
     ],
