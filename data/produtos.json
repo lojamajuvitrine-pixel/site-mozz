@@ -8343,7 +8343,6 @@
         ],
         "tamanhosDisponiveis": [
           "GG",
-          "G",
           "P"
         ]
       }
@@ -11057,9 +11056,7 @@
           "G",
           "GG"
         ],
-        "tamanhosDisponiveis": [
-          "G"
-        ]
+        "tamanhosDisponiveis": []
       },
       {
         "cor": "Verde Stoned",
@@ -14251,8 +14248,7 @@
           "GG"
         ],
         "tamanhosDisponiveis": [
-          "G",
-          "M"
+          "G"
         ]
       },
       {
@@ -14351,7 +14347,6 @@
         ],
         "tamanhosDisponiveis": [
           "GG",
-          "G",
           "P"
         ]
       },
@@ -32339,13 +32334,11 @@
           "M",
           "G"
         ],
-        "tamanhosDisponiveis": [
-          "M"
-        ]
+        "tamanhosDisponiveis": []
       }
     ],
     "imagem": "/produtos/16707607520--unico--0.jpg",
-    "temEstoque": true,
+    "temEstoque": false,
     "gruposBlingPorCorTamanho": {
       "42205": {
         "G": [
