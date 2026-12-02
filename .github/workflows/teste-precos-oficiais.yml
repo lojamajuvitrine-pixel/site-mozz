@@ -6,22 +6,13 @@ jobs:
   testar:
     runs-on: ubuntu-latest
     steps:
-      - name: Testar leitura dos sites oficiais
+      - name: Testar Foxton
         run: |
           UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
-          for alvo in "www.animale.com.br|calca jeans boot" "www.bynv.com.br|blazer paola" "www.usereserva.com|camiseta pima" "www.foxtonbrasil.com.br|tshirt interlock" "www.farmrio.com.br|jardim sereno"; do
-            host="${alvo%%|*}"; termo="${alvo#*|}"
-            url="https://$host/api/catalog_system/pub/products/search?ft=$(python3 -c "import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1]))" "$termo")&_from=0&_to=2"
-            code=$(curl -s -o /tmp/r.json -w "%{http_code}" -A "$UA" -H "Accept: application/json" "$url")
-            echo "== $host [$termo] HTTP $code"
-            python3 - <<'PY' || true
-          import json
-          try:
-              d=json.load(open('/tmp/r.json'))
-              for p in d[:2]:
-                  o=p['items'][0]['sellers'][0]['commertialOffer']
-                  print('  ', p.get('productName'), '| por', o.get('Price'), '| de', o.get('ListPrice'))
-          except Exception as e:
-              print('   nao leu:', str(e)[:80], open('/tmp/r.json').read()[:120].replace('\n',' '))
-          PY
+          for url in "https://www.foxtonbrasil.com.br/busca?q=tshirt%20interlock" "https://www.foxtonbrasil.com.br/search?q=tshirt%20interlock" "https://www.foxtonbrasil.com.br/api/search?q=tshirt%20interlock" "https://www.foxtonbrasil.com.br/sitemap.xml"; do
+            code=$(curl -s -L -o /tmp/f.html -w "%{http_code}" -A "$UA" "$url")
+            echo "== $url HTTP $code tamanho $(wc -c < /tmp/f.html)"
+            grep -o '"price[A-Za-z]*":[^,]\{1,20\}' /tmp/f.html | head -4
+            grep -o 'https://www.foxtonbrasil.com.br/[a-z0-9-]*interlock[a-z0-9/-]*' /tmp/f.html | head -3
+            grep -o '<loc>[^<]*</loc>' /tmp/f.html | head -5
           done
