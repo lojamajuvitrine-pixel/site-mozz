@@ -38,9 +38,9 @@ export function parcelasMaximasCarrinho(produtos: Array<{ precoOriginal?: number
   return Math.min(...produtos.map(parcelasMaximasProduto));
 }
 
-// 22/11/2026 (Brunno): cupom fora do site por enquanto - campo escondido no carrinho e fora da
-// faixa do topo. Para voltar a mostrar, troque para true.
-export const CUPOM_VISIVEL = false;
+// 22/11/2026 (Brunno): cupom fora do site durante a Black. 02/12/2026 (Brunno): campo de cupom
+// de volta no carrinho (clientes nao conseguiam usar o PRIMEIRACOMPRA). Para esconder, troque para false.
+export const CUPOM_VISIVEL = true;
 
 export function maxParcelas(promocao: boolean): number {
   return promocao ? MAX_PARCELAS_PROMOCAO : MAX_PARCELAS_SEM_JUROS;
