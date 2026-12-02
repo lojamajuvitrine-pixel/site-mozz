@@ -3226,8 +3226,7 @@
           "G"
         ],
         "tamanhosDisponiveis": [
-          "G",
-          "M"
+          "G"
         ]
       }
     ],
@@ -3275,13 +3274,11 @@
           "38",
           "40"
         ],
-        "tamanhosDisponiveis": [
-          "40"
-        ]
+        "tamanhosDisponiveis": []
       }
     ],
     "imagem": null,
-    "temEstoque": true
+    "temEstoque": false
   },
   {
     "id": "16638341378",
@@ -3539,8 +3536,7 @@
           "G"
         ],
         "tamanhosDisponiveis": [
-          "G",
-          "P"
+          "G"
         ]
       }
     ],
@@ -5964,8 +5960,7 @@
           "44"
         ],
         "tamanhosDisponiveis": [
-          "44",
-          "34"
+          "44"
         ]
       }
     ],
@@ -10890,7 +10885,9 @@
           "G",
           "GG"
         ],
-        "tamanhosDisponiveis": []
+        "tamanhosDisponiveis": [
+          "M"
+        ]
       },
       {
         "cor": "Preto",
@@ -13488,8 +13485,7 @@
           "GG"
         ],
         "tamanhosDisponiveis": [
-          "GG",
-          "M"
+          "GG"
         ]
       }
     ],
@@ -26149,13 +26145,11 @@
           "M",
           "G"
         ],
-        "tamanhosDisponiveis": [
-          "P"
-        ]
+        "tamanhosDisponiveis": []
       }
     ],
     "imagem": "/produtos/16714606634--unico--0.jpg",
-    "temEstoque": true,
+    "temEstoque": false,
     "gruposBlingPorCorTamanho": {
       "0105": {
         "M": [
@@ -32490,7 +32484,6 @@
           "G"
         ],
         "tamanhosDisponiveis": [
-          "P",
           "M",
           "G"
         ]
@@ -32781,7 +32774,8 @@
           "G"
         ],
         "tamanhosDisponiveis": [
-          "G"
+          "G",
+          "P"
         ]
       }
     ],
@@ -35925,8 +35919,7 @@
           "G"
         ],
         "tamanhosDisponiveis": [
-          "M",
-          "G"
+          "M"
         ]
       },
       {
@@ -40642,13 +40635,11 @@
           "36",
           "40"
         ],
-        "tamanhosDisponiveis": [
-          "36"
-        ]
+        "tamanhosDisponiveis": []
       }
     ],
     "imagem": "/produtos/16594135258--unico--0.jpg",
-    "temEstoque": true,
+    "temEstoque": false,
     "gruposBlingPorTamanho": {
       "36": [
         "16475855124"
@@ -43643,13 +43634,11 @@
         "tamanhos": [
           "P"
         ],
-        "tamanhosDisponiveis": [
-          "P"
-        ]
+        "tamanhosDisponiveis": []
       }
     ],
     "imagem": "/produtos/16708383191--unico--0.jpg",
-    "temEstoque": true,
+    "temEstoque": false,
     "_corCodigo": "57787"
   },
   {
