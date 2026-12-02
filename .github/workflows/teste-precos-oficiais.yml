@@ -9,10 +9,15 @@ jobs:
       - name: Testar Foxton
         run: |
           UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
-          for url in "https://www.foxtonbrasil.com.br/busca?q=tshirt%20interlock" "https://www.foxtonbrasil.com.br/search?q=tshirt%20interlock" "https://www.foxtonbrasil.com.br/api/search?q=tshirt%20interlock" "https://www.foxtonbrasil.com.br/sitemap.xml"; do
-            code=$(curl -s -L -o /tmp/f.html -w "%{http_code}" -A "$UA" "$url")
-            echo "== $url HTTP $code tamanho $(wc -c < /tmp/f.html)"
-            grep -o '"price[A-Za-z]*":[^,]\{1,20\}' /tmp/f.html | head -4
-            grep -o 'https://www.foxtonbrasil.com.br/[a-z0-9-]*interlock[a-z0-9/-]*' /tmp/f.html | head -3
-            grep -o '<loc>[^<]*</loc>' /tmp/f.html | head -5
-          done
+          curl -s -L -o /tmp/s.html -A "$UA" "https://www.foxtonbrasil.com.br/search?q=tshirt%20interlock"
+          curl -s -L -o /tmp/a.json -A "$UA" "https://www.foxtonbrasil.com.br/api/search?q=tshirt%20interlock"
+          python3 - <<'PY'
+          import re
+          for f in ('/tmp/a.json','/tmp/s.html'):
+              t=open(f,encoding='utf-8',errors='ignore').read()
+              print('==',f,len(t), t[:200].replace('\n',' '))
+              keys=sorted(set(re.findall(r'\\?"((?:list|selling|spot|sale|best|low|high|)[Pp]rice[A-Za-z]*)\\?"',t)))[:15]
+              print('chaves de preco:',keys)
+              for m in list(re.finditer(r'Interlock',t))[:2]:
+                  print('...',t[max(0,m.start()-150):m.start()+450].replace('\n',' '))
+          PY
