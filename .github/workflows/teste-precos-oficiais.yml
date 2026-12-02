@@ -6,18 +6,29 @@ jobs:
   testar:
     runs-on: ubuntu-latest
     steps:
-      - name: Testar Foxton
+      - name: Testar paginas permitidas pelo robots.txt
         run: |
           UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
-          curl -s -L -o /tmp/s.html -A "$UA" "https://www.foxtonbrasil.com.br/search?q=tshirt%20interlock"
-          curl -s -L -o /tmp/a.json -A "$UA" "https://www.foxtonbrasil.com.br/api/search?q=tshirt%20interlock"
+          curl -s -L -o /tmp/foxton.html -A "$UA" "https://www.foxtonbrasil.com.br/search?q=tshirt%20interlock"
+          curl -s -L -o /tmp/animale.html -A "$UA" "https://www.animale.com.br/search?q=calca%20jeans%20boot"
+          curl -s -L -o /tmp/reserva.json -A "$UA" "https://www.usereserva.com/api/io/_v/api/intelligent-search/product_search/?query=camiseta%20pima%20cores&count=3"
           python3 - <<'PY'
-          import re
-          for f in ('/tmp/a.json','/tmp/s.html'):
+          import re,json
+          for f in ('/tmp/foxton.html','/tmp/animale.html'):
               t=open(f,encoding='utf-8',errors='ignore').read()
-              print('==',f,len(t), t[:200].replace('\n',' '))
-              keys=sorted(set(re.findall(r'\\?"((?:list|selling|spot|sale|best|low|high|)[Pp]rice[A-Za-z]*)\\?"',t)))[:15]
-              print('chaves de preco:',keys)
-              for m in list(re.finditer(r'Interlock',t))[:2]:
-                  print('...',t[max(0,m.start()-150):m.start()+450].replace('\n',' '))
+              lds=re.findall(r'<script[^>]*application/ld\+json[^>]*>(.*?)</script>',t,re.S)
+              print('==',f,len(t),'ld+json:',len(lds))
+              for l in lds[:4]:
+                  try:
+                      d=json.loads(l)
+                  except Exception: continue
+                  s=json.dumps(d,ensure_ascii=False)
+                  print('  tipo',d.get('@type') if isinstance(d,dict) else type(d).__name__, s[:300])
+              m=re.search(r'"name":"([^"]{5,80})"[^{}]{0,400}?"listPrice":([\d.]+)[^{}]{0,200}?"spotPrice":([\d.]+)',t)
+              print('  padrao name/listPrice/spotPrice:', m.groups() if m else None)
+          try:
+              d=json.load(open('/tmp/reserva.json'))
+              for p in d.get('products',[])[:3]:
+                  o=p['items'][0]['sellers'][0]['commertialOffer']; print('== reserva', p['productName'],'| por',o['Price'],'| de',o['ListPrice'])
+          except Exception as e: print('== reserva nao leu', open('/tmp/reserva.json').read()[:150])
           PY
