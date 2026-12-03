@@ -16,7 +16,7 @@ async function buscarColecoesEPrecosOficiais() {
   const colecoes = new Map<string, Colecao>();
   const oficiais = new Map<
     string,
-    { por: number; de: number; nome: string; url: string | null; atualizadoEm: string; porCor: { cor: string; por: number; de: number }[] }
+    { por: number; de: number; esgotado: boolean; nome: string; url: string | null; atualizadoEm: string; porCor: { cor: string; por: number; de: number }[] }
   >();
   if (!url || !chave) return { colecoes, oficiais };
   const { createClient: criarClienteServico } = await import("@supabase/supabase-js");
@@ -37,8 +37,9 @@ async function buscarColecoesEPrecosOficiais() {
   const { data: precos } = await servico.from("precos_oficiais").select("*").eq("encontrado", true);
   for (const p of precos ?? []) {
     oficiais.set(String(p.produto_id), {
-      por: Number(p.preco_por),
-      de: Number(p.preco_de),
+      por: Number(p.preco_por ?? 0),
+      de: Number(p.preco_de ?? 0),
+      esgotado: p.esgotado === true,
       nome: String(p.nome_encontrado ?? ""),
       url: p.url ?? null,
       atualizadoEm: String(p.atualizado_em),

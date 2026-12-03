@@ -191,6 +191,7 @@ async function precoPeloMapa(peca: ProdutoCatalogo, urls: string[]): Promise<Rec
   const paginas = Array.from(new Set([...daCor, ...melhores])).slice(0, 6);
 
   let melhor: (PrecoPagina & { url: string }) | null = null;
+  let esgotadaEm: string | null = null; // pagina achada, mas sem estoque no site oficial
   const porCor: { cor: string; por: number; de: number; url: string | null }[] = [];
   for (const url of paginas) {
     await dormir(PAUSA_MS);
@@ -198,15 +199,13 @@ async function precoPeloMapa(peca: ProdutoCatalogo, urls: string[]): Promise<Rec
     try {
       const html = await baixarTexto(url);
       preco = lerPrecoDaPagina(html);
-      if (process.env.DEBUG_PRECOS && !preco) {
-        const pistas = Array.from(new Set(Array.from(html.matchAll(/esgotad\w*|indispon\w*|avise-me|OutOfStock|InStock|"price\w*"\s*:\s*"?[\d.]+|R\$\s?[\d.,]+/gi), (m) => m[0]))).slice(0, 8);
-        console.log(`    tamanho=${html.length} ldjson=${(html.match(/ld\+json/g) ?? []).length} pistas=${pistas.join(" | ")}`);
-      }
+      if (!preco && /avise-me|indispon[ií]vel|OutOfStock/i.test(html)) esgotadaEm ??= url;
     } catch (erro) {
       if (process.env.DEBUG_PRECOS) console.log(`    ${url} -> erro ${erro instanceof Error ? erro.message : erro}`);
       continue;
     }
     if (process.env.DEBUG_PRECOS) console.log(`    ${url} -> ${preco ? `${preco.por} de ${preco.de} disp=${preco.disponivel}` : "sem preco"}`);
+    if (preco && !preco.disponivel) esgotadaEm ??= url;
     if (!preco || !preco.disponivel) continue;
     if (!melhor || preco.por < melhor.por) melhor = { ...preco, url };
     for (const cor of cores) {
@@ -216,9 +215,18 @@ async function precoPeloMapa(peca: ProdutoCatalogo, urls: string[]): Promise<Rec
       else if (preco.por < atual.por) Object.assign(atual, { por: preco.por, de: preco.de, url });
     }
   }
+  if (!melhor && esgotadaEm) {
+    return {
+      encontrado: true,
+      esgotado: true,
+      nome_encontrado: esgotadaEm.replace(/^https?:\/\/[^/]+\//, "").slice(0, 200),
+      url: esgotadaEm
+    };
+  }
   if (!melhor) return null;
   return {
     encontrado: true,
+    esgotado: false,
     preco_por: melhor.por,
     preco_de: melhor.de,
     nome_encontrado: (melhor.nome || melhor.url.replace(/^https?:\/\/[^/]+\//, "")).slice(0, 200),
@@ -338,12 +346,14 @@ async function main() {
       continue;
     }
     let achadasMarca = 0;
-    for (const peca of process.env.DEBUG_PRECOS ? pecas.slice(0, 12) : pecas) {
+    let esgotadasMarca = 0;
+    for (const peca of pecas) {
       const resultado = await precoPeloMapa(peca, urls).catch(() => null);
       const linha = {
         produto_id: peca.id,
         marca,
         encontrado: false,
+        esgotado: false,
         preco_por: null,
         preco_de: null,
         nome_encontrado: null,
@@ -352,11 +362,12 @@ async function main() {
         ...(resultado ?? {}),
         atualizado_em: new Date().toISOString()
       };
-      if (resultado) achadasMarca++;
+      if (resultado?.esgotado) esgotadasMarca++;
+      else if (resultado) achadasMarca++;
       const { error } = await supabase.from("precos_oficiais").upsert(linha, { onConflict: "produto_id" });
       if (error) console.log(`- erro ao gravar ${peca.id}: ${error.message}`);
     }
-    console.log(`${marca}: ${achadasMarca} de ${pecas.length} encontradas (${urls.length} paginas no mapa do site)`);
+    console.log(`${marca}: ${achadasMarca} de ${pecas.length} com preco, ${esgotadasMarca} esgotadas no site oficial (${urls.length} paginas no mapa do site)`);
   }
 }
 

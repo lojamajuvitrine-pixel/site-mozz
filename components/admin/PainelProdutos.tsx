@@ -37,6 +37,7 @@ type LinhaProduto = {
   precoOficial: {
     por: number;
     de: number;
+    esgotado: boolean;
     nome: string;
     url: string | null;
     atualizadoEm: string;
@@ -433,7 +434,16 @@ export default function PainelProdutos({ produtosIniciais }: { produtosIniciais:
                           )}
                           {(linha.precoOficial || linha.linkSiteOficial) && (
                             <p className="text-[11.5px] mt-0.5">
-                              {linha.precoOficial ? (
+                              {linha.precoOficial?.esgotado ? (
+                                <>
+                                  <span className="text-mozz-gray">Site oficial: esgotado</span>
+                                  {linha.precoOficial.url && (
+                                    <a href={linha.precoOficial.url} target="_blank" rel="noreferrer" className="ml-1 underline text-mozz-gray">
+                                      ver
+                                    </a>
+                                  )}
+                                </>
+                              ) : linha.precoOficial ? (
                                 <>
                                   <span
                                     className={

@@ -32,7 +32,6 @@ jobs:
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           MARCAS: ${{ github.event_name == 'push' && 'Farm' || github.event.inputs.marcas }}
-          DEBUG_PRECOS: ${{ github.event_name == 'push' && '1' || '' }}
         run: |
           cat > .env.local <<EOF
           NEXT_PUBLIC_SUPABASE_URL=$NEXT_PUBLIC_SUPABASE_URL
