@@ -140,6 +140,12 @@ function precoComDesconto(precoBling: number, percentualTexto: string): string |
   return precoComDesconto.toFixed(2);
 }
 
+// Preco cheio do site oficial muito diferente do nosso (mais de 25%) = provavelmente outra peca com nome parecido
+function outraPeca(linha: { precoBling: number; precoOficial: { de: number } | null }): boolean {
+  if (!linha.precoOficial || !linha.precoBling || !linha.precoOficial.de) return false;
+  return Math.abs(linha.precoOficial.de - linha.precoBling) / linha.precoBling > 0.25;
+}
+
 export default function PainelProdutos({ produtosIniciais }: { produtosIniciais: LinhaProduto[] }) {
   const [busca, setBusca] = useState("");
   const [soSemFoto, setSoSemFoto] = useState(false);
@@ -447,6 +453,7 @@ export default function PainelProdutos({ produtosIniciais }: { produtosIniciais:
                                 <>
                                   <span
                                     className={
+                                      !outraPeca(linha) &&
                                       linha.precoOficial.por < (Number(estado.precoEspecial.replace(",", ".")) || linha.precoBling)
                                         ? "text-red-600 font-medium"
                                         : "text-mozz-gray"
@@ -454,6 +461,7 @@ export default function PainelProdutos({ produtosIniciais }: { produtosIniciais:
                                   >
                                     Site oficial: {formatarPreco(linha.precoOficial.por)}
                                     {linha.precoOficial.de > linha.precoOficial.por && ` (de ${formatarPreco(linha.precoOficial.de)})`}
+                                    {outraPeca(linha) && " · conferir: preço cheio diferente do nosso, pode ser outra peça"}
                                   </span>
                                   {linha.precoOficial.url && (
                                     <a href={linha.precoOficial.url} target="_blank" rel="noreferrer" className="ml-1 underline text-mozz-gray" title={linha.precoOficial.nome}>
