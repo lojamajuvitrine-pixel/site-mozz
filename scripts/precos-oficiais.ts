@@ -196,7 +196,12 @@ async function precoPeloMapa(peca: ProdutoCatalogo, urls: string[]): Promise<Rec
     await dormir(PAUSA_MS);
     let preco: PrecoPagina | null = null;
     try {
-      preco = lerPrecoDaPagina(await baixarTexto(url));
+      const html = await baixarTexto(url);
+      preco = lerPrecoDaPagina(html);
+      if (process.env.DEBUG_PRECOS && !preco) {
+        const pistas = Array.from(new Set(Array.from(html.matchAll(/esgotad\w*|indispon\w*|avise-me|OutOfStock|InStock|"price\w*"\s*:\s*"?[\d.]+|R\$\s?[\d.,]+/gi), (m) => m[0]))).slice(0, 8);
+        console.log(`    tamanho=${html.length} ldjson=${(html.match(/ld\+json/g) ?? []).length} pistas=${pistas.join(" | ")}`);
+      }
     } catch (erro) {
       if (process.env.DEBUG_PRECOS) console.log(`    ${url} -> erro ${erro instanceof Error ? erro.message : erro}`);
       continue;
@@ -333,7 +338,7 @@ async function main() {
       continue;
     }
     let achadasMarca = 0;
-    for (const peca of pecas) {
+    for (const peca of process.env.DEBUG_PRECOS ? pecas.slice(0, 12) : pecas) {
       const resultado = await precoPeloMapa(peca, urls).catch(() => null);
       const linha = {
         produto_id: peca.id,
