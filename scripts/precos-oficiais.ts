@@ -1,9 +1,10 @@
 // Le o preco da mesma peca no site oficial da marca e grava em precos_oficiais (02/12/2026, pedido
 // do Brunno - ele decide o outlet peca por peca no /admin/produtos vendo o preco da marca).
 //
-// So' NV (bynv.com.br) e Reserva (usereserva.com): sao os sites cujo robots.txt permite ler a
-// busca de produtos. Animale proibe (/api/ no robots) e a Foxton nao tem caminho permitido -
-// pra essas o painel mostra so' um link da busca no site oficial, pra conferir na mao.
+// NV (bynv.com.br) e Reserva (usereserva.com): pela busca de produtos, que o robots.txt deles
+// permite. Farm, Animale e Foxton proibem a busca/API no robots.txt, mas liberam o mapa do site e
+// as paginas de produto: pra essas o robo acha a peca pelo endereco no mapa do site (as palavras
+// do nome e, na Farm, o codigo da cor estao na URL) e le o preco na pagina do produto.
 //
 // Uma consulta por peca (duas quando a primeira nao acha), com pausa entre elas, e identificando
 // o robo no User-Agent. Grava o menor preco da peca e, quando da' pra casar, o preco por cor.
@@ -91,13 +92,139 @@ function urlDoProduto(marca: string, p: ProdutoVtex): string | null {
   return null;
 }
 
+// ---------- Farm, Animale e Foxton: mapa do site + pagina de produto ----------
+const HOSTS_MAPA: Record<string, string> = {
+  Farm: "www.farmrio.com.br",
+  Animale: "www.animale.com.br",
+  Foxton: "www.foxtonbrasil.com.br"
+};
+
+async function baixarTexto(url: string): Promise<string> {
+  const resposta = await fetch(url, { headers: { "User-Agent": USER_AGENT } });
+  if (!resposta.ok) throw new Error(`HTTP ${resposta.status}`);
+  return resposta.text();
+}
+
+async function urlsDoMapa(host: string): Promise<string[]> {
+  const indice = await baixarTexto(`https://${host}/sitemap.xml`);
+  const mapas = Array.from(indice.matchAll(/<loc>([^<]+)<\/loc>/g), (m) => m[1]).filter((u) => /product/i.test(u));
+  const urls: string[] = [];
+  for (const mapa of mapas) {
+    await dormir(800);
+    const xml = await baixarTexto(mapa);
+    urls.push(...Array.from(xml.matchAll(/<loc>([^<]+)<\/loc>/g), (m) => m[1]).filter((u) => /\/p(\?|$)/.test(u)));
+  }
+  return urls;
+}
+
+function tokensDaUrl(url: string): Set<string> {
+  const caminho = url.replace(/^https?:\/\/[^/]+\//, "").replace(/\/p.*$/, "");
+  return new Set(tokens(caminho.replace(/[-_]+/g, " ")));
+}
+
+type PrecoPagina = { nome: string; por: number; de: number; disponivel: boolean };
+
+// Preco da pagina do produto: JSON-LD (Animale, Foxton) ou, sem ele, os primeiros "price"/"listPrice"
+// do HTML (Farm).
+function lerPrecoDaPagina(html: string): PrecoPagina | null {
+  const blocos = Array.from(html.matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/g), (m) => m[1]);
+  for (const bloco of blocos) {
+    let dados: unknown;
+    try {
+      dados = JSON.parse(bloco);
+    } catch {
+      continue;
+    }
+    for (const o of (Array.isArray(dados) ? dados : [dados]) as Record<string, unknown>[]) {
+      if (!o || (o["@type"] !== "Product" && o["@type"] !== "ProductGroup")) continue;
+      const ofertasBrutas = o.offers as Record<string, unknown> | Record<string, unknown>[] | undefined;
+      const lista: Record<string, unknown>[] = [];
+      for (const x of Array.isArray(ofertasBrutas) ? ofertasBrutas : ofertasBrutas ? [ofertasBrutas] : []) {
+        lista.push(x);
+        if (Array.isArray(x.offers)) lista.push(...(x.offers as Record<string, unknown>[]));
+      }
+      let por = Infinity;
+      let de = 0;
+      let disponivel = false;
+      for (const oferta of lista) {
+        const preco = Number(oferta.price ?? oferta.priceWithTaxes ?? oferta.lowPrice);
+        const cheio = Number(oferta.listPrice ?? oferta.listPriceWithTaxes ?? oferta.highPrice ?? preco);
+        if (preco > 0 && preco < por) por = preco;
+        if (cheio > de) de = cheio;
+        if (String(oferta.availability ?? "").includes("InStock")) disponivel = true;
+      }
+      if (Number.isFinite(por)) return { nome: String(o.name ?? ""), por, de: Math.max(de, por), disponivel };
+    }
+  }
+  const texto = html.replace(/\\"/g, '"');
+  const por = Number(texto.match(/"(?:price|sellingPrice|spotPrice)":\s*"?([\d.]+)/)?.[1]);
+  const de = Number(texto.match(/"listPrice":\s*"?([\d.]+)/)?.[1]);
+  const nome = texto.match(/<title>([^<|]+)/)?.[1]?.trim() ?? "";
+  if (por > 0) return { nome, por, de: Math.max(de || por, por), disponivel: !/OutOfStock/.test(texto.slice(0, 200000)) };
+  return null;
+}
+
+function corBateUrl(cor: string, url: string): boolean {
+  if (/^\d{4,6}$/.test(cor.trim())) return url.includes(cor.trim()); // Farm: codigo da cor na URL
+  return corBate(cor, url.replace(/[-_/]+/g, " "));
+}
+
+async function precoPeloMapa(peca: ProdutoCatalogo, urls: string[]): Promise<Record<string, unknown> | null> {
+  const nossos = tokens(peca.nome).filter((t) => !/^\d+$/.test(t));
+  if (nossos.length === 0) return null;
+  const candidatos = urls
+    .map((url) => {
+      const deles = tokensDaUrl(url);
+      if (!deles.has(nossos[0])) return { url, nota: 0 };
+      return { url, nota: nossos.filter((t) => deles.has(t)).length / nossos.length };
+    })
+    .filter((c) => c.nota >= 0.75)
+    .sort((a, b) => b.nota - a.nota);
+  if (candidatos.length === 0) return null;
+  const melhorNota = candidatos[0].nota;
+  const melhores = candidatos.filter((c) => c.nota === melhorNota).map((c) => c.url);
+  // ate' 6 paginas: primeiro as das nossas cores, depois as outras
+  const cores = (peca.cores ?? []).map((c) => c.cor).filter((c) => c && semAcento(c) !== "unico");
+  const daCor = melhores.filter((u) => cores.some((c) => corBateUrl(c, u)));
+  const paginas = Array.from(new Set([...daCor, ...melhores])).slice(0, 6);
+
+  let melhor: (PrecoPagina & { url: string }) | null = null;
+  const porCor: { cor: string; por: number; de: number; url: string | null }[] = [];
+  for (const url of paginas) {
+    await dormir(PAUSA_MS);
+    let preco: PrecoPagina | null = null;
+    try {
+      preco = lerPrecoDaPagina(await baixarTexto(url));
+    } catch {
+      continue;
+    }
+    if (!preco || !preco.disponivel) continue;
+    if (!melhor || preco.por < melhor.por) melhor = { ...preco, url };
+    for (const cor of cores) {
+      if (!corBateUrl(cor, url)) continue;
+      const atual = porCor.find((c) => c.cor === cor);
+      if (!atual) porCor.push({ cor, por: preco.por, de: preco.de, url });
+      else if (preco.por < atual.por) Object.assign(atual, { por: preco.por, de: preco.de, url });
+    }
+  }
+  if (!melhor) return null;
+  return {
+    encontrado: true,
+    preco_por: melhor.por,
+    preco_de: melhor.de,
+    nome_encontrado: (melhor.nome || melhor.url.replace(/^https?:\/\/[^/]+\//, "")).slice(0, 200),
+    url: melhor.url,
+    por_cor: porCor.length > 0 ? porCor : null
+  };
+}
+
 async function main() {
   const supabase = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, {
     auth: { persistSession: false }
   });
   const catalogo = JSON.parse(readFileSync("data/produtos.json", "utf8")) as ProdutoCatalogo[];
   const alvos = catalogo.filter((p) => (p.marca === "NV" || p.marca === "Reserva") && p.temEstoque);
-  console.log(`${alvos.length} pecas (NV e Reserva com estoque)`);
+  console.log(`${alvos.length} pecas NV e Reserva com estoque (busca do site oficial)`);
 
   let achadas = 0;
   let comCor = 0;
@@ -185,7 +312,38 @@ async function main() {
     const { error } = await supabase.from("precos_oficiais").upsert(linha, { onConflict: "produto_id" });
     if (error) console.log(`- erro ao gravar ${peca.id}: ${error.message}`);
   }
-  console.log(`Pronto: ${achadas} de ${alvos.length} pecas encontradas no site oficial (${comCor} com preco por cor)`);
+  console.log(`NV/Reserva: ${achadas} de ${alvos.length} encontradas (${comCor} com preco por cor)`);
+
+  for (const [marca, host] of Object.entries(HOSTS_MAPA)) {
+    const pecas = catalogo.filter((p) => p.marca === marca && p.temEstoque);
+    let urls: string[] = [];
+    try {
+      urls = await urlsDoMapa(host);
+    } catch (erro) {
+      console.log(`${marca}: nao consegui ler o mapa do site (${erro instanceof Error ? erro.message : erro})`);
+      continue;
+    }
+    let achadasMarca = 0;
+    for (const peca of pecas) {
+      const resultado = await precoPeloMapa(peca, urls).catch(() => null);
+      const linha = {
+        produto_id: peca.id,
+        marca,
+        encontrado: false,
+        preco_por: null,
+        preco_de: null,
+        nome_encontrado: null,
+        url: null,
+        por_cor: null,
+        ...(resultado ?? {}),
+        atualizado_em: new Date().toISOString()
+      };
+      if (resultado) achadasMarca++;
+      const { error } = await supabase.from("precos_oficiais").upsert(linha, { onConflict: "produto_id" });
+      if (error) console.log(`- erro ao gravar ${peca.id}: ${error.message}`);
+    }
+    console.log(`${marca}: ${achadasMarca} de ${pecas.length} encontradas (${urls.length} paginas no mapa do site)`);
+  }
 }
 
 main().catch((erro) => {
