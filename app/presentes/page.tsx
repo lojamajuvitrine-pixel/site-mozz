@@ -3,6 +3,7 @@ import GradeProdutos from "@/components/GradeProdutos";
 import ChipsFiltro from "@/components/ChipsFiltro";
 import { generoDaMarca, listarProdutos } from "@/lib/produtos";
 import { SITE_URL as siteUrl } from "@/lib/site";
+import { avisoNatal, natalAtivo } from "@/lib/campanha";
 
 // Departamento "Presentes" (29/11/2026, para o Natal): por faixa de preco e por genero.
 // ?faixa=ate-200|ate-400|especiais  ?para=ela|ele
@@ -32,6 +33,7 @@ export default async function PaginaPresentes({ searchParams }: { searchParams?:
     <section className="py-8">
       <h1 className="font-serif text-3xl mb-1">Presentes</h1>
       <p className="text-[14.5px] text-mozz-gray mb-4">Escolha pelo valor ou por quem vai ganhar.</p>
+      {natalAtivo() && <p className="text-[13px] text-mozz-black mb-4 border border-black/15 px-3 py-2 inline-block">{avisoNatal()}</p>}
       <ChipsFiltro
         ativo={chaveAtiva}
         opcoes={[

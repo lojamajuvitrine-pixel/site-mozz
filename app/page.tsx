@@ -8,7 +8,7 @@ import VitrineDeMarca from "@/components/VitrineDeMarca";
 import Image from "next/image";
 import Link from "next/link";
 import { listarOutlet, listarPorMarca, produtosComFoto } from "@/lib/produtos";
-import { blackNovemberAtiva } from "@/lib/campanha";
+import { avisoNatal, blackNovemberAtiva, natalAtivo } from "@/lib/campanha";
 import FaixaBlackFriday from "@/components/FaixaBlackFriday";
 import { SITE_URL as siteUrl } from "@/lib/site";
 
@@ -100,6 +100,54 @@ export default async function Home() {
   // nao tiver nenhuma peca na campanha. As duas artes ficam em public/ (2800x900 e 1080x1013).
   const pecasBlackNovember = blackNovemberAtiva() ? await listarOutlet() : [];
   const temBlackNovember = pecasBlackNovember.length > 0;
+  // Natal e Outlet (03/12/2026): banners de texto sobre foto de peca - primeiros no carrossel do
+  // computador e um carrossel proprio no topo do celular. Natal sai sozinho depois de 25/12; Outlet
+  // so' aparece com peca marcada no painel (na previa da Vercel aparece sempre, pra conferir).
+  const pecasOutlet = blackNovemberAtiva() ? [] : await listarOutlet();
+  const previa = process.env.VERCEL_ENV === "preview";
+  const maiorDesconto = Math.max(
+    0,
+    ...pecasOutlet.map((p) => (p.precoOriginal ? 1 - p.preco / p.precoOriginal : 0))
+  );
+  const tituloOutlet =
+    maiorDesconto >= 0.2
+      ? `Até ${Math.floor((maiorDesconto * 100) / 10) * 10}% off`
+      : pecasOutlet.length > 0
+        ? "Peças selecionadas"
+        : "Até 50% off";
+  const fotoNatal =
+    comFotoFarm.find((p) => PARTE_DE_CIMA.test(p.nome))?.imagem ?? animale.find((p) => p.imagem)?.imagem ?? "";
+  const fotoOutlet =
+    pecasOutlet.find((p) => p.imagem && PARTE_DE_CIMA.test(p.nome))?.imagem ??
+    pecasOutlet.find((p) => p.imagem)?.imagem ??
+    reserva.filter((p) => p.imagem && PARTE_DE_CIMA.test(p.nome))[1]?.imagem ??
+    "";
+  const bannersCampanha: BannerItem[] = ([
+    natalAtivo() && fotoNatal
+      ? {
+          imagem: fotoNatal,
+          marca: "Natal",
+          label: "Natal Mozz",
+          href: "/presentes",
+          titulo: "Presentes para quem você ama",
+          subtitulo: "Animale · NV · Farm · Reserva · Foxton",
+          botao: "Ver presentes",
+          aviso: avisoNatal()
+        }
+      : null,
+    (pecasOutlet.length > 0 || previa) && fotoOutlet
+      ? {
+          imagem: fotoOutlet,
+          marca: "Outlet",
+          label: "Outlet Mozz",
+          href: "/outlet",
+          titulo: tituloOutlet,
+          subtitulo: "Últimas peças das coleções anteriores",
+          botao: "Ver outlet"
+        }
+      : null
+  ] as (BannerItem | null)[]).filter((b): b is BannerItem => !!b);
+
   const bannersCarrossel: BannerItem[] = temBlackNovember
     ? [
         {
@@ -111,7 +159,7 @@ export default async function Home() {
         },
         ...bannersFinal
       ]
-    : bannersFinal;
+    : [...bannersCampanha, ...bannersFinal];
 
   return (
     <div>
@@ -132,6 +180,11 @@ export default async function Home() {
             className="object-cover"
           />
         </Link>
+      )}
+      {bannersCampanha.length > 0 && (
+        <div className="md:hidden">
+          <BannerHero banners={bannersCampanha} />
+        </div>
       )}
       <BannerGenero banners={bannersGenero} />
       {/* carrossel so' no desktop - no celular os dois banners acima ocupam o lugar dele */}

@@ -6,7 +6,19 @@ import Link from "next/link";
 
 // somenteImagem: banner que ja' vem pronto como arte (ex: Black November, 07/11/2026) - aparece
 // inteiro, sem o escurecido nem os textos/botao do site por cima, e a imagem toda vira o link.
-export type BannerItem = { imagem: string; marca: string; label: string; href: string; somenteImagem?: boolean };
+// titulo/subtitulo/botao/aviso: banners de campanha (Natal, Outlet - 03/12/2026) com texto proprio;
+// sem eles fica o texto padrao da colecao (Verao 27).
+export type BannerItem = {
+  imagem: string;
+  marca: string;
+  label: string;
+  href: string;
+  somenteImagem?: boolean;
+  titulo?: string;
+  subtitulo?: string;
+  botao?: string;
+  aviso?: string;
+};
 
 // Distancia minima (px) de arrasto pra contar como swipe de verdade, em vez de um toque sem
 // querer - valor comum pra gestos horizontais em telas de celular.
@@ -78,15 +90,16 @@ export default function BannerHero({ banners }: { banners: BannerItem[] }) {
       <div className="absolute inset-0 flex flex-col items-center justify-end text-center pb-16 px-6">
         <p className="text-[13px] text-white/80 tracking-widest2 uppercase mb-2">{atual.label}</p>
         <p className="font-serif text-white text-[44px] md:text-[58px] tracking-wide leading-none">
-          Verão 27
+          {atual.titulo ?? "Verão 27"}
         </p>
-        <p className="text-[14.5px] text-white/80 mt-3 mb-7">Animale · NV · Farm · Foxton</p>
+        <p className="text-[14.5px] text-white/80 mt-3 mb-7">{atual.subtitulo ?? "Animale · NV · Farm · Foxton"}</p>
         <Link
           href={atual.href}
           className="inline-block text-[14.5px] px-7 py-2.5 bg-white text-mozz-black hover:bg-mozz-stone transition-colors"
         >
-          Ver coleção {atual.marca}
+          {atual.botao ?? `Ver coleção ${atual.marca}`}
         </Link>
+        {atual.aviso && <p className="text-[12.5px] text-white/75 mt-4 max-w-[420px]">{atual.aviso}</p>}
       </div>
         </>
       )}

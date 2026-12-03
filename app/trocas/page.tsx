@@ -55,6 +55,11 @@ export default function PaginaTrocas() {
         </p>
 
         <p>
+          <strong className="text-mozz-black">Presentes de Natal:</strong> compras feitas de 01/12 a
+          25/12/2026 podem ser trocadas até 15/01/2027 (ou em 30 dias do recebimento, o que for mais longo).
+        </p>
+
+        <p>
           <strong className="text-mozz-black">Sua primeira troca é grátis:</strong> na primeira
           troca, a gente paga o frete de devolução.
         </p>
