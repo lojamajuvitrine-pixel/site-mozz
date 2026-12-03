@@ -173,7 +173,11 @@ function corBateUrl(cor: string, url: string): boolean {
 async function precoPeloMapa(peca: ProdutoCatalogo, urls: string[]): Promise<Record<string, unknown> | null> {
   const nossos = tokens(peca.nome).filter((t) => !/^\d+$/.test(t));
   if (nossos.length === 0) return null;
+  // "ML"/"manga longa" nao pode casar com pagina de manga curta (e vice-versa)
+  const mangaLonga = /(^|\s)ml(\s|$)|manga longa/i.test(peca.nome);
+  const mangaCurta = /(^|\s)mc(\s|$)|manga curta/i.test(peca.nome);
   const candidatos = urls
+    .filter((url) => !(mangaLonga && url.includes("manga-curta")) && !(mangaCurta && url.includes("manga-longa")))
     .map((url) => {
       const deles = tokensDaUrl(url);
       if (!deles.has(nossos[0])) return { url, nota: 0 };
