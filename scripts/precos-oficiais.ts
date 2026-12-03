@@ -5,7 +5,8 @@
 // busca de produtos. Animale proibe (/api/ no robots) e a Foxton nao tem caminho permitido -
 // pra essas o painel mostra so' um link da busca no site oficial, pra conferir na mao.
 //
-// Uma consulta por peca, com pausa entre elas, e identificando o robo no User-Agent.
+// Uma consulta por peca (duas quando a primeira nao acha), com pausa entre elas, e identificando
+// o robo no User-Agent. Grava o menor preco da peca e, quando da' pra casar, o preco por cor.
 // Uso: tsx scripts/precos-oficiais.ts
 import { config as carregarEnv } from "dotenv";
 carregarEnv({ path: ".env.local" });
@@ -16,29 +17,40 @@ import { createClient } from "@supabase/supabase-js";
 const USER_AGENT = "MozzPrecos/1.0 (+https://www.lojamozz.com.br; comparacao de precos 1x ao dia)";
 const PAUSA_MS = 1500;
 
-type ProdutoCatalogo = { id: string; nome: string; marca: string; temEstoque?: boolean };
+type ProdutoCatalogo = { id: string; nome: string; marca: string; temEstoque?: boolean; cores?: { cor: string }[] };
 type Oferta = { Price: number; ListPrice: number; AvailableQuantity: number };
 type ProdutoVtex = {
   productName: string;
   link?: string;
   linkText?: string;
-  items?: { sellers?: { commertialOffer?: Oferta }[] }[];
+  items?: { name?: string; nameComplete?: string; sellers?: { commertialOffer?: Oferta }[] }[];
 };
 
 const dormir = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-function tokens(texto: string): string[] {
-  return texto
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9 ]+/g, " ")
-    .split(/\s+/)
-    .filter((t) => t && !["nv", "26", "new", "de", "da", "do", "e", "m", "reserva"].includes(t));
+function semAcento(texto: string): string {
+  return texto.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
 }
 
-function termoBusca(nome: string): string {
-  return tokens(nome).join(" ");
+// Palavras que atrapalham a busca: marca, ano, codigos e abreviacoes do cadastro do Bling
+const IGNORAR = new Set(["nv", "26", "new", "de", "da", "do", "dos", "das", "e", "m", "reserva", "rsv", "est", "ass", "mc", "ml", "unico"]);
+// Mesmo tipo de peca escrito de jeitos diferentes
+const SINONIMOS: Record<string, string> = { camiseta: "tshirt", tee: "tshirt", bermuda: "short" };
+
+function limparNome(nome: string): string {
+  return nome
+    .replace(/\s*-\s*NV\d+\s*$/i, "") // "Blusa Laysa - NV1305"
+    .replace(/\s*-\s*\d{3,}\s*$/, "") // "CALCA MARGOT -2327"
+    .replace(/:[A-Z]+$/i, "") // ":GGG"
+    .replace(/\bt[\s-]?shirt\b/gi, "tshirt");
+}
+
+function tokens(texto: string): string[] {
+  return semAcento(limparNome(texto))
+    .replace(/[^a-z0-9 ]+/g, " ")
+    .split(/\s+/)
+    .filter((t) => t && !IGNORAR.has(t))
+    .map((t) => SINONIMOS[t] ?? t);
 }
 
 // Quantos tokens do nosso nome aparecem no nome da peca da marca (sem a cor depois do " - ").
@@ -48,6 +60,16 @@ function pontuacao(nosso: string, deles: string): number {
   const b = new Set(tokens(deles.split(" - ")[0]));
   if (a.length === 0 || !b.has(a[0])) return 0;
   return a.filter((t) => b.has(t)).length / a.length;
+}
+
+// Cor da peca no site deles: NV poe no nome do produto ("Blazer Paola - Bege Sugar"); Reserva
+// poe no nome de cada variacao. Compara pelas palavras da cor (Branco tambem casa com Off White).
+function corBate(nossaCor: string, textoDeles: string): boolean {
+  const deles = semAcento(textoDeles);
+  const nossa = semAcento(nossaCor).split(/[\s/]+/).filter((t) => t.length > 2);
+  if (nossa.length === 0) return false;
+  if (nossa.every((t) => deles.includes(t))) return true;
+  return semAcento(nossaCor) === "branco" && deles.includes("off white");
 }
 
 async function buscar(marca: string, termo: string): Promise<ProdutoVtex[]> {
@@ -63,8 +85,9 @@ async function buscar(marca: string, termo: string): Promise<ProdutoVtex[]> {
 }
 
 function urlDoProduto(marca: string, p: ProdutoVtex): string | null {
-  if (p.link) return p.link.startsWith("http") ? p.link : `https://${marca === "NV" ? "www.bynv.com.br" : "www.usereserva.com"}${p.link}`;
-  if (p.linkText) return `https://${marca === "NV" ? "www.bynv.com.br" : "www.usereserva.com"}/${p.linkText}/p`;
+  const host = marca === "NV" ? "www.bynv.com.br" : "www.usereserva.com";
+  if (p.link) return p.link.startsWith("http") ? p.link : `https://${host}${p.link}`;
+  if (p.linkText) return `https://${host}/${p.linkText}/p`;
   return null;
 }
 
@@ -77,20 +100,41 @@ async function main() {
   console.log(`${alvos.length} pecas (NV e Reserva com estoque)`);
 
   let achadas = 0;
+  let comCor = 0;
   for (const peca of alvos) {
     await dormir(PAUSA_MS);
-    let linha: Record<string, unknown> = { produto_id: peca.id, marca: peca.marca, encontrado: false, atualizado_em: new Date().toISOString() };
+    let linha: Record<string, unknown> = {
+      produto_id: peca.id,
+      marca: peca.marca,
+      encontrado: false,
+      preco_por: null,
+      preco_de: null,
+      nome_encontrado: null,
+      url: null,
+      por_cor: null,
+      atualizado_em: new Date().toISOString()
+    };
     try {
-      const resultados = await buscar(peca.marca, termoBusca(peca.nome));
-      const pontuados = resultados
+      let resultados = await buscar(peca.marca, tokens(peca.nome).join(" "));
+      let pontuados = resultados
         .map((p) => ({ p, nota: pontuacao(peca.nome, p.productName) }))
         .filter((x) => x.nota >= 0.75);
+      // 2a tentativa: so' as palavras do modelo (sem o tipo), que acham nome escrito diferente
+      const semTipo = tokens(peca.nome).slice(1).join(" ");
+      if (pontuados.length === 0 && semTipo.length >= 4) {
+        await dormir(PAUSA_MS);
+        resultados = await buscar(peca.marca, semTipo);
+        pontuados = resultados
+          .map((p) => ({ p, nota: pontuacao(peca.nome, p.productName) }))
+          .filter((x) => x.nota >= 0.66);
+      }
       if (pontuados.length > 0) {
         const melhorNota = Math.max(...pontuados.map((x) => x.nota));
-        const melhores = pontuados.filter((x) => x.nota === melhorNota);
-        // menor preco disponivel entre as cores/tamanhos da peca equivalente
+        const melhores = pontuados.filter((x) => x.nota === melhorNota).map((x) => x.p);
+
+        // menor preco disponivel entre todas as cores/tamanhos da peca equivalente
         let melhor: { por: number; de: number; p: ProdutoVtex } | null = null;
-        for (const { p } of melhores) {
+        for (const p of melhores) {
           for (const item of p.items ?? []) {
             for (const vendedor of item.sellers ?? []) {
               const o = vendedor.commertialOffer;
@@ -99,15 +143,38 @@ async function main() {
             }
           }
         }
+
+        // preco por cor: menor preco disponivel de cada cor nossa no site deles
+        const porCor: { cor: string; por: number; de: number; url: string | null }[] = [];
+        for (const { cor } of peca.cores ?? []) {
+          if (!cor || semAcento(cor) === "unico") continue;
+          let daCor: { por: number; de: number; url: string | null } | null = null;
+          for (const p of melhores) {
+            for (const item of p.items ?? []) {
+              if (!corBate(cor, `${p.productName} ${item.nameComplete ?? ""} ${item.name ?? ""}`)) continue;
+              for (const vendedor of item.sellers ?? []) {
+                const o = vendedor.commertialOffer;
+                if (!o || !(o.AvailableQuantity > 0) || !(o.Price > 0)) continue;
+                if (!daCor || o.Price < daCor.por) {
+                  daCor = { por: o.Price, de: Math.max(o.ListPrice, o.Price), url: urlDoProduto(peca.marca, p) };
+                }
+              }
+            }
+          }
+          if (daCor) porCor.push({ cor, ...daCor });
+        }
+
         if (melhor) {
           achadas++;
+          if (porCor.length > 0) comCor++;
           linha = {
             ...linha,
             encontrado: true,
             preco_por: melhor.por,
             preco_de: melhor.de,
             nome_encontrado: melhor.p.productName.slice(0, 200),
-            url: urlDoProduto(peca.marca, melhor.p)
+            url: urlDoProduto(peca.marca, melhor.p),
+            por_cor: porCor.length > 0 ? porCor : null
           };
         }
       }
@@ -118,7 +185,7 @@ async function main() {
     const { error } = await supabase.from("precos_oficiais").upsert(linha, { onConflict: "produto_id" });
     if (error) console.log(`- erro ao gravar ${peca.id}: ${error.message}`);
   }
-  console.log(`Pronto: ${achadas} de ${alvos.length} pecas encontradas no site oficial`);
+  console.log(`Pronto: ${achadas} de ${alvos.length} pecas encontradas no site oficial (${comCor} com preco por cor)`);
 }
 
 main().catch((erro) => {

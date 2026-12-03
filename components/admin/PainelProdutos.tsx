@@ -34,7 +34,14 @@ type LinhaProduto = {
   // e preco da mesma peca no site oficial (NV e Reserva lidos todo dia; demais so' o link).
   colecao: "VER26" | "INV26" | "26" | "antiga" | null;
   precoPiso: number | null;
-  precoOficial: { por: number; de: number; nome: string; url: string | null; atualizadoEm: string } | null;
+  precoOficial: {
+    por: number;
+    de: number;
+    nome: string;
+    url: string | null;
+    atualizadoEm: string;
+    porCor: { cor: string; por: number; de: number }[];
+  } | null;
   linkSiteOficial: string | null;
 };
 
@@ -444,6 +451,14 @@ export default function PainelProdutos({ produtosIniciais }: { produtosIniciais:
                                     </a>
                                   )}
                                   <span className="block text-mozz-gray">“{linha.precoOficial.nome}”</span>
+                                  {linha.precoOficial.porCor.length > 0 && (
+                                    <span className="block text-mozz-gray">
+                                      Por cor:{" "}
+                                      {linha.precoOficial.porCor
+                                        .map((c) => `${c.cor} ${formatarPreco(c.por)}${c.de > c.por ? ` (de ${formatarPreco(c.de)})` : ""}`)
+                                        .join(" · ")}
+                                    </span>
+                                  )}
                                 </>
                               ) : (
                                 linha.linkSiteOficial && (

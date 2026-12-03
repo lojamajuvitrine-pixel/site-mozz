@@ -14,7 +14,10 @@ async function buscarColecoesEPrecosOficiais() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const chave = process.env.SUPABASE_SERVICE_ROLE_KEY;
   const colecoes = new Map<string, Colecao>();
-  const oficiais = new Map<string, { por: number; de: number; nome: string; url: string | null; atualizadoEm: string }>();
+  const oficiais = new Map<
+    string,
+    { por: number; de: number; nome: string; url: string | null; atualizadoEm: string; porCor: { cor: string; por: number; de: number }[] }
+  >();
   if (!url || !chave) return { colecoes, oficiais };
   const { createClient: criarClienteServico } = await import("@supabase/supabase-js");
   const servico = criarClienteServico(url, chave, { auth: { persistSession: false } });
@@ -38,7 +41,8 @@ async function buscarColecoesEPrecosOficiais() {
       de: Number(p.preco_de),
       nome: String(p.nome_encontrado ?? ""),
       url: p.url ?? null,
-      atualizadoEm: String(p.atualizado_em)
+      atualizadoEm: String(p.atualizado_em),
+      porCor: Array.isArray(p.por_cor) ? p.por_cor : []
     });
   }
   return { colecoes, oficiais };
