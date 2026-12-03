@@ -181,6 +181,7 @@ async function precoPeloMapa(peca: ProdutoCatalogo, urls: string[]): Promise<Rec
     })
     .filter((c) => c.nota >= 0.75)
     .sort((a, b) => b.nota - a.nota);
+  if (process.env.DEBUG_PRECOS) console.log(`  [${peca.nome}] tokens=${nossos.join(",")} candidatos=${candidatos.length} ${candidatos.slice(0, 2).map((c) => c.url).join(" ")}`);
   if (candidatos.length === 0) return null;
   const melhorNota = candidatos[0].nota;
   const melhores = candidatos.filter((c) => c.nota === melhorNota).map((c) => c.url);
@@ -196,9 +197,11 @@ async function precoPeloMapa(peca: ProdutoCatalogo, urls: string[]): Promise<Rec
     let preco: PrecoPagina | null = null;
     try {
       preco = lerPrecoDaPagina(await baixarTexto(url));
-    } catch {
+    } catch (erro) {
+      if (process.env.DEBUG_PRECOS) console.log(`    ${url} -> erro ${erro instanceof Error ? erro.message : erro}`);
       continue;
     }
+    if (process.env.DEBUG_PRECOS) console.log(`    ${url} -> ${preco ? `${preco.por} de ${preco.de} disp=${preco.disponivel}` : "sem preco"}`);
     if (!preco || !preco.disponivel) continue;
     if (!melhor || preco.por < melhor.por) melhor = { ...preco, url };
     for (const cor of cores) {
