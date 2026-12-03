@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { carregarPrecosOficiais, ganhaNoPreco, type PrecoOficialFeed } from "@/lib/precosOficiaisFeed";
 import { tituloFoxton } from "@/lib/tituloFoxton";
 import { listarProdutos, coresDoProduto, idVarianteProduto, type Produto } from "@/lib/produtos";
 import { textoDescricao, tipoDoProduto } from "@/lib/detalhesProduto";
@@ -287,7 +288,7 @@ function corasMescladas(produto: Produto): Array<{ cor: string; imagens: string[
   return Array.from(porChave.values());
 }
 
-function linhasDoProduto(produto: Produto): Array<Record<Coluna, string>> {
+function linhasDoProduto(produto: Produto, oficiais: Map<string, PrecoOficialFeed>): Array<Record<Coluna, string>> {
   const temOferta = typeof produto.precoOriginal === "number" && produto.precoOriginal > produto.preco;
   const precoCheio = (produto.precoOriginal ?? produto.preco).toFixed(2);
   const precoAtual = produto.preco.toFixed(2);
@@ -364,7 +365,14 @@ function linhasDoProduto(produto: Produto): Array<Record<Coluna, string>> {
         custom_label_1: faixaDePreco(produto.preco),
         custom_label_2: rotuloEstoque(tamanhosEmEstoque),
         custom_label_3: curadoria,
-        custom_label_4: produto.novo ? "novidade" : "linha"
+        // grupos do Shopping (03/12/2026): Outlet, Farm e "Ganha no preco" (ver lib/precosOficiaisFeed.ts)
+        custom_label_4: produto.outlet
+          ? "outlet"
+          : produto.marca === "Farm"
+            ? "farm"
+            : ganhaNoPreco(oficiais.get(String(produto.id)), produto.preco, Number(precoCheio), corParaFeed || cor.cor)
+              ? "ganha-preco"
+              : "nao-ganha"
       });
     }
   }
@@ -373,8 +381,8 @@ function linhasDoProduto(produto: Produto): Array<Record<Coluna, string>> {
 }
 
 export async function GET() {
-  const produtos = await listarProdutos();
-  const linhas = produtos.filter((produto) => !!produto.imagem).flatMap(linhasDoProduto);
+  const [produtos, oficiais] = await Promise.all([listarProdutos(), carregarPrecosOficiais()]);
+  const linhas = produtos.filter((produto) => !!produto.imagem).flatMap((produto) => linhasDoProduto(produto, oficiais));
 
   const csv =
     [COLUNAS.join(","), ...linhas.map((linha) => COLUNAS.map((coluna) => csvEscape(linha[coluna])).join(","))].join(
