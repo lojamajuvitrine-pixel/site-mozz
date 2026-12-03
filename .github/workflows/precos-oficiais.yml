@@ -1,11 +1,16 @@
-name: Precos do site oficial (NV e Reserva)
+name: Precos do site oficial (NV, Reserva, Farm, Animale, Foxton)
 
-# 02/12/2026: le 1x ao dia o preco das pecas NV e Reserva no site oficial de cada marca e grava
+# 02/12/2026: le 1x ao dia o preco das pecas no site oficial de cada marca e grava
 # em precos_oficiais (mostrado no /admin/produtos). Ver scripts/precos-oficiais.ts.
 on:
   schedule:
     - cron: "17 11 * * *" # 8h17 em Brasilia
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      marcas:
+        description: "Marcas separadas por espaco (vazio = todas): NV Reserva Farm Animale Foxton"
+        required: false
+        default: ""
   push:
     branches: [outlet-painel] # TEMPORARIO: primeira leitura antes de publicar
 
@@ -26,9 +31,10 @@ jobs:
         env:
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          MARCAS: ${{ github.event_name == 'push' && 'Farm' || github.event.inputs.marcas }}
         run: |
           cat > .env.local <<EOF
           NEXT_PUBLIC_SUPABASE_URL=$NEXT_PUBLIC_SUPABASE_URL
           SUPABASE_SERVICE_ROLE_KEY=$SUPABASE_SERVICE_ROLE_KEY
           EOF
-          npx tsx scripts/precos-oficiais.ts
+          npx tsx scripts/precos-oficiais.ts $MARCAS

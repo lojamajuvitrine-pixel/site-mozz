@@ -160,7 +160,8 @@ function lerPrecoDaPagina(html: string): PrecoPagina | null {
   const por = Number(texto.match(/"(?:price|sellingPrice|spotPrice)":\s*"?([\d.]+)/)?.[1]);
   const de = Number(texto.match(/"listPrice":\s*"?([\d.]+)/)?.[1]);
   const nome = texto.match(/<title>([^<|]+)/)?.[1]?.trim() ?? "";
-  if (por > 0) return { nome, por, de: Math.max(de || por, por), disponivel: !/OutOfStock/.test(texto.slice(0, 200000)) };
+  // sem JSON-LD nao da' pra saber a disponibilidade com seguranca (a pagina lista outras pecas)
+  if (por > 0) return { nome, por, de: Math.max(de || por, por), disponivel: true };
   return null;
 }
 
@@ -218,12 +219,16 @@ async function precoPeloMapa(peca: ProdutoCatalogo, urls: string[]): Promise<Rec
   };
 }
 
+// Marcas pedidas na linha de comando (ex.: tsx scripts/precos-oficiais.ts Farm); sem nada = todas
+const MARCAS_PEDIDAS = process.argv.slice(2);
+const rodarMarca = (marca: string) => MARCAS_PEDIDAS.length === 0 || MARCAS_PEDIDAS.includes(marca);
+
 async function main() {
   const supabase = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, {
     auth: { persistSession: false }
   });
   const catalogo = JSON.parse(readFileSync("data/produtos.json", "utf8")) as ProdutoCatalogo[];
-  const alvos = catalogo.filter((p) => (p.marca === "NV" || p.marca === "Reserva") && p.temEstoque);
+  const alvos = catalogo.filter((p) => (p.marca === "NV" || p.marca === "Reserva") && rodarMarca(p.marca) && p.temEstoque);
   console.log(`${alvos.length} pecas NV e Reserva com estoque (busca do site oficial)`);
 
   let achadas = 0;
@@ -315,6 +320,7 @@ async function main() {
   console.log(`NV/Reserva: ${achadas} de ${alvos.length} encontradas (${comCor} com preco por cor)`);
 
   for (const [marca, host] of Object.entries(HOSTS_MAPA)) {
+    if (!rodarMarca(marca)) continue;
     const pecas = catalogo.filter((p) => p.marca === marca && p.temEstoque);
     let urls: string[] = [];
     try {
