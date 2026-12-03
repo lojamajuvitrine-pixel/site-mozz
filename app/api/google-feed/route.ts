@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { tituloFoxton } from "@/lib/tituloFoxton";
 import { listarProdutos, coresDoProduto, idVarianteProduto, type Produto } from "@/lib/produtos";
 import { textoDescricao, tipoDoProduto } from "@/lib/detalhesProduto";
 import { SITE_URL as siteUrl } from "@/lib/site";
@@ -154,6 +155,8 @@ function montarTitulo(produto: Produto, corDaVariacao: string): string {
   // NV (29/11/2026, aprovado pelo Brunno): "NV Nati Vozza" logo depois do tipo da peca, na ordem
   // em que a cliente busca ("calca nv", "blazer nati vozza", "nv nati vozza"). So' no feed do
   // Google - o nome da peca no site nao muda. Tipos de duas palavras ficam juntos.
+  if (produto.marca === "Foxton") return limparTexto(tituloFoxton(nome, cor), 150);
+
   if (produto.marca === "NV") {
     const tipoComposto = /^(Trench Coat|Twin Set|Camiseta T-shirt)\b/i.exec(nome);
     const tipo = tipoComposto ? tipoComposto[0] : nome.split(" ")[0];
