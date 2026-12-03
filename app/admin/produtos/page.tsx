@@ -6,6 +6,43 @@ import { composicaoDoProduto } from "@/lib/detalhesProduto";
 import { buscarConfiguracaoLoja } from "@/lib/configLoja";
 import PainelProdutos from "@/components/admin/PainelProdutos";
 import ConfiguracoesLoja from "@/components/admin/ConfiguracoesLoja";
+import { colecaoPelosNomesBling, linkBuscaSiteOficial, precoPisoMargem, type Colecao } from "@/lib/margem";
+
+// Colecao de cada peca (pelo nome das variacoes no Bling) e preco no site oficial da marca
+// (02/12/2026) - lidos com a chave de servico porque a pagina so' abre pro admin com senha.
+async function buscarColecoesEPrecosOficiais() {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const chave = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const colecoes = new Map<string, Colecao>();
+  const oficiais = new Map<string, { por: number; de: number; nome: string; url: string | null; atualizadoEm: string }>();
+  if (!url || !chave) return { colecoes, oficiais };
+  const { createClient: criarClienteServico } = await import("@supabase/supabase-js");
+  const servico = criarClienteServico(url, chave, { auth: { persistSession: false } });
+  const nomesPorProduto = new Map<string, string[]>();
+  for (let inicio = 0; inicio < 20000; inicio += 1000) {
+    const { data } = await servico.from("estoque_bling").select("id, id_pai, nome").range(inicio, inicio + 999);
+    if (!data || data.length === 0) break;
+    for (const linha of data) {
+      const chaveProduto = String(linha.id_pai ?? linha.id);
+      const lista = nomesPorProduto.get(chaveProduto) ?? [];
+      lista.push(String(linha.nome ?? ""));
+      nomesPorProduto.set(chaveProduto, lista);
+    }
+    if (data.length < 1000) break;
+  }
+  nomesPorProduto.forEach((nomes, id) => colecoes.set(id, colecaoPelosNomesBling(nomes)));
+  const { data: precos } = await servico.from("precos_oficiais").select("*").eq("encontrado", true);
+  for (const p of precos ?? []) {
+    oficiais.set(String(p.produto_id), {
+      por: Number(p.preco_por),
+      de: Number(p.preco_de),
+      nome: String(p.nome_encontrado ?? ""),
+      url: p.url ?? null,
+      atualizadoEm: String(p.atualizado_em)
+    });
+  }
+  return { colecoes, oficiais };
+}
 
 export const dynamic = "force-dynamic";
 
@@ -18,9 +55,10 @@ export default async function PaginaAdminProdutos() {
   if (!user) redirect("/conta/entrar?next=/admin/produtos");
   if (!ehAdmin(user.email)) redirect("/");
 
-  const [produtos, configuracaoLoja] = await Promise.all([
+  const [produtos, configuracaoLoja, { colecoes, oficiais }] = await Promise.all([
     listarProdutos({ incluirSemFoto: true, incluirInativos: true }),
-    buscarConfiguracaoLoja()
+    buscarConfiguracaoLoja(),
+    buscarColecoesEPrecosOficiais()
   ]);
 
   const linhas = produtos.map((p) => ({
@@ -40,7 +78,11 @@ export default async function PaginaAdminProdutos() {
     // lib/produtos.ts) e o mapa cru salvo, pra o painel iniciar cada produto sem perder a
     // escolha de uma cor que o Brunno nao mexer nessa visita.
     cores: (p.cores ?? []).map((c) => ({ cor: c.cor, imagens: c.imagens })),
-    capaPorCorSalva: p.capaPorCor ?? null
+    capaPorCorSalva: p.capaPorCor ?? null,
+    colecao: colecoes.get(p.id) ?? null,
+    precoPiso: precoPisoMargem(p.marca, p.precoOriginal ?? p.preco),
+    precoOficial: oficiais.get(p.id) ?? null,
+    linkSiteOficial: oficiais.get(p.id)?.url ?? linkBuscaSiteOficial(p.marca, p.nome)
   }));
 
   return (

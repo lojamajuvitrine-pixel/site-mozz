@@ -30,7 +30,15 @@ type LinhaProduto = {
   // salvo no Supabase - ver "Ordem das fotos" mais abaixo.
   cores: { cor: string; imagens: string[] }[];
   capaPorCorSalva: Record<string, string> | null;
+  // 02/12/2026 - outlet no piso de margem: colecao pelo nome no Bling, preco piso (custo x 1,25)
+  // e preco da mesma peca no site oficial (NV e Reserva lidos todo dia; demais so' o link).
+  colecao: "VER26" | "INV26" | "26" | "antiga" | null;
+  precoPiso: number | null;
+  precoOficial: { por: number; de: number; nome: string; url: string | null; atualizadoEm: string } | null;
+  linkSiteOficial: string | null;
 };
+
+const ROTULO_COLECAO: Record<string, string> = { VER26: "VER26", INV26: "INV26", "26": "“26”", antiga: "antiga" };
 
 type EstadoLinha = {
   precoEspecial: string;
@@ -130,6 +138,8 @@ export default function PainelProdutos({ produtosIniciais }: { produtosIniciais:
   const [soDesativadas, setSoDesativadas] = useState(false);
   const [marcaFiltro, setMarcaFiltro] = useState("");
   const [soIncompletas, setSoIncompletas] = useState(false);
+  const [colecaoFiltro, setColecaoFiltro] = useState("");
+  const [aplicandoLote, setAplicandoLote] = useState<string | null>(null);
   const [salvos, setSalvos] = useState<Record<string, DadosSalvos>>(() =>
     Object.fromEntries(produtosIniciais.map((p) => [p.id, dadosSalvosIniciais(p)]))
   );
@@ -162,10 +172,12 @@ export default function PainelProdutos({ produtosIniciais }: { produtosIniciais:
       if (soSemFoto && p.imagem) return false;
       if (soDesativadas && p.ativo) return false;
       if (soIncompletas && faltasPorPeca[p.id]?.length === 0) return false;
+      if (colecaoFiltro === "fora-ver26" && (p.colecao === "VER26" || p.colecao === null)) return false;
+      if (colecaoFiltro && colecaoFiltro !== "fora-ver26" && p.colecao !== colecaoFiltro) return false;
       if (!termo) return true;
       return normalizarTexto(p.nome).includes(termo) || normalizarTexto(p.marca).includes(termo);
     });
-  }, [produtosIniciais, busca, soSemFoto, soDesativadas, soIncompletas, faltasPorPeca, marcaFiltro]);
+  }, [produtosIniciais, busca, soSemFoto, soDesativadas, soIncompletas, faltasPorPeca, marcaFiltro, colecaoFiltro]);
 
   function atualizarEstado(id: string, alteracao: Partial<EstadoLinha>) {
     setEstados((atual) => ({ ...atual, [id]: { ...atual[id], ...alteracao, salvoAgora: false, erro: null } }));
@@ -204,8 +216,31 @@ export default function PainelProdutos({ produtosIniciais }: { produtosIniciais:
     atualizarEstado(linhaId, { medidasValores: gradeVazia(sistema), composicaoTexto: "" });
   }
 
-  async function salvar(linha: LinhaProduto) {
-    const estado = estados[linha.id];
+  function aplicarPiso(linha: LinhaProduto) {
+    if (linha.precoPiso === null) return;
+    atualizarEstado(linha.id, { precoEspecial: String(linha.precoPiso), percentual: "", outlet: true });
+  }
+
+  // Outlet no piso em todas as pecas filtradas (com piso calculado), salvando uma por uma
+  async function aplicarPisoEmLote() {
+    const alvos = listaFiltrada.filter((l) => l.precoPiso !== null);
+    if (alvos.length === 0) return;
+    const confirmou = window.confirm(
+      `Colocar ${alvos.length} peça(s) no outlet com o preço no piso de margem e salvar? Dá pra desfazer peça por peça depois.`
+    );
+    if (!confirmou) return;
+    for (let i = 0; i < alvos.length; i++) {
+      setAplicandoLote(`${i + 1} de ${alvos.length}`);
+      const linha = alvos[i];
+      const novoEstado = { ...estados[linha.id], precoEspecial: String(linha.precoPiso), percentual: "", outlet: true };
+      setEstados((atual) => ({ ...atual, [linha.id]: { ...atual[linha.id], ...novoEstado } }));
+      await salvar(linha, novoEstado);
+    }
+    setAplicandoLote(null);
+  }
+
+  async function salvar(linha: LinhaProduto, estadoForcado?: EstadoLinha) {
+    const estado = estadoForcado ?? estados[linha.id];
     const precoDigitado = estado.precoEspecial.trim();
 
     let precoEspecial: number | null = null;
@@ -317,6 +352,27 @@ export default function PainelProdutos({ produtosIniciais }: { produtosIniciais:
         <span className="text-[13.5px] font-medium text-green-700">
           {totalOk} de {produtosIniciais.length} peças OK
         </span>
+        <select
+          value={colecaoFiltro}
+          onChange={(e) => setColecaoFiltro(e.target.value)}
+          className="border border-black/20 px-3 py-2 text-[13.5px] bg-white"
+        >
+          <option value="">Todas as coleções</option>
+          <option value="fora-ver26">Só fora da coleção VER26</option>
+          <option value="VER26">Só VER26</option>
+          <option value="INV26">Só INV26</option>
+          <option value="26">Só “26” (Foxton)</option>
+          <option value="antiga">Só antigas</option>
+        </select>
+        <button
+          onClick={aplicarPisoEmLote}
+          disabled={!!aplicandoLote}
+          className="text-[13px] px-3 py-2 border border-mozz-black hover:bg-mozz-black hover:text-white disabled:opacity-50"
+        >
+          {aplicandoLote
+            ? `Salvando ${aplicandoLote}...`
+            : `Outlet no piso: todas as filtradas (${listaFiltrada.filter((l) => l.precoPiso !== null).length})`}
+        </button>
       </div>
       <p className="text-[13px] text-mozz-gray mb-4">
         Peça sem foto fica automaticamente fora do catálogo até alguém subir a foto no Bling - não
@@ -368,8 +424,41 @@ export default function PainelProdutos({ produtosIniciais }: { produtosIniciais:
                           {(faltasPorPeca[linha.id]?.length ?? 0) > 0 && (
                             <p className="text-[11.5px] text-mozz-gray">Falta: {faltasPorPeca[linha.id].join(", ")}</p>
                           )}
+                          {(linha.precoOficial || linha.linkSiteOficial) && (
+                            <p className="text-[11.5px] mt-0.5">
+                              {linha.precoOficial ? (
+                                <>
+                                  <span
+                                    className={
+                                      linha.precoOficial.por < (Number(estado.precoEspecial.replace(",", ".")) || linha.precoBling)
+                                        ? "text-red-600 font-medium"
+                                        : "text-mozz-gray"
+                                    }
+                                  >
+                                    Site oficial: {formatarPreco(linha.precoOficial.por)}
+                                    {linha.precoOficial.de > linha.precoOficial.por && ` (de ${formatarPreco(linha.precoOficial.de)})`}
+                                  </span>
+                                  {linha.precoOficial.url && (
+                                    <a href={linha.precoOficial.url} target="_blank" rel="noreferrer" className="ml-1 underline text-mozz-gray" title={linha.precoOficial.nome}>
+                                      ver
+                                    </a>
+                                  )}
+                                  <span className="block text-mozz-gray">“{linha.precoOficial.nome}”</span>
+                                </>
+                              ) : (
+                                linha.linkSiteOficial && (
+                                  <a href={linha.linkSiteOficial} target="_blank" rel="noreferrer" className="underline text-mozz-gray">
+                                    ver no site oficial
+                                  </a>
+                                )
+                              )}
+                            </p>
+                          )}
                           <p className="text-mozz-gray text-[12px]">
                             {linha.marca}
+                            {linha.colecao && (
+                              <span className="ml-2 border border-black/20 px-1 py-0.5 text-[11px]">{ROTULO_COLECAO[linha.colecao]}</span>
+                            )}
                             {!linha.imagem && (
                               <span className="ml-2 text-red-600 border border-red-600 px-1 py-0.5 text-[11px]">
                                 sem foto
@@ -399,6 +488,15 @@ export default function PainelProdutos({ produtosIniciais }: { produtosIniciais:
                         />
                         <span className="text-mozz-gray text-[12.5px]">%</span>
                       </div>
+                      {linha.precoPiso !== null && (
+                        <button
+                          onClick={() => aplicarPiso(linha)}
+                          className="mt-1 text-[11.5px] underline underline-offset-2 whitespace-nowrap"
+                          title="Preço cheio ÷ markup da marca × 1,25 - preenche o preço especial e marca outlet"
+                        >
+                          Piso {formatarPreco(linha.precoPiso)}
+                        </button>
+                      )}
                     </td>
                     <td className="py-2 pr-3">
                       <input
@@ -408,6 +506,11 @@ export default function PainelProdutos({ produtosIniciais }: { produtosIniciais:
                         inputMode="decimal"
                         className="border border-black/20 px-2 py-1.5 text-[13.5px] w-24"
                       />
+                      {linha.precoPiso !== null &&
+                        Number(estado.precoEspecial.replace(",", ".")) > 0 &&
+                        Number(estado.precoEspecial.replace(",", ".")) < linha.precoPiso && (
+                          <p className="text-[11px] text-red-600 mt-0.5">abaixo do piso ({formatarPreco(linha.precoPiso)})</p>
+                        )}
                     </td>
                     <td className="py-2 pr-3 text-center">
                       <input
