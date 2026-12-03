@@ -115,17 +115,22 @@ export default async function Home() {
       : pecasOutlet.length > 0
         ? "Peças selecionadas"
         : "Até 50% off";
-  const fotoNatal =
-    comFotoFarm.find((p) => PARTE_DE_CIMA.test(p.nome))?.imagem ?? animale.find((p) => p.imagem)?.imagem ?? "";
+  // 3 fotos do banner de Natal (so' no computador): uma Farm, uma Animale e uma masculina
+  const fotoDe = (lista: typeof reserva) =>
+    (lista.find((p) => p.imagem && p.destaque && PARTE_DE_CIMA.test(p.nome)) ?? lista.find((p) => p.imagem && PARTE_DE_CIMA.test(p.nome)))
+      ?.imagem ?? null;
+  const fotosNatal = [fotoDe(farm), fotoDe(animale), fotoDe([...foxton, ...reserva])].filter((f): f is string => !!f);
   const fotoOutlet =
     pecasOutlet.find((p) => p.imagem && PARTE_DE_CIMA.test(p.nome))?.imagem ??
     pecasOutlet.find((p) => p.imagem)?.imagem ??
     reserva.filter((p) => p.imagem && PARTE_DE_CIMA.test(p.nome))[1]?.imagem ??
     "";
   const bannersCampanha: BannerItem[] = ([
-    natalAtivo() && fotoNatal
+    natalAtivo()
       ? {
-          imagem: fotoNatal,
+          imagem: fotosNatal[0] ?? "natal",
+          tema: "natal",
+          fotos: fotosNatal,
           marca: "Natal",
           label: "Natal Mozz",
           href: "/presentes",

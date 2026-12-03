@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { FundoNatal, TextoNatal } from "@/components/BannerNatal";
 
 // somenteImagem: banner que ja' vem pronto como arte (ex: Black November, 07/11/2026) - aparece
 // inteiro, sem o escurecido nem os textos/botao do site por cima, e a imagem toda vira o link.
@@ -18,6 +19,9 @@ export type BannerItem = {
   subtitulo?: string;
   botao?: string;
   aviso?: string;
+  // tema "natal": fundo verde e dourado com enfeites (components/BannerNatal.tsx) no lugar da foto
+  tema?: "natal";
+  fotos?: string[];
 };
 
 // Distancia minima (px) de arrasto pra contar como swipe de verdade, em vez de um toque sem
@@ -68,7 +72,15 @@ export default function BannerHero({ banners }: { banners: BannerItem[] }) {
       onTouchStart={aoTocar}
       onTouchEnd={aoSoltarToque}
     >
-      {banners.map((banner, i) => (
+      {banners.map((banner, i) =>
+        banner.tema === "natal" ? (
+          <div
+            key={`natal-${i}`}
+            className={`absolute inset-0 transition-opacity duration-700 ${i === indice ? "opacity-100" : "opacity-0"}`}
+          >
+            <FundoNatal fotos={banner.fotos ?? []} />
+          </div>
+        ) : (
         <Image
           key={banner.imagem}
           src={banner.imagem}
@@ -81,8 +93,19 @@ export default function BannerHero({ banners }: { banners: BannerItem[] }) {
             i === indice ? (banner.somenteImagem ? "opacity-100" : "opacity-80") : "opacity-0"
           }`}
         />
-      ))}
-      {atual.somenteImagem ? (
+        )
+      )}
+      {atual.tema === "natal" ? (
+        <TextoNatal
+          href={atual.href}
+          label={atual.label}
+          titulo={atual.titulo ?? ""}
+          subtitulo={atual.subtitulo}
+          botao={atual.botao ?? "Ver"}
+          aviso={atual.aviso}
+          comFotos={(atual.fotos ?? []).length > 0}
+        />
+      ) : atual.somenteImagem ? (
         <Link href={atual.href} aria-label={atual.label} className="absolute inset-0" />
       ) : (
         <>
