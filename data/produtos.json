@@ -2001,7 +2001,6 @@
           "M"
         ],
         "tamanhosDisponiveis": [
-          "PP",
           "P"
         ]
       }
@@ -2028,13 +2027,11 @@
         "tamanhos": [
           "38"
         ],
-        "tamanhosDisponiveis": [
-          "38"
-        ]
+        "tamanhosDisponiveis": []
       }
     ],
     "imagem": "/produtos/16643883905--unico--0.jpg",
-    "temEstoque": true
+    "temEstoque": false
   },
   {
     "id": "16629072113",
@@ -3352,10 +3349,9 @@
           "44"
         ],
         "tamanhosDisponiveis": [
-          "44",
-          "42",
+          "38",
           "40",
-          "38"
+          "42"
         ]
       }
     ],
@@ -5795,13 +5791,11 @@
           "36",
           "40"
         ],
-        "tamanhosDisponiveis": [
-          "36"
-        ]
+        "tamanhosDisponiveis": []
       }
     ],
     "imagem": null,
-    "temEstoque": true
+    "temEstoque": false
   },
   {
     "id": "16630931695",
@@ -7773,8 +7767,7 @@
           "GG"
         ],
         "tamanhosDisponiveis": [
-          "GG",
-          "P"
+          "GG"
         ]
       },
       {
@@ -7856,10 +7849,9 @@
           "GG"
         ],
         "tamanhosDisponiveis": [
-          "GG",
           "G",
-          "M",
-          "P"
+          "GG",
+          "M"
         ]
       },
       {
@@ -8161,8 +8153,7 @@
           "GG"
         ],
         "tamanhosDisponiveis": [
-          "GG",
-          "M"
+          "GG"
         ]
       }
     ],
@@ -9685,13 +9676,11 @@
           "42",
           "44"
         ],
-        "tamanhosDisponiveis": [
-          "40"
-        ]
+        "tamanhosDisponiveis": []
       }
     ],
     "imagem": null,
-    "temEstoque": true
+    "temEstoque": false
   },
   {
     "id": "16595404575",
@@ -19211,7 +19200,6 @@
           "48"
         ],
         "tamanhosDisponiveis": [
-          "40",
           "38"
         ]
       },
@@ -19251,9 +19239,7 @@
           "46",
           "48"
         ],
-        "tamanhosDisponiveis": [
-          "38"
-        ]
+        "tamanhosDisponiveis": []
       }
     ],
     "imagem": "/produtos/16457811540--khaki--0.jpg",
@@ -23362,10 +23348,9 @@
           "XG"
         ],
         "tamanhosDisponiveis": [
-          "M",
-          "G",
+          "XG",
           "GG",
-          "XG"
+          "M"
         ]
       }
     ],
@@ -24019,9 +24004,7 @@
         "tamanhos": [
           "38"
         ],
-        "tamanhosDisponiveis": [
-          "38"
-        ]
+        "tamanhosDisponiveis": []
       },
       {
         "cor": "Aveia",
@@ -25018,7 +25001,6 @@
         ],
         "tamanhosDisponiveis": [
           "32",
-          "34",
           "36",
           "38",
           "40",
@@ -25547,7 +25529,6 @@
           "42"
         ],
         "tamanhosDisponiveis": [
-          "36",
           "38",
           "40",
           "42"
@@ -27496,7 +27477,6 @@
           "40"
         ],
         "tamanhosDisponiveis": [
-          "34",
           "36",
           "38",
           "40"
@@ -27543,9 +27523,8 @@
           "G"
         ],
         "tamanhosDisponiveis": [
-          "P",
-          "M",
-          "G"
+          "G",
+          "P"
         ]
       }
     ],
@@ -30038,15 +30017,11 @@
           "38",
           "40"
         ],
-        "tamanhosDisponiveis": [
-          "34",
-          "38",
-          "40"
-        ]
+        "tamanhosDisponiveis": []
       }
     ],
     "imagem": "/produtos/16708410488--unico--0.jpg",
-    "temEstoque": true,
+    "temEstoque": false,
     "gruposBlingPorCorTamanho": {
       "57560": {
         "34": [
@@ -30302,9 +30277,7 @@
           "M"
         ],
         "tamanhosDisponiveis": [
-          "PP",
-          "P",
-          "M"
+          "PP"
         ]
       },
       {
@@ -30948,10 +30921,9 @@
           "GG"
         ],
         "tamanhosDisponiveis": [
-          "P",
-          "M",
+          "GG",
           "G",
-          "GG"
+          "P"
         ]
       },
       {
@@ -31332,7 +31304,6 @@
           "GG"
         ],
         "tamanhosDisponiveis": [
-          "G",
           "GG"
         ]
       },
@@ -31353,10 +31324,8 @@
           "GG"
         ],
         "tamanhosDisponiveis": [
-          "P",
-          "M",
-          "G",
-          "GG"
+          "GG",
+          "P"
         ]
       },
       {
@@ -31376,10 +31345,8 @@
           "GG"
         ],
         "tamanhosDisponiveis": [
-          "P",
-          "M",
           "G",
-          "GG"
+          "P"
         ]
       },
       {
@@ -31426,11 +31393,9 @@
           "XG"
         ],
         "tamanhosDisponiveis": [
-          "P",
+          "XG",
           "M",
-          "G",
-          "GG",
-          "XG"
+          "P"
         ]
       },
       {
@@ -31451,11 +31416,9 @@
           "XG"
         ],
         "tamanhosDisponiveis": [
-          "P",
-          "M",
-          "G",
+          "XG",
           "GG",
-          "XG"
+          "P"
         ]
       }
     ],
@@ -31830,8 +31793,7 @@
           "38",
           "40",
           "42",
-          "44",
-          "46"
+          "44"
         ]
       }
     ],
@@ -31901,10 +31863,8 @@
           "XG"
         ],
         "tamanhosDisponiveis": [
-          "P",
-          "M",
-          "GG",
-          "XG"
+          "XG",
+          "GG"
         ]
       },
       {
@@ -32484,8 +32444,7 @@
           "G"
         ],
         "tamanhosDisponiveis": [
-          "M",
-          "G"
+          "M"
         ]
       }
     ],
@@ -33949,9 +33908,8 @@
           "M"
         ],
         "tamanhosDisponiveis": [
-          "PP",
           "P",
-          "M"
+          "PP"
         ]
       }
     ],
@@ -34198,9 +34156,7 @@
           "P",
           "M"
         ],
-        "tamanhosDisponiveis": [
-          "P"
-        ]
+        "tamanhosDisponiveis": []
       },
       {
         "cor": "Bege Mescla",
@@ -35600,7 +35556,6 @@
           "G"
         ],
         "tamanhosDisponiveis": [
-          "PP",
           "G"
         ]
       }
@@ -35918,9 +35873,7 @@
           "M",
           "G"
         ],
-        "tamanhosDisponiveis": [
-          "M"
-        ]
+        "tamanhosDisponiveis": []
       },
       {
         "cor": "07806",
@@ -35934,7 +35887,7 @@
       }
     ],
     "imagem": "/produtos/16706159307--unico--0.jpg",
-    "temEstoque": true,
+    "temEstoque": false,
     "gruposBlingPorCorTamanho": {
       "0013": {
         "G": [
@@ -36696,13 +36649,11 @@
           "36",
           "38"
         ],
-        "tamanhosDisponiveis": [
-          "38"
-        ]
+        "tamanhosDisponiveis": []
       }
     ],
     "imagem": "/produtos/16705933253--unico--0.jpg",
-    "temEstoque": true,
+    "temEstoque": false,
     "gruposBlingPorCorTamanho": {
       "58040": {
         "36": [
@@ -41074,13 +41025,11 @@
           "M",
           "G"
         ],
-        "tamanhosDisponiveis": [
-          "G"
-        ]
+        "tamanhosDisponiveis": []
       }
     ],
     "imagem": "/produtos/16594125828--unico--0.jpg",
-    "temEstoque": true,
+    "temEstoque": false,
     "gruposBlingPorTamanho": {
       "P": [
         "16594125828"
@@ -42891,13 +42840,11 @@
         "tamanhos": [
           "36"
         ],
-        "tamanhosDisponiveis": [
-          "36"
-        ]
+        "tamanhosDisponiveis": []
       }
     ],
     "imagem": null,
-    "temEstoque": true,
+    "temEstoque": false,
     "_corCodigo": "57586"
   },
   {
@@ -42995,13 +42942,11 @@
         "tamanhos": [
           "M"
         ],
-        "tamanhosDisponiveis": [
-          "M"
-        ]
+        "tamanhosDisponiveis": []
       }
     ],
     "imagem": "/produtos/16712944855--unico--0.jpg",
-    "temEstoque": true,
+    "temEstoque": false,
     "_corCodigo": "58924"
   },
   {
@@ -43483,13 +43428,11 @@
         "tamanhos": [
           "P"
         ],
-        "tamanhosDisponiveis": [
-          "P"
-        ]
+        "tamanhosDisponiveis": []
       }
     ],
     "imagem": null,
-    "temEstoque": true,
+    "temEstoque": false,
     "_corCodigo": "07755"
   },
   {
@@ -43676,13 +43619,11 @@
         "tamanhos": [
           "36"
         ],
-        "tamanhosDisponiveis": [
-          "36"
-        ]
+        "tamanhosDisponiveis": []
       }
     ],
     "imagem": null,
-    "temEstoque": true,
+    "temEstoque": false,
     "_corCodigo": "03362"
   },
   {
@@ -44067,13 +44008,11 @@
         "tamanhos": [
           "P"
         ],
-        "tamanhosDisponiveis": [
-          "P"
-        ]
+        "tamanhosDisponiveis": []
       }
     ],
     "imagem": "/produtos/16706044287--unico--0.jpg",
-    "temEstoque": true,
+    "temEstoque": false,
     "_corCodigo": "NV089"
   },
   {
