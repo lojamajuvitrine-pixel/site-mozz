@@ -292,7 +292,7 @@ export default function SeletorProduto({ produto }: { produto: Produto }) {
         ) : (
           <p className="text-[17px] mt-2">{formatarPreco(produto.preco)}</p>
         )}
-        {/* Peca em promocao (09/11/2026): ate 3x sem juros e sem o desconto do Pix */}
+        {/* Peca em promocao: ate 5x sem juros (04/12/2026; era 3x) */}
         {formatarParcelamento(produto.preco, parcelasMaximasProduto(produto)) && (
           <p className="text-[13.5px] text-mozz-gray mt-1">
             {formatarParcelamento(produto.preco, parcelasMaximasProduto(produto))}

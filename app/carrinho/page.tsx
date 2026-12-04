@@ -289,7 +289,7 @@ export default function PaginaCarrinho() {
   const subtotalElegivelCupom = itens.reduce((soma, i) => soma + (emPromocao(i.produto) ? 0 : i.produto.preco * i.quantidade), 0);
   const temPecaPromocional = itens.some((i) => i.produto.outlet);
   // Peca em promocao (preco riscado ou outlet - 09/11/2026): nao tem desconto no Pix e, se tiver
-  // pelo menos uma no carrinho, o pedido inteiro vai ate 3x sem juros. Mesma regra no servidor
+  // pelo menos uma no carrinho, o pedido inteiro vai ate 5x sem juros. Mesma regra no servidor
   // (lib/mercadopago.ts, prepararPedido e pagamento com cartao).
   const temPecaEmPromocao = itens.some((i) => emPromocao(i.produto));
   const subtotalSemPromocao = itens.reduce((soma, i) => soma + (entraNoDescontoPix(i.produto) ? i.produto.preco * i.quantidade : 0), 0);

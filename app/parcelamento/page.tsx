@@ -6,7 +6,7 @@ import type { Metadata } from "next";
 // no rodape da Foxton.
 export const metadata: Metadata = {
   title: "Formas de parcelamento",
-  description: "Como pagar na MOZZ: cartão de crédito em até 10x sem juros (peças em promoção: até 3x) ou Pix."
+  description: "Como pagar na MOZZ: cartão de crédito em até 10x sem juros (peças em promoção: até 5x) ou Pix."
 };
 
 export default function PaginaParcelamento() {
@@ -22,8 +22,8 @@ export default function PaginaParcelamento() {
             mínima é de R$ 60, então o número de parcelas varia conforme o valor da compra:
             uma compra de R$ 600 sai em até 10x de R$ 60, e uma de R$ 300 em até 5x de R$ 60.
             O número de parcelas disponível aparece em cada peça e no carrinho. Peças em promoção
-            (com preço riscado ou da Black November) saem em até 3x sem juros, e um carrinho com
-            alguma peça em promoção vai até 3x no pedido todo.
+            (com preço riscado ou do outlet) saem em até 5x sem juros, e um carrinho com
+            alguma peça em promoção vai até 5x no pedido todo.
           </p>
         </div>
 
