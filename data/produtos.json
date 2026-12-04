@@ -9923,13 +9923,11 @@
         "tamanhos": [
           "Único"
         ],
-        "tamanhosDisponiveis": [
-          "Único"
-        ]
+        "tamanhosDisponiveis": []
       }
     ],
     "imagem": null,
-    "temEstoque": true
+    "temEstoque": false
   },
   {
     "id": "16442980862",
@@ -10194,9 +10192,7 @@
           "46",
           "48"
         ],
-        "tamanhosDisponiveis": [
-          "40"
-        ]
+        "tamanhosDisponiveis": []
       },
       {
         "cor": "Areia",
@@ -28100,8 +28096,7 @@
           "38"
         ],
         "tamanhosDisponiveis": [
-          "36",
-          "38"
+          "36"
         ]
       }
     ],
@@ -33105,7 +33100,6 @@
           "G"
         ],
         "tamanhosDisponiveis": [
-          "PP",
           "P",
           "G"
         ]
@@ -33275,10 +33269,9 @@
           "G"
         ],
         "tamanhosDisponiveis": [
-          "PP",
-          "P",
           "M",
-          "G"
+          "G",
+          "P"
         ]
       },
       {
@@ -37763,13 +37756,11 @@
           "P",
           "G"
         ],
-        "tamanhosDisponiveis": [
-          "G"
-        ]
+        "tamanhosDisponiveis": []
       }
     ],
     "imagem": null,
-    "temEstoque": true,
+    "temEstoque": false,
     "gruposBlingPorCorTamanho": {
       "57883": {
         "G": [
@@ -38294,13 +38285,11 @@
         "tamanhos": [
           "36"
         ],
-        "tamanhosDisponiveis": [
-          "36"
-        ]
+        "tamanhosDisponiveis": []
       }
     ],
     "imagem": null,
-    "temEstoque": true
+    "temEstoque": false
   },
   {
     "id": "16705419048",
