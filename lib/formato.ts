@@ -6,11 +6,12 @@ export function formatarPreco(valor: number): string {
 // (ex: "ou 5x de R$ 199,80 sem juros"). MAX_PARCELAS_SEM_JUROS e' o teto de parcelas da MOZZ -
 // se um dia isso mudar (ex: acordo diferente com a adquirente), so mexer aqui.
 export const MAX_PARCELAS_SEM_JUROS = 10;
-// Pecas em promocao (preco riscado ou outlet/Black November) vao so' ate 3x sem juros e NAO tem
+// Pecas em promocao (preco riscado ou outlet/Black November) vao so' ate 5x sem juros (era 3x ate' 04/12/2026) e NAO tem
 // desconto no Pix (decidido pelo Brunno em 09/11/2026). Carrinho com pelo menos uma peca em
-// promocao vai ate 3x no pedido inteiro. Nao ha opcao com juros: o numero de parcelas sem juros
+// promocao vai ate 5x no pedido inteiro. Nao ha opcao com juros: o numero de parcelas sem juros
 // e' configuracao da conta do Mercado Pago (vale pra loja toda); o site so' limita o maximo.
-export const MAX_PARCELAS_PROMOCAO = 3;
+// 04/12/2026 (Brunno): promocao/outlet passa de 3x para 5x sem juros (ticket alto travava no pagamento).
+export const MAX_PARCELAS_PROMOCAO = 5;
 
 export function emPromocao(produto: { precoOriginal?: number | null; outlet?: boolean | null }): boolean {
   return !!produto.precoOriginal || !!produto.outlet;
