@@ -41,6 +41,21 @@ declare global {
   }
 }
 
+// Script de seguranca do Mercado Pago (05/12/2026): cria window.MP_DEVICE_SESSION_ID (o "Device
+// ID" do aparelho da cliente), que mandamos no header X-meli-session-id ao criar o pagamento.
+// Sem ele o antifraude do Mercado Pago recusa muito mais cartoes ("nao passou nos controles de
+// seguranca"). Recomendacao oficial: mercadopago.com.br/developers > Melhorar a aprovacao.
+const URL_SEGURANCA_MP = "https://www.mercadopago.com/v2/security.js";
+function carregarScriptSeguranca() {
+  if (typeof window === "undefined") return;
+  if (document.querySelector(`script[src="${URL_SEGURANCA_MP}"]`)) return;
+  const script = document.createElement("script");
+  script.src = URL_SEGURANCA_MP;
+  script.async = true;
+  script.setAttribute("view", "checkout");
+  document.head.appendChild(script);
+}
+
 let promessaSdk: Promise<void> | null = null;
 function carregarSdk(): Promise<void> {
   if (typeof window === "undefined") return Promise.resolve();
@@ -225,6 +240,10 @@ export default function PagamentoNoSite({
   corpoRef.current = corpoPedido;
   const callbackRef = useRef(onPedidoCriado);
   callbackRef.current = onPedidoCriado;
+
+  useEffect(() => {
+    carregarScriptSeguranca();
+  }, []);
 
   useEffect(() => {
     if (aba !== "cartao" || !pronto || valorTotal <= 0) return;

@@ -64,6 +64,8 @@ export async function POST(request: NextRequest) {
       body.valorEsperado,
       typeof body.sessaoDispositivo === "string" ? body.sessaoDispositivo.slice(0, 200) : undefined
     );
+    // Acompanhamento da aprovacao (sem dado pessoal): motivo da recusa e se o Device ID chegou.
+    console.log("[pagamento-cartao]", JSON.stringify({ status: cartao.status, detalhe: cartao.statusDetalhe, deviceId: typeof body.sessaoDispositivo === "string" && body.sessaoDispositivo.length > 0 }));
     return NextResponse.json({
       numeroPedido,
       pagamentoId: cartao.pagamentoId,
