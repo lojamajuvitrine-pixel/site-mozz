@@ -11,7 +11,7 @@ on:
         description: "id da linha em vendas_manuais"
         required: true
       modo:
-        description: "conferir, lancar, corrigir-valor, estoque-conferir ou estoque-lancar (nos de estoque, id = data inicial AAAA-MM-DD)"
+        description: "conferir, lancar, corrigir-valor, rastreio-email (id = numero do pedido), estoque-conferir ou estoque-lancar (nos de estoque, id = data inicial AAAA-MM-DD)"
         required: true
         default: conferir
 
@@ -36,6 +36,7 @@ jobs:
           BLING_REFRESH_TOKEN: ${{ secrets.BLING_REFRESH_TOKEN }}
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           ID_VENDA: ${{ github.event.inputs.id }}
           MODO: ${{ github.event.inputs.modo }}
         run: |
@@ -46,7 +47,10 @@ jobs:
           NEXT_PUBLIC_SUPABASE_URL=$NEXT_PUBLIC_SUPABASE_URL
           SUPABASE_SERVICE_ROLE_KEY=$SUPABASE_SERVICE_ROLE_KEY
           ENVEOF
-          if [ "$MODO" = "gtin-conferir" ]; then
+          if [ "$MODO" = "rastreio-email" ]; then
+            # id = numero do pedido (MOZZ-... ou MANUAL-...) que ja' tem codigo de rastreio
+            npx tsx scripts/enviar-email-rastreio.ts "$ID_VENDA"
+          elif [ "$MODO" = "gtin-conferir" ]; then
             npx tsx scripts/conferir-gtin.ts
           elif [ "$MODO" = "corrigir-valor" ]; then
             npx tsx scripts/corrigir-valor-pedido-bling.ts "$ID_VENDA"
