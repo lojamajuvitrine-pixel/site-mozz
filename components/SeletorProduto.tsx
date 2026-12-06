@@ -96,7 +96,9 @@ export default function SeletorProduto({ produto }: { produto: Produto }) {
   const limiarSelo = limiarFreteGratis(freteGratisAcimaDe, !!produto.outlet);
   const textoSeloFrete = freteGratisSuspensoNaBlack()
     ? "Frete R$ 20 para todo o Brasil"
-    : limiarSelo !== null
+    : limiarSelo === 0
+      ? "Frete grátis para todo o Brasil"
+      : limiarSelo !== null
       ? `Frete grátis acima de ${formatarPreco(limiarSelo)}`
       : "Enviamos para todo o Brasil";
   const parcelasSelo = parcelasMaximasProduto(produto);

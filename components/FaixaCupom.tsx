@@ -25,7 +25,9 @@ export default function FaixaCupom() {
   const naBlack = freteGratisSuspensoNaBlack();
   const frete = naBlack
     ? "Frete R$ 20 para todo o Brasil"
-    : freteGratis
+    : freteGratis === 0
+      ? "Frete grátis para todo o Brasil"
+      : freteGratis
       ? `Frete grátis acima de ${formatarPreco(freteGratis)}`
       : "Enviamos para todo o Brasil";
 

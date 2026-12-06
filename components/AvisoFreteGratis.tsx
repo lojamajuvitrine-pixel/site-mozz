@@ -44,6 +44,16 @@ export default function AvisoFreteGratis({
     );
   }
 
+  // 06/12/2026 (Brunno): frete gratis em tudo = limiar 0.
+  if (limiar === 0 && subtotal === undefined) {
+    return (
+      <div className="flex items-center gap-2 text-[13px] px-3 py-2 border mt-3 bg-green-50 border-green-200 text-green-800">
+        <IconeCaminhao />
+        <span>Frete grátis para todo o Brasil.</span>
+      </div>
+    );
+  }
+
   const conquistado = subtotal !== undefined && subtotal >= limiar;
 
   return (

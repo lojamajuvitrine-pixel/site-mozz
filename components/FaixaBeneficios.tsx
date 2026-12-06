@@ -33,7 +33,9 @@ export default function FaixaBeneficios() {
     // 28/11/2026 (Brunno): na Black, lembra que o Pix segue com 10% fora das pecas da Black
     freteGratisSuspensoNaBlack()
       ? { titulo: `${PERCENTUAL_DESCONTO_PIX}% OFF no Pix`, detalhe: "exceto peças da Black Friday", destaque: false }
-      : freteGratisAcimaDe
+      : freteGratisAcimaDe === 0
+        ? { titulo: "Frete grátis", detalhe: "para todo o Brasil", destaque: true }
+        : freteGratisAcimaDe
         ? { titulo: "Frete grátis", detalhe: `acima de ${formatarPreco(freteGratisAcimaDe)}`, destaque: false }
         : { titulo: "Enviamos para todo o Brasil", detalhe: "calcule o frete pelo CEP", destaque: false },
     { titulo: "Compra segura", detalhe: "pagamento pelo Mercado Pago", destaque: false }
