@@ -30,7 +30,10 @@ import { SITE_URL as siteUrl } from "@/lib/site";
 // mesmo assim, marcada "out of stock" (o link continua valido - e' a mesma pagina do
 // produto, so' que aquele tamanho/cor aparece indisponivel no seletor).
 
-export const revalidate = 300; // 5 min - alinhado com o ciclo do sync automatico de estoque
+// 06/12/2026: sempre gerado na hora. Com "revalidate" o Google, que le o feed poucas vezes por
+// dia, recebia a versao antiga guardada (o preco/outlet novo so' aparecia na leitura seguinte).
+// O cabecalho Cache-Control abaixo ainda segura 5 min na CDN.
+export const dynamic = "force-dynamic";
 
 const COLUNAS = [
   "id",
