@@ -22,7 +22,7 @@ import Link from "next/link";
 import CalculoFrete, { type OpcaoFrete, type ConfigLojaFrete } from "@/components/CalculoFrete";
 import CompraSegura from "@/components/CompraSegura";
 import AvisoFreteGratis from "@/components/AvisoFreteGratis";
-import { ehEntregaExpressa, ehRetirada } from "@/lib/frete";
+import { ehEntregaExpressa, ehRetirada, ehSedex, precoSedexComFreteGratis } from "@/lib/frete";
 import { lerIdsGoogleAnalytics, rastrearIniciarCheckout } from "@/lib/tracking";
 import { limiarFreteGratis, nomeVitrinePromocional } from "@/lib/campanha";
 import { validarCpf, formatarCpf } from "@/lib/cpf";
@@ -309,10 +309,15 @@ export default function PaginaCarrinho() {
   // lib/mercadopago.ts) - o que acontece aqui e' so' pra mostrar o total certo pro cliente.
   const freteGratisAtivo =
     configLojaEfetiva?.freteGratisAcimaDe != null && totalComDesconto >= configLojaEfetiva.freteGratisAcimaDe;
+  // SEDEX com frete gratis: so' a diferenca para o PAC (06/12/2026, ver lib/frete.ts).
   const precoFreteEfetivo = freteSelecionado
-    ? ehRetirada(freteSelecionado) || ehEntregaExpressa(freteSelecionado) || freteGratisAtivo
+    ? ehRetirada(freteSelecionado) || ehEntregaExpressa(freteSelecionado)
       ? 0
-      : freteSelecionado.preco
+      : freteGratisAtivo
+        ? ehSedex(freteSelecionado) && freteSelecionado.precoPac !== undefined
+          ? precoSedexComFreteGratis(freteSelecionado.precoCheio ?? freteSelecionado.preco, freteSelecionado.precoPac)
+          : 0
+        : freteSelecionado.precoCheio ?? freteSelecionado.preco
     : 0;
   const totalComFrete = totalComDesconto + precoFreteEfetivo;
 

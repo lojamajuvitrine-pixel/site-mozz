@@ -25,7 +25,7 @@ import { carregarEstoqueAoVivo } from "@/lib/estoqueAoVivo";
 import { validarCupom } from "@/lib/cupom";
 import { limiarFreteGratis } from "@/lib/campanha";
 import { validarCpf } from "@/lib/cpf";
-import { calcularFrete, cepDeReserva, ehEntregaExpressa, ehRetirada, FRETE_ENTREGA_EXPRESSA } from "@/lib/frete";
+import { calcularFrete, cepDeReserva, ehEntregaExpressa, ehRetirada, ehSedex, FRETE_ENTREGA_EXPRESSA, precoSedexComFreteGratis } from "@/lib/frete";
 import { calcularDescontoPix, calcularParcelamento, emPromocao, entraNoDescontoPix, maxParcelas,
   parcelasMaximasCarrinho, MAX_PARCELAS_SEM_JUROS } from "@/lib/formato";
 import { buscarConfiguracaoLoja } from "@/lib/configLoja";
@@ -166,10 +166,12 @@ async function revalidarFrete(
   const configuracaoLoja = await buscarConfiguracaoLoja();
   const limiar = limiarFreteGratis(configuracaoLoja.freteGratisAcimaDe, temPecaPromocional);
   if (limiar !== null && subtotalComDesconto >= limiar) {
+    // SEDEX com frete gratis: cobra so' a diferenca para o PAC (06/12/2026).
+    const pac = opcoesReais.find((o) => !ehSedex(o));
     return {
       servico: opcaoReal.servico,
       transportadora: opcaoReal.transportadora,
-      preco: 0,
+      preco: ehSedex(opcaoReal) && pac ? precoSedexComFreteGratis(opcaoReal.preco, pac.preco) : 0,
       servicoId: opcaoReal.servicoId
     };
   }

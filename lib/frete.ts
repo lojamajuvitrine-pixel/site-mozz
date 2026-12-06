@@ -46,6 +46,11 @@ export type OpcaoFrete = {
   // na loja (FRETE_RETIRADA, nao vem do Melhor Envio). Necessario pra comprar a etiqueta
   // depois (POST /me/cart usa esse id, nao o nome) - ver lib/melhorEnvio.ts.
   servicoId?: number;
+  // So' no SEDEX (06/12/2026): preco do PAC da mesma cotacao, para cobrar so' a diferenca quando
+  // o carrinho tem frete gratis.
+  precoPac?: number;
+  // Preco real da cotacao, guardado quando o carrinho troca "preco" pelo preco com frete gratis.
+  precoCheio?: number;
 };
 
 // Opcao especial de "retirar na loja" - nao vem do Melhor Envio, e' oferecida direto no
@@ -209,14 +214,34 @@ export async function calcularFrete(cepDestino: string, quantidadeItens: number)
 
   const escolhida = escolherOpcaoCorreios(opcoes);
   if (!escolhida) return [];
+  // 06/12/2026 (Brunno): "Precisa receber antes?" - o SEDEX entra como segunda opcao, com o preco
+  // real, so' quando chega antes do PAC. Com frete gratis, a cliente paga so' a diferenca (ver
+  // precoSedexComFreteGratis e lib/mercadopago.ts).
+  const sedex = escolherSedex(opcoes, escolhida);
+  const comSedex = (pac: OpcaoFrete): OpcaoFrete[] => (sedex ? [pac, { ...sedex, precoPac: pac.preco }] : [pac]);
 
   // 27/11/2026 (Brunno): durante a Black, frete fixo de R$ 20 para qualquer CEP e qualquer
   // quantidade de pecas (a diferenca do PAC e' subsidiada pela loja).
   if (freteGratisSuspensoNaBlack()) {
-    return [{ ...escolhida, preco: Math.min(escolhida.preco, FRETE_FIXO_REAIS) }];
+    return comSedex({ ...escolhida, preco: Math.min(escolhida.preco, FRETE_FIXO_REAIS) });
   }
   if (cepComFreteFixo(cepLimpo) && quantidadeItens <= MAX_PECAS_FRETE_FIXO) {
-    return [{ ...escolhida, preco: Math.min(escolhida.preco, FRETE_FIXO_REAIS) }];
+    return comSedex({ ...escolhida, preco: Math.min(escolhida.preco, FRETE_FIXO_REAIS) });
   }
-  return [escolhida];
+  return comSedex(escolhida);
+}
+
+export function ehSedex(opcao: { servico: string }): boolean {
+  return opcao.servico.trim().toUpperCase() === "SEDEX";
+}
+
+function escolherSedex(opcoes: OpcaoFrete[], pac: OpcaoFrete): OpcaoFrete | undefined {
+  return opcoes.find(
+    (o) => o.transportadora.toLowerCase().includes("correios") && ehSedex(o) && o.prazoDias > 0 && o.prazoDias < pac.prazoDias
+  );
+}
+
+// Com frete gratis, o SEDEX custa so' a diferenca para o PAC (nunca negativo).
+export function precoSedexComFreteGratis(sedex: number, pac: number): number {
+  return Math.max(0, Math.round((sedex - pac) * 100) / 100);
 }

@@ -9,10 +9,12 @@ import {
   cepDeReserva,
   ehEntregaExpressa,
   ehRetirada,
+  ehSedex,
+  precoSedexComFreteGratis,
   previsaoEntregaExpressa
 } from "@/lib/frete";
 
-export type OpcaoFrete = { servico: string; transportadora: string; preco: number; prazoDias: number };
+export type OpcaoFrete = { servico: string; transportadora: string; preco: number; prazoDias: number; precoPac?: number; precoCheio?: number };
 
 export type ConfigLojaFrete = {
   freteGratisAcimaDe: number | null;
@@ -70,11 +72,14 @@ export default function CalculoFrete({
   // bruto que o Melhor Envio devolveu.
   function precoEfetivo(opcao: OpcaoFrete): number {
     if (ehRetirada(opcao) || ehEntregaExpressa(opcao)) return 0;
-    return freteGratisConquistado ? 0 : opcao.preco;
+    if (!freteGratisConquistado) return opcao.preco;
+    // SEDEX com frete gratis: so' a diferenca para o PAC (06/12/2026).
+    const precoPac = opcao.precoPac ?? opcoes?.find((o) => !ehSedex(o))?.preco;
+    return ehSedex(opcao) && precoPac !== undefined ? precoSedexComFreteGratis(opcao.preco, precoPac) : 0;
   }
 
   function selecionar(opcao: OpcaoFrete) {
-    onSelecionar?.({ ...opcao, preco: precoEfetivo(opcao) });
+    onSelecionar?.({ ...opcao, preco: precoEfetivo(opcao), precoCheio: opcao.preco });
   }
 
   async function calcular() {
@@ -207,7 +212,46 @@ export default function CalculoFrete({
           )}
         </div>
       )}
-      {opcoes && opcoes.length > 0 && (
+      {opcoes && selecionavel && opcoes.some(ehSedex) && (
+        <fieldset className="mt-3">
+          <legend className="text-[14px] font-medium mb-2">Precisa receber antes?</legend>
+          <div className="divide-y divide-black/10 border border-black/10">
+            {opcoes.map((opcao) => {
+              const selecionada =
+                opcaoSelecionada?.transportadora === opcao.transportadora && opcaoSelecionada?.servico === opcao.servico;
+              const sedex = ehSedex(opcao);
+              const preco = precoEfetivo(opcao);
+              const textoPreco = preco === 0 ? "Grátis" : sedex && freteGratisConquistado ? `+ ${formatarPreco(preco)}` : formatarPreco(preco);
+              return (
+                <button
+                  key={`${opcao.transportadora}-${opcao.servico}`}
+                  type="button"
+                  onClick={() => selecionar(opcao)}
+                  className={`w-full flex justify-between items-center px-3 py-2 text-[13.5px] text-left cursor-pointer hover:bg-mozz-stone ${
+                    selecionada ? "bg-mozz-stone" : ""
+                  }`}
+                >
+                  <span className="flex items-center gap-2">
+                    <span
+                      className={`w-3.5 h-3.5 rounded-full border shrink-0 ${
+                        selecionada ? "border-mozz-black bg-mozz-black" : "border-black/30"
+                      }`}
+                    />
+                    <span>
+                      {sedex ? "Sim, quero receber mais rápido" : "Não, pode ser no prazo normal"}
+                      <span className="block text-[12.5px] text-mozz-gray">
+                        {sedex ? "SEDEX" : "PAC"}, chega em até {opcao.prazoDias} dia(s) úteis
+                      </span>
+                    </span>
+                  </span>
+                  <span>{textoPreco}</span>
+                </button>
+              );
+            })}
+          </div>
+        </fieldset>
+      )}
+      {opcoes && opcoes.length > 0 && !(selecionavel && opcoes.some(ehSedex)) && (
         <div className="mt-3 divide-y divide-black/10 border border-black/10">
           {opcoes.map((opcao) => {
             const selecionada =
