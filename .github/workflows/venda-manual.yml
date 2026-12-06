@@ -50,6 +50,8 @@ jobs:
           if [ "$MODO" = "rastreio-email" ]; then
             # id = numero do pedido (MOZZ-... ou MANUAL-...) que ja' tem codigo de rastreio
             npx tsx scripts/enviar-email-rastreio.ts "$ID_VENDA"
+          elif [ "$MODO" = "codigo-etiqueta" ]; then
+            npx tsx scripts/conferir-codigo-etiqueta.ts "$ID_VENDA"
           elif [ "$MODO" = "gtin-conferir" ]; then
             npx tsx scripts/conferir-gtin.ts
           elif [ "$MODO" = "corrigir-valor" ]; then
