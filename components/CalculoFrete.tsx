@@ -158,7 +158,7 @@ export default function CalculoFrete({
       <p className="text-[13.5px] text-mozz-gray mb-2">
         {selecionavel && configLoja?.retiradaHabilitada
           ? "Ou calcule o frete pra receber em casa"
-          : "Calcular frete e prazo de entrega"}
+          : "Calcular prazo de entrega"}
       </p>
       <div className="flex gap-2">
         <input
@@ -275,9 +275,12 @@ export default function CalculoFrete({
                       }`}
                     />
                   )}
-                  {opcao.transportadora} {opcao.servico} · até {opcao.prazoDias} dia(s) úteis
+                  {selecionavel
+                    ? `${opcao.transportadora} ${opcao.servico} · até ${opcao.prazoDias} dia(s) úteis`
+                    : `${ehSedex(opcao) ? "SEDEX" : "PAC"}: chega em até ${opcao.prazoDias} dia(s) úteis`}
                 </span>
-                <span>{freteGratisConquistado ? "Grátis" : formatarPreco(opcao.preco)}</span>
+                {/* Na pagina do produto so' o prazo; o preco do PAC e do SEDEX aparece no carrinho (06/12/2026). */}
+                {selecionavel && <span>{freteGratisConquistado ? "Grátis" : formatarPreco(opcao.preco)}</span>}
               </Elemento>
             );
           })}
