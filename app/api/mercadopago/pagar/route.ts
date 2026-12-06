@@ -85,7 +85,9 @@ export async function POST(request: NextRequest) {
       numeroPedido,
       pagamentoId: cartao.pagamentoId,
       status: cartao.status,
-      mensagem: cartao.status === "rejected" ? mensagemRecusaCartao(cartao.statusDetalhe) : null
+      mensagem: cartao.status === "rejected" ? mensagemRecusaCartao(cartao.statusDetalhe) : null,
+      // banco pediu confirmacao (3DS): a tela mostra a janela do banco em vez de ir pro resultado
+      desafio3ds: cartao.desafio3ds
     });
   } catch (erro) {
     if (erro instanceof ErroValidacaoPedido) {

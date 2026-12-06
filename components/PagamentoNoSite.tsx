@@ -240,13 +240,22 @@ export default function PagamentoNoSite({
   corpoRef.current = corpoPedido;
   const callbackRef = useRef(onPedidoCriado);
   callbackRef.current = onPedidoCriado;
+  // Confirmacao pelo banco (3DS, 06/12/2026): quando o Mercado Pago pede, a janela do banco
+  // aparece aqui (Status Screen Brick) no lugar do formulario do cartao.
+  const [desafio, setDesafio] = useState<{
+    numeroPedido: string;
+    pagamentoId: string;
+    urlBanco: string;
+    creq: string;
+  } | null>(null);
+  const [erroBanco, setErroBanco] = useState<string | null>(null);
 
   useEffect(() => {
     carregarScriptSeguranca();
   }, []);
 
   useEffect(() => {
-    if (aba !== "cartao" || !pronto || valorTotal <= 0) return;
+    if (aba !== "cartao" || !pronto || valorTotal <= 0 || desafio) return;
     let cancelado = false;
     setCarregandoCartao(true);
     setErro(null);
@@ -287,6 +296,7 @@ export default function PagamentoNoSite({
               payer?: { identification?: { type?: string; number?: string } };
             }) => {
               setErro(null);
+              setErroBanco(null);
               try {
                 const r = await fetch("/api/mercadopago/pagar", {
                   method: "POST",
@@ -310,6 +320,15 @@ export default function PagamentoNoSite({
                 const d = await r.json();
                 if (!r.ok) throw new Error(d.erro ?? "Não foi possível processar o pagamento");
                 callbackRef.current(d.numeroPedido);
+                if (d.desafio3ds?.urlBanco && d.desafio3ds?.creq && d.pagamentoId) {
+                  setDesafio({
+                    numeroPedido: d.numeroPedido,
+                    pagamentoId: String(d.pagamentoId),
+                    urlBanco: d.desafio3ds.urlBanco,
+                    creq: d.desafio3ds.creq
+                  });
+                  return;
+                }
                 if (d.status === "approved") {
                   irParaResultado("sucesso", d.numeroPedido, d.pagamentoId);
                 } else if (d.status === "in_process" || d.status === "pending" || d.status === "authorized") {
@@ -336,12 +355,76 @@ export default function PagamentoNoSite({
 
     return () => {
       cancelado = true;
-      controleBrick.current?.unmount();
+      // a janela do banco pode ter tirado o formulario da tela antes - nao deixa quebrar
+      try {
+        controleBrick.current?.unmount();
+      } catch {
+        // ja' desmontado
+      }
       controleBrick.current = null;
     };
     // recria o formulario quando o valor muda (parcelas dependem do valor)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [aba, pronto, valorTotal, email, parcelasMaximas]);
+  }, [aba, pronto, valorTotal, email, parcelasMaximas, desafio]);
+
+  // Janela do banco (3DS): o Mercado Pago rejeita se ela nao abrir em ~30s, entao cria na hora.
+  // Enquanto a cliente confirma no banco, pergunta o status a cada 3s e segue sozinho.
+  useEffect(() => {
+    if (!desafio) return;
+    let parado = false;
+    let tela: { unmount: () => void } | null = null;
+    const falhou = () => {
+      if (parado) return;
+      setErroBanco("O pagamento não foi aprovado. Tente outro cartão ou pague com Pix.");
+      setDesafio(null);
+    };
+    carregarSdk()
+      .then(async () => {
+        if (parado || !window.MercadoPago) return;
+        const mp = new window.MercadoPago(CHAVE_PUBLICA_MP, { locale: "pt-BR" });
+        tela = await mp.bricks().create("statusScreen", "mozz-3ds-brick", {
+          initialization: {
+            paymentId: desafio.pagamentoId,
+            additionalInfo: { externalResourceURL: desafio.urlBanco, creq: desafio.creq }
+          },
+          callbacks: {
+            onReady: () => undefined,
+            onError: (e: unknown) => console.error("Brick 3DS:", e)
+          }
+        });
+        if (parado) tela.unmount();
+      })
+      .catch((e) => {
+        console.error("Brick 3DS:", e);
+        falhou();
+      });
+    const checar = async () => {
+      if (parado) return;
+      try {
+        const r = await fetch(
+          `/api/mercadopago/status?id=${encodeURIComponent(desafio.pagamentoId)}&pedido=${encodeURIComponent(desafio.numeroPedido)}`,
+          { cache: "no-store" }
+        );
+        const d = await r.json();
+        if (d.status === "approved") irParaResultado("sucesso", desafio.numeroPedido, desafio.pagamentoId);
+        else if (d.status === "in_process" || d.status === "authorized")
+          irParaResultado("pendente", desafio.numeroPedido, desafio.pagamentoId);
+        else if (d.status === "rejected" || d.status === "cancelled") falhou();
+      } catch {
+        // tenta de novo na proxima rodada
+      }
+    };
+    const consulta = setInterval(checar, 3000);
+    return () => {
+      parado = true;
+      clearInterval(consulta);
+      try {
+        tela?.unmount();
+      } catch {
+        // ja' desmontado
+      }
+    };
+  }, [desafio]);
 
   const minutos = String(Math.floor(segundosRestantes / 60)).padStart(2, "0");
   const segundos = String(segundosRestantes % 60).padStart(2, "0");
@@ -354,6 +437,8 @@ export default function PagamentoNoSite({
             key={opcao}
             onClick={() => {
               setErro(null);
+              setErroBanco(null);
+              setDesafio(null);
               setAba(opcao);
             }}
             className={`py-2.5 text-[14px] ${aba === opcao ? "bg-mozz-black text-white" : "text-mozz-black"}`}
@@ -425,15 +510,26 @@ export default function PagamentoNoSite({
 
       {aba === "cartao" && (
         <div>
-          {carregandoCartao && <p className="text-[13.5px] text-mozz-gray py-6 text-center">Carregando…</p>}
-          <div id="mozz-cartao-brick" />
-          <p className="text-[12.5px] text-mozz-gray text-center mt-1">
-            Pagamento processado com segurança pelo Mercado Pago. A Mozz não tem acesso aos dados do seu cartão.
-          </p>
+          {desafio ? (
+            <>
+              <p className="text-[14.5px] font-semibold">Seu banco pediu uma confirmação.</p>
+              <p className="text-[13.5px] text-mozz-gray mb-3">Siga as instruções abaixo para aprovar a compra.</p>
+              <div id="mozz-3ds-brick" />
+            </>
+          ) : (
+            <>
+              {carregandoCartao && <p className="text-[13.5px] text-mozz-gray py-6 text-center">Carregando…</p>}
+              <div id="mozz-cartao-brick" />
+              <p className="text-[12.5px] text-mozz-gray text-center mt-1">
+                Pagamento processado com segurança pelo Mercado Pago. A Mozz não tem acesso aos dados do seu cartão.
+              </p>
+            </>
+          )}
         </div>
       )}
 
       {erro && <p className="text-[13.5px] text-red-600 mt-3">{erro}</p>}
+      {erroBanco && !erro && <p className="text-[13.5px] text-red-600 mt-3">{erroBanco}</p>}
 
       <button
         onClick={onPagarNoMercadoPago}

@@ -656,6 +656,10 @@ export async function criarPagamentoCartao(
       payment_method_id: cartao.paymentMethodId,
       issuer_id: cartao.issuerId ? Number(cartao.issuerId) : undefined,
       installments: parcelas,
+      // Confirmacao pelo banco (3DS 2.0, 06/12/2026): em vez de recusar por "risco alto", o
+      // Mercado Pago pode pedir que a cliente confirme a compra no banco (codigo/app). Quando
+      // pede, volta status "pending" + "pending_challenge" e o three_ds_info pra tela mostrar.
+      three_d_secure_mode: "optional",
       payer: {
         email: pedido.pedidoMetadata.email,
         ...separarNome(pedido.pedidoMetadata.nome),
@@ -674,7 +678,13 @@ export async function criarPagamentoCartao(
     pagamentoId: String(pagamento.id ?? ""),
     status: pagamento.status ?? "rejected",
     statusDetalhe: pagamento.status_detail ?? "",
-    valorTotal: pedido.valorTotal
+    valorTotal: pedido.valorTotal,
+    desafio3ds:
+      pagamento.status_detail === "pending_challenge" &&
+      pagamento.three_ds_info?.external_resource_url &&
+      pagamento.three_ds_info?.creq
+        ? { urlBanco: pagamento.three_ds_info.external_resource_url, creq: pagamento.three_ds_info.creq }
+        : null
   };
 }
 
