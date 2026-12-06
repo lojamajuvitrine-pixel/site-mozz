@@ -6,7 +6,8 @@ import { CUPONS } from "@/lib/cupons";
 import { clientePublico } from "@/lib/supabase/publico";
 import { SUPABASE_CONFIGURADO } from "@/lib/supabase/config";
 import { usarCredito, concederCashback } from "@/lib/creditos";
-import { comprarEGerarEtiqueta } from "@/lib/melhorEnvio";
+import { comprarEGerarEtiqueta, saldoMelhorEnvio } from "@/lib/melhorEnvio";
+import { alertarFalhaEtiqueta } from "@/lib/alertasLoja";
 import { enviarEmailRastreioPedido } from "@/lib/emailRastreio";
 import { enviarEmailConfirmacaoPedido } from "@/lib/emailPedido";
 import { ehEntregaExpressa, ehRetirada } from "@/lib/frete";
@@ -262,6 +263,16 @@ async function salvarPedidoEComprarEtiquetaSeNecessario(
     } catch (erroMarcar) {
       console.error(`Webhook Mercado Pago: erro ao marcar falha_etiqueta pro pedido ${numeroPedidoLoja}:`, erroMarcar);
     }
+    // Alerta na hora por e-mail para o Brunno (06/12/2026), com o motivo e o saldo do Melhor Envio.
+    await alertarFalhaEtiqueta({
+      numeroPedido: numeroPedidoLoja,
+      nome: pedido.nome,
+      cidade: pedido.endereco?.cidade,
+      uf: pedido.endereco?.uf,
+      itens: pedido.itens.map((item) => ({ nome: item.nome, qtd: item.qtd })),
+      motivo: erro instanceof Error ? erro.message : String(erro),
+      saldo: await saldoMelhorEnvio()
+    });
   }
 }
 

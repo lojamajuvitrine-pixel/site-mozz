@@ -324,5 +324,20 @@ export async function comprarEGerarEtiqueta(params: {
   };
 }
 
+// Saldo da carteira do Melhor Envio (06/12/2026) - vai no alerta de etiqueta que falhou, porque
+// saldo insuficiente e' a causa mais comum. Devolve null se nao conseguir ler.
+export async function saldoMelhorEnvio(): Promise<number | null> {
+  try {
+    const accessToken = await obterAccessToken();
+    const resposta = await fetch(`${hostMelhorEnvio()}/me/balance`, { headers: headersPadrao(accessToken) });
+    if (!resposta.ok) return null;
+    const dados = (await resposta.json()) as { balance?: number | string };
+    const saldo = Number(dados.balance);
+    return Number.isFinite(saldo) ? saldo : null;
+  } catch {
+    return null;
+  }
+}
+
 export { ehRetirada };
 export const CALLBACK_URL = `${SITE_URL}/api/melhorenvio/callback`;

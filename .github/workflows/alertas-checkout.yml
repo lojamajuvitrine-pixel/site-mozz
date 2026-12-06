@@ -1,0 +1,28 @@
+name: Alerta de checkout parado
+
+# A cada 10 min, das 7h as 23h (Brasilia), avisa o Brunno por e-mail sobre checkout parado ha'
+# 30 min sem pagar, com botao de WhatsApp. Ver scripts/alertas-checkout.mjs.
+# Repositorio publico: o script so' imprime contagem, nunca dado de cliente.
+on:
+  schedule:
+    - cron: "*/10 0-2,10-23 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: alertas-checkout
+  cancel-in-progress: false
+
+jobs:
+  alertas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Avisar checkouts parados
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+        run: node scripts/alertas-checkout.mjs

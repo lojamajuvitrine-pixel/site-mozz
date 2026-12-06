@@ -9,6 +9,7 @@ import {
   type FreteEscolhido,
   type ItemCarrinho
 } from "@/lib/mercadopago";
+import { alertarPagamentoRecusado } from "@/lib/alertasLoja";
 
 // Pagamento DENTRO do site (16/10/2026) - Pix (devolve o QR Code pra mostrar na pagina) ou
 // cartao (o token do cartao vem do Card Payment Brick do Mercado Pago; o numero do cartao
@@ -66,6 +67,20 @@ export async function POST(request: NextRequest) {
     );
     // Acompanhamento da aprovacao (sem dado pessoal): motivo da recusa e se o Device ID chegou.
     console.log("[pagamento-cartao]", JSON.stringify({ status: cartao.status, detalhe: cartao.statusDetalhe, deviceId: typeof body.sessaoDispositivo === "string" && body.sessaoDispositivo.length > 0 }));
+    // Cartao recusado: alerta na hora para o Brunno chamar a cliente no WhatsApp (06/12/2026).
+    if (cartao.status === "rejected") {
+      await alertarPagamentoRecusado({
+        nome: body.cliente.nomeCompleto,
+        email: body.cliente.email,
+        telefone: body.cliente.telefone,
+        valor:
+          typeof body.valorEsperado === "number"
+            ? body.valorEsperado
+            : body.itens.reduce((soma, item) => soma + item.produto.preco * item.quantidade, 0),
+        itens: body.itens.map((item) => ({ nome: item.produto.nome, cor: item.cor, tamanho: item.tamanho, quantidade: item.quantidade })),
+        motivo: mensagemRecusaCartao(cartao.statusDetalhe)
+      });
+    }
     return NextResponse.json({
       numeroPedido,
       pagamentoId: cartao.pagamentoId,
