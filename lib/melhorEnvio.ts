@@ -324,6 +324,25 @@ export async function comprarEGerarEtiqueta(params: {
   };
 }
 
+// Painel de separacao (06/12/2026): busca de novo o rastreio de uma etiqueta ja comprada.
+export async function rastreioDaEtiqueta(orderId: string) {
+  return consultarRastreio(orderId);
+}
+
+// Painel de separacao (06/12/2026): PDF com as etiquetas dos Correios dos pedidos escolhidos.
+export async function linkImpressaoEtiquetas(orderIds: string[]): Promise<string> {
+  const accessToken = await obterAccessToken();
+  const resposta = await fetch(`${hostMelhorEnvio()}/me/shipment/print`, {
+    method: "POST",
+    headers: headersPadrao(accessToken),
+    body: JSON.stringify({ mode: "public", orders: orderIds })
+  });
+  if (!resposta.ok) throw new Error(`Melhor Envio nao gerou o PDF (${resposta.status}): ${await resposta.text()}`);
+  const dados = (await resposta.json()) as { url?: string };
+  if (!dados.url) throw new Error("Melhor Envio nao devolveu o link do PDF");
+  return dados.url;
+}
+
 // Saldo da carteira do Melhor Envio (06/12/2026) - vai no alerta de etiqueta que falhou, porque
 // saldo insuficiente e' a causa mais comum. Devolve null se nao conseguir ler.
 export async function saldoMelhorEnvio(): Promise<number | null> {

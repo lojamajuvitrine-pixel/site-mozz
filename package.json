@@ -11,23 +11,27 @@
     "sync:estoque": "tsx scripts/sync-estoque.ts"
   },
   "dependencies": {
+    "@supabase/ssr": "^0.12.4",
+    "@supabase/supabase-js": "^2.112.3",
+    "@zxing/browser": "^0.1.5",
+    "@zxing/library": "^0.21.3",
+    "mercadopago": "^2.0.15",
     "next": "14.2.35",
+    "qrcode": "^1.5.4",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "mercadopago": "^2.0.15",
-    "sharp": "^0.33.5",
-    "@supabase/supabase-js": "^2.112.3",
-    "@supabase/ssr": "^0.12.4"
+    "sharp": "^0.33.5"
   },
   "devDependencies": {
-    "typescript": "^5.5.4",
     "@types/node": "^20.14.13",
+    "@types/qrcode": "^1.5.5",
     "@types/react": "^18.3.3",
     "@types/react-dom": "^18.3.0",
-    "tailwindcss": "^3.4.7",
-    "postcss": "^8.4.40",
     "autoprefixer": "^10.4.19",
+    "dotenv": "^16.4.5",
+    "postcss": "^8.4.40",
+    "tailwindcss": "^3.4.7",
     "tsx": "^4.16.5",
-    "dotenv": "^16.4.5"
+    "typescript": "^5.5.4"
   }
 }
