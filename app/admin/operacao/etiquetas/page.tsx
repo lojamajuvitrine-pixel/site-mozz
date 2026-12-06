@@ -16,6 +16,7 @@ export default async function PaginaEtiquetasInternas({ searchParams }: { search
   } = await supabaseUsuario.auth.getUser();
   if (!user) redirect("/conta/entrar?next=/admin/operacao");
   if (!(await ehAdmin(user.email))) redirect("/");
+  if (!(await ehAdmin(user.email, "operacao"))) redirect("/admin");
 
   const numeros = (searchParams.p ?? "").split(",").map((n) => n.trim()).filter(Boolean).slice(0, 40);
   const supabase = clienteServico();

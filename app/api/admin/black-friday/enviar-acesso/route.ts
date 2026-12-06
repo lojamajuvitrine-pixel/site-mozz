@@ -45,7 +45,7 @@ export async function POST() {
   const {
     data: { user }
   } = await supabaseUsuario.auth.getUser();
-  if (!(await ehAdmin(user?.email, "dono")) || !(await ehAdminComSenha(supabaseUsuario, "dono"))) return NextResponse.json({ erro: "Não autorizado" }, { status: 401 });
+  if (!(await ehAdmin(user?.email, "campanhas")) || !(await ehAdminComSenha(supabaseUsuario, "campanhas"))) return NextResponse.json({ erro: "Não autorizado" }, { status: 401 });
 
   if (Date.now() < Date.parse(LIBERAR_ENVIO_EMAIL_EM)) {
     return NextResponse.json({ erro: "O envio libera em 26/11 a partir das 20h30." }, { status: 400 });

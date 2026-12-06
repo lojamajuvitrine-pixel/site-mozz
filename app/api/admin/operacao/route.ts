@@ -33,7 +33,7 @@ async function autorizado() {
   const {
     data: { user }
   } = await supabase.auth.getUser();
-  return (await ehAdmin(user?.email)) && (await ehAdminComSenha(supabase));
+  return (await ehAdmin(user?.email, "operacao")) && (await ehAdminComSenha(supabase, "operacao"));
 }
 
 function resposta(r: Resultado, status = 200) {

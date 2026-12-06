@@ -14,6 +14,7 @@ export default async function PaginaOperacao() {
   } = await supabaseUsuario.auth.getUser();
   if (!user) redirect("/conta/entrar?next=/admin/operacao");
   if (!(await ehAdmin(user.email))) redirect("/");
+  if (!(await ehAdmin(user.email, "operacao"))) redirect("/admin");
 
   const supabase = clienteServico();
   let pedidos: PedidoOperacao[] = [];

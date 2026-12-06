@@ -59,7 +59,7 @@ export default async function PaginaAdminProdutos() {
 
   if (!user) redirect("/conta/entrar?next=/admin/produtos");
   if (!(await ehAdmin(user.email))) redirect("/");
-  if (!(await ehAdmin(user.email, "dono"))) redirect("/admin");
+  if (!(await ehAdmin(user.email, "produtos"))) redirect("/admin");
 
   const [produtos, configuracaoLoja, { colecoes, oficiais }] = await Promise.all([
     listarProdutos({ incluirSemFoto: true, incluirInativos: true }),

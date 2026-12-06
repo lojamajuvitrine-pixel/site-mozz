@@ -10,7 +10,7 @@ export async function POST(request: NextRequest) {
   const {
     data: { user }
   } = await supabaseUsuario.auth.getUser();
-  if (!(await ehAdmin(user?.email, "dono")) || !(await ehAdminComSenha(supabaseUsuario, "dono"))) return NextResponse.json({ erro: "Não autorizado" }, { status: 401 });
+  if (!(await ehAdmin(user?.email, "campanhas")) || !(await ehAdminComSenha(supabaseUsuario, "campanhas"))) return NextResponse.json({ erro: "Não autorizado" }, { status: 401 });
 
   const body = (await request.json().catch(() => ({}))) as { produtoId?: string; preco?: number | null };
   if (!body.produtoId) return NextResponse.json({ erro: "produtoId obrigatório" }, { status: 400 });

@@ -22,7 +22,7 @@ export default async function PaginaAdminBlackFriday() {
   } = await supabase.auth.getUser();
   if (!user) redirect("/conta/entrar?next=/admin/black-friday");
   if (!(await ehAdmin(user.email))) redirect("/");
-  if (!(await ehAdmin(user.email, "dono"))) redirect("/admin");
+  if (!(await ehAdmin(user.email, "campanhas"))) redirect("/admin");
 
   const servico = clienteServicoBlackFriday();
   const [produtos, precos, cadastrosResp] = await Promise.all([

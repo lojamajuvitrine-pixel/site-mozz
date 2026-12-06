@@ -1,20 +1,20 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { acessoAdmin, podeVer, type NivelAdmin } from "@/lib/admin";
+import { acessoAdmin, podeVer, type AreaAdmin } from "@/lib/admin";
 import { clienteServico, etapaDoPedido, INICIO_OPERACAO } from "@/lib/operacao";
 
 export const dynamic = "force-dynamic";
 
 // Inicio do painel (06/12/2026, pedido do Brunno): resumo do dia + uma area por cartao. Cada
-// pessoa ve so' o que o nivel dela permite (ver lib/admin.ts e /admin/acessos).
-const AREAS: Array<{ href: string; titulo: string; texto: string; nivel: NivelAdmin }> = [
-  { href: "/admin/operacao", titulo: "Hoje: separação e envio", texto: "Separar, embalar, postar e imprimir etiquetas", nivel: "equipe" },
-  { href: "/admin/pedidos", titulo: "Pedidos", texto: "Lista de pedidos, rastreio e e-mail de envio", nivel: "equipe" },
-  { href: "/admin/carrinhos-abandonados", titulo: "Carrinhos parados", texto: "Quem não finalizou a compra, para chamar no WhatsApp", nivel: "equipe" },
-  { href: "/admin/produtos", titulo: "Produtos, preços e loja", texto: "Preço especial, outlet, preço do site oficial, frete grátis e retirada", nivel: "dono" },
-  { href: "/admin/black-friday", titulo: "Campanhas", texto: "Black Friday e próximas campanhas", nivel: "dono" },
-  { href: "/admin/acessos", titulo: "Acessos", texto: "Quem entra no painel e o que cada pessoa vê", nivel: "dono" }
+// pessoa ve so' as areas liberadas para ela (ver lib/admin.ts e /admin/acessos).
+const AREAS: Array<{ href: string; titulo: string; texto: string; area: AreaAdmin }> = [
+  { href: "/admin/operacao", titulo: "Hoje: separação e envio", texto: "Separar, embalar, postar e imprimir etiquetas", area: "operacao" },
+  { href: "/admin/pedidos", titulo: "Pedidos", texto: "Lista de pedidos, rastreio e e-mail de envio", area: "pedidos" },
+  { href: "/admin/carrinhos-abandonados", titulo: "Carrinhos parados", texto: "Quem não finalizou a compra, para chamar no WhatsApp", area: "carrinhos" },
+  { href: "/admin/produtos", titulo: "Produtos, preços e loja", texto: "Preço especial, outlet, preço do site oficial, frete grátis e retirada", area: "produtos" },
+  { href: "/admin/black-friday", titulo: "Campanhas", texto: "Black Friday e próximas campanhas", area: "campanhas" },
+  { href: "/admin/acessos", titulo: "Cadastros e acessos", texto: "Cadastrar pessoas e escolher o que cada uma vê", area: "acessos" }
 ];
 
 function inicioDeHojeBrasilia(): string {
@@ -75,7 +75,7 @@ export default async function PaginaInicioAdmin() {
           <p className="text-[11px] font-semibold tracking-[0.25em] text-mozz-gray">MOZZ · PAINEL</p>
           <h1 className="font-serif text-3xl">Olá, {acesso.nome || "equipe"}</h1>
         </div>
-        <span className="text-xs text-mozz-gray">{acesso.nivel === "dono" ? "Acesso completo" : "Acesso da equipe"}</span>
+        <span className="text-xs text-mozz-gray">{acesso.nivel === "dono" ? "Acesso completo" : "Equipe"}</span>
       </header>
 
       <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-5">
@@ -92,7 +92,7 @@ export default async function PaginaInicioAdmin() {
       </div>
 
       <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-        {AREAS.filter((area) => podeVer(acesso, area.nivel)).map((area) => (
+        {AREAS.filter((area) => podeVer(acesso, area.area)).map((area) => (
           <li key={area.href}>
             <Link href={area.href} className="flex min-h-[88px] flex-col gap-1 border border-stone-200 bg-white p-4 hover:border-mozz-black">
               <span className="font-serif text-lg">{area.titulo}</span>

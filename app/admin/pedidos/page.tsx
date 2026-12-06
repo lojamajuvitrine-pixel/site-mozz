@@ -15,6 +15,7 @@ export default async function PaginaAdminPedidos() {
   } = await supabaseUsuario.auth.getUser();
   if (!user) redirect("/conta/entrar?next=/admin/pedidos");
   if (!(await ehAdmin(user.email))) redirect("/");
+  if (!(await ehAdmin(user.email, "pedidos"))) redirect("/admin");
 
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const chave = process.env.SUPABASE_SERVICE_ROLE_KEY;
