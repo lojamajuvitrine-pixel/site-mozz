@@ -16,7 +16,7 @@ export default async function PaginaCarrinhosAbandonados() {
   } = await supabase.auth.getUser();
 
   if (!user) redirect("/conta/entrar?next=/admin/carrinhos-abandonados");
-  if (!ehAdmin(user.email)) redirect("/");
+  if (!(await ehAdmin(user.email))) redirect("/");
 
   const { data, error } = await supabase.rpc("listar_checkouts_admin", { p_dias: 30 });
 

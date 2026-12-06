@@ -99,8 +99,11 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
+  // Quem tem acesso ao painel vem da tabela admin_acessos (06/12/2026, ver lib/admin.ts).
+  const temAcessoAdmin = rotaAdmin && user ? await ehAdmin(user.email) : false;
+
   // Painel so' com sessao aberta por SENHA (29/11/2026, pedido do Brunno)
-  if (rotaAdmin && user && ehAdmin(user.email) && !rotaNovaSenha) {
+  if (rotaAdmin && user && temAcessoAdmin && !rotaNovaSenha) {
     const {
       data: { session }
     } = await supabase.auth.getSession();
@@ -124,7 +127,7 @@ export async function middleware(request: NextRequest) {
   // Logado mas sem ser o e-mail admin - manda pra home, sem entrar no painel (a
   // pagina/API route de admin tambem checa isso de novo, essa checagem aqui e' so' pra
   // nem chegar a renderizar nada da area administrativa).
-  if (rotaAdmin && user && !ehAdmin(user.email)) {
+  if (rotaAdmin && user && !temAcessoAdmin) {
     const url = request.nextUrl.clone();
     url.pathname = "/";
     url.search = "";

@@ -14,7 +14,7 @@ export default async function PaginaPedidoOperacao({ params }: { params: { numer
     data: { user }
   } = await supabaseUsuario.auth.getUser();
   if (!user) redirect(`/conta/entrar?next=/admin/operacao/${encodeURIComponent(numero)}`);
-  if (!ehAdmin(user.email)) redirect("/");
+  if (!(await ehAdmin(user.email))) redirect("/");
 
   const supabase = clienteServico();
   if (!supabase) notFound();

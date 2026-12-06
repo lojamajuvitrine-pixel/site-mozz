@@ -13,7 +13,7 @@ export default async function PaginaOperacao() {
     data: { user }
   } = await supabaseUsuario.auth.getUser();
   if (!user) redirect("/conta/entrar?next=/admin/operacao");
-  if (!ehAdmin(user.email)) redirect("/");
+  if (!(await ehAdmin(user.email))) redirect("/");
 
   const supabase = clienteServico();
   let pedidos: PedidoOperacao[] = [];

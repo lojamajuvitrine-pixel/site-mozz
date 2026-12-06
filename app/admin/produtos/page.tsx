@@ -58,7 +58,8 @@ export default async function PaginaAdminProdutos() {
   } = await supabase.auth.getUser();
 
   if (!user) redirect("/conta/entrar?next=/admin/produtos");
-  if (!ehAdmin(user.email)) redirect("/");
+  if (!(await ehAdmin(user.email))) redirect("/");
+  if (!(await ehAdmin(user.email, "dono"))) redirect("/admin");
 
   const [produtos, configuracaoLoja, { colecoes, oficiais }] = await Promise.all([
     listarProdutos({ incluirSemFoto: true, incluirInativos: true }),

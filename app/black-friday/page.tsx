@@ -42,7 +42,7 @@ async function usuarioEhAdmin(): Promise<boolean> {
     const {
       data: { user }
     } = await supabase.auth.getUser();
-    return ehAdmin(user?.email);
+    return await ehAdmin(user?.email, "dono");
   } catch {
     return false;
   }

@@ -61,6 +61,9 @@ export default function OperacaoHoje({ pedidos: iniciais, hoje }: { pedidos: Ped
     <section className="mx-auto max-w-xl pb-16">
       <header className="flex items-end justify-between border-b border-stone-200 pb-3">
         <div>
+          <Link href="/admin" className="text-sm text-mozz-gray">
+            ‹ Painel
+          </Link>
           <p className="text-[11px] font-semibold tracking-[0.25em] text-mozz-gray">MOZZ · OPERAÇÃO</p>
           <h1 className="font-serif text-3xl">Hoje</h1>
         </div>

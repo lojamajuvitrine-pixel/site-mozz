@@ -11,7 +11,7 @@ export async function POST(request: NextRequest) {
   const {
     data: { user }
   } = await supabaseUsuario.auth.getUser();
-  if (!ehAdmin(user?.email) || !(await ehAdminComSenha(supabaseUsuario))) return NextResponse.json({ erro: "Não autorizado" }, { status: 401 });
+  if (!(await ehAdmin(user?.email)) || !(await ehAdminComSenha(supabaseUsuario))) return NextResponse.json({ erro: "Não autorizado" }, { status: 401 });
 
   let corpo: { numeroPedido?: string; codigo?: string };
   try {

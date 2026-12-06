@@ -7,7 +7,7 @@ async function clienteSeAdmin() {
   const {
     data: { user }
   } = await supabase.auth.getUser();
-  if (!ehAdmin(user?.email) || !(await ehAdminComSenha(supabase))) return null;
+  if (!(await ehAdmin(user?.email, "dono")) || !(await ehAdminComSenha(supabase, "dono"))) return null;
   return supabase;
 }
 
