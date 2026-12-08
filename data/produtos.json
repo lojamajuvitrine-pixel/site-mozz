@@ -27500,8 +27500,7 @@
           "G"
         ],
         "tamanhosDisponiveis": [
-          "G",
-          "P"
+          "G"
         ]
       }
     ],
@@ -33175,7 +33174,6 @@
         "tamanhosDisponiveis": [
           "32",
           "34",
-          "36",
           "42"
         ]
       },
@@ -38199,13 +38197,11 @@
           "PP",
           "G"
         ],
-        "tamanhosDisponiveis": [
-          "PP"
-        ]
+        "tamanhosDisponiveis": []
       }
     ],
     "imagem": "/produtos/16705429544--unico--0.jpg",
-    "temEstoque": true,
+    "temEstoque": false,
     "gruposBlingPorCorTamanho": {
       "58577": {
         "G": [
