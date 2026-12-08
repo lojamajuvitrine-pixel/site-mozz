@@ -679,3 +679,8 @@ export async function corrigirValoresItensPedidoBling(
     totalDesejadoItens,
   };
 }
+
+// Leitura generica (GET) na API do Bling - usada so' por scripts de analise (08/12/2026).
+export async function blingGet<T>(caminho: string): Promise<T> {
+  return blingFetch<T>(caminho);
+}
