@@ -23335,7 +23335,6 @@
         ],
         "tamanhosDisponiveis": [
           "XG",
-          "GG",
           "M"
         ]
       }
@@ -25179,9 +25178,8 @@
           "G"
         ],
         "tamanhosDisponiveis": [
-          "P",
-          "M",
-          "G"
+          "G",
+          "M"
         ]
       }
     ],
@@ -27239,7 +27237,6 @@
           "M"
         ],
         "tamanhosDisponiveis": [
-          "PP",
           "M"
         ]
       }
@@ -31299,7 +31296,6 @@
           "GG"
         ],
         "tamanhosDisponiveis": [
-          "GG",
           "P"
         ]
       },
@@ -33180,7 +33176,6 @@
           "32",
           "34",
           "36",
-          "38",
           "42"
         ]
       },
