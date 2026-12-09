@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { formatarPreco, PERCENTUAL_DESCONTO_PIX } from "@/lib/formato";
 import { freteGratisSuspensoNaBlack } from "@/lib/blackFridayDatas";
+import { mensagemNatal } from "@/lib/natal";
 
 // Faixa fina no topo de todas as paginas da loja. 22/11/2026 (Brunno): sem cupom. Mostra o frete
 // gratis (valor do painel) ate' a Black; durante a Black (frete pago) mostra "Enviamos para todo o
@@ -30,6 +31,21 @@ export default function FaixaCupom() {
       : freteGratis
       ? `Frete grátis acima de ${formatarPreco(freteGratis)}`
       : "Enviamos para todo o Brasil";
+
+  // Natal 2026 (09/12/2026): ate' 17/12 a faixa avisa o prazo do SEDEX; depois volta ao normal.
+  const natal = mensagemNatal();
+  if (natal) {
+    return (
+      <div className="bg-mozz-black text-white text-center px-2 py-2 leading-snug whitespace-nowrap overflow-hidden">
+        <span className="sm:hidden text-[11px]">{natal}</span>
+        <span className="hidden sm:inline text-[12.5px]">
+          {natal}
+          <span className="mx-2 opacity-60">·</span>
+          {frete}
+        </span>
+      </div>
+    );
+  }
 
   return (
     <div className="bg-mozz-black text-white text-center px-2 py-2 leading-snug whitespace-nowrap overflow-hidden">

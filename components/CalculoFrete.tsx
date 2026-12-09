@@ -13,6 +13,7 @@ import {
   precoSedexComFreteGratis,
   previsaoEntregaExpressa
 } from "@/lib/frete";
+import { chegaAntesDoNatal } from "@/lib/natal";
 
 export type OpcaoFrete = { servico: string; transportadora: string; preco: number; prazoDias: number; precoPac?: number; precoCheio?: number };
 
@@ -242,6 +243,12 @@ export default function CalculoFrete({
                       <span className="block text-[12.5px] text-mozz-gray">
                         {sedex ? "SEDEX" : "PAC"}, chega em até {opcao.prazoDias} dia(s) úteis
                       </span>
+                      {/* Natal 2026: selo so' quando o prazo para esse CEP cabe ate' 23/12 */}
+                      {sedex && chegaAntesDoNatal(opcao.prazoDias) && (
+                        <span className="inline-block mt-1 text-[11.5px] font-medium bg-mozz-black text-white px-2 py-0.5">
+                          Chega antes do Natal
+                        </span>
+                      )}
                     </span>
                   </span>
                   <span>{textoPreco}</span>
