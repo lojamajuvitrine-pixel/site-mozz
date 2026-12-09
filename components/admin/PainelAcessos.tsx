@@ -6,7 +6,8 @@ import { AREAS_ADMIN } from "@/lib/admin";
 
 // Tela de cadastro e acessos do painel (06/12/2026): o dono cadastra a pessoa e escolhe o que ela
 // ve. "Dono" ve tudo; "Equipe" ve so' as areas marcadas.
-export type LinhaAcesso = { email: string; nome: string; nivel: "dono" | "equipe"; areas: string[] };
+// vendedora: nome da vendedora no Bling (CRM, 09/12/2026) - define quais clientes a pessoa ve.
+export type LinhaAcesso = { email: string; nome: string; nivel: "dono" | "equipe"; areas: string[]; vendedora: string };
 
 const PADRAO_EQUIPE = ["operacao", "pedidos", "carrinhos"];
 
@@ -14,12 +15,13 @@ function rotuloArea(area: string): string {
   return AREAS_ADMIN.find((a) => a.area === area)?.rotulo ?? area;
 }
 
-export default function PainelAcessos({ inicial, meuEmail }: { inicial: LinhaAcesso[]; meuEmail: string }) {
+export default function PainelAcessos({ inicial, meuEmail, vendedoras }: { inicial: LinhaAcesso[]; meuEmail: string; vendedoras: string[] }) {
   const [linhas, setLinhas] = useState(inicial);
   const [nome, setNome] = useState("");
   const [email, setEmail] = useState("");
   const [nivel, setNivel] = useState<"dono" | "equipe">("equipe");
   const [areas, setAreas] = useState<string[]>(PADRAO_EQUIPE);
+  const [vendedora, setVendedora] = useState("");
   const [editando, setEditando] = useState(false);
   const [aviso, setAviso] = useState<{ ok: boolean; texto: string } | null>(null);
   const [salvando, setSalvando] = useState(false);
@@ -29,6 +31,7 @@ export default function PainelAcessos({ inicial, meuEmail }: { inicial: LinhaAce
     setEmail("");
     setNivel("equipe");
     setAreas(PADRAO_EQUIPE);
+    setVendedora("");
     setEditando(false);
   }
 
@@ -37,6 +40,7 @@ export default function PainelAcessos({ inicial, meuEmail }: { inicial: LinhaAce
     setEmail(l.email);
     setNivel(l.nivel);
     setAreas(l.nivel === "dono" ? PADRAO_EQUIPE : l.areas);
+    setVendedora(l.vendedora);
     setEditando(true);
     setAviso(null);
     document.getElementById("form-acesso")?.scrollIntoView({ behavior: "smooth" });
@@ -86,6 +90,9 @@ export default function PainelAcessos({ inicial, meuEmail }: { inicial: LinhaAce
               </span>
               <span className="text-xs text-mozz-gray">{l.email}</span>
               {l.nivel === "equipe" && <span className="mt-1 text-xs">Vê: {l.areas.map(rotuloArea).join(", ") || "nada"}</span>}
+              {l.nivel === "equipe" && l.areas.includes("clientes") && (
+                <span className="text-xs">Clientes da vendedora: {l.vendedora || "não ligada (não vê nenhuma cliente)"}</span>
+              )}
             </div>
             {l.email !== meuEmail && (
               <div className="flex gap-2">
@@ -113,7 +120,7 @@ export default function PainelAcessos({ inicial, meuEmail }: { inicial: LinhaAce
         className="flex flex-col gap-3 border border-stone-200 bg-white p-4"
         onSubmit={async (e) => {
           e.preventDefault();
-          if (await enviar({ acao: "adicionar", nome, email, nivel, areas })) limpar();
+          if (await enviar({ acao: "adicionar", nome, email, nivel, areas, vendedora })) limpar();
         }}
       >
         <h2 className="font-serif text-lg">{editando ? `Editar acessos de ${nome}` : "Cadastrar pessoa"}</h2>
@@ -163,6 +170,20 @@ export default function PainelAcessos({ inicial, meuEmail }: { inicial: LinhaAce
               </label>
             ))}
           </fieldset>
+        )}
+        {nivel === "equipe" && areas.includes("clientes") && (
+          <label className="flex flex-col gap-1 text-sm">
+            <span className="font-semibold">Vendedora no Bling</span>
+            <span className="text-xs text-mozz-gray">A pessoa vê só as clientes que compraram com esta vendedora.</span>
+            <select value={vendedora} onChange={(e) => setVendedora(e.target.value)} className="min-h-11 border border-stone-300 bg-white px-2">
+              <option value="">Escolha a vendedora</option>
+              {[...new Set([...vendedoras, ...(vendedora ? [vendedora] : [])])].map((v) => (
+                <option key={v} value={v}>
+                  {v}
+                </option>
+              ))}
+            </select>
+          </label>
         )}
         <div className="flex gap-2">
           <button type="submit" disabled={salvando} className="min-h-12 flex-1 bg-mozz-black text-sm font-semibold text-white disabled:opacity-40">

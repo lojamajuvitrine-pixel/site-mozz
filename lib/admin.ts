@@ -7,38 +7,41 @@
 const DONOS_FIXOS = ["brbo15@hotmail.com"];
 
 export type NivelAdmin = "dono" | "equipe";
-export type AreaAdmin = "operacao" | "pedidos" | "carrinhos" | "produtos" | "campanhas" | "acessos";
+export type AreaAdmin = "operacao" | "pedidos" | "carrinhos" | "clientes" | "produtos" | "campanhas" | "acessos";
 export const AREAS_ADMIN: Array<{ area: AreaAdmin; rotulo: string }> = [
   { area: "operacao", rotulo: "Hoje: separação e envio" },
   { area: "pedidos", rotulo: "Pedidos" },
   { area: "carrinhos", rotulo: "Carrinhos parados" },
+  { area: "clientes", rotulo: "Clientes (só as da própria vendedora)" },
   { area: "produtos", rotulo: "Produtos, preços e loja" },
   { area: "campanhas", rotulo: "Campanhas" }
 ];
-export type AcessoAdmin = { email: string; nome: string; nivel: NivelAdmin; areas: AreaAdmin[] };
+// vendedora: nome da vendedora no Bling ligado a esta pessoa (09/12/2026, CRM). Quem e' "equipe"
+// so' ve no /admin/clientes as clientes dessa vendedora.
+export type AcessoAdmin = { email: string; nome: string; nivel: NivelAdmin; areas: AreaAdmin[]; vendedora: string | null };
 
-const TODAS_AS_AREAS: AreaAdmin[] = ["operacao", "pedidos", "carrinhos", "produtos", "campanhas", "acessos"];
+const TODAS_AS_AREAS: AreaAdmin[] = ["operacao", "pedidos", "carrinhos", "clientes", "produtos", "campanhas", "acessos"];
 
 export async function acessoAdmin(email: string | null | undefined): Promise<AcessoAdmin | null> {
   if (!email) return null;
   const limpo = email.trim().toLowerCase();
-  if (DONOS_FIXOS.includes(limpo)) return { email: limpo, nome: "Brunno", nivel: "dono", areas: TODAS_AS_AREAS };
+  if (DONOS_FIXOS.includes(limpo)) return { email: limpo, nome: "Brunno", nivel: "dono", areas: TODAS_AS_AREAS, vendedora: null };
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const chave = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !chave) return null;
   try {
     const resposta = await fetch(
-      `${url}/rest/v1/admin_acessos?email=eq.${encodeURIComponent(limpo)}&select=nome,nivel,areas&limit=1`,
+      `${url}/rest/v1/admin_acessos?email=eq.${encodeURIComponent(limpo)}&select=nome,nivel,areas,vendedora_bling&limit=1`,
       { headers: { apikey: chave, Authorization: `Bearer ${chave}` }, cache: "no-store" }
     );
     if (!resposta.ok) return null;
-    const [linha] = (await resposta.json()) as Array<{ nome?: string; nivel?: string; areas?: string[] }>;
+    const [linha] = (await resposta.json()) as Array<{ nome?: string; nivel?: string; areas?: string[]; vendedora_bling?: string | null }>;
     if (!linha || (linha.nivel !== "dono" && linha.nivel !== "equipe")) return null;
     const areas =
       linha.nivel === "dono"
         ? TODAS_AS_AREAS
         : (linha.areas ?? []).filter((a): a is AreaAdmin => TODAS_AS_AREAS.includes(a as AreaAdmin) && a !== "acessos");
-    return { email: limpo, nome: linha.nome ?? "", nivel: linha.nivel, areas };
+    return { email: limpo, nome: linha.nome ?? "", nivel: linha.nivel, areas, vendedora: linha.vendedora_bling?.trim() || null };
   } catch {
     return null;
   }

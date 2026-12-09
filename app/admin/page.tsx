@@ -12,6 +12,7 @@ const AREAS: Array<{ href: string; titulo: string; texto: string; area: AreaAdmi
   { href: "/admin/operacao", titulo: "Hoje: separação e envio", texto: "Separar, embalar, postar e imprimir etiquetas", area: "operacao" },
   { href: "/admin/pedidos", titulo: "Pedidos", texto: "Lista de pedidos, rastreio e e-mail de envio", area: "pedidos" },
   { href: "/admin/carrinhos-abandonados", titulo: "Carrinhos parados", texto: "Quem não finalizou a compra, para chamar no WhatsApp", area: "carrinhos" },
+  { href: "/admin/clientes", titulo: "Clientes", texto: "Quem chamar hoje, ficha de cada cliente e histórico de compras", area: "clientes" },
   { href: "/admin/produtos", titulo: "Produtos, preços e loja", texto: "Preço especial, outlet, preço do site oficial, frete grátis e retirada", area: "produtos" },
   { href: "/admin/black-friday", titulo: "Campanhas", texto: "Black Friday e próximas campanhas", area: "campanhas" },
   { href: "/admin/acessos", titulo: "Cadastros e acessos", texto: "Cadastrar pessoas e escolher o que cada uma vê", area: "acessos" }

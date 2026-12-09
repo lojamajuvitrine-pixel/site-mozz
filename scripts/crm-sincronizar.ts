@@ -43,7 +43,7 @@ async function ler<T>(caminho: string): Promise<T> {
       await dormir(380);
       return r;
     } catch (e) {
-      if (tentativa >= 2) throw new Error(`Bling falhou (${String(e instanceof Error ? e.message : e).slice(0, 40)})`);
+      if (tentativa >= 2) throw new Error(`Bling falhou: ${String(e instanceof Error ? e.message : e).replace(/\/contatos\/\d+/g, '/contatos/<id>').slice(0, 220)}`);
       await dormir(2500 * (tentativa + 1));
     }
   }
@@ -87,8 +87,12 @@ async function main() {
     id: string;
     marca: string;
     temEstoque: boolean;
+    gruposBlingPorTamanho?: Record<string, string[]>;
   }>;
   const marcaPorProduto = new Map(produtosSite.map((p) => [String(p.id), p.marca]));
+  // pecas "fundidas" no site (um cadastro do Bling por tamanho) - os ids originais tambem valem
+  for (const p of produtosSite)
+    for (const ids of Object.values(p.gruposBlingPorTamanho ?? {})) for (const id of ids) marcaPorProduto.set(String(id), p.marca);
   const paiPorVariacao = new Map(
     (await lerTudo<{ id: number; id_pai: number | null }>("estoque_bling", "id, id_pai")).map((l) => [String(l.id), l.id_pai ? String(l.id_pai) : null])
   );
@@ -99,8 +103,16 @@ async function main() {
   const cabecalhos: Array<{ id: number; contato: number; numero: string | null; data: string | null; loja: string; total: number }> = [];
   const cancelados = new Set<number>();
   const hoje = diaISO(new Date());
+  // O Bling recusa periodo longo demais numa consulta so' - le em janelas de ~6 meses.
+  const janelas: Array<[string, string]> = [];
+  for (let ini = new Date(`${INICIO}T12:00:00Z`); diaISO(ini) <= hoje; ) {
+    const fim = new Date(ini.getTime() + 179 * 86_400_000);
+    janelas.push([ini.toISOString().slice(0, 10), fim.toISOString().slice(0, 10) < hoje ? fim.toISOString().slice(0, 10) : hoje]);
+    ini = new Date(fim.getTime() + 86_400_000);
+  }
+  for (const [ini, fim] of janelas)
   for (let pagina = 1; ; pagina++) {
-    const r = await ler<{ data?: any[] }>(`/pedidos/vendas?dataInicial=${INICIO}&dataFinal=${hoje}&pagina=${pagina}&limite=100`);
+    const r = await ler<{ data?: any[] }>(`/pedidos/vendas?dataInicial=${ini}&dataFinal=${fim}&pagina=${pagina}&limite=100`);
     const lista = r.data ?? [];
     for (const p of lista) {
       const loja = String(p.loja?.id ?? 0);
