@@ -47,7 +47,11 @@ jobs:
           NEXT_PUBLIC_SUPABASE_URL=$NEXT_PUBLIC_SUPABASE_URL
           SUPABASE_SERVICE_ROLE_KEY=$SUPABASE_SERVICE_ROLE_KEY
           ENVEOF
-          if [ "$MODO" = "rastreio-email" ]; then
+          if [ "$MODO" = "crm-sincronizar" ]; then
+            # CRM das clientes (so leitura no Bling; dados so no Supabase). Roda sozinho todo dia
+            # pelo crm-sincronizar.yml; este modo e' pra rodar na hora.
+            npx tsx scripts/crm-sincronizar.ts
+          elif [ "$MODO" = "rastreio-email" ]; then
             # id = numero do pedido (MOZZ-... ou MANUAL-...) que ja' tem codigo de rastreio
             npx tsx scripts/enviar-email-rastreio.ts "$ID_VENDA"
           elif [ "$MODO" = "gtin-conferir" ]; then

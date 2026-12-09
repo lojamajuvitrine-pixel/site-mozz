@@ -1,0 +1,50 @@
+name: CRM - sincronizar clientes
+
+# Todo dia de manha (6h10 de Brasilia) le no Bling os pedidos da loja fisica e do site e
+# atualiza a base de clientes do /admin/clientes. So' leitura no Bling; dados pessoais vao so'
+# pro Supabase e o log mostra so' contagens. Ver scripts/crm-sincronizar.ts.
+on:
+  schedule:
+    - cron: "10 9 * * *"
+  workflow_dispatch:
+
+# mesmo grupo dos outros robos do Bling: o refresh_token roda a cada uso, nunca rodar junto
+concurrency:
+  group: bling-sync-git-push
+  cancel-in-progress: false
+
+jobs:
+  crm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Sincronizar clientes
+        env:
+          BLING_CLIENT_ID: ${{ secrets.BLING_CLIENT_ID }}
+          BLING_CLIENT_SECRET: ${{ secrets.BLING_CLIENT_SECRET }}
+          BLING_REFRESH_TOKEN: ${{ secrets.BLING_REFRESH_TOKEN }}
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          cat > .env.local <<ENVEOF
+          BLING_CLIENT_ID=$BLING_CLIENT_ID
+          BLING_CLIENT_SECRET=$BLING_CLIENT_SECRET
+          BLING_REFRESH_TOKEN=$BLING_REFRESH_TOKEN
+          NEXT_PUBLIC_SUPABASE_URL=$NEXT_PUBLIC_SUPABASE_URL
+          SUPABASE_SERVICE_ROLE_KEY=$SUPABASE_SERVICE_ROLE_KEY
+          ENVEOF
+          npx tsx scripts/crm-sincronizar.ts
+      - name: Atualizar BLING_REFRESH_TOKEN no GitHub, se rotacionou
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT_SECRETS }}
+        run: |
+          NOVO_TOKEN=$(grep '^BLING_REFRESH_TOKEN=' .env.local | cut -d '=' -f2-)
+          if [ -n "$NOVO_TOKEN" ] && [ "$NOVO_TOKEN" != "${{ secrets.BLING_REFRESH_TOKEN }}" ]; then
+            gh secret set BLING_REFRESH_TOKEN --body "$NOVO_TOKEN" --repo "${{ github.repository }}"
+          fi
