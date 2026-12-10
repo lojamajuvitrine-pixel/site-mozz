@@ -80,7 +80,15 @@ function lerTamanhos(html: string, debug: boolean): Tamanho[] {
     } catch {
       if (debug) console.log("STATE: falhou ao ler");
     }
-  } else if (debug) console.log("STATE: nao encontrado");
+  } else if (debug) {
+    console.log("STATE: nao encontrado | tamanho html", html.length);
+    for (const marca of ["__NEXT_DATA__", "skuVariants", "availableQuantity", "AvailableQuantity", "isVariantOf", "hasVariant", "\\u0022", "Tamanho", "inventory", "__RUNTIME__", "data-varname"]) {
+      const i = html.indexOf(marca);
+      console.log("MARCA", marca, i, i >= 0 ? html.slice(Math.max(0, i - 120), i + 380).replace(/\s+/g, " ") : "");
+    }
+    const m = [...html.matchAll(/.{0,160}(?:- |\\u002d |-)(?:PP|GG|XG|M|G|P)\\?"[\s\S]{0,240}/g)].slice(0, 3);
+    for (const x of m) console.log("TAM:", x[0].replace(/\s+/g, " "));
+  }
   return [...saida.values()];
 }
 
@@ -116,7 +124,8 @@ async function main() {
   }
 
   const resultado: any[] = [];
-  for (const p of produtos) {
+  const limite = Number(process.env.LIMITE_PECAS || 0);
+  for (const p of limite ? produtos.slice(0, limite) : produtos) {
     const of = porId.get(String(p.id));
     const cores: any[] = [];
     for (const c of p.cores ?? []) {
