@@ -29,7 +29,7 @@ function lerTamanhos(html: string, debug: boolean): Tamanho[] {
     } catch {
       continue;
     }
-    if (debug) console.log("JSONLD:", JSON.stringify(dados).slice(0, 1800));
+    if (debug) console.log("OFFERS:", JSON.stringify((Array.isArray(dados) ? dados[0] : dados)?.offers ?? null).slice(0, 1500));
     for (const o of Array.isArray(dados) ? dados : [dados]) {
       if (!o || (o["@type"] !== "Product" && o["@type"] !== "ProductGroup")) continue;
       const variantes: any[] = Array.isArray(o.hasVariant) ? o.hasVariant : [];
@@ -58,6 +58,29 @@ function lerTamanhos(html: string, debug: boolean): Tamanho[] {
       }
     }
   }
+  // VTEX IO: o estado da pagina (__STATE__) traz todos os tamanhos (items) e o estoque de cada um
+  const estado = html.match(/data-varname="__STATE__"[^>]*>\s*<script>([\s\S]*?)<\/script>/)?.[1];
+  if (estado) {
+    try {
+      const st = JSON.parse(estado) as Record<string, any>;
+      const chaves = Object.keys(st);
+      if (debug) console.log("STATE:", chaves.filter((k) => /items/.test(k)).slice(0, 8).join(" || "));
+      for (const k of chaves) {
+        const v = st[k];
+        if (!v || typeof v !== "object" || typeof v.name !== "string" || !("itemId" in v)) continue;
+        const tam = tamanhoDoNome(v.name);
+        if (!tam) continue;
+        const of = st[`${k}.sellers.0.commertialOffer`] ?? st[`$${k}.sellers.0.commertialOffer`];
+        const qtd = Number(of?.AvailableQuantity ?? 0);
+        const preco = Number(of?.Price) || null;
+        if (debug && of) console.log("ITEM:", v.name, qtd, preco);
+        const atual = saida.get(tam);
+        if (!atual || (!atual.disponivel && qtd > 0)) saida.set(tam, { tamanho: tam, disponivel: qtd > 0, preco });
+      }
+    } catch {
+      if (debug) console.log("STATE: falhou ao ler");
+    }
+  } else if (debug) console.log("STATE: nao encontrado");
   return [...saida.values()];
 }
 
