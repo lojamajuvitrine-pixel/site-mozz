@@ -92,15 +92,23 @@ async function main() {
 
   const cache = new Map<string, Tamanho[] | null>();
   let primeira = true;
+  let falhasSeguidas = 0;
   async function tamanhosDe(url: string): Promise<Tamanho[] | null> {
     if (cache.has(url)) return cache.get(url)!;
-    await dormir(1500);
+    if (falhasSeguidas >= 3) return null; // o site esta' recusando: para de insistir
+    await dormir(2500);
     let r: Tamanho[] | null = null;
     try {
       const resp = await fetch(url, { headers: { "User-Agent": USER_AGENT } });
-      if (resp.ok) r = lerTamanhos(await resp.text(), primeira);
-      primeira = false;
-    } catch {
+      if (cache.size < 3) console.log(`HTTP ${resp.status} ${url.slice(0, 90)}`);
+      if (resp.ok) {
+        r = lerTamanhos(await resp.text(), primeira);
+        primeira = false;
+        falhasSeguidas = 0;
+      } else falhasSeguidas++;
+    } catch (e) {
+      falhasSeguidas++;
+      if (cache.size < 3) console.log(`ERRO ${String(e).slice(0, 80)}`);
       r = null;
     }
     cache.set(url, r);
