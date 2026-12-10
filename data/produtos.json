@@ -1,5 +1,25 @@
 [
   {
+    "id": "16745669980",
+    "nome": "Jaqueta de Couro Motor Clássica - Marrom Biscoito - 38 -",
+    "marca": "Animale",
+    "preco": 3998,
+    "novo": true,
+    "descricao": "",
+    "cores": [
+      {
+        "cor": "Único",
+        "imagens": [],
+        "tamanhos": [
+          "Único"
+        ],
+        "tamanhosDisponiveis": []
+      }
+    ],
+    "imagem": null,
+    "temEstoque": false
+  },
+  {
     "id": "16725437326",
     "nome": "T-shirt Tricot Basica Gola Alta Color - Branca",
     "marca": "Animale",
@@ -3203,7 +3223,6 @@
           "G"
         ],
         "tamanhosDisponiveis": [
-          "M",
           "P"
         ]
       },
@@ -3348,9 +3367,9 @@
           "44"
         ],
         "tamanhosDisponiveis": [
-          "38",
+          "42",
           "40",
-          "42"
+          "38"
         ]
       }
     ],
@@ -6266,8 +6285,8 @@
           "44"
         ],
         "tamanhosDisponiveis": [
-          "42",
-          "44"
+          "44",
+          "42"
         ]
       }
     ],
@@ -7846,8 +7865,8 @@
           "GG"
         ],
         "tamanhosDisponiveis": [
-          "G",
           "GG",
+          "G",
           "M"
         ]
       },
@@ -7861,8 +7880,8 @@
           "GG"
         ],
         "tamanhosDisponiveis": [
-          "G",
-          "GG"
+          "GG",
+          "G"
         ]
       }
     ],
@@ -12807,8 +12826,8 @@
           "GG"
         ],
         "tamanhosDisponiveis": [
-          "G",
           "GG",
+          "G",
           "M",
           "P"
         ]
@@ -12831,8 +12850,8 @@
           "GG"
         ],
         "tamanhosDisponiveis": [
-          "G",
           "GG",
+          "G",
           "M",
           "P"
         ]
@@ -17263,8 +17282,8 @@
           "GG"
         ],
         "tamanhosDisponiveis": [
-          "G",
           "GG",
+          "G",
           "P"
         ]
       },
@@ -22880,16 +22899,422 @@
     "temEstoque": false
   },
   {
-    "id": "16739170778",
-    "nome": "Vestido Tule Sol de Coqueiro",
-    "marca": "Farm",
-    "preco": 449,
+    "id": "16706044287",
+    "nome": "Jaqueta Couro Kate",
+    "marca": "NV",
+    "preco": 6598,
+    "novo": true,
+    "descricao": "A Jaqueta Kate é um ícone de sofisticação e personalidade. Confeccionada em couro, possui recortes em chamois, que dão um textura toda especial para a peça. Com gola alta e fechamento com botões, o design impecável realça a silhueta para um look que transita entre ocasiões, sempre com um toque de elegância.",
+    "cores": [
+      {
+        "cor": "Preto",
+        "imagens": [
+          "/produtos/16747909386--unico--0.jpg",
+          "/produtos/16747909386--unico--1.jpg",
+          "/produtos/16747909386--unico--2.jpg",
+          "/produtos/16747909386--unico--3.jpg"
+        ],
+        "tamanhos": [
+          "P",
+          "M"
+        ],
+        "tamanhosDisponiveis": [
+          "M"
+        ]
+      }
+    ],
+    "imagem": "/produtos/16747909386--unico--0.jpg",
+    "temEstoque": true,
+    "gruposBlingPorCorTamanho": {
+      "Preto": {
+        "M": [
+          "16747909386"
+        ],
+        "P": [
+          "16706044287"
+        ]
+      }
+    }
+  },
+  {
+    "id": "16705909460",
+    "nome": "Regata Gabriella",
+    "marca": "NV",
+    "preco": 248,
+    "novo": true,
+    "descricao": "A regata Gabriella é uma peça essencial que combina o conforto da malha de algodão com a atemporalidade. Com toque de elastano, ela tem um ajuste impecável ao corpo. Perfeita para um look descomplicado, é um verdadeiro must-have em seu closet.",
+    "cores": [
+      {
+        "cor": "Bege Sugar",
+        "imagens": [
+          "/produtos/16747886928--unico--0.jpg",
+          "/produtos/16747886928--unico--1.jpg",
+          "/produtos/16747886928--unico--2.jpg",
+          "/produtos/16747886928--unico--3.jpg"
+        ],
+        "tamanhos": [
+          "PP",
+          "P",
+          "M"
+        ],
+        "tamanhosDisponiveis": [
+          "PP",
+          "P",
+          "M"
+        ]
+      },
+      {
+        "cor": "Verde Harbor",
+        "imagens": [
+          "/produtos/16747884050--unico--0.jpg",
+          "/produtos/16747884050--unico--1.jpg",
+          "/produtos/16747884050--unico--2.jpg",
+          "/produtos/16747884050--unico--3.jpg"
+        ],
+        "tamanhos": [
+          "PP",
+          "P",
+          "M"
+        ],
+        "tamanhosDisponiveis": [
+          "PP",
+          "P",
+          "M"
+        ]
+      },
+      {
+        "cor": "Vermelho Cabernet",
+        "imagens": [
+          "/produtos/16706518481--unico--0.jpg",
+          "/produtos/16706518481--unico--1.jpg",
+          "/produtos/16706518481--unico--2.jpg",
+          "/produtos/16706518481--unico--3.jpg"
+        ],
+        "tamanhos": [
+          "PP",
+          "P",
+          "M",
+          "G"
+        ],
+        "tamanhosDisponiveis": [
+          "PP",
+          "P",
+          "G"
+        ]
+      },
+      {
+        "cor": "Cinza Mescla",
+        "imagens": [
+          "/produtos/16706053971--unico--0.jpg",
+          "/produtos/16706053971--unico--1.jpg",
+          "/produtos/16706053971--unico--2.jpg",
+          "/produtos/16706053971--unico--3.jpg"
+        ],
+        "tamanhos": [
+          "PP",
+          "P",
+          "M",
+          "G"
+        ],
+        "tamanhosDisponiveis": [
+          "PP",
+          "P",
+          "M",
+          "G"
+        ]
+      },
+      {
+        "cor": "Rosa Sienna",
+        "imagens": [
+          "/produtos/16705910624--unico--0.jpg",
+          "/produtos/16705910624--unico--1.jpg",
+          "/produtos/16705910624--unico--2.jpg",
+          "/produtos/16705910624--unico--3.jpg"
+        ],
+        "tamanhos": [
+          "PP",
+          "P",
+          "M"
+        ],
+        "tamanhosDisponiveis": [
+          "PP",
+          "P",
+          "M"
+        ]
+      }
+    ],
+    "imagem": "/produtos/16747886928--unico--0.jpg",
+    "temEstoque": true,
+    "gruposBlingPorCorTamanho": {
+      "Bege Sugar": {
+        "M": [
+          "16747886928"
+        ],
+        "P": [
+          "16747886873"
+        ],
+        "PP": [
+          "16747886781"
+        ]
+      },
+      "Verde Harbor": {
+        "PP": [
+          "16747884050"
+        ],
+        "M": [
+          "16747851530"
+        ],
+        "P": [
+          "16747851390"
+        ]
+      },
+      "Vermelho Cabernet": {
+        "G": [
+          "16706518481"
+        ],
+        "M": [
+          "16706518405"
+        ],
+        "P": [
+          "16706518311"
+        ],
+        "PP": [
+          "16706518261"
+        ]
+      },
+      "Cinza Mescla": {
+        "G": [
+          "16706053971"
+        ],
+        "M": [
+          "16706053909"
+        ],
+        "P": [
+          "16706053843"
+        ],
+        "PP": [
+          "16706053778"
+        ]
+      },
+      "Rosa Sienna": {
+        "M": [
+          "16705910624"
+        ],
+        "P": [
+          "16705910484"
+        ],
+        "PP": [
+          "16705909460"
+        ]
+      }
+    }
+  },
+  {
+    "id": "16710498221",
+    "nome": "T-shirt Manu",
+    "marca": "NV",
+    "preco": 848,
+    "novo": true,
+    "descricao": "A T-Shirt Manu é um casual cheio de atitude. Feita em algodão para toque macio e conforto, a peça abraça a silhueta com modelagem regular. O charme da corrente de metal dourada na barra arremata o look com sofisticação, perfeita para usar de diferentes jeitos.",
+    "cores": [
+      {
+        "cor": "Preto",
+        "imagens": [
+          "/produtos/16747882975--unico--0.jpg",
+          "/produtos/16747882975--unico--1.jpg",
+          "/produtos/16747882975--unico--2.jpg",
+          "/produtos/16747882975--unico--3.jpg"
+        ],
+        "tamanhos": [
+          "P",
+          "M"
+        ],
+        "tamanhosDisponiveis": [
+          "P",
+          "M"
+        ]
+      },
+      {
+        "cor": "Off White",
+        "imagens": [
+          "/produtos/16747882347--unico--0.jpg",
+          "/produtos/16747882347--unico--1.jpg",
+          "/produtos/16747882347--unico--2.jpg",
+          "/produtos/16747882347--unico--3.jpg"
+        ],
+        "tamanhos": [
+          "P",
+          "M"
+        ],
+        "tamanhosDisponiveis": [
+          "P",
+          "M"
+        ]
+      }
+    ],
+    "imagem": "/produtos/16747882975--unico--0.jpg",
+    "temEstoque": true,
+    "gruposBlingPorCorTamanho": {
+      "Preto": {
+        "M": [
+          "16747882975"
+        ],
+        "P": [
+          "16710498221"
+        ]
+      },
+      "Off White": {
+        "M": [
+          "16747882347"
+        ],
+        "P": [
+          "16710498869"
+        ]
+      }
+    }
+  },
+  {
+    "id": "16706323004",
+    "nome": "Calça Legging Emily",
+    "marca": "NV",
+    "preco": 398,
     "novo": true,
     "descricao": "",
     "cores": [
       {
-        "cor": "58889",
+        "cor": "Preto",
         "imagens": [],
+        "tamanhos": [
+          "P",
+          "M"
+        ],
+        "tamanhosDisponiveis": [
+          "P",
+          "M"
+        ]
+      }
+    ],
+    "imagem": null,
+    "temEstoque": true,
+    "gruposBlingPorCorTamanho": {
+      "Preto": {
+        "M": [
+          "16747551124"
+        ],
+        "P": [
+          "16706323004"
+        ]
+      }
+    }
+  },
+  {
+    "id": "16747550563",
+    "nome": "T-Shirt Ilhós Tania",
+    "marca": "NV",
+    "preco": 448,
+    "novo": true,
+    "descricao": "A T-shirt Tania é a prova de que o básico pode ser incrivelmente sofisticado. Em algodão, com toque macio deixa o look mais especial. O detalhe de amarração lateral com ilhós cria um franzido elegante, valorizando a silhueta.",
+    "cores": [
+      {
+        "cor": "089",
+        "imagens": [
+          "/produtos/16747550844--unico--0.jpg",
+          "/produtos/16747550844--unico--1.jpg",
+          "/produtos/16747550844--unico--2.jpg",
+          "/produtos/16747550844--unico--3.jpg"
+        ],
+        "tamanhos": [
+          "PP",
+          "P",
+          "M",
+          "G"
+        ],
+        "tamanhosDisponiveis": [
+          "PP",
+          "P",
+          "M",
+          "G"
+        ]
+      }
+    ],
+    "imagem": "/produtos/16747550844--unico--0.jpg",
+    "temEstoque": true,
+    "gruposBlingPorCorTamanho": {
+      "089": {
+        "G": [
+          "16747550844"
+        ],
+        "M": [
+          "16747550835"
+        ],
+        "P": [
+          "16747550815"
+        ],
+        "PP": [
+          "16747550563"
+        ]
+      }
+    }
+  },
+  {
+    "id": "16708483969",
+    "nome": "Cinto de Couro Metal Batido",
+    "marca": "Animale",
+    "preco": 498,
+    "novo": true,
+    "descricao": "Cinto de Couro com fivela em metal batido e fechamento ajustável. O detalhe frontal adiciona destaque ao visual.",
+    "cores": [
+      {
+        "cor": "0005",
+        "imagens": [
+          "/produtos/16747336575--unico--0.jpg",
+          "/produtos/16747336575--unico--1.jpg",
+          "/produtos/16747336575--unico--2.jpg"
+        ],
+        "tamanhos": [
+          "PP",
+          "P",
+          "M"
+        ],
+        "tamanhosDisponiveis": [
+          "PP",
+          "P",
+          "M"
+        ]
+      }
+    ],
+    "imagem": "/produtos/16747336575--unico--0.jpg",
+    "temEstoque": true,
+    "gruposBlingPorCorTamanho": {
+      "0005": {
+        "P": [
+          "16747336575"
+        ],
+        "M": [
+          "16747336446"
+        ],
+        "PP": [
+          "16708483969"
+        ]
+      }
+    }
+  },
+  {
+    "id": "16747328546",
+    "nome": "Bermuda Tricot Corda New",
+    "marca": "Foxton",
+    "preco": 648,
+    "novo": true,
+    "descricao": "Bermuda Tricot Corda, da Foxton, é confeccionada em tricô de algodão com textura sutil , destacando um visual limpo e contemporâneo. O cordão na cintura , do mesmo tom, ajusta-se com facilidade, e o comprimento acima do joelho convida a looks descontraídos e confortáveis.\nO design é simples e elegante, pensado para acompanhar o dia a dia com conforto. O tricô de algodão oferece leveza e respirabilidade , mantendo o caimento natural. O cordão ajustável na cintura traz praticidade, sem perder o toque de estilo.\nPara looks casuais, combine com uma &lt;a href=\"https://www.foxtonbrasil.com.br/roupas/camisetas\" style=\"max-width: 100%; text-decoration: none; color: #000000;\"&gt;Camiseta&lt;/a&gt; ou com uma &lt;a href=\"https://www.foxtonbrasil.com.br/roupas/camisas/camisa-manga-curta\" style=\"max-width: 100%; text-decoration: none; color: #000000;\"&gt;camisa manga curta&lt;/a&gt;, mantendo a versatilidade em diferentes ocasiões. Em dias de lazer, explore combinações com &lt;a href=\"https://www.foxtonbrasil.com.br/roupas/bermudas-e-shorts\" style=\"max-width: 100%; text-decoration: none; color: #000000;\"&gt;bermudas e shorts&lt;/a&gt; para um visual leve e confortável.",
+    "cores": [
+      {
+        "cor": "Verde Oliva",
+        "imagens": [
+          "/produtos/16747331044--unico--0.jpg",
+          "/produtos/16747331044--unico--1.jpg",
+          "/produtos/16747331044--unico--2.jpg",
+          "/produtos/16747331044--unico--3.jpg"
+        ],
         "tamanhos": [
           "P",
           "M",
@@ -22902,7 +23327,686 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16747331044--unico--0.jpg",
+    "temEstoque": true,
+    "gruposBlingPorCorTamanho": {
+      "Verde Oliva": {
+        "G": [
+          "16747331044"
+        ],
+        "M": [
+          "16747330983"
+        ],
+        "P": [
+          "16747328546"
+        ]
+      }
+    }
+  },
+  {
+    "id": "16707365547",
+    "nome": "Tshirt Pima Flex Fit",
+    "marca": "Foxton",
+    "preco": 348,
+    "novo": true,
+    "descricao": "A Camiseta Pima Flex Fit combina  conforto e elasticidade  em uma peça essencial para o dia a dia. Confeccionada com  tecido de alta qualidade , ela oferece ajuste perfeito ao corpo e liberdade de movimento, tornando-se a escolha ideal para ser usada sozinha ou como camada base em produções mais elaboradas.\nCom modelagem regular de t-shirt e logo Foxton em silk nas costas, essa peça garante versatilidade e um caimento impecável, seja em combinações casuais ou por baixo de camisas para um visual mais alinhado.",
+    "cores": [
+      {
+        "cor": "Mogno",
+        "imagens": [
+          "/produtos/16747327183--unico--0.jpg",
+          "/produtos/16747327183--unico--1.jpg",
+          "/produtos/16747327183--unico--2.jpg",
+          "/produtos/16747327183--unico--3.jpg",
+          "/produtos/16747327183--unico--4.jpg",
+          "/produtos/16747327183--unico--5.jpg"
+        ],
+        "tamanhos": [
+          "P",
+          "M",
+          "G",
+          "GG",
+          "XG"
+        ],
+        "tamanhosDisponiveis": [
+          "G",
+          "GG",
+          "XG"
+        ]
+      },
+      {
+        "cor": "Verde Oliva",
+        "imagens": [
+          "/produtos/16707859451--unico--0.jpg",
+          "/produtos/16707859451--unico--1.jpg",
+          "/produtos/16707859451--unico--2.jpg",
+          "/produtos/16707859451--unico--3.jpg",
+          "/produtos/16707859451--unico--4.jpg",
+          "/produtos/16707859451--unico--5.jpg"
+        ],
+        "tamanhos": [
+          "P",
+          "M",
+          "G",
+          "GG",
+          "XG"
+        ],
+        "tamanhosDisponiveis": []
+      },
+      {
+        "cor": "Preto",
+        "imagens": [
+          "/produtos/16707858714--unico--0.jpg",
+          "/produtos/16707858714--unico--1.jpg",
+          "/produtos/16707858714--unico--2.jpg",
+          "/produtos/16707858714--unico--3.jpg",
+          "/produtos/16707858714--unico--4.jpg",
+          "/produtos/16707858714--unico--5.jpg"
+        ],
+        "tamanhos": [
+          "P",
+          "M",
+          "G",
+          "GG",
+          "XG"
+        ],
+        "tamanhosDisponiveis": [
+          "P",
+          "G",
+          "GG",
+          "XG"
+        ]
+      },
+      {
+        "cor": "Branco",
+        "imagens": [
+          "/produtos/16707366048--unico--0.jpg",
+          "/produtos/16707366048--unico--1.jpg",
+          "/produtos/16707366048--unico--2.jpg",
+          "/produtos/16707366048--unico--3.jpg",
+          "/produtos/16707366048--unico--4.jpg",
+          "/produtos/16707366048--unico--5.jpg"
+        ],
+        "tamanhos": [
+          "P",
+          "M",
+          "G",
+          "GG",
+          "XG"
+        ],
+        "tamanhosDisponiveis": [
+          "P",
+          "M",
+          "G",
+          "GG",
+          "XG"
+        ]
+      }
+    ],
+    "imagem": "/produtos/16747327183--unico--0.jpg",
+    "temEstoque": true,
+    "gruposBlingPorCorTamanho": {
+      "Mogno": {
+        "G": [
+          "16747327183"
+        ],
+        "XG": [
+          "16707859312"
+        ],
+        "GG": [
+          "16707859283"
+        ],
+        "M": [
+          "16707859267"
+        ],
+        "P": [
+          "16707859257"
+        ]
+      },
+      "Verde Oliva": {
+        "XG": [
+          "16707859451"
+        ],
+        "GG": [
+          "16707859431"
+        ],
+        "G": [
+          "16707367087"
+        ],
+        "M": [
+          "16707367040"
+        ],
+        "P": [
+          "16707366983"
+        ]
+      },
+      "Preto": {
+        "XG": [
+          "16707858714"
+        ],
+        "GG": [
+          "16707858682"
+        ],
+        "G": [
+          "16707858667"
+        ],
+        "M": [
+          "16707858650"
+        ],
+        "P": [
+          "16707858619"
+        ]
+      },
+      "Branco": {
+        "XG": [
+          "16707366048"
+        ],
+        "GG": [
+          "16707365995"
+        ],
+        "G": [
+          "16707365941"
+        ],
+        "M": [
+          "16707365875"
+        ],
+        "P": [
+          "16707365547"
+        ]
+      }
+    }
+  },
+  {
+    "id": "16710108326",
+    "nome": "Camisa ML Linho Lumiar",
+    "marca": "Foxton",
+    "preco": 698,
+    "novo": true,
+    "descricao": "A Camisa Manga Longa Linho Lumiar leva uma interpretação contemporânea à camisa, combinando cambraia de linho com a identidade própria de uma peça de manga longa. A construção cria uma presença clara no visual e favorece composições em que textura, proporção e material aparecem de forma natural, sem perder a elegância descontraída característica da Foxton\nSua ficha reúne ainda cores exclusivas Foxton e corantes nativos que preservam o brilho das cores e o acabamento do linho, proposta urbana, manga longa, 100% linho. Esses elementos não aparecem como detalhes isolados: juntos, formam a linguagem da peça e orientam sua utilização. A composição declarada permite conhecer com precisão os materiais empregados, enquanto modelagem, desenho ou acabamento, quando informados, ajudam a definir a melhor leitura da camisa dentro de uma produção completa",
+    "composicao": "declarada permite conhecer com precisão os materiais empregados, enquanto modelagem, desenho ou acabamento, quando informados, ajudam a definir a melhor leitura da camisa dentro de uma produção completa",
+    "cores": [
+      {
+        "cor": "Mogno",
+        "imagens": [
+          "/produtos/16747323302--unico--0.jpg",
+          "/produtos/16747323302--unico--1.jpg",
+          "/produtos/16747323302--unico--2.jpg",
+          "/produtos/16747323302--unico--3.jpg",
+          "/produtos/16747323302--unico--4.jpg"
+        ],
+        "tamanhos": [
+          "P",
+          "M",
+          "G",
+          "GG"
+        ],
+        "tamanhosDisponiveis": [
+          "P",
+          "M",
+          "G",
+          "GG"
+        ]
+      },
+      {
+        "cor": "Aveia",
+        "imagens": [
+          "/produtos/16722921210--unico--0.jpg",
+          "/produtos/16722921210--unico--1.jpg",
+          "/produtos/16722921210--unico--2.jpg",
+          "/produtos/16722921210--unico--3.jpg",
+          "/produtos/16722921210--unico--4.jpg"
+        ],
+        "tamanhos": [
+          "P"
+        ],
+        "tamanhosDisponiveis": [
+          "P"
+        ]
+      },
+      {
+        "cor": "Verde Oliva",
+        "imagens": [
+          "/produtos/16718849298--unico--0.jpg",
+          "/produtos/16718849298--unico--1.jpg",
+          "/produtos/16718849298--unico--2.jpg",
+          "/produtos/16718849298--unico--3.jpg",
+          "/produtos/16718849298--unico--4.jpg",
+          "/produtos/16718849298--unico--5.jpg"
+        ],
+        "tamanhos": [
+          "M",
+          "GG"
+        ],
+        "tamanhosDisponiveis": [
+          "M",
+          "GG"
+        ]
+      },
+      {
+        "cor": "Preto",
+        "imagens": [
+          "/produtos/16718847767--unico--0.jpg",
+          "/produtos/16718847767--unico--1.jpg",
+          "/produtos/16718847767--unico--2.jpg",
+          "/produtos/16718847767--unico--3.jpg",
+          "/produtos/16718847767--unico--4.jpg",
+          "/produtos/16718847767--unico--5.jpg"
+        ],
+        "tamanhos": [
+          "P",
+          "M",
+          "G",
+          "GG"
+        ],
+        "tamanhosDisponiveis": [
+          "P",
+          "M",
+          "G",
+          "GG"
+        ]
+      },
+      {
+        "cor": "Azul Aurora",
+        "imagens": [
+          "/produtos/16710110690--unico--0.jpg",
+          "/produtos/16710110690--unico--1.jpg",
+          "/produtos/16710110690--unico--2.jpg",
+          "/produtos/16710110690--unico--3.jpg",
+          "/produtos/16710110690--unico--4.jpg",
+          "/produtos/16710110690--unico--5.jpg"
+        ],
+        "tamanhos": [
+          "P",
+          "M",
+          "G"
+        ],
+        "tamanhosDisponiveis": [
+          "M",
+          "G"
+        ]
+      }
+    ],
+    "imagem": "/produtos/16747323302--unico--0.jpg",
+    "temEstoque": true,
+    "gruposBlingPorCorTamanho": {
+      "Mogno": {
+        "G": [
+          "16747323302"
+        ],
+        "GG": [
+          "16710108899"
+        ],
+        "M": [
+          "16710108752"
+        ],
+        "P": [
+          "16710108326"
+        ]
+      },
+      "Aveia": {
+        "P": [
+          "16722921210"
+        ]
+      },
+      "Verde Oliva": {
+        "GG": [
+          "16718849298"
+        ],
+        "M": [
+          "16718848856"
+        ]
+      },
+      "Preto": {
+        "P": [
+          "16718847767"
+        ],
+        "GG": [
+          "16710112712"
+        ],
+        "G": [
+          "16710112651"
+        ],
+        "M": [
+          "16710112563"
+        ]
+      },
+      "Azul Aurora": {
+        "G": [
+          "16710110690"
+        ],
+        "M": [
+          "16710110640"
+        ],
+        "P": [
+          "16710110558"
+        ]
+      }
+    }
+  },
+  {
+    "id": "16714545399",
+    "nome": "Camisa Ml Linho Estival",
+    "marca": "Foxton",
+    "preco": 698,
+    "novo": true,
+    "descricao": "Uma camisa para guardar por muitos verões. A Estival é feita em 100% linho de origem belga, um dos linhos mais valorizados do mundo pela resistência e pela qualidade da fibra.\nO tecido é construído fio a fio, entrelaçando fibras de cores diferentes. Isso cria um mescla com brilho suave e aparência única : de perto se nota a riqueza da trama, e de longe a camisa tem um tom vivo e sofisticado. É um linho firme, que mantém a forma e ganha ainda mais personalidade com o tempo.\nA modelagem é regular e contemporânea, com gola colarinho, botões na frente e nos punhos e um bolso no peito , detalhe que dá um ar mais clássico. O caimento é leve e fluido, perfeito para os dias quentes.\nComo usar: com calça de alfaiataria ou de linho e mocassim, num casamento de dia ou num jantar de verão. Com as mangas dobradas e jeans, no dia a dia. Por baixo de um blazer leve, quando a ocasião pede mais formalidade.\nDetalhes da peça\n100% linho de origem belga\nTecido fio a fio, com efeito mescla\nGola colarinho e bolso no peito\nBotões na frente e nos punhos\nModelagem regular, com caimento leve e fluido",
+    "cores": [
+      {
+        "cor": "0580",
+        "imagens": [],
+        "tamanhos": [
+          "GG"
+        ],
+        "tamanhosDisponiveis": [
+          "GG"
+        ]
+      },
+      {
+        "cor": "Caqui",
+        "imagens": [
+          "/produtos/16714545399--unico--0.jpg",
+          "/produtos/16714545399--unico--1.jpg",
+          "/produtos/16714545399--unico--2.jpg",
+          "/produtos/16714545399--unico--3.jpg",
+          "/produtos/16714545399--unico--4.jpg",
+          "/produtos/16714545399--unico--5.jpg"
+        ],
+        "tamanhos": [
+          "P",
+          "M",
+          "G",
+          "GG"
+        ],
+        "tamanhosDisponiveis": [
+          "GG"
+        ]
+      },
+      {
+        "cor": "Aveia",
+        "imagens": [],
+        "tamanhos": [
+          "G"
+        ],
+        "tamanhosDisponiveis": [
+          "G"
+        ]
+      },
+      {
+        "cor": "Verde Oliva",
+        "imagens": [
+          "/produtos/16721685119--unico--0.jpg",
+          "/produtos/16721685119--unico--1.jpg",
+          "/produtos/16721685119--unico--2.jpg",
+          "/produtos/16721685119--unico--3.jpg",
+          "/produtos/16721685119--unico--4.jpg",
+          "/produtos/16721685119--unico--5.jpg"
+        ],
+        "tamanhos": [
+          "G"
+        ],
+        "tamanhosDisponiveis": [
+          "G"
+        ]
+      },
+      {
+        "cor": "Branco",
+        "imagens": [
+          "/produtos/16721683226--unico--0.jpg",
+          "/produtos/16721683226--unico--1.jpg",
+          "/produtos/16721683226--unico--2.jpg",
+          "/produtos/16721683226--unico--3.jpg",
+          "/produtos/16721683226--unico--4.jpg",
+          "/produtos/16721683226--unico--5.jpg"
+        ],
+        "tamanhos": [
+          "P",
+          "M",
+          "G",
+          "GG"
+        ],
+        "tamanhosDisponiveis": [
+          "P",
+          "M",
+          "GG"
+        ]
+      }
+    ],
+    "imagem": "/produtos/16714545399--unico--0.jpg",
+    "temEstoque": true,
+    "gruposBlingPorCorTamanho": {
+      "0580": {
+        "GG": [
+          "16747322360"
+        ]
+      },
+      "Caqui": {
+        "G": [
+          "16722922816"
+        ],
+        "M": [
+          "16722922740"
+        ],
+        "P": [
+          "16722922690"
+        ],
+        "GG": [
+          "16714545399"
+        ]
+      },
+      "Aveia": {
+        "G": [
+          "16721685380"
+        ]
+      },
+      "Verde Oliva": {
+        "G": [
+          "16721685119"
+        ]
+      },
+      "Branco": {
+        "GG": [
+          "16721683226"
+        ],
+        "G": [
+          "16721683171"
+        ],
+        "M": [
+          "16721682978"
+        ],
+        "P": [
+          "16721682879"
+        ]
+      }
+    }
+  },
+  {
+    "id": "16747098166",
+    "nome": "Blusa Feira de Legumes",
+    "marca": "Farm",
+    "preco": 329,
+    "novo": true,
+    "descricao": "a blusa estampada feira de legumes da farm é perfeita para trazer um toque leve e divertido ao seu guarda-roupa. com decote em v e babados nas alças, esta peça destaca-se pela sua modelagem solta, ideal para compor looks casuais e descontraídos. use-a em passeios ao ar livre ou encontros casuais, sempre com estilo e originalidade.",
+    "cores": [
+      {
+        "cor": "57880",
+        "imagens": [
+          "/produtos/16747099595--unico--0.jpg",
+          "/produtos/16747099595--unico--1.jpg",
+          "/produtos/16747099595--unico--2.jpg"
+        ],
+        "tamanhos": [
+          "P",
+          "M"
+        ],
+        "tamanhosDisponiveis": [
+          "P",
+          "M"
+        ]
+      }
+    ],
+    "imagem": "/produtos/16747099595--unico--0.jpg",
+    "temEstoque": true,
+    "gruposBlingPorCorTamanho": {
+      "57880": {
+        "M": [
+          "16747099595"
+        ],
+        "P": [
+          "16747098166"
+        ]
+      }
+    }
+  },
+  {
+    "id": "16712944855",
+    "nome": "Vestido Longo Jardim Sereno",
+    "marca": "Farm",
+    "preco": 398,
+    "novo": true,
+    "descricao": "Vestido longo estampado jardim sereno. um charme com alças finas e decote reto, exalando leveza e casualidade. a modelagem fluida garante conforto e elegância para momentos distintos. perfeito para passeios ao ar livre ou eventos descontraídos, sua estampa traz um toque de natureza ao visual.",
+    "cores": [
+      {
+        "cor": "58924",
+        "imagens": [
+          "/produtos/16747078213--unico--0.jpg",
+          "/produtos/16747078213--unico--1.jpg"
+        ],
+        "tamanhos": [
+          "P",
+          "M",
+          "G"
+        ],
+        "tamanhosDisponiveis": [
+          "P",
+          "G"
+        ]
+      }
+    ],
+    "imagem": "/produtos/16747078213--unico--0.jpg",
+    "temEstoque": true,
+    "gruposBlingPorCorTamanho": {
+      "58924": {
+        "G": [
+          "16747078213"
+        ],
+        "P": [
+          "16747077965"
+        ],
+        "M": [
+          "16712944855"
+        ]
+      }
+    }
+  },
+  {
+    "id": "16747064583",
+    "nome": "Vestido Cropped Luz do Luar",
+    "marca": "Farm",
+    "preco": 429,
+    "novo": true,
+    "descricao": "",
+    "cores": [
+      {
+        "cor": "57794",
+        "imagens": [
+          "/produtos/16747072967--unico--0.jpg",
+          "/produtos/16747072967--unico--1.jpg",
+          "/produtos/16747072967--unico--2.jpg"
+        ],
+        "tamanhos": [
+          "PP",
+          "P"
+        ],
+        "tamanhosDisponiveis": [
+          "PP",
+          "P"
+        ]
+      }
+    ],
+    "imagem": "/produtos/16747072967--unico--0.jpg",
+    "temEstoque": true,
+    "gruposBlingPorCorTamanho": {
+      "57794": {
+        "PP": [
+          "16747072967"
+        ],
+        "P": [
+          "16747064583"
+        ]
+      }
+    }
+  },
+  {
+    "id": "16708385475",
+    "nome": "Vestido Longo Manga Floral Delicado",
+    "marca": "Farm",
+    "preco": 598,
+    "novo": true,
+    "descricao": "vestido longo manga estampado floral leni. possui decote em v profundo que valoriza a região do colo e costas, mangas bufantes que trazem movimento e um toque especial, além de amarração na cintura que define a peça com charme. ideal para eventos casuais e saídas especiais.",
+    "cores": [
+      {
+        "cor": "57809",
+        "imagens": [
+          "/produtos/16747062170--unico--0.jpg",
+          "/produtos/16747062170--unico--1.jpg",
+          "/produtos/16747062170--unico--2.jpg"
+        ],
+        "tamanhos": [
+          "P",
+          "M",
+          "G"
+        ],
+        "tamanhosDisponiveis": [
+          "P",
+          "M",
+          "G"
+        ]
+      }
+    ],
+    "imagem": "/produtos/16747062170--unico--0.jpg",
+    "temEstoque": true,
+    "gruposBlingPorCorTamanho": {
+      "57809": {
+        "P": [
+          "16747062170"
+        ],
+        "G": [
+          "16747061950"
+        ],
+        "M": [
+          "16708385475"
+        ]
+      }
+    }
+  },
+  {
+    "id": "16739170778",
+    "nome": "Vestido Tule Sol de Coqueiro",
+    "marca": "Farm",
+    "preco": 449,
+    "novo": true,
+    "descricao": "Vestido Tule Farm Sol de Coqueiro é a escolha perfeita para quem busca elegância com toque tropical. Confeccionado em tecido leve e confortável, apresenta estampa exclusiva de coqueiros que traz frescor e estilo natural ao look. Seu corte alongado valoriza a silhueta, enquanto o design sem mangas oferece liberdade e frescor, ideal para dias quentes e ocasiões descontraídas. Versátil, combina com sandálias e acessórios simples para um visual casual chic.",
+    "cores": [
+      {
+        "cor": "58889",
+        "imagens": [
+          "/produtos/16739171218--unico--0.jpg",
+          "/produtos/16739171218--unico--1.jpg",
+          "/produtos/16739171218--unico--2.jpg"
+        ],
+        "tamanhos": [
+          "P",
+          "M",
+          "G"
+        ],
+        "tamanhosDisponiveis": [
+          "P",
+          "M",
+          "G"
+        ]
+      }
+    ],
+    "imagem": "/produtos/16739171218--unico--0.jpg",
     "temEstoque": true,
     "gruposBlingPorCorTamanho": {
       "58889": {
@@ -22924,11 +24028,15 @@
     "marca": "Farm",
     "preco": 529,
     "novo": true,
-    "descricao": "",
+    "descricao": "macacão pantalona estampado luna. destaca-se pelas alças duplas que garantem conforto e suporte. a modelagem ampla e fluida fornece um toque leve e casual, ideal para dias ensolarados. o decote quadrado proporciona um charme adicional, enquanto o comprimento alongado é perfeito para combinações com sandálias ou rasteirinhas.",
     "cores": [
       {
         "cor": "58921",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16739170209--unico--0.jpg",
+          "/produtos/16739170209--unico--1.jpg",
+          "/produtos/16739170209--unico--2.jpg"
+        ],
         "tamanhos": [
           "P",
           "G"
@@ -22939,7 +24047,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16739170209--unico--0.jpg",
     "temEstoque": true,
     "gruposBlingPorCorTamanho": {
       "58921": {
@@ -23076,11 +24184,15 @@
     "marca": "Farm",
     "preco": 398,
     "novo": true,
-    "descricao": "",
+    "descricao": "O Vestido Marias Encanto Do Rio Farm é uma peça feminina leve, delicada e cheia de personalidade para compor produções da temporada de verão 2027. Com design inspirado na feminilidade e no charme das paisagens cariocas, o modelo traz uma proposta elegante e descontraída para os dias mais quentes. Sua modelagem proporciona um caimento confortável e movimento natural, criando uma silhueta feminina e fluida. O estilo Marias acrescenta delicadeza ao visual e permite combinações com sandálias, rasteiras, acessórios e bolsas, criando diferentes propostas para a estação. Ideal para passeios, viagens, almoços, encontros e ocasiões especiais, o Vestido Marias Encanto Do Rio Farm é uma peça versátil para o guarda-roupa feminino. Uma escolha charmosa para complementar a moda feminina completa verão 2027.",
     "cores": [
       {
         "cor": "57853",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16739144494--unico--0.jpg",
+          "/produtos/16739144494--unico--1.jpg",
+          "/produtos/16739144494--unico--2.jpg"
+        ],
         "tamanhos": [
           "P",
           "G"
@@ -23091,7 +24203,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16739144494--unico--0.jpg",
     "temEstoque": true,
     "gruposBlingPorCorTamanho": {
       "57853": {
@@ -23110,11 +24222,15 @@
     "marca": "Farm",
     "preco": 498,
     "novo": true,
-    "descricao": "",
+    "descricao": "biquíni tricot listras. top com alças finas ajustáveis oferece conforto com leveza; detalhes em tricot elevam a peça, enquanto a calcinha básica complementa o visual sem complicação. ideal para dias de praia ou piscina. a escolha perfeita para momentos de lazer.",
     "cores": [
       {
         "cor": "7526",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16739133855--unico--0.jpg",
+          "/produtos/16739133855--unico--1.jpg",
+          "/produtos/16739133855--unico--2.jpg"
+        ],
         "tamanhos": [
           "P",
           "G"
@@ -23125,7 +24241,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16739133855--unico--0.jpg",
     "temEstoque": true,
     "gruposBlingPorCorTamanho": {
       "7526": {
@@ -23330,8 +24446,8 @@
           "XG"
         ],
         "tamanhosDisponiveis": [
-          "XG",
-          "M"
+          "M",
+          "XG"
         ]
       }
     ],
@@ -23456,127 +24572,6 @@
     }
   },
   {
-    "id": "16714545399",
-    "nome": "Camisa Ml Linho Estival",
-    "marca": "Foxton",
-    "preco": 698,
-    "novo": true,
-    "descricao": "Uma camisa para guardar por muitos verões. A Estival é feita em 100% linho de origem belga, um dos linhos mais valorizados do mundo pela resistência e pela qualidade da fibra.\nO tecido é construído fio a fio, entrelaçando fibras de cores diferentes. Isso cria um mescla com brilho suave e aparência única : de perto se nota a riqueza da trama, e de longe a camisa tem um tom vivo e sofisticado. É um linho firme, que mantém a forma e ganha ainda mais personalidade com o tempo.\nA modelagem é regular e contemporânea, com gola colarinho, botões na frente e nos punhos e um bolso no peito , detalhe que dá um ar mais clássico. O caimento é leve e fluido, perfeito para os dias quentes.\nComo usar: com calça de alfaiataria ou de linho e mocassim, num casamento de dia ou num jantar de verão. Com as mangas dobradas e jeans, no dia a dia. Por baixo de um blazer leve, quando a ocasião pede mais formalidade.\nDetalhes da peça\n100% linho de origem belga\nTecido fio a fio, com efeito mescla\nGola colarinho e bolso no peito\nBotões na frente e nos punhos\nModelagem regular, com caimento leve e fluido",
-    "cores": [
-      {
-        "cor": "Caqui",
-        "imagens": [
-          "/produtos/16714545399--unico--0.jpg",
-          "/produtos/16714545399--unico--1.jpg",
-          "/produtos/16714545399--unico--2.jpg",
-          "/produtos/16714545399--unico--3.jpg",
-          "/produtos/16714545399--unico--4.jpg",
-          "/produtos/16714545399--unico--5.jpg"
-        ],
-        "tamanhos": [
-          "P",
-          "M",
-          "G",
-          "GG"
-        ],
-        "tamanhosDisponiveis": [
-          "GG"
-        ]
-      },
-      {
-        "cor": "Aveia",
-        "imagens": [],
-        "tamanhos": [
-          "G"
-        ],
-        "tamanhosDisponiveis": [
-          "G"
-        ]
-      },
-      {
-        "cor": "Verde Oliva",
-        "imagens": [
-          "/produtos/16721685119--unico--0.jpg",
-          "/produtos/16721685119--unico--1.jpg",
-          "/produtos/16721685119--unico--2.jpg",
-          "/produtos/16721685119--unico--3.jpg",
-          "/produtos/16721685119--unico--4.jpg",
-          "/produtos/16721685119--unico--5.jpg"
-        ],
-        "tamanhos": [
-          "G"
-        ],
-        "tamanhosDisponiveis": [
-          "G"
-        ]
-      },
-      {
-        "cor": "Branco",
-        "imagens": [
-          "/produtos/16721683226--unico--0.jpg",
-          "/produtos/16721683226--unico--1.jpg",
-          "/produtos/16721683226--unico--2.jpg",
-          "/produtos/16721683226--unico--3.jpg",
-          "/produtos/16721683226--unico--4.jpg",
-          "/produtos/16721683226--unico--5.jpg"
-        ],
-        "tamanhos": [
-          "P",
-          "M",
-          "G",
-          "GG"
-        ],
-        "tamanhosDisponiveis": [
-          "GG",
-          "M",
-          "P"
-        ]
-      }
-    ],
-    "imagem": "/produtos/16714545399--unico--0.jpg",
-    "temEstoque": true,
-    "gruposBlingPorCorTamanho": {
-      "Caqui": {
-        "G": [
-          "16722922816"
-        ],
-        "M": [
-          "16722922740"
-        ],
-        "P": [
-          "16722922690"
-        ],
-        "GG": [
-          "16714545399"
-        ]
-      },
-      "Aveia": {
-        "G": [
-          "16721685380"
-        ]
-      },
-      "Verde Oliva": {
-        "G": [
-          "16721685119"
-        ]
-      },
-      "Branco": {
-        "GG": [
-          "16721683226"
-        ],
-        "G": [
-          "16721683171"
-        ],
-        "M": [
-          "16721682978"
-        ],
-        "P": [
-          "16721682879"
-        ]
-      }
-    }
-  },
-  {
     "id": "16718845179",
     "nome": "Camisa MC Linho Estival",
     "marca": "Foxton",
@@ -23617,167 +24612,6 @@
         ],
         "GG": [
           "16718845179"
-        ]
-      }
-    }
-  },
-  {
-    "id": "16710108326",
-    "nome": "Camisa ML Linho Lumiar",
-    "marca": "Foxton",
-    "preco": 698,
-    "novo": true,
-    "descricao": "Elegante, fresca e com um detalhe que faz diferença. A Lumiar de manga longa é feita em cambraia 100% linho puro e tem botões em cor contrastante na frente e nos punhos , um toque contemporâneo que tira a camisa do óbvio.\nO fio de linho é de fibra longa e alta qualidade, o que deixa o tecido uniforme, sem emendas e com toque refinado. Mesmo de manga longa, ela é leve e deixa o corpo respirar, ótima para o calor. Para um visual mais relaxado, é só dobrar as mangas até o cotovelo.\nComo usar: com calça de linho no mesmo tom, num look completo de verão para casamento na praia, almoço de domingo ou evento ao ar livre. Para o dia a dia, combina com jeans claro ou sarja, e as mangas dobradas.\nDetalhes da peça\nCambraia 100% linho puro, de fio longo\nMangas longas com punho abotoado\nBotões em cor contrastante na frente e nos punhos\nCaimento leve, peça atemporal",
-    "cores": [
-      {
-        "cor": "Aveia",
-        "imagens": [
-          "/produtos/16722921210--unico--0.jpg",
-          "/produtos/16722921210--unico--1.jpg",
-          "/produtos/16722921210--unico--2.jpg",
-          "/produtos/16722921210--unico--3.jpg",
-          "/produtos/16722921210--unico--4.jpg"
-        ],
-        "tamanhos": [
-          "P"
-        ],
-        "tamanhosDisponiveis": [
-          "P"
-        ]
-      },
-      {
-        "cor": "Verde Oliva",
-        "imagens": [
-          "/produtos/16718849298--unico--0.jpg",
-          "/produtos/16718849298--unico--1.jpg",
-          "/produtos/16718849298--unico--2.jpg",
-          "/produtos/16718849298--unico--3.jpg",
-          "/produtos/16718849298--unico--4.jpg",
-          "/produtos/16718849298--unico--5.jpg"
-        ],
-        "tamanhos": [
-          "M",
-          "GG"
-        ],
-        "tamanhosDisponiveis": [
-          "M",
-          "GG"
-        ]
-      },
-      {
-        "cor": "Preto",
-        "imagens": [
-          "/produtos/16718847767--unico--0.jpg",
-          "/produtos/16718847767--unico--1.jpg",
-          "/produtos/16718847767--unico--2.jpg",
-          "/produtos/16718847767--unico--3.jpg",
-          "/produtos/16718847767--unico--4.jpg",
-          "/produtos/16718847767--unico--5.jpg"
-        ],
-        "tamanhos": [
-          "P",
-          "M",
-          "G",
-          "GG"
-        ],
-        "tamanhosDisponiveis": [
-          "P",
-          "M",
-          "G",
-          "GG"
-        ]
-      },
-      {
-        "cor": "Azul Aurora",
-        "imagens": [
-          "/produtos/16710110690--unico--0.jpg",
-          "/produtos/16710110690--unico--1.jpg",
-          "/produtos/16710110690--unico--2.jpg",
-          "/produtos/16710110690--unico--3.jpg",
-          "/produtos/16710110690--unico--4.jpg",
-          "/produtos/16710110690--unico--5.jpg"
-        ],
-        "tamanhos": [
-          "P",
-          "M",
-          "G"
-        ],
-        "tamanhosDisponiveis": [
-          "M",
-          "G"
-        ]
-      },
-      {
-        "cor": "Mogno",
-        "imagens": [
-          "/produtos/16710108899--unico--0.jpg",
-          "/produtos/16710108899--unico--1.jpg",
-          "/produtos/16710108899--unico--2.jpg",
-          "/produtos/16710108899--unico--3.jpg",
-          "/produtos/16710108899--unico--4.jpg"
-        ],
-        "tamanhos": [
-          "P",
-          "M",
-          "GG"
-        ],
-        "tamanhosDisponiveis": [
-          "P",
-          "M",
-          "GG"
-        ]
-      }
-    ],
-    "imagem": "/produtos/16722921210--unico--0.jpg",
-    "temEstoque": true,
-    "gruposBlingPorCorTamanho": {
-      "Aveia": {
-        "P": [
-          "16722921210"
-        ]
-      },
-      "Verde Oliva": {
-        "GG": [
-          "16718849298"
-        ],
-        "M": [
-          "16718848856"
-        ]
-      },
-      "Preto": {
-        "P": [
-          "16718847767"
-        ],
-        "GG": [
-          "16710112712"
-        ],
-        "G": [
-          "16710112651"
-        ],
-        "M": [
-          "16710112563"
-        ]
-      },
-      "Azul Aurora": {
-        "G": [
-          "16710110690"
-        ],
-        "M": [
-          "16710110640"
-        ],
-        "P": [
-          "16710110558"
-        ]
-      },
-      "Mogno": {
-        "GG": [
-          "16710108899"
-        ],
-        "M": [
-          "16710108752"
-        ],
-        "P": [
-          "16710108326"
         ]
       }
     }
@@ -23891,8 +24725,9 @@
           "GG"
         ],
         "tamanhosDisponiveis": [
-          "GG",
-          "G"
+          "P",
+          "G",
+          "GG"
         ]
       },
       {
@@ -24129,7 +24964,6 @@
           "GG"
         ],
         "tamanhosDisponiveis": [
-          "P",
           "G"
         ]
       },
@@ -25173,8 +26007,8 @@
           "G"
         ],
         "tamanhosDisponiveis": [
-          "G",
-          "M"
+          "M",
+          "G"
         ]
       }
     ],
@@ -26144,8 +26978,7 @@
           "M"
         ],
         "tamanhosDisponiveis": [
-          "PP",
-          "P"
+          "PP"
         ]
       },
       {
@@ -26201,8 +27034,7 @@
           "G"
         ],
         "tamanhosDisponiveis": [
-          "PP",
-          "M"
+          "PP"
         ]
       }
     ],
@@ -26364,7 +27196,6 @@
         ],
         "tamanhosDisponiveis": [
           "PP",
-          "P",
           "M"
         ]
       },
@@ -26413,8 +27244,8 @@
           "M"
         ],
         "tamanhosDisponiveis": [
-          "P",
-          "PP"
+          "PP",
+          "P"
         ]
       }
     ],
@@ -28370,7 +29201,7 @@
     "id": "16710501215",
     "nome": "Vestido Emily",
     "marca": "NV",
-    "preco": 0,
+    "preco": 789,
     "novo": true,
     "descricao": "",
     "cores": [
@@ -28392,60 +29223,6 @@
         "P": [
           "16710501623",
           "16710501215"
-        ]
-      }
-    }
-  },
-  {
-    "id": "16710498221",
-    "nome": "T-shirt Manu",
-    "marca": "NV",
-    "preco": 848,
-    "novo": true,
-    "descricao": "A T-Shirt Manu é um casual cheio de atitude. Feita em algodão para toque macio e conforto, a peça abraça a silhueta com modelagem regular. O charme da corrente de metal dourada na barra arremata o look com sofisticação, perfeita para usar de diferentes jeitos.",
-    "cores": [
-      {
-        "cor": "Off White",
-        "imagens": [
-          "/produtos/16710498869--unico--0.jpg",
-          "/produtos/16710498869--unico--1.jpg",
-          "/produtos/16710498869--unico--2.jpg",
-          "/produtos/16710498869--unico--3.jpg"
-        ],
-        "tamanhos": [
-          "P"
-        ],
-        "tamanhosDisponiveis": [
-          "P"
-        ]
-      },
-      {
-        "cor": "Preto",
-        "imagens": [
-          "/produtos/16710498221--unico--0.jpg",
-          "/produtos/16710498221--unico--1.jpg",
-          "/produtos/16710498221--unico--2.jpg",
-          "/produtos/16710498221--unico--3.jpg"
-        ],
-        "tamanhos": [
-          "P"
-        ],
-        "tamanhosDisponiveis": [
-          "P"
-        ]
-      }
-    ],
-    "imagem": "/produtos/16710498869--unico--0.jpg",
-    "temEstoque": true,
-    "gruposBlingPorCorTamanho": {
-      "Off White": {
-        "P": [
-          "16710498869"
-        ]
-      },
-      "Preto": {
-        "P": [
-          "16710498221"
         ]
       }
     }
@@ -30887,9 +31664,9 @@
           "GG"
         ],
         "tamanhosDisponiveis": [
-          "GG",
+          "P",
           "G",
-          "P"
+          "GG"
         ]
       },
       {
@@ -31310,8 +32087,8 @@
           "GG"
         ],
         "tamanhosDisponiveis": [
-          "G",
-          "P"
+          "P",
+          "G"
         ]
       },
       {
@@ -31358,9 +32135,9 @@
           "XG"
         ],
         "tamanhosDisponiveis": [
-          "XG",
+          "P",
           "M",
-          "P"
+          "XG"
         ]
       },
       {
@@ -31381,9 +32158,9 @@
           "XG"
         ],
         "tamanhosDisponiveis": [
-          "XG",
+          "P",
           "GG",
-          "P"
+          "XG"
         ]
       }
     ],
@@ -31785,174 +32562,6 @@
     }
   },
   {
-    "id": "16707365547",
-    "nome": "Tshirt Pima Flex Fit",
-    "marca": "Foxton",
-    "preco": 348,
-    "novo": true,
-    "descricao": "A Camiseta Pima Flex Fit combina  conforto e elasticidade  em uma peça essencial para o dia a dia. Confeccionada com  tecido de alta qualidade , ela oferece ajuste perfeito ao corpo e liberdade de movimento, tornando-se a escolha ideal para ser usada sozinha ou como camada base em produções mais elaboradas.\nCom modelagem regular de t-shirt e logo Foxton em silk nas costas, essa peça garante versatilidade e um caimento impecável, seja em combinações casuais ou por baixo de camisas para um visual mais alinhado.",
-    "cores": [
-      {
-        "cor": "Verde Oliva",
-        "imagens": [
-          "/produtos/16707859451--unico--0.jpg",
-          "/produtos/16707859451--unico--1.jpg",
-          "/produtos/16707859451--unico--2.jpg",
-          "/produtos/16707859451--unico--3.jpg",
-          "/produtos/16707859451--unico--4.jpg",
-          "/produtos/16707859451--unico--5.jpg"
-        ],
-        "tamanhos": [
-          "P",
-          "M",
-          "G",
-          "GG",
-          "XG"
-        ],
-        "tamanhosDisponiveis": []
-      },
-      {
-        "cor": "Mogno",
-        "imagens": [
-          "/produtos/16707859312--unico--0.jpg",
-          "/produtos/16707859312--unico--1.jpg",
-          "/produtos/16707859312--unico--2.jpg",
-          "/produtos/16707859312--unico--3.jpg",
-          "/produtos/16707859312--unico--4.jpg",
-          "/produtos/16707859312--unico--5.jpg"
-        ],
-        "tamanhos": [
-          "P",
-          "M",
-          "GG",
-          "XG"
-        ],
-        "tamanhosDisponiveis": [
-          "XG",
-          "GG"
-        ]
-      },
-      {
-        "cor": "Preto",
-        "imagens": [
-          "/produtos/16707858714--unico--0.jpg",
-          "/produtos/16707858714--unico--1.jpg",
-          "/produtos/16707858714--unico--2.jpg",
-          "/produtos/16707858714--unico--3.jpg",
-          "/produtos/16707858714--unico--4.jpg",
-          "/produtos/16707858714--unico--5.jpg"
-        ],
-        "tamanhos": [
-          "P",
-          "M",
-          "G",
-          "GG",
-          "XG"
-        ],
-        "tamanhosDisponiveis": [
-          "P",
-          "G",
-          "GG",
-          "XG"
-        ]
-      },
-      {
-        "cor": "Branco",
-        "imagens": [
-          "/produtos/16707366048--unico--0.jpg",
-          "/produtos/16707366048--unico--1.jpg",
-          "/produtos/16707366048--unico--2.jpg",
-          "/produtos/16707366048--unico--3.jpg",
-          "/produtos/16707366048--unico--4.jpg",
-          "/produtos/16707366048--unico--5.jpg"
-        ],
-        "tamanhos": [
-          "P",
-          "M",
-          "G",
-          "GG",
-          "XG"
-        ],
-        "tamanhosDisponiveis": [
-          "P",
-          "M",
-          "G",
-          "GG",
-          "XG"
-        ]
-      }
-    ],
-    "imagem": "/produtos/16707859451--unico--0.jpg",
-    "temEstoque": true,
-    "gruposBlingPorCorTamanho": {
-      "Verde Oliva": {
-        "XG": [
-          "16707859451"
-        ],
-        "GG": [
-          "16707859431"
-        ],
-        "G": [
-          "16707367087"
-        ],
-        "M": [
-          "16707367040"
-        ],
-        "P": [
-          "16707366983"
-        ]
-      },
-      "Mogno": {
-        "XG": [
-          "16707859312"
-        ],
-        "GG": [
-          "16707859283"
-        ],
-        "M": [
-          "16707859267"
-        ],
-        "P": [
-          "16707859257"
-        ]
-      },
-      "Preto": {
-        "XG": [
-          "16707858714"
-        ],
-        "GG": [
-          "16707858682"
-        ],
-        "G": [
-          "16707858667"
-        ],
-        "M": [
-          "16707858650"
-        ],
-        "P": [
-          "16707858619"
-        ]
-      },
-      "Branco": {
-        "XG": [
-          "16707366048"
-        ],
-        "GG": [
-          "16707365995"
-        ],
-        "G": [
-          "16707365941"
-        ],
-        "M": [
-          "16707365875"
-        ],
-        "P": [
-          "16707365547"
-        ]
-      }
-    }
-  },
-  {
     "id": "16705800628",
     "nome": "Vestido Curto Alça Romance",
     "marca": "Farm",
@@ -32330,7 +32939,6 @@
         ],
         "tamanhosDisponiveis": [
           "P",
-          "M",
           "G"
         ]
       }
@@ -32698,8 +33306,8 @@
           "G"
         ],
         "tamanhosDisponiveis": [
-          "G",
-          "P"
+          "P",
+          "G"
         ]
       }
     ],
@@ -33252,9 +33860,9 @@
           "G"
         ],
         "tamanhosDisponiveis": [
+          "P",
           "M",
-          "G",
-          "P"
+          "G"
         ]
       },
       {
@@ -33299,119 +33907,6 @@
         ],
         "PP": [
           "16706049081"
-        ]
-      }
-    }
-  },
-  {
-    "id": "16705909460",
-    "nome": "Regata Gabriella",
-    "marca": "NV",
-    "preco": 248,
-    "novo": true,
-    "descricao": "A regata Gabriella é uma peça essencial que combina o conforto da malha de algodão com a atemporalidade. Com toque de elastano, ela tem um ajuste impecável ao corpo. Perfeita para um look descomplicado, é um verdadeiro must-have em seu closet.",
-    "cores": [
-      {
-        "cor": "Vermelho Cabernet",
-        "imagens": [
-          "/produtos/16706518481--unico--0.jpg",
-          "/produtos/16706518481--unico--1.jpg",
-          "/produtos/16706518481--unico--2.jpg",
-          "/produtos/16706518481--unico--3.jpg"
-        ],
-        "tamanhos": [
-          "PP",
-          "P",
-          "M",
-          "G"
-        ],
-        "tamanhosDisponiveis": [
-          "PP",
-          "P",
-          "G"
-        ]
-      },
-      {
-        "cor": "Cinza Mescla",
-        "imagens": [
-          "/produtos/16706053971--unico--0.jpg",
-          "/produtos/16706053971--unico--1.jpg",
-          "/produtos/16706053971--unico--2.jpg",
-          "/produtos/16706053971--unico--3.jpg"
-        ],
-        "tamanhos": [
-          "PP",
-          "P",
-          "M",
-          "G"
-        ],
-        "tamanhosDisponiveis": [
-          "PP",
-          "P",
-          "M",
-          "G"
-        ]
-      },
-      {
-        "cor": "Rosa Sienna",
-        "imagens": [
-          "/produtos/16705910624--unico--0.jpg",
-          "/produtos/16705910624--unico--1.jpg",
-          "/produtos/16705910624--unico--2.jpg",
-          "/produtos/16705910624--unico--3.jpg"
-        ],
-        "tamanhos": [
-          "PP",
-          "P",
-          "M"
-        ],
-        "tamanhosDisponiveis": [
-          "PP",
-          "P",
-          "M"
-        ]
-      }
-    ],
-    "imagem": "/produtos/16706518481--unico--0.jpg",
-    "temEstoque": true,
-    "gruposBlingPorCorTamanho": {
-      "Vermelho Cabernet": {
-        "G": [
-          "16706518481"
-        ],
-        "M": [
-          "16706518405"
-        ],
-        "P": [
-          "16706518311"
-        ],
-        "PP": [
-          "16706518261"
-        ]
-      },
-      "Cinza Mescla": {
-        "G": [
-          "16706053971"
-        ],
-        "M": [
-          "16706053909"
-        ],
-        "P": [
-          "16706053843"
-        ],
-        "PP": [
-          "16706053778"
-        ]
-      },
-      "Rosa Sienna": {
-        "M": [
-          "16705910624"
-        ],
-        "P": [
-          "16705910484"
-        ],
-        "PP": [
-          "16705909460"
         ]
       }
     }
@@ -33869,8 +34364,8 @@
           "M"
         ],
         "tamanhosDisponiveis": [
-          "P",
-          "PP"
+          "PP",
+          "P"
         ]
       }
     ],
@@ -34830,8 +35325,7 @@
         ],
         "tamanhosDisponiveis": [
           "P",
-          "M",
-          "G"
+          "M"
         ]
       }
     ],
@@ -35455,7 +35949,11 @@
       },
       {
         "cor": "0013",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16706208735--unico--0.jpg",
+          "/produtos/16706208735--unico--1.jpg",
+          "/produtos/16706208735--unico--2.jpg"
+        ],
         "tamanhos": [
           "P",
           "M",
@@ -36054,11 +36552,14 @@
     "marca": "Farm",
     "preco": 449,
     "novo": true,
-    "descricao": "",
+    "descricao": "saia estampada floral delicado. confeccionada em tecido leve, tem modelagem fluida e cintura ajustada. o caimento longo com fendas laterais traz liberdade de movimento, ideal para um passeio ao ar livre ou um encontro casual. os acabamentos delicados elevam seu estilo com originalidade.",
     "cores": [
       {
         "cor": "57809",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16706139787--unico--0.jpg",
+          "/produtos/16706139787--unico--1.jpg"
+        ],
         "tamanhos": [
           "PP",
           "P"
@@ -36068,7 +36569,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16706139787--unico--0.jpg",
     "temEstoque": true,
     "gruposBlingPorCorTamanho": {
       "57809": {
@@ -38252,6 +38753,422 @@
     }
   },
   {
+    "id": "16747847986",
+    "nome": "Calça Jeans Andy Puidos - Jeans Vintage",
+    "marca": "NV",
+    "preco": 648,
+    "novo": true,
+    "descricao": "Em jeans, a Calça Jeans Andy é um clássico do closet. A modelagem regular e o comprimento longo vestem a sua silhueta com maestria, enquanto a cintura média dá um ajuste impecável. Os detalhes de puídos na barra trazem um toque de personalidade e o ar despojado. Perfeita para elevar seus looks diários com versatilidade.",
+    "cores": [
+      {
+        "cor": "Único",
+        "imagens": [
+          "/produtos/16747848413--unico--0.jpg",
+          "/produtos/16747848413--unico--1.jpg",
+          "/produtos/16747848413--unico--2.jpg"
+        ],
+        "tamanhos": [
+          "38",
+          "40"
+        ],
+        "tamanhosDisponiveis": [
+          "38",
+          "40"
+        ]
+      }
+    ],
+    "imagem": "/produtos/16747848413--unico--0.jpg",
+    "temEstoque": true,
+    "gruposBlingPorTamanho": {
+      "38": [
+        "16747847986"
+      ],
+      "40": [
+        "16747848413"
+      ]
+    }
+  },
+  {
+    "id": "16747844104",
+    "nome": "Calça Jeans Dominique - Jeans Orig.",
+    "marca": "NV",
+    "preco": 948,
+    "novo": true,
+    "descricao": "",
+    "cores": [
+      {
+        "cor": "Único",
+        "imagens": [],
+        "tamanhos": [
+          "38"
+        ],
+        "tamanhosDisponiveis": [
+          "38"
+        ]
+      }
+    ],
+    "imagem": null,
+    "temEstoque": true
+  },
+  {
+    "id": "16747837961",
+    "nome": "Cinto Vintage Prata - Marrom",
+    "marca": "NV",
+    "preco": 898,
+    "novo": true,
+    "descricao": "Em puro couro com efeito envelhecido, este cinto é a peça-chave para seus looks, adicionando sofisticação e uma bossa singular. A fivela em banho prata escovado dá um charme vintage, perfeito para você que busca versatilidade no dia a dia.",
+    "cores": [
+      {
+        "cor": "Único",
+        "imagens": [
+          "/produtos/16747837961--unico--0.jpg",
+          "/produtos/16747837961--unico--1.jpg",
+          "/produtos/16747837961--unico--2.jpg"
+        ],
+        "tamanhos": [
+          "P"
+        ],
+        "tamanhosDisponiveis": [
+          "P"
+        ]
+      }
+    ],
+    "imagem": "/produtos/16747837961--unico--0.jpg",
+    "temEstoque": true
+  },
+  {
+    "id": "16747552146",
+    "nome": "Cinto Vintage Prata - Preto",
+    "marca": "NV",
+    "preco": 898,
+    "novo": true,
+    "descricao": "Em puro couro com efeito envelhecido, este cinto é a peça-chave para seus looks, adicionando sofisticação e uma bossa singular. A fivela em banho prata escovado dá um charme vintage, perfeito para você que busca versatilidade no dia a dia.",
+    "cores": [
+      {
+        "cor": "Único",
+        "imagens": [
+          "/produtos/16747837695--unico--0.jpg",
+          "/produtos/16747837695--unico--1.jpg",
+          "/produtos/16747837695--unico--2.jpg"
+        ],
+        "tamanhos": [
+          "P",
+          "M"
+        ],
+        "tamanhosDisponiveis": [
+          "P",
+          "M"
+        ]
+      }
+    ],
+    "imagem": "/produtos/16747837695--unico--0.jpg",
+    "temEstoque": true,
+    "gruposBlingPorTamanho": {
+      "M": [
+        "16747837695"
+      ],
+      "P": [
+        "16747552146"
+      ]
+    }
+  },
+  {
+    "id": "16747121566",
+    "nome": "Calça Jeans Barrel Liza - Jeans Medio",
+    "marca": "NV",
+    "preco": 948,
+    "novo": true,
+    "descricao": "A Calça Jeans Barrel Liza traz um shape atualizado para o clássico jeans. Sua modelagem barrel, de comprimento longo, traz um ar despojado e moderno para seus looks. Com cintura média e cós regular, o caimento impecável é garantido. A lavagem especial e os detalhes completam o design sofisticado.",
+    "cores": [
+      {
+        "cor": "Único",
+        "imagens": [
+          "/produtos/16747548451--unico--0.jpg",
+          "/produtos/16747548451--unico--1.jpg",
+          "/produtos/16747548451--unico--2.jpg"
+        ],
+        "tamanhos": [
+          "34",
+          "38",
+          "40",
+          "42"
+        ],
+        "tamanhosDisponiveis": [
+          "34",
+          "38",
+          "40",
+          "42"
+        ]
+      }
+    ],
+    "imagem": "/produtos/16747548451--unico--0.jpg",
+    "temEstoque": true,
+    "gruposBlingPorTamanho": {
+      "34": [
+        "16747121566"
+      ],
+      "38": [
+        "16747548428"
+      ],
+      "40": [
+        "16747548436"
+      ],
+      "42": [
+        "16747548451"
+      ]
+    }
+  },
+  {
+    "id": "16747351160",
+    "nome": "Vestido Midi Busto Torcido - Deep Blue",
+    "marca": "Animale",
+    "preco": 648,
+    "novo": true,
+    "descricao": "",
+    "cores": [
+      {
+        "cor": "Único",
+        "imagens": [],
+        "tamanhos": [
+          "36"
+        ],
+        "tamanhosDisponiveis": [
+          "36"
+        ]
+      }
+    ],
+    "imagem": null,
+    "temEstoque": true
+  },
+  {
+    "id": "16747345864",
+    "nome": "Shortinho Pesponto Deep Blue",
+    "marca": "Animale",
+    "preco": 498,
+    "novo": true,
+    "descricao": "",
+    "cores": [
+      {
+        "cor": "Único",
+        "imagens": [
+          "/produtos/16747347527--unico--0.jpg",
+          "/produtos/16747347527--unico--1.jpg",
+          "/produtos/16747347527--unico--2.jpg"
+        ],
+        "tamanhos": [
+          "34",
+          "36",
+          "38",
+          "40",
+          "42"
+        ],
+        "tamanhosDisponiveis": [
+          "34",
+          "36",
+          "38",
+          "40",
+          "42"
+        ]
+      }
+    ],
+    "imagem": "/produtos/16747347527--unico--0.jpg",
+    "temEstoque": true,
+    "gruposBlingPorTamanho": {
+      "34": [
+        "16747345864"
+      ],
+      "36": [
+        "16747347232"
+      ],
+      "38": [
+        "16747347331"
+      ],
+      "40": [
+        "16747347428"
+      ],
+      "42": [
+        "16747347527"
+      ]
+    }
+  },
+  {
+    "id": "16747123291",
+    "nome": "Cintio Otilia - Preto",
+    "marca": "NV",
+    "preco": 1398,
+    "novo": true,
+    "descricao": "Uma peça desejo para dar personalidade para os looks. A fivela em banho prata e rebites que brilham em tons de prata e dourado dão um ar de sofisticação. Transforma cada detalhe em um statement de estilo.",
+    "cores": [
+      {
+        "cor": "Único",
+        "imagens": [
+          "/produtos/16747125313--unico--0.jpg",
+          "/produtos/16747125313--unico--1.jpg",
+          "/produtos/16747125313--unico--2.jpg"
+        ],
+        "tamanhos": [
+          "PP",
+          "P"
+        ],
+        "tamanhosDisponiveis": [
+          "PP",
+          "P"
+        ]
+      }
+    ],
+    "imagem": "/produtos/16747125313--unico--0.jpg",
+    "temEstoque": true,
+    "gruposBlingPorTamanho": {
+      "PP": [
+        "16747125313"
+      ],
+      "P": [
+        "16747123291"
+      ]
+    }
+  },
+  {
+    "id": "16747116520",
+    "nome": "Calça Jeans Aline - Jeans Médio",
+    "marca": "NV",
+    "preco": 598,
+    "novo": true,
+    "descricao": "",
+    "cores": [
+      {
+        "cor": "Único",
+        "imagens": [],
+        "tamanhos": [
+          "36",
+          "38",
+          "40"
+        ],
+        "tamanhosDisponiveis": [
+          "36",
+          "38",
+          "40"
+        ]
+      }
+    ],
+    "imagem": null,
+    "temEstoque": true,
+    "gruposBlingPorTamanho": {
+      "36": [
+        "16747116520"
+      ],
+      "38": [
+        "16747118495"
+      ],
+      "40": [
+        "16747118626"
+      ]
+    }
+  },
+  {
+    "id": "16747113175",
+    "nome": "Calça Jeans Clarissa Jeans Vintage",
+    "marca": "NV",
+    "preco": 598,
+    "novo": true,
+    "descricao": "A Calça Jeans Clarissa é confeccionada em jeans com um design atemporal. Com modelagem reta e comprimento longo, ela tem cintura baixa e lavagem especial com detalhes puídos na barra que fazem da peça versátil.",
+    "cores": [
+      {
+        "cor": "Único",
+        "imagens": [
+          "/produtos/16747113175--unico--0.jpg",
+          "/produtos/16747113175--unico--1.jpg",
+          "/produtos/16747113175--unico--2.jpg"
+        ],
+        "tamanhos": [
+          "42"
+        ],
+        "tamanhosDisponiveis": [
+          "42"
+        ]
+      }
+    ],
+    "imagem": "/produtos/16747113175--unico--0.jpg",
+    "temEstoque": true
+  },
+  {
+    "id": "16746718354",
+    "nome": "JAQUETA DE COURO MOT-",
+    "marca": "Animale",
+    "preco": 3998,
+    "novo": true,
+    "descricao": "",
+    "cores": [
+      {
+        "cor": "Único",
+        "imagens": [],
+        "tamanhos": [
+          "40"
+        ],
+        "tamanhosDisponiveis": []
+      }
+    ],
+    "imagem": null,
+    "temEstoque": false
+  },
+  {
+    "id": "16746674266",
+    "nome": "Blusa Jeans com Renda -",
+    "marca": "Farm",
+    "preco": 498.9,
+    "novo": true,
+    "descricao": "",
+    "cores": [
+      {
+        "cor": "Único",
+        "imagens": [],
+        "tamanhos": [
+          "P",
+          "M"
+        ],
+        "tamanhosDisponiveis": []
+      }
+    ],
+    "imagem": null,
+    "temEstoque": false,
+    "gruposBlingPorTamanho": {
+      "P": [
+        "16746676573"
+      ],
+      "M": [
+        "16746674266"
+      ]
+    }
+  },
+  {
+    "id": "16744358421",
+    "nome": "JAQUETA DE COURO MOTOR FURADINHA ROXO AÇAÍ -",
+    "marca": "Animale",
+    "preco": 3998,
+    "novo": true,
+    "descricao": "",
+    "cores": [
+      {
+        "cor": "Único",
+        "imagens": [],
+        "tamanhos": [
+          "36",
+          "40"
+        ],
+        "tamanhosDisponiveis": []
+      }
+    ],
+    "imagem": null,
+    "temEstoque": false,
+    "gruposBlingPorTamanho": {
+      "36": [
+        "16746671455"
+      ],
+      "40": [
+        "16744358421"
+      ]
+    }
+  },
+  {
     "id": "16742128009",
     "nome": "Jaqueta de Couro Mot - Preto",
     "marca": "Animale",
@@ -38263,13 +39180,22 @@
         "cor": "Único",
         "imagens": [],
         "tamanhos": [
-          "36"
+          "36",
+          "38"
         ],
         "tamanhosDisponiveis": []
       }
     ],
     "imagem": null,
-    "temEstoque": false
+    "temEstoque": false,
+    "gruposBlingPorTamanho": {
+      "36": [
+        "16742128009"
+      ],
+      "38": [
+        "16745117643"
+      ]
+    }
   },
   {
     "id": "16705419048",
@@ -38277,11 +39203,14 @@
     "marca": "Farm",
     "preco": 229,
     "novo": true,
-    "descricao": "",
+    "descricao": "regata richilieu peixe apresenta um design único e charmoso, com alças largas que proporcionam conforto e um belo decote rente ao pescoço. a textura rica do bordado enriquece o visual, tornando-a perfeita para ocasiões casuais e frescas. a peça reflete autenticidade e estilo em cada detalhe.",
     "cores": [
       {
         "cor": "Único",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16739103973--unico--0.jpg",
+          "/produtos/16739103973--unico--1.jpg"
+        ],
         "tamanhos": [
           "PP",
           "P",
@@ -38293,7 +39222,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16739103973--unico--0.jpg",
     "temEstoque": true,
     "gruposBlingPorTamanho": {
       "P": [
@@ -42580,16 +43509,137 @@
     "temEstoque": false
   },
   {
-    "id": "16739168424",
-    "nome": "Vestido Midi Lenço Riviera - 57883",
-    "marca": "Farm",
-    "preco": 398,
+    "id": "16747888091",
+    "nome": "Regata Tricot Miranda - NV418",
+    "marca": "NV",
+    "preco": 678,
     "novo": true,
     "descricao": "",
     "cores": [
       {
         "cor": "Único",
         "imagens": [],
+        "tamanhos": [
+          "M"
+        ],
+        "tamanhosDisponiveis": [
+          "M"
+        ]
+      }
+    ],
+    "imagem": null,
+    "temEstoque": true,
+    "_corCodigo": "NV418"
+  },
+  {
+    "id": "16747355017",
+    "nome": "Vestido Curto Bababdo - 75579",
+    "marca": "Animale",
+    "preco": 1198,
+    "novo": true,
+    "descricao": "",
+    "cores": [
+      {
+        "cor": "Único",
+        "imagens": [],
+        "tamanhos": [
+          "36"
+        ],
+        "tamanhosDisponiveis": [
+          "36"
+        ]
+      }
+    ],
+    "imagem": null,
+    "temEstoque": true,
+    "_corCodigo": "75579"
+  },
+  {
+    "id": "16747100910",
+    "nome": "Blusa Manga Longa Marrom Ebano - 7806",
+    "marca": "Farm",
+    "preco": 349,
+    "novo": true,
+    "descricao": "",
+    "cores": [
+      {
+        "cor": "Único",
+        "imagens": [],
+        "tamanhos": [
+          "M"
+        ],
+        "tamanhosDisponiveis": [
+          "M"
+        ]
+      }
+    ],
+    "imagem": null,
+    "temEstoque": true,
+    "_corCodigo": "7806"
+  },
+  {
+    "id": "16747090175",
+    "nome": "Vestido Cropped Jardim de Amora Longo - 57792",
+    "marca": "Farm",
+    "preco": 429,
+    "novo": true,
+    "descricao": "Vestido longo em tecido plano de algodão, com decote reto e busto duplo. Possui alças finas ajustáveis e decote costas quadrado com elástico, garantindo melhor ajuste. Modelagem evasê, com caimento leve e fluido.",
+    "cores": [
+      {
+        "cor": "Único",
+        "imagens": [
+          "/produtos/16747090175--unico--0.jpg",
+          "/produtos/16747090175--unico--1.jpg"
+        ],
+        "tamanhos": [
+          "G"
+        ],
+        "tamanhosDisponiveis": [
+          "G"
+        ]
+      }
+    ],
+    "imagem": "/produtos/16747090175--unico--0.jpg",
+    "temEstoque": true,
+    "_corCodigo": "57792"
+  },
+  {
+    "id": "16747081707",
+    "nome": "Vestido Curto Manga Jardim de Azaleia - 59025",
+    "marca": "Farm",
+    "preco": 479,
+    "novo": true,
+    "descricao": "Vestido Curto Farm Jardim de Azaleias: charme e frescor em uma peça única para seu guarda-roupa. Com estampa exclusiva de azaleias em fundo azul vibrante, este vestido curto é perfeito para ocasiões casuais e eventos de verão. Seu design traz recortes laterais que valorizam a silhueta, além de alças largas que proporcionam conforto e sustentação. A saia fluida garante liberdade de movimento, enquanto o tecido leve e respirável mantém a sensação de frescor durante todo o dia. Ideal para quem busca estilo aliado à praticidade, o Vestido Farm Jardim de Azaleias destaca-se por seu toque delicado e sofisticado, perfeito para looks que inspiram leveza e elegância natural.",
+    "cores": [
+      {
+        "cor": "Único",
+        "imagens": [],
+        "tamanhos": [
+          "M"
+        ],
+        "tamanhosDisponiveis": [
+          "M"
+        ]
+      }
+    ],
+    "imagem": null,
+    "temEstoque": true,
+    "_corCodigo": "59025"
+  },
+  {
+    "id": "16739168424",
+    "nome": "Vestido Midi Lenço Riviera - 57883",
+    "marca": "Farm",
+    "preco": 398,
+    "novo": true,
+    "descricao": "Uma peça cheia de charme com alças finas e decote discreto, revelando detalhes únicos. A modelagem fluida traz leveza, perfeita para passeios à beira-mar ou encontros casuais.",
+    "cores": [
+      {
+        "cor": "Único",
+        "imagens": [
+          "/produtos/16739168424--unico--0.jpg",
+          "/produtos/16739168424--unico--1.jpg"
+        ],
         "tamanhos": [
           "P"
         ],
@@ -42598,7 +43648,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16739168424--unico--0.jpg",
     "temEstoque": true,
     "_corCodigo": "57883"
   },
@@ -42874,30 +43924,6 @@
     "imagem": "/produtos/16712953745--unico--0.jpg",
     "temEstoque": true,
     "_corCodigo": "07732"
-  },
-  {
-    "id": "16712944855",
-    "nome": "Vestido Longo Jardim Sereno - 58924",
-    "marca": "Farm",
-    "preco": 398,
-    "novo": true,
-    "descricao": "Vestido longo estampado jardim sereno. um charme com alças finas e decote reto, exalando leveza e casualidade. a modelagem fluida garante conforto e elegância para momentos distintos. perfeito para passeios ao ar livre ou eventos descontraídos, sua estampa traz um toque de natureza ao visual.",
-    "cores": [
-      {
-        "cor": "Único",
-        "imagens": [
-          "/produtos/16712944855--unico--0.jpg",
-          "/produtos/16712944855--unico--1.jpg"
-        ],
-        "tamanhos": [
-          "M"
-        ],
-        "tamanhosDisponiveis": []
-      }
-    ],
-    "imagem": "/produtos/16712944855--unico--0.jpg",
-    "temEstoque": false,
-    "_corCodigo": "58924"
   },
   {
     "id": "16712943119",
@@ -43269,29 +44295,6 @@
     "_corCodigo": "0600"
   },
   {
-    "id": "16708483969",
-    "nome": "Cinto de Couro Metal Batido - 0005",
-    "marca": "Animale",
-    "preco": 498,
-    "novo": true,
-    "descricao": "",
-    "cores": [
-      {
-        "cor": "Único",
-        "imagens": [],
-        "tamanhos": [
-          "PP"
-        ],
-        "tamanhosDisponiveis": [
-          "PP"
-        ]
-      }
-    ],
-    "imagem": null,
-    "temEstoque": true,
-    "_corCodigo": "0005"
-  },
-  {
     "id": "16708479326",
     "nome": "Necessaire Liberty Seeds - 57561",
     "marca": "Animale",
@@ -43478,34 +44481,6 @@
     "imagem": null,
     "temEstoque": false,
     "_corCodigo": "58928"
-  },
-  {
-    "id": "16708385475",
-    "nome": "Vestido Longo Manga Floral Delicado - 57809",
-    "marca": "Farm",
-    "preco": 598,
-    "novo": true,
-    "descricao": "vestido longo manga estampado floral leni. possui decote em v profundo que valoriza a região do colo e costas, mangas bufantes que trazem movimento e um toque especial, além de amarração na cintura que define a peça com charme. ideal para eventos casuais e saídas especiais.",
-    "cores": [
-      {
-        "cor": "Único",
-        "imagens": [
-          "/produtos/16708385475--unico--0.jpg",
-          "/produtos/16708385475--unico--1.jpg",
-          "/produtos/16708385475--unico--2.jpg",
-          "/produtos/16708385475--unico--3.jpg"
-        ],
-        "tamanhos": [
-          "M"
-        ],
-        "tamanhosDisponiveis": [
-          "M"
-        ]
-      }
-    ],
-    "imagem": "/produtos/16708385475--unico--0.jpg",
-    "temEstoque": true,
-    "_corCodigo": "57809"
   },
   {
     "id": "16708383191",
@@ -43772,29 +44747,6 @@
     "_corCodigo": "07732"
   },
   {
-    "id": "16706323004",
-    "nome": "Calça Legging Emily - NV089",
-    "marca": "NV",
-    "preco": 398,
-    "novo": true,
-    "descricao": "",
-    "cores": [
-      {
-        "cor": "Único",
-        "imagens": [],
-        "tamanhos": [
-          "P"
-        ],
-        "tamanhosDisponiveis": [
-          "P"
-        ]
-      }
-    ],
-    "imagem": null,
-    "temEstoque": true,
-    "_corCodigo": "NV089"
-  },
-  {
     "id": "16706296552",
     "nome": "Shopping Bag de Camurça Listras - 1802",
     "marca": "Animale",
@@ -43938,32 +44890,6 @@
     "imagem": null,
     "temEstoque": false,
     "_corCodigo": "57780"
-  },
-  {
-    "id": "16706044287",
-    "nome": "Jaqueta Couro Kate - NV089",
-    "marca": "NV",
-    "preco": 6598,
-    "novo": true,
-    "descricao": "A Jaqueta Kate é um ícone de sofisticação e personalidade. Confeccionada em couro, possui recortes em chamois, que dão um textura toda especial para a peça. Com gola alta e fechamento com botões, o design impecável realça a silhueta para um look que transita entre ocasiões, sempre com um toque de elegância.",
-    "cores": [
-      {
-        "cor": "Único",
-        "imagens": [
-          "/produtos/16706044287--unico--0.jpg",
-          "/produtos/16706044287--unico--1.jpg",
-          "/produtos/16706044287--unico--2.jpg",
-          "/produtos/16706044287--unico--3.jpg"
-        ],
-        "tamanhos": [
-          "P"
-        ],
-        "tamanhosDisponiveis": []
-      }
-    ],
-    "imagem": "/produtos/16706044287--unico--0.jpg",
-    "temEstoque": false,
-    "_corCodigo": "NV089"
   },
   {
     "id": "16706003910",
