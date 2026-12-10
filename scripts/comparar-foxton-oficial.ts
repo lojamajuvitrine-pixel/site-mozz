@@ -14,80 +14,16 @@ const dormir = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 type Tamanho = { tamanho: string; disponivel: boolean; preco: number | null };
 
-function tamanhoDoNome(nome: string): string | null {
-  const m = nome.match(/-\s*([A-Z]{1,3}|\d{2}|U|UN|UNICO|ÚNICO)\s*$/i);
-  return m ? m[1].toUpperCase() : null;
-}
-
-function lerTamanhos(html: string, debug: boolean): Tamanho[] {
-  const blocos = Array.from(html.matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/g), (m) => m[1]);
+function lerTamanhos(html: string): Tamanho[] {
+  // Botoes de tamanho da pagina: data-as-disabled="true" = sem estoque no site oficial
   const saida = new Map<string, Tamanho>();
-  for (const bloco of blocos) {
-    let dados: any;
-    try {
-      dados = JSON.parse(bloco);
-    } catch {
-      continue;
-    }
-    if (debug) console.log("OFFERS:", JSON.stringify((Array.isArray(dados) ? dados[0] : dados)?.offers ?? null).slice(0, 1500));
-    for (const o of Array.isArray(dados) ? dados : [dados]) {
-      if (!o || (o["@type"] !== "Product" && o["@type"] !== "ProductGroup")) continue;
-      const variantes: any[] = Array.isArray(o.hasVariant) ? o.hasVariant : [];
-      for (const v of variantes) {
-        const tam = String(v.size ?? tamanhoDoNome(String(v.name ?? "")) ?? "").toUpperCase();
-        if (!tam) continue;
-        const of = Array.isArray(v.offers) ? v.offers[0] : v.offers;
-        const disp = String(of?.availability ?? "").includes("InStock");
-        const preco = Number(of?.price ?? of?.lowPrice) || null;
-        const atual = saida.get(tam);
-        if (!atual || (!atual.disponivel && disp)) saida.set(tam, { tamanho: tam, disponivel: disp, preco });
-      }
-      const ofertas: any[] = [];
-      for (const x of Array.isArray(o.offers) ? o.offers : o.offers ? [o.offers] : []) {
-        ofertas.push(x);
-        if (Array.isArray(x.offers)) ofertas.push(...x.offers);
-      }
-      for (const of of ofertas) {
-        const nome = String(of.name ?? of.itemOffered?.name ?? of.sku ?? "");
-        const tam = tamanhoDoNome(nome);
-        if (!tam) continue;
-        const disp = String(of.availability ?? "").includes("InStock");
-        const preco = Number(of.price ?? of.lowPrice) || null;
-        const atual = saida.get(tam);
-        if (!atual || (!atual.disponivel && disp)) saida.set(tam, { tamanho: tam, disponivel: disp, preco });
-      }
-    }
-  }
-  // VTEX IO: o estado da pagina (__STATE__) traz todos os tamanhos (items) e o estoque de cada um
-  const estado = html.match(/data-varname="__STATE__"[^>]*>\s*<script>([\s\S]*?)<\/script>/)?.[1];
-  if (estado) {
-    try {
-      const st = JSON.parse(estado) as Record<string, any>;
-      const chaves = Object.keys(st);
-      if (debug) console.log("STATE:", chaves.filter((k) => /items/.test(k)).slice(0, 8).join(" || "));
-      for (const k of chaves) {
-        const v = st[k];
-        if (!v || typeof v !== "object" || typeof v.name !== "string" || !("itemId" in v)) continue;
-        const tam = tamanhoDoNome(v.name);
-        if (!tam) continue;
-        const of = st[`${k}.sellers.0.commertialOffer`] ?? st[`$${k}.sellers.0.commertialOffer`];
-        const qtd = Number(of?.AvailableQuantity ?? 0);
-        const preco = Number(of?.Price) || null;
-        if (debug && of) console.log("ITEM:", v.name, qtd, preco);
-        const atual = saida.get(tam);
-        if (!atual || (!atual.disponivel && qtd > 0)) saida.set(tam, { tamanho: tam, disponivel: qtd > 0, preco });
-      }
-    } catch {
-      if (debug) console.log("STATE: falhou ao ler");
-    }
-  } else if (debug) {
-    console.log("STATE: nao encontrado | tamanho html", html.length);
-    for (const marca of ["__NEXT_DATA__", "skuVariants", "availableQuantity", "AvailableQuantity", "isVariantOf", "hasVariant", "\\u0022", "Tamanho", "inventory", "__RUNTIME__", "data-varname"]) {
-      const i = html.indexOf(marca);
-      console.log("MARCA", marca, i, i >= 0 ? html.slice(Math.max(0, i - 120), i + 380).replace(/\s+/g, " ") : "");
-    }
-    const m = [...html.matchAll(/.{0,160}(?:- |\\u002d |-)(?:PP|GG|XG|M|G|P)\\?"[\s\S]{0,240}/g)].slice(0, 3);
-    for (const x of m) console.log("TAM:", x[0].replace(/\s+/g, " "));
+  for (const m of html.matchAll(/data-testid="pdp-size-option"([^>]*)>/g)) {
+    const attrs = m[1];
+    const tam = attrs.match(/title="([^"]+)"/)?.[1]?.trim().toUpperCase();
+    if (!tam) continue;
+    const disponivel = !/data-as-disabled="true"/.test(attrs) && !/disabled=""/.test(attrs);
+    const atual = saida.get(tam);
+    if (!atual || (!atual.disponivel && disponivel)) saida.set(tam, { tamanho: tam, disponivel, preco: null });
   }
   return [...saida.values()];
 }
@@ -99,7 +35,6 @@ async function main() {
   const porId = new Map((oficiais ?? []).map((o: any) => [String(o.produto_id), o]));
 
   const cache = new Map<string, Tamanho[] | null>();
-  let primeira = true;
   let falhasSeguidas = 0;
   async function tamanhosDe(url: string): Promise<Tamanho[] | null> {
     if (cache.has(url)) return cache.get(url)!;
@@ -110,8 +45,7 @@ async function main() {
       const resp = await fetch(url, { headers: { "User-Agent": USER_AGENT } });
       if (cache.size < 3) console.log(`HTTP ${resp.status} ${url.slice(0, 90)}`);
       if (resp.ok) {
-        r = lerTamanhos(await resp.text(), primeira);
-        primeira = false;
+        r = lerTamanhos(await resp.text());
         falhasSeguidas = 0;
       } else falhasSeguidas++;
     } catch (e) {
