@@ -643,6 +643,14 @@ export async function listarContasFinanceirasBling() {
   return r.data ?? [];
 }
 
+// GET /contas/pagar - lista as contas a pagar por periodo de vencimento (so' leitura).
+export async function listarContasPagarBling(params: { pagina: number; vencimentoDe: string; vencimentoAte: string }) {
+  const r = await blingFetch<{ data: Array<Record<string, unknown>> }>(
+    `/contas/pagar?pagina=${params.pagina}&limite=100&dataVencimentoInicial=${params.vencimentoDe}&dataVencimentoFinal=${params.vencimentoAte}`,
+  );
+  return r.data ?? [];
+}
+
 // POST /contas/pagar - cria a conta a pagar.
 export async function criarContaPagarBling(corpo: Record<string, unknown>) {
   return blingFetch<{ data?: { id?: number } }>("/contas/pagar", {

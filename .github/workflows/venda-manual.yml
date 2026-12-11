@@ -64,6 +64,9 @@ jobs:
             # Holerite por e-mail - id = linha em holerites (11/12/2026)
             command -v qpdf >/dev/null && command -v pdftotext >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq qpdf poppler-utils >/dev/null)
             RESEND_API_KEY="$RESEND_API_KEY" npx tsx scripts/holerite-enviar.ts "$ID_VENDA" "${MODO#holerite-}"
+          elif [ "$MODO" = "conta-pagar-consultar" ]; then
+            # So' leitura: contas a pagar de um fornecedor - id = linha em consultas_bling (11/12/2026)
+            npx tsx scripts/conta-pagar-consultar.ts "$ID_VENDA"
           elif [ "$MODO" = "conta-pagar-conferir" ] || [ "$MODO" = "conta-pagar-lancar" ]; then
             # Contas a pagar (guias da contabilidade, folha) - id = linha em contas_pagar (11/12/2026)
             npx tsx scripts/conta-pagar.ts "$ID_VENDA" "${MODO#conta-pagar-}"
