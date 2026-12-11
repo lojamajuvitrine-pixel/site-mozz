@@ -16,6 +16,8 @@ import {
   criarContaPagarBling,
   exemploContaPagarBling,
   listarCategoriasFinanceirasBling,
+  listarContasFinanceirasBling,
+  listarFormasPagamentoBling,
 } from "../lib/bling";
 
 type Linha = {
@@ -29,9 +31,12 @@ type Linha = {
   competencia: string | null;
   numero_documento: string | null;
   codigo_pagamento: string | null;
+  forma_pagamento: string | null; // padrao "Sicredi Maju"
   status: string;
   bling_id: string | null;
 };
+
+const pausa = () => new Promise((r) => setTimeout(r, 500)); // Bling: no maximo 3 requisicoes/s
 
 function semAcento(t: string) {
   return t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
@@ -74,13 +79,33 @@ async function main() {
   const candidatosFornecedor = await buscarContatosBling(conta.fornecedor);
   const fornecedor = acharPorNome(candidatosFornecedor, (c) => c.nome, conta.fornecedor);
 
+  await pausa();
   const categorias = await listarCategoriasFinanceirasBling();
   const categoria = acharPorNome(categorias, (c) => c.descricao, conta.categoria);
+
+  // forma de pagamento (11/12/2026: Brunno quer sempre "Sicredi Maju"). Procura primeiro nas
+  // formas de pagamento; se nao achar, nas contas financeiras (portador) do Bling.
+  await pausa();
+  const formas = await listarFormasPagamentoBling();
+  const forma = acharPorNome(formas, (f) => f.descricao, conta.forma_pagamento);
+  let contasFinanceiras: Array<{ id: number; descricao: string }> = [];
+  let portador: { id: number; descricao: string } | null = null;
+  if (conta.forma_pagamento && !forma) {
+    await pausa();
+    try {
+      contasFinanceiras = await listarContasFinanceirasBling();
+      portador = acharPorNome(contasFinanceiras, (c) => c.descricao, conta.forma_pagamento);
+    } catch {
+      contasFinanceiras = [];
+    }
+  }
 
   const pendencias: string[] = [];
   if (!fornecedor) pendencias.push(`fornecedor "${conta.fornecedor}" nao encontrado no Bling`);
   if (!conta.categoria) pendencias.push("categoria nao definida na linha");
   else if (!categoria) pendencias.push(`categoria "${conta.categoria}" nao encontrada no Bling`);
+  if (conta.forma_pagamento && !forma && !portador)
+    pendencias.push(`forma de pagamento "${conta.forma_pagamento}" nao encontrada no Bling`);
 
   const historico = [conta.descricao, conta.codigo_pagamento ? `Pagamento: ${conta.codigo_pagamento}` : null]
     .filter(Boolean)
@@ -91,6 +116,8 @@ async function main() {
     valor: Number(conta.valor),
     contato: fornecedor ? { id: fornecedor.id } : null,
     categoria: categoria ? { id: categoria.id } : null,
+    formaPagamento: forma ? { id: forma.id } : undefined,
+    portador: portador ? { id: portador.id } : undefined,
     dataEmissao: new Date().toISOString().slice(0, 10),
     competencia: conta.competencia ?? conta.vencimento,
     numeroDocumento: conta.numero_documento ?? undefined,
@@ -103,6 +130,8 @@ async function main() {
     fornecedorEncontrado: fornecedor ? { id: fornecedor.id, nome: fornecedor.nome } : null,
     fornecedoresParecidos: fornecedor ? undefined : candidatosFornecedor.slice(0, 15).map((c) => c.nome),
     categoriaEncontrada: categoria ? { id: categoria.id, descricao: categoria.descricao } : null,
+    formaPagamentoEncontrada: forma ? { id: forma.id, descricao: forma.descricao } : null,
+    portadorEncontrado: portador,
     pendencias,
     corpo,
   };
@@ -120,6 +149,8 @@ async function main() {
       resultado: {
         ...resumo,
         categoriasDoBling: categorias.map((c) => ({ id: c.id, descricao: c.descricao, tipo: c.tipo })),
+        formasPagamentoDoBling: formas.map((f) => f.descricao),
+        contasFinanceirasDoBling: contasFinanceiras.map((c) => c.descricao),
         exemploContaJaLancada: exemplo,
       },
     });

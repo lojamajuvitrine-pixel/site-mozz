@@ -635,6 +635,14 @@ export async function exemploContaPagarBling() {
   return detalhe.data ?? null;
 }
 
+// GET /contas-contabeis - contas financeiras (banco/caixa), o "portador" no Bling.
+export async function listarContasFinanceirasBling() {
+  const r = await blingFetch<{ data: Array<{ id: number; descricao: string }> }>(
+    "/contas-contabeis?limite=100",
+  );
+  return r.data ?? [];
+}
+
 // POST /contas/pagar - cria a conta a pagar.
 export async function criarContaPagarBling(corpo: Record<string, unknown>) {
   return blingFetch<{ data?: { id?: number } }>("/contas/pagar", {
