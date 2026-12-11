@@ -36,3 +36,8 @@ jobs:
           SUPABASE_SERVICE_ROLE_KEY=$SUPABASE_SERVICE_ROLE_KEY
           EOF
           npx tsx scripts/precos-oficiais.ts $MARCAS
+
+      # 10/12/2026: Foxton sempre 10% abaixo do site oficial (scripts/foxton-preco-10.ts)
+      - name: Foxton 10% abaixo do oficial
+        if: success()
+        run: npx tsx scripts/foxton-preco-10.ts

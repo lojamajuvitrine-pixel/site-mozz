@@ -47,7 +47,10 @@ jobs:
           NEXT_PUBLIC_SUPABASE_URL=$NEXT_PUBLIC_SUPABASE_URL
           SUPABASE_SERVICE_ROLE_KEY=$SUPABASE_SERVICE_ROLE_KEY
           ENVEOF
-          if [ "$MODO" = "rastreio-email" ]; then
+          if [ "$MODO" = "foxton-preco" ] || [ "$MODO" = "foxton-preco-conferir" ]; then
+            # Foxton 10% abaixo do site oficial (roda sozinho todo dia no precos-oficiais.yml)
+            npx tsx scripts/foxton-preco-10.ts "${MODO#foxton-preco-}"
+          elif [ "$MODO" = "rastreio-email" ]; then
             # id = numero do pedido (MOZZ-... ou MANUAL-...) que ja' tem codigo de rastreio
             npx tsx scripts/enviar-email-rastreio.ts "$ID_VENDA"
           elif [ "$MODO" = "gtin-conferir" ]; then
