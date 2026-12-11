@@ -101,6 +101,26 @@ export async function alertarFalhaEtiqueta(params: {
   await enviar(`Etiqueta não gerada – pedido ${params.numeroPedido}`, montarHtml(linhas, [botao("Abrir o pedido no painel", PAINEL_PEDIDOS)]));
 }
 
+// Peca nao encontrada na separacao (11/12/2026): o pedido para, sem etiqueta, ate' o Brunno
+// resolver com a cliente (troca, outra peca ou estorno).
+export async function alertarPecaNaoEncontrada(params: {
+  numeroPedido: string;
+  nome: string;
+  itens: Array<{ nome: string; qtd?: number }>;
+  observacao: string;
+  operador: string | null;
+}): Promise<void> {
+  const pecas = params.itens.map((i) => `${i.nome}${i.qtd && i.qtd > 1 ? ` (${i.qtd})` : ""}`).join("; ");
+  const linhas = [
+    `Na separação do pedido <b>${escapar(params.numeroPedido)}</b> a peça não foi encontrada. Nenhuma etiqueta foi gerada.`,
+    `Cliente: ${escapar(params.nome)}`,
+    `Peças do pedido: ${escapar(pecas)}`
+  ];
+  if (params.observacao) linhas.push(`Observação: ${escapar(params.observacao.slice(0, 500))}`);
+  if (params.operador) linhas.push(`Quem separou: ${escapar(params.operador)}`);
+  await enviar(`Peça não encontrada – pedido ${params.numeroPedido}`, montarHtml(linhas, [botao("Abrir o pedido no painel", PAINEL_PEDIDOS)]));
+}
+
 // Cartao recusado: no maximo um alerta a cada 30 min pela mesma cliente (ela costuma tentar de
 // novo na hora). Marca checkouts.alerta_enviado_em para o aviso de "checkout parado" nao repetir.
 export async function alertarPagamentoRecusado(params: {

@@ -22,7 +22,8 @@ const ROTULO_STATUS: Record<string, string> = {
   etiqueta_gerada: "Etiqueta gerada",
   postado: "Postado",
   entregue: "Entregue",
-  falha_etiqueta: "Falha na etiqueta"
+  falha_etiqueta: "Falha na etiqueta",
+  problema: "Peça não encontrada"
 };
 
 function dataCurta(iso: string): string {

@@ -12,6 +12,8 @@ import {
   type LinhaPedido,
   type PedidoOperacao
 } from "@/lib/operacao";
+import { gerarEtiquetaDoPedido } from "@/lib/etiquetaPedido";
+import { alertarPecaNaoEncontrada } from "@/lib/alertasLoja";
 import { linkImpressaoEtiquetas, rastreioDaEtiqueta } from "@/lib/melhorEnvio";
 import { enviarEmailRastreioPedido } from "@/lib/emailRastreio";
 
@@ -19,7 +21,8 @@ import { enviarEmailRastreioPedido } from "@/lib/emailRastreio";
 // acoes: "ler" (codigo lido pela camera ou digitado), "entregue-retirada", "enviado-antigo"
 // (tira da lista um pedido que ja tinha sido enviado antes do painel) e "imprimir-correios".
 type Corpo = {
-  acao?: "ler" | "entregue-retirada" | "enviado-antigo" | "imprimir-correios";
+  acao?: "ler" | "entregue-retirada" | "enviado-antigo" | "imprimir-correios" | "nao-encontrei" | "gerar-etiqueta";
+  observacao?: string;
   numero?: string;
   numeros?: string[];
   codigo?: string;
@@ -78,6 +81,29 @@ export async function POST(request: NextRequest) {
 
   const pedido = await montarPedido(supabase, linha, { buscarCodigos: true });
 
+  // 11/12/2026: peca nao encontrada -> pedido para, sem etiqueta, e o Brunno e' avisado.
+  if (corpo.acao === "nao-encontrei") {
+    const observacao = (corpo.observacao ?? "").trim().slice(0, 500);
+    await alertarPecaNaoEncontrada({
+      numeroPedido: numero,
+      nome: pedido.nome,
+      itens: pedido.itens.map((i) => ({ nome: [i.nome, i.cor, i.tamanho && `tam. ${i.tamanho}`].filter(Boolean).join(" "), qtd: i.quantidade })),
+      observacao,
+      operador
+    });
+    return atualizar(
+      { status_envio: "problema", problema: observacao || "Peça não encontrada na separação", problema_em: agora },
+      "Pedido marcado com problema. O Brunno foi avisado e vai falar com a cliente."
+    );
+  }
+
+  // Gera (ou tenta de novo) a etiqueta de um pedido ja' separado.
+  if (corpo.acao === "gerar-etiqueta") {
+    if (!linha.separado_em) return resposta({ ok: false, mensagem: "Primeiro separe as peças.", pedido });
+    const r = await gerarEtiquetaDoPedido(supabase, numero);
+    return atualizar({}, r.mensagem, r.ok);
+  }
+
   if (corpo.acao === "entregue-retirada") {
     if (pedido.etapa !== "entregar") return resposta({ ok: false, mensagem: "Primeiro separe e embale o pedido.", pedido });
     return atualizar({ postado_em: agora, postado_por: operador }, "Entregue na loja.");
@@ -126,10 +152,12 @@ export async function POST(request: NextRequest) {
     const completo = pedido.itens.every((i) => Number(contagem[i.indice] ?? 0) >= i.quantidade);
     const peca = [alvo.nome, alvo.cor, alvo.tamanho && `tam. ${alvo.tamanho}`].filter(Boolean).join(" · ");
     if (campo === "separar") {
-      return atualizar(
-        completo ? { conferencia, separado_em: agora, separado_por: operador } : { conferencia },
-        completo ? `Peça certa: ${peca}. Separação completa.` : `Peça certa: ${peca}.`
-      );
+      if (!completo) return atualizar({ conferencia }, `Peça certa: ${peca}.`);
+      // Separacao completa: so' agora a etiqueta dos Correios e' comprada (11/12/2026).
+      await supabase.from("pedidos").update({ conferencia, separado_em: agora, separado_por: operador, problema: null }).eq("numero_pedido", numero);
+      if (pedido.formaEnvio !== "correios") return atualizar({}, `Peça certa: ${peca}. Separação completa.`);
+      const etiqueta = await gerarEtiquetaDoPedido(supabase, numero);
+      return atualizar({}, `Peça certa: ${peca}. Separação completa. ${etiqueta.mensagem}`, etiqueta.ok);
     }
     const pronto = completo && conferencia.qr;
     return atualizar(

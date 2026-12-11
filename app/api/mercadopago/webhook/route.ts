@@ -6,9 +6,7 @@ import { CUPONS } from "@/lib/cupons";
 import { clientePublico } from "@/lib/supabase/publico";
 import { SUPABASE_CONFIGURADO } from "@/lib/supabase/config";
 import { usarCredito, concederCashback } from "@/lib/creditos";
-import { comprarEGerarEtiqueta, saldoMelhorEnvio } from "@/lib/melhorEnvio";
-import { alertarFalhaEtiqueta } from "@/lib/alertasLoja";
-import { enviarEmailRastreioPedido } from "@/lib/emailRastreio";
+import { createClient } from "@supabase/supabase-js";
 import { enviarEmailConfirmacaoPedido } from "@/lib/emailPedido";
 import { ehEntregaExpressa, ehRetirada } from "@/lib/frete";
 import { baixarEstoqueVenda } from "@/lib/estoqueGravacao";
@@ -126,8 +124,8 @@ async function processarCreditoSeNecessario(pedido: PedidoMetadata, numeroPedido
 // Salva o registro do pedido na tabela 'pedidos' (historico real pra "Minha conta", ver
 // migration criar_pedidos_e_rastreio) e, so' na PRIMEIRA vez que esse pedido e' salvo de
 // verdade (nunca num reenvio do webhook - ver salvar_pedido, que devolve true so' quando
-// insere): manda o e-mail de confirmacao pro cliente, e - so' quando o envio for por Correios -
-// compra e gera a etiqueta automaticamente no Melhor Envio. Se a compra da etiqueta falhar
+// insere): manda o e-mail de confirmacao pro cliente. Desde 11/12/2026 a etiqueta sai na
+// separacao (lib/etiquetaPedido.ts); o texto abaixo e' historico. Se a compra da etiqueta falhar
 // (saldo insuficiente, Melhor Envio fora do ar, autorizacao ainda pendente etc), marca
 // falha_etiqueta e segue em frente - o pedido ja esta' criado no Bling de qualquer jeito, o
 // Brunno so' precisa gerar a etiqueta na mao nesse caso (combinado com ele em 31/08/2026).
@@ -228,52 +226,26 @@ async function salvarPedidoEComprarEtiquetaSeNecessario(
     endereco: pedido.endereco
   });
 
-  if (formaEnvio !== "correios" || !pedido.envio?.servicoId) return;
-
+  // 11/12/2026: a etiqueta NAO e' mais comprada aqui. Ela sai quando a peca e' separada no
+  // painel (lib/etiquetaPedido.ts). Aqui so' guarda o servico de frete e o telefone para isso.
+  if (formaEnvio !== "correios") return;
   try {
-    const resultado = await comprarEGerarEtiqueta({
-      servicoId: pedido.envio.servicoId,
-      transportadora: pedido.envio.transportadora,
-      servico: pedido.envio.servico,
-      nomeCliente: pedido.nome,
-      cpfLimpo: pedido.cpf,
-      telefone: pedido.telefone,
-      endereco: pedido.endereco,
-      itens: pedido.itens.map((item) => ({ nome: item.nome, quantidade: item.qtd, valor: item.valor })),
-      numeroPedidoLoja
-    });
-    const supabase = clientePublico();
-    await supabase.rpc("atualizar_rastreio_pedido", {
-      p_numero_pedido: numeroPedidoLoja,
-      p_melhor_envio_id: resultado.melhorEnvioId,
-      p_transportadora: resultado.transportadora,
-      p_servico: resultado.servico,
-      p_codigo_rastreio: resultado.codigoRastreio,
-      p_link_rastreio: resultado.linkRastreio,
-      p_status_envio: "etiqueta_gerada"
-    });
-    console.log(`Webhook Mercado Pago: etiqueta comprada no Melhor Envio pro pedido ${numeroPedidoLoja}`, resultado.melhorEnvioId);
-    // E-mail "pedido enviado" com o rastreio (24/11/2026) - so' sai se ja' tiver codigo.
-    if (resultado.codigoRastreio) await enviarEmailRastreioPedido(numeroPedidoLoja);
-  } catch (erro) {
-    console.error(`Webhook Mercado Pago: falha ao comprar/gerar etiqueta no Melhor Envio pro pedido ${numeroPedidoLoja}:`, erro);
-    try {
-      const supabase = clientePublico();
-      await supabase.rpc("marcar_falha_etiqueta", { p_numero_pedido: numeroPedidoLoja });
-    } catch (erroMarcar) {
-      console.error(`Webhook Mercado Pago: erro ao marcar falha_etiqueta pro pedido ${numeroPedidoLoja}:`, erroMarcar);
+    const servico = clienteServicoWebhook();
+    if (servico) {
+      await servico
+        .from("pedidos")
+        .update({ envio_servico_id: pedido.envio?.servicoId ?? null, telefone: pedido.telefone ?? null })
+        .eq("numero_pedido", numeroPedidoLoja);
     }
-    // Alerta na hora por e-mail para o Brunno (06/12/2026), com o motivo e o saldo do Melhor Envio.
-    await alertarFalhaEtiqueta({
-      numeroPedido: numeroPedidoLoja,
-      nome: pedido.nome,
-      cidade: pedido.endereco?.cidade,
-      uf: pedido.endereco?.uf,
-      itens: pedido.itens.map((item) => ({ nome: item.nome, qtd: item.qtd })),
-      motivo: erro instanceof Error ? erro.message : String(erro),
-      saldo: await saldoMelhorEnvio()
-    });
+  } catch (erro) {
+    console.error(`Webhook Mercado Pago: erro ao guardar o frete do pedido ${numeroPedidoLoja}:`, erro);
   }
+}
+
+function clienteServicoWebhook() {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const chave = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  return url && chave ? createClient(url, chave, { auth: { persistSession: false } }) : null;
 }
 
 type ReservaBling = "reservado" | "ja_criado" | "em_andamento";

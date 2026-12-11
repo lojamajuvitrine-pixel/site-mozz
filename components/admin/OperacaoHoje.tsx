@@ -25,7 +25,8 @@ export default function OperacaoHoje({ pedidos: iniciais, hoje }: { pedidos: Ped
   const [imprimindo, setImprimindo] = useState(false);
 
   const contar = (etapa: string) => pedidos.filter((p) => p.etapa === etapa).length;
-  const comFalha = pedidos.filter((p) => p.statusEnvio === "falha_etiqueta" || (p.formaEnvio === "correios" && !p.melhorEnvioId));
+  // Desde 11/12/2026 a etiqueta so' sai depois de separar: sem etiqueta antes disso e' normal.
+  const comFalha = pedidos.filter((p) => p.statusEnvio === "problema" || p.statusEnvio === "falha_etiqueta" || (p.formaEnvio === "correios" && !p.melhorEnvioId && p.etapa !== "separar"));
   const paraImprimir = pedidos.filter((p) => p.etapa === "separar" || p.etapa === "embalar");
   const comEtiquetaCorreios = paraImprimir.filter((p) => p.formaEnvio === "correios" && p.melhorEnvioId);
 

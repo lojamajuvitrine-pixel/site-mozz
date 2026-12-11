@@ -178,6 +178,34 @@ export default function OperacaoPedido({ inicial }: { inicial: PedidoOperacao })
         </div>
       )}
 
+      {pedido.problema && (
+        <div role="alert" className="border border-red-300 bg-red-50 p-3 text-sm text-red-900">
+          <p className="font-semibold">Pedido com problema</p>
+          <p>{pedido.problema}</p>
+          <p className="mt-1 text-xs">O Brunno está resolvendo com a cliente. Não gere etiqueta nem embale até ele liberar.</p>
+        </div>
+      )}
+
+      {etapa === "separar" && !pedido.problema && (
+        <button
+          type="button"
+          disabled={enviando}
+          onClick={() => {
+            const observacao = window.prompt("Qual peça não foi encontrada? (opcional)") ?? "";
+            enviar({ acao: "nao-encontrei", observacao });
+          }}
+          className="min-h-12 border border-red-700 text-sm font-semibold text-red-800"
+        >
+          Não encontrei a peça
+        </button>
+      )}
+
+      {pedido.formaEnvio === "correios" && pedido.separadoEm && !pedido.melhorEnvioId && !pedido.postadoEm && (
+        <button type="button" disabled={enviando} onClick={() => enviar({ acao: "gerar-etiqueta" })} className="min-h-12 bg-mozz-black text-sm font-semibold text-white">
+          Gerar etiqueta dos Correios
+        </button>
+      )}
+
       {etapa === "entregar" && (
         <button type="button" onClick={() => enviar({ acao: "entregue-retirada" })} className="min-h-12 bg-mozz-black text-sm font-semibold text-white">
           Entregue na loja

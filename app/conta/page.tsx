@@ -31,6 +31,7 @@ const STATUS_LABEL: Record<string, string> = {
   retirada_na_loja: "Retirar na loja",
   aguardando_etiqueta: "Em preparação",
   falha_etiqueta: "Em preparação",
+  problema: "Em preparação",
   etiqueta_gerada: "Etiqueta gerada",
   postado: "A caminho",
   entregue: "Entregue"

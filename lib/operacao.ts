@@ -53,6 +53,7 @@ export type PedidoOperacao = {
   formaEnvio: string;
   servico: string | null;
   statusEnvio: string | null;
+  problema: string | null;
   codigoRastreio: string | null;
   melhorEnvioId: string | null;
   criadoEm: string;
@@ -73,7 +74,7 @@ export type LinhaPedido = Record<string, unknown> & {
 };
 
 export const COLUNAS_PEDIDO =
-  "numero_pedido, nome, endereco, itens, forma_envio, servico, status_envio, codigo_rastreio, link_rastreio, melhor_envio_id, criado_em, separado_em, separado_por, embalado_em, embalado_por, postado_em, conferencia, email_rastreio_enviado_em";
+  "numero_pedido, nome, endereco, itens, forma_envio, servico, status_envio, problema, codigo_rastreio, link_rastreio, melhor_envio_id, criado_em, separado_em, separado_por, embalado_em, embalado_por, postado_em, conferencia, email_rastreio_enviado_em";
 
 export function clienteServico(): SupabaseClient | null {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -201,6 +202,7 @@ export async function montarPedido(
     formaEnvio: String(linha.forma_envio ?? ""),
     servico: linha.servico ? String(linha.servico) : null,
     statusEnvio: linha.status_envio ? String(linha.status_envio) : null,
+    problema: linha.problema ? String(linha.problema) : null,
     codigoRastreio: linha.codigo_rastreio ? String(linha.codigo_rastreio) : null,
     melhorEnvioId: linha.melhor_envio_id ? String(linha.melhor_envio_id) : null,
     criadoEm: String(linha.criado_em ?? ""),

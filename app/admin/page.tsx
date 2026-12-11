@@ -49,7 +49,7 @@ export default async function PaginaInicioAdmin() {
       if (etapa === "separar") contagem.separar++;
       else if (etapa === "embalar") contagem.embalar++;
       else if (etapa === "postar" || etapa === "entregar") contagem.postar++;
-      if (linha.status_envio === "falha_etiqueta" || (linha.forma_envio === "correios" && !linha.melhor_envio_id)) contagem.atencao++;
+      if (linha.status_envio === "falha_etiqueta" || linha.status_envio === "problema" || (linha.forma_envio === "correios" && !linha.melhor_envio_id && linha.separado_em)) contagem.atencao++;
     }
     const numerosPagos = new Set((pedidosHoje ?? []).map((p) => String(p.numero_pedido)));
     const emailsPagos = new Set((pedidosHoje ?? []).map((p) => String(p.email ?? "").toLowerCase()));
