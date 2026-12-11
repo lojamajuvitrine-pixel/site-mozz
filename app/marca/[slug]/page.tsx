@@ -3,6 +3,7 @@ import GradeProdutos from "@/components/GradeProdutos";
 import { listarPorMarca } from "@/lib/produtos";
 import { notFound } from "next/navigation";
 import { SITE_URL as siteUrl } from "@/lib/site";
+import { PROMO_FOXTON_PERCENTUAL, promoFoxtonAtiva } from "@/lib/campanha";
 
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
   // Pega o nome da marca de um produto real (ex: "NV") em vez de so' colocar maiuscula na
@@ -46,6 +47,11 @@ export default async function PaginaMarca({ params }: { params: { slug: string }
     <section className="py-8">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdBreadcrumb) }} />
       <h1 className="font-serif text-3xl mb-6">{nomeMarca}</h1>
+      {nomeMarca === "Foxton" && promoFoxtonAtiva() && (
+        <p className="mb-6 rounded bg-mozz-black px-4 py-3 text-center text-[14.5px] text-white">
+          {PROMO_FOXTON_PERCENTUAL}% off na coleção de verão Foxton até 24/12. Cuecas e meias fora da promoção.
+        </p>
+      )}
       <GradeProdutos produtos={produtos} />
     </section>
   );

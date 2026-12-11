@@ -70,3 +70,34 @@ export function limiarFreteGratis(limiarBase: number | null, temPecaPromocional:
   if (freteGratisSuspensoNaBlack()) return null;
   return temPecaPromocional && regraFretePromocionalAtiva() ? Math.max(limiarBase, FRETE_GRATIS_BLACK_NOVEMBER) : limiarBase;
 }
+
+// Promocao Foxton de verao (aprovada pelo Brunno em 11/12/2026): 30% off nas pecas Foxton da
+// colecao de verao (cadastradas no Bling a partir do id 16700000000 - VER26), menos cueca e
+// meia, de 12/12 ate' 24/12 23h59. O preco e' calculado na hora (lib/produtos.ts,
+// aplicarPromoFoxton), entao vale no site, no carrinho/pagamento e nos feeds do Google e da
+// Meta, e volta sozinho ao preco normal depois do fim - sem gravar nada no Supabase nem no
+// Bling. O ajuste diario "Foxton 10% abaixo do site oficial" (scripts/foxton-preco-10.ts)
+// continua rodando; durante a promocao vale sempre o menor preco.
+export const PROMO_FOXTON_INICIO = "2026-12-12T00:00:00-03:00";
+export const PROMO_FOXTON_FIM = "2026-12-24T23:59:59-03:00";
+export const PROMO_FOXTON_PERCENTUAL = 30;
+const PROMO_FOXTON_ID_MINIMO = 16700000000;
+
+export function promoFoxtonAtiva(agora: Date = new Date()): boolean {
+  const t = agora.getTime();
+  return t >= Date.parse(PROMO_FOXTON_INICIO) && t <= Date.parse(PROMO_FOXTON_FIM);
+}
+
+export function entraNaPromoFoxton(produto: { id: string; marca: string; nome: string }): boolean {
+  return (
+    produto.marca === "Foxton" &&
+    Number(produto.id) >= PROMO_FOXTON_ID_MINIMO &&
+    !/\b(cueca|meia)\b/i.test(produto.nome)
+  );
+}
+
+// 30% abaixo do preco cheio, terminando em ,90 para baixo (ex.: 348 -> 242,90).
+export function precoPromoFoxton(precoCheio: number): number {
+  const alvo = precoCheio * (1 - PROMO_FOXTON_PERCENTUAL / 100);
+  return Math.round((Math.floor(alvo - 0.9) + 0.9) * 100) / 100;
+}

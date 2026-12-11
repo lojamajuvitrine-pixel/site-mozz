@@ -8,7 +8,7 @@ import VitrineDeMarca from "@/components/VitrineDeMarca";
 import Image from "next/image";
 import Link from "next/link";
 import { listarOutlet, listarPorMarca, produtosComFoto } from "@/lib/produtos";
-import { avisoNatal, blackNovemberAtiva, natalAtivo } from "@/lib/campanha";
+import { avisoNatal, blackNovemberAtiva, natalAtivo, PROMO_FOXTON_PERCENTUAL, promoFoxtonAtiva } from "@/lib/campanha";
 import FaixaBlackFriday from "@/components/FaixaBlackFriday";
 import { SITE_URL as siteUrl } from "@/lib/site";
 
@@ -125,6 +125,23 @@ export default async function Home() {
     pecasOutlet.find((p) => p.imagem)?.imagem ??
     reserva.filter((p) => p.imagem && PARTE_DE_CIMA.test(p.nome))[1]?.imagem ??
     "";
+  // Promocao Foxton de verao (12 a 24/12/2026, ver lib/campanha.ts): banner logo depois do Natal,
+  // com foto de uma peca Foxton em promocao (camiseta/camisa primeiro). Sai sozinho depois de 24/12.
+  const pecasPromoFoxton = foxton.filter((p) => p.imagem && p.precoOriginal && p.preco < p.precoOriginal);
+  const fotoPromoFoxton =
+    pecasPromoFoxton.find((p) => PARTE_DE_CIMA.test(p.nome))?.imagem ?? pecasPromoFoxton[0]?.imagem ?? "";
+  const bannerPromoFoxton: BannerItem | null =
+    (promoFoxtonAtiva() || previa) && fotoPromoFoxton
+      ? {
+          imagem: fotoPromoFoxton,
+          marca: "Foxton",
+          label: "Promoção Foxton",
+          href: "/marca/foxton",
+          titulo: `Foxton com ${PROMO_FOXTON_PERCENTUAL}% off`,
+          subtitulo: "Camisetas, linho e bermudas do verão. Até 24/12 ou enquanto durar o estoque.",
+          botao: "Ver ofertas Foxton"
+        }
+      : null;
   const bannersCampanha: BannerItem[] = ([
     natalAtivo()
       ? {
@@ -140,6 +157,7 @@ export default async function Home() {
           aviso: avisoNatal()
         }
       : null,
+    bannerPromoFoxton,
     (pecasOutlet.length > 0 || previa) && fotoOutlet
       ? {
           imagem: fotoOutlet,

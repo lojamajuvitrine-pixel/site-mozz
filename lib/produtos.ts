@@ -6,6 +6,7 @@ import { UNIFICACOES, idPrincipalUnificado } from "@/lib/unificacoes";
 import { aplicarEstoqueAoVivo, carregarEstoqueAoVivo, type EstoqueAoVivo } from "@/lib/estoqueAoVivo";
 import { buscarPrecosBlackFridayCache } from "@/lib/blackFriday";
 import { precosBlackFridayLiberados } from "@/lib/blackFridayDatas";
+import { entraNaPromoFoxton, precoPromoFoxton, promoFoxtonAtiva } from "@/lib/campanha";
 
 // Uma variacao de COR do produto - cada cor tem suas proprias fotos (pode ser mais de uma,
 // quando cadastradas no Bling) e sua propria lista de tamanhos disponiveis.
@@ -268,6 +269,18 @@ function aplicarPrecoBlackFriday(produto: Produto, precos: Map<string, number>):
   return { ...produto, preco: precoBlack, precoOriginal: precoCheio, blackFriday: true };
 }
 
+// Promocao Foxton de verao (ver lib/campanha.ts): durante a janela, peca que entra na promo
+// passa a custar 30% abaixo do preco cheio do Bling - so' se isso for menor que o preco que ela
+// ja' tem (preco especial do painel, ajuste diario dos 10% ou Black Friday). O cheio vira o
+// "de" riscado.
+function aplicarPromoFoxton(produto: Produto, ativa: boolean): Produto {
+  if (!ativa || !entraNaPromoFoxton(produto)) return produto;
+  const precoCheio = produto.precoOriginal ?? produto.preco;
+  const precoPromo = precoPromoFoxton(precoCheio);
+  if (!(precoPromo > 0) || precoPromo >= produto.preco) return produto;
+  return { ...produto, preco: precoPromo, precoOriginal: precoCheio };
+}
+
 // Aplica a escolha manual de "1a foto" por cor (painel /admin/produtos, campo capaPorCor,
 // ver aplicarConfigEspecial acima) - so' REORDENA, nunca apaga nenhuma foto: a escolhida vai
 // pro inicio do array de imagens daquela cor, o resto continua atras dela na mesma ordem que
@@ -438,11 +451,13 @@ export async function listarProdutos(opcoes?: {
     carregarEstoqueAoVivo(!!opcoes?.estoqueFresco),
     precosBlackFridayLiberados(!!opcoes?.acessoVip) ? buscarPrecosBlackFridayCache() : Promise.resolve(new Map<string, number>())
   ]);
+  const promoFoxton = promoFoxtonAtiva();
   const produtos = catalogoComEstoque(estoque)
     .filter((p) => p.temEstoque !== false && MARCAS_ATIVAS.has(p.marca))
     .filter((p) => opcoes?.incluirSemFoto || !!p.imagem)
     .map((p) => aplicarConfigEspecial(p, config.get(p.id)))
     .map((p) => aplicarPrecoBlackFriday(p, precosBlack))
+    .map((p) => aplicarPromoFoxton(p, promoFoxton))
     .map(aplicarCapaPorCor)
     .map(ordenarCoresDisponiveisPrimeiro)
     .filter((p) => opcoes?.incluirInativos || p.ativo !== false)
