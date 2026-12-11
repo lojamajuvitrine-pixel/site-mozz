@@ -40,19 +40,22 @@ async function main() {
   }
   const ids = new Set(contatos.map((x) => x.id));
 
+  // o Bling aceita no maximo 366 dias por consulta - quebra o periodo em janelas de 365 dias
   const contas: Array<Record<string, unknown>> = [];
-  for (let pagina = 1; pagina <= 30; pagina++) {
-    await pausa();
-    const lote = await listarContasPagarBling({
-      pagina,
-      vencimentoDe: String(c.vencimento_de),
-      vencimentoAte: String(c.vencimento_ate),
-    });
-    for (const conta of lote) {
-      const idContato = (conta.contato as { id?: number } | undefined)?.id;
-      if (idContato && ids.has(idContato)) contas.push(conta);
+  const dia = 24 * 3600 * 1000;
+  const fim = new Date(`${c.vencimento_ate}T00:00:00Z`).getTime();
+  for (let inicio = new Date(`${c.vencimento_de}T00:00:00Z`).getTime(); inicio <= fim; inicio += 366 * dia) {
+    const de = new Date(inicio).toISOString().slice(0, 10);
+    const ate = new Date(Math.min(inicio + 365 * dia, fim)).toISOString().slice(0, 10);
+    for (let pagina = 1; pagina <= 30; pagina++) {
+      await pausa();
+      const lote = await listarContasPagarBling({ pagina, vencimentoDe: de, vencimentoAte: ate });
+      for (const conta of lote) {
+        const idContato = (conta.contato as { id?: number } | undefined)?.id;
+        if (idContato && ids.has(idContato)) contas.push(conta);
+      }
+      if (lote.length < 100) break;
     }
-    if (lote.length < 100) break;
   }
 
   contas.sort((a, b) => String(a.vencimento).localeCompare(String(b.vencimento)));
