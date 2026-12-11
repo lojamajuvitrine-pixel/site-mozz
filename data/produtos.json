@@ -7757,8 +7757,7 @@
           "GG"
         ],
         "tamanhosDisponiveis": [
-          "G",
-          "P"
+          "G"
         ]
       }
     ],
@@ -23321,9 +23320,8 @@
           "G"
         ],
         "tamanhosDisponiveis": [
-          "P",
-          "M",
-          "G"
+          "G",
+          "P"
         ]
       }
     ],
@@ -23765,9 +23763,8 @@
           "GG"
         ],
         "tamanhosDisponiveis": [
-          "P",
-          "M",
-          "GG"
+          "GG",
+          "P"
         ]
       }
     ],
@@ -24725,9 +24722,8 @@
           "GG"
         ],
         "tamanhosDisponiveis": [
-          "P",
-          "G",
-          "GG"
+          "GG",
+          "G"
         ]
       },
       {
@@ -25454,7 +25450,6 @@
           "G"
         ],
         "tamanhosDisponiveis": [
-          "M",
           "G"
         ]
       },
@@ -29201,7 +29196,7 @@
     "id": "16710501215",
     "nome": "Vestido Emily",
     "marca": "NV",
-    "preco": 789,
+    "preco": 0,
     "novo": true,
     "descricao": "",
     "cores": [
@@ -31769,8 +31764,7 @@
           "GG"
         ],
         "tamanhosDisponiveis": [
-          "M",
-          "G"
+          "M"
         ]
       },
       {
@@ -32938,8 +32932,7 @@
           "G"
         ],
         "tamanhosDisponiveis": [
-          "P",
-          "G"
+          "P"
         ]
       }
     ],
@@ -38895,7 +38888,6 @@
         ],
         "tamanhosDisponiveis": [
           "34",
-          "38",
           "40",
           "42"
         ]
