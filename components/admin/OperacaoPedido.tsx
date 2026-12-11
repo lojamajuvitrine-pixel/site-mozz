@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { ItemOperacao, PedidoOperacao } from "@/lib/operacao";
 import LeitorCodigo from "@/components/admin/LeitorCodigo";
+import { MOTIVOS_PROBLEMA } from "@/lib/motivosProblema";
 
 const TITULO: Record<string, string> = {
   separar: "Separar pedido",
@@ -69,6 +70,10 @@ export default function OperacaoPedido({ inicial }: { inicial: PedidoOperacao })
   const [retorno, setRetorno] = useState<{ ok: boolean; mensagem: string } | null>(null);
   const [operador, setOperador] = useState("");
   const [enviando, setEnviando] = useState(false);
+  const [abrirProblema, setAbrirProblema] = useState(false);
+  const [itensProblema, setItensProblema] = useState<number[]>([]);
+  const [motivo, setMotivo] = useState("");
+  const [observacao, setObservacao] = useState("");
 
   useEffect(() => {
     try {
@@ -186,18 +191,53 @@ export default function OperacaoPedido({ inicial }: { inicial: PedidoOperacao })
         </div>
       )}
 
-      {etapa === "separar" && !pedido.problema && (
-        <button
-          type="button"
-          disabled={enviando}
-          onClick={() => {
-            const observacao = window.prompt("Qual peça não foi encontrada? (opcional)") ?? "";
-            enviar({ acao: "nao-encontrei", observacao });
-          }}
-          className="min-h-12 border border-red-700 text-sm font-semibold text-red-800"
-        >
+      {etapa === "separar" && !pedido.problema && !abrirProblema && (
+        <button type="button" disabled={enviando} onClick={() => setAbrirProblema(true)} className="min-h-12 border border-red-700 text-sm font-semibold text-red-800">
           Não encontrei a peça
         </button>
+      )}
+
+      {etapa === "separar" && !pedido.problema && abrirProblema && (
+        <div className="flex flex-col gap-2 border border-red-300 p-3 text-sm">
+          <p className="font-semibold">Qual peça deu problema?</p>
+          {pedido.itens.map((i) => (
+            <label key={i.indice} className="flex min-h-10 items-center gap-2">
+              <input
+                type="checkbox"
+                checked={itensProblema.includes(i.indice)}
+                onChange={(e) => setItensProblema((atual) => (e.target.checked ? [...atual, i.indice] : atual.filter((x) => x !== i.indice)))}
+              />
+              {[i.nome, i.cor, i.tamanho && `tam. ${i.tamanho}`].filter(Boolean).join(" · ")}
+            </label>
+          ))}
+          <p className="mt-1 font-semibold">O que aconteceu?</p>
+          {MOTIVOS_PROBLEMA.map((m) => (
+            <label key={m} className="flex min-h-10 items-center gap-2">
+              <input type="radio" name="motivo" checked={motivo === m} onChange={() => setMotivo(m)} />
+              {m}
+            </label>
+          ))}
+          <textarea
+            value={observacao}
+            onChange={(e) => setObservacao(e.target.value)}
+            placeholder={motivo === "Outro" ? "Escreva o que aconteceu (obrigatório)" : "Observação (opcional). Ex.: tem o M, cliente pediu P"}
+            rows={2}
+            className="border border-stone-300 p-2"
+          />
+          <div className="grid grid-cols-2 gap-2">
+            <button type="button" onClick={() => setAbrirProblema(false)} className="min-h-11 border border-stone-300">
+              Voltar
+            </button>
+            <button
+              type="button"
+              disabled={enviando || itensProblema.length === 0 || !motivo || (motivo === "Outro" && !observacao.trim())}
+              onClick={() => enviar({ acao: "nao-encontrei", itensProblema, motivo, observacao })}
+              className="min-h-11 bg-red-800 font-semibold text-white disabled:opacity-40"
+            >
+              Enviar problema
+            </button>
+          </div>
+        </div>
       )}
 
       {pedido.formaEnvio === "correios" && pedido.separadoEm && !pedido.melhorEnvioId && !pedido.postadoEm && (

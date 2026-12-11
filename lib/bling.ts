@@ -679,3 +679,19 @@ export async function corrigirValoresItensPedidoBling(
     totalDesejadoItens,
   };
 }
+
+// Pedido postado ou entregue na loja -> "Atendido" no Bling (11/12/2026, pedido do Brunno).
+// Situacoes padrao do Bling: 15 = Em andamento, 9 = Atendido. So' mexe em pedido Em andamento,
+// nunca em cancelado ou ja atendido.
+export const ID_SITUACAO_ATENDIDO = 9;
+
+export async function marcarAtendidoBlingPorNumeroLoja(numeroLoja: string): Promise<"atendido" | "ja_estava" | "nao_achado"> {
+  const r = await blingFetch<{ data: Array<{ id: number; numeroLoja?: string; situacao?: { id?: number } }> }>(
+    `/pedidos/vendas?numerosLojas[]=${encodeURIComponent(numeroLoja)}&limite=5`
+  );
+  const pedido = (r.data ?? []).find((p) => String(p.numeroLoja ?? "") === numeroLoja);
+  if (!pedido) return "nao_achado";
+  if (pedido.situacao?.id !== 15) return "ja_estava";
+  await blingFetch(`/pedidos/vendas/${pedido.id}/situacoes/${ID_SITUACAO_ATENDIDO}`, { method: "PATCH" });
+  return "atendido";
+}

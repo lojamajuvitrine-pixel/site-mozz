@@ -50,6 +50,9 @@ jobs:
           if [ "$MODO" = "foxton-preco" ] || [ "$MODO" = "foxton-preco-conferir" ]; then
             # Foxton 10% abaixo do site oficial (roda sozinho todo dia no precos-oficiais.yml)
             npx tsx scripts/foxton-preco-10.ts "${MODO#foxton-preco-}"
+          elif [ "$MODO" = "bling-atendidos" ]; then
+            # Pedidos ja postados/entregues -> "Atendido" no Bling (11/12/2026)
+            npx tsx scripts/bling-atendidos.ts
           elif [ "$MODO" = "rastreio-email" ]; then
             # id = numero do pedido (MOZZ-... ou MANUAL-...) que ja' tem codigo de rastreio
             npx tsx scripts/enviar-email-rastreio.ts "$ID_VENDA"

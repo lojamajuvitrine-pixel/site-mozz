@@ -116,7 +116,7 @@ export async function alertarPecaNaoEncontrada(params: {
     `Cliente: ${escapar(params.nome)}`,
     `Peças do pedido: ${escapar(pecas)}`
   ];
-  if (params.observacao) linhas.push(`Observação: ${escapar(params.observacao.slice(0, 500))}`);
+  if (params.observacao) linhas.push(`<b>Problema:</b> ${escapar(params.observacao.slice(0, 800))}`);
   if (params.operador) linhas.push(`Quem separou: ${escapar(params.operador)}`);
   await enviar(`Peça não encontrada – pedido ${params.numeroPedido}`, montarHtml(linhas, [botao("Abrir o pedido no painel", PAINEL_PEDIDOS)]));
 }

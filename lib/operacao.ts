@@ -23,6 +23,8 @@ type ProdutoCatalogo = {
   gruposBlingPorTamanho?: Record<string, Array<string | number>>;
 };
 
+export { MOTIVOS_PROBLEMA } from "@/lib/motivosProblema";
+
 export type Etapa = "separar" | "embalar" | "postar" | "entregar" | "concluido";
 
 export type ItemOperacao = {

@@ -12,8 +12,20 @@ import {
   type LinhaPedido,
   type PedidoOperacao
 } from "@/lib/operacao";
+import { MOTIVOS_PROBLEMA } from "@/lib/operacao";
 import { gerarEtiquetaDoPedido } from "@/lib/etiquetaPedido";
 import { alertarPecaNaoEncontrada } from "@/lib/alertasLoja";
+import { marcarAtendidoBlingPorNumeroLoja } from "@/lib/bling";
+
+// Postado/entregue -> Atendido no Bling. Falha no Bling nao trava o painel.
+async function atendidoNoBling(numero: string) {
+  try {
+    await marcarAtendidoBlingPorNumeroLoja(numero);
+  } catch (erro) {
+    console.error(`Bling: nao marcou Atendido o pedido ${numero}:`, erro instanceof Error ? erro.message.slice(0, 200) : erro);
+  }
+}
+
 import { linkImpressaoEtiquetas, rastreioDaEtiqueta } from "@/lib/melhorEnvio";
 import { enviarEmailRastreioPedido } from "@/lib/emailRastreio";
 
@@ -23,6 +35,8 @@ import { enviarEmailRastreioPedido } from "@/lib/emailRastreio";
 type Corpo = {
   acao?: "ler" | "entregue-retirada" | "enviado-antigo" | "imprimir-correios" | "nao-encontrei" | "gerar-etiqueta";
   observacao?: string;
+  itensProblema?: number[];
+  motivo?: string;
   numero?: string;
   numeros?: string[];
   codigo?: string;
@@ -76,6 +90,7 @@ export async function POST(request: NextRequest) {
   }
 
   if (corpo.acao === "enviado-antigo") {
+    await atendidoNoBling(numero);
     return atualizar({ postado_em: agora, postado_por: `${operador ?? "painel"} (já enviado antes)` }, "Pedido marcado como já enviado.");
   }
 
@@ -84,15 +99,22 @@ export async function POST(request: NextRequest) {
   // 11/12/2026: peca nao encontrada -> pedido para, sem etiqueta, e o Brunno e' avisado.
   if (corpo.acao === "nao-encontrei") {
     const observacao = (corpo.observacao ?? "").trim().slice(0, 500);
+    const motivo = MOTIVOS_PROBLEMA.find((m) => m === corpo.motivo);
+    const escolhidos = pedido.itens.filter((i) => (corpo.itensProblema ?? []).includes(i.indice));
+    if (escolhidos.length === 0) return resposta({ ok: false, mensagem: "Marque qual peça deu problema.", pedido });
+    if (!motivo) return resposta({ ok: false, mensagem: "Escolha o que aconteceu com a peça.", pedido });
+    if (motivo === "Outro" && !observacao) return resposta({ ok: false, mensagem: "Em \"Outro\", escreva o que aconteceu.", pedido });
+    const pecas = escolhidos.map((i) => [i.nome, i.cor, i.tamanho && `tam. ${i.tamanho}`].filter(Boolean).join(" ")).join("; ");
+    const problema = `${pecas} – ${motivo}${observacao ? `. Obs.: ${observacao}` : ""}`;
     await alertarPecaNaoEncontrada({
       numeroPedido: numero,
       nome: pedido.nome,
       itens: pedido.itens.map((i) => ({ nome: [i.nome, i.cor, i.tamanho && `tam. ${i.tamanho}`].filter(Boolean).join(" "), qtd: i.quantidade })),
-      observacao,
+      observacao: problema,
       operador
     });
     return atualizar(
-      { status_envio: "problema", problema: observacao || "Peça não encontrada na separação", problema_em: agora },
+      { status_envio: "problema", problema, problema_em: agora },
       "Pedido marcado com problema. O Brunno foi avisado e vai falar com a cliente."
     );
   }
@@ -106,7 +128,8 @@ export async function POST(request: NextRequest) {
 
   if (corpo.acao === "entregue-retirada") {
     if (pedido.etapa !== "entregar") return resposta({ ok: false, mensagem: "Primeiro separe e embale o pedido.", pedido });
-    return atualizar({ postado_em: agora, postado_por: operador }, "Entregue na loja.");
+    await atendidoNoBling(numero);
+    return atualizar({ postado_em: agora, postado_por: operador, status_envio: "entregue" }, "Entregue na loja.");
   }
 
   if (corpo.acao !== "ler" || !corpo.codigo) return resposta({ ok: false, mensagem: "Leitura vazia", pedido }, 400);
@@ -198,6 +221,7 @@ export async function POST(request: NextRequest) {
       "Etiqueta certa. Pedido postado."
     );
     if (!linha.email_rastreio_enviado_em) await enviarEmailRastreioPedido(numero);
+    await atendidoNoBling(numero);
     return resultado;
   }
 
