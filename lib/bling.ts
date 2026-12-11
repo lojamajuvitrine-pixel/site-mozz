@@ -597,6 +597,51 @@ export async function listarFormasPagamentoBling() {
   return r.data ?? [];
 }
 
+// ---- Contas a pagar (11/12/2026) - usadas por scripts/conta-pagar.ts ----------------------
+// Guias da contabilidade (DARF, FGTS, DAS...) e folha que o assistente le no e-mail e grava na
+// tabela contas_pagar do Supabase; o workflow venda-manual.yml (modos conta-pagar-*) lanca aqui.
+
+export type CategoriaBling = { id: number; descricao: string; tipo?: number; idCategoriaPai?: number };
+
+// GET /categorias/receitas-despesas - todas as categorias financeiras (receitas e despesas).
+export async function listarCategoriasFinanceirasBling() {
+  const todas: CategoriaBling[] = [];
+  for (let pagina = 1; pagina <= 5; pagina++) {
+    const r = await blingFetch<{ data: CategoriaBling[] }>(
+      `/categorias/receitas-despesas?pagina=${pagina}&limite=100`,
+    );
+    const lote = r.data ?? [];
+    todas.push(...lote);
+    if (lote.length < 100) break;
+  }
+  return todas;
+}
+
+// GET /contatos?pesquisa= - procura o fornecedor pelo nome.
+export async function buscarContatosBling(pesquisa: string) {
+  const r = await blingFetch<{ data: Array<{ id: number; nome: string; numeroDocumento?: string }> }>(
+    `/contatos?pesquisa=${encodeURIComponent(pesquisa)}&limite=100`,
+  );
+  return r.data ?? [];
+}
+
+// GET /contas/pagar - uma conta ja' lancada, pra conferir o formato que o Bling usa.
+export async function exemploContaPagarBling() {
+  const lista = await blingFetch<{ data: Array<{ id: number }> }>("/contas/pagar?limite=1");
+  const id = lista.data?.[0]?.id;
+  if (!id) return null;
+  const detalhe = await blingFetch<{ data: unknown }>(`/contas/pagar/${id}`);
+  return detalhe.data ?? null;
+}
+
+// POST /contas/pagar - cria a conta a pagar.
+export async function criarContaPagarBling(corpo: Record<string, unknown>) {
+  return blingFetch<{ data?: { id?: number } }>("/contas/pagar", {
+    method: "POST",
+    body: JSON.stringify(corpo),
+  });
+}
+
 export async function listarVendedoresBling() {
   const r = await blingFetch<{ data: Array<{ id: number; contato?: { nome?: string }; situacao?: string }> }>(
     "/vendedores?limite=100",
