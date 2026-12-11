@@ -78,7 +78,7 @@ export function limiarFreteGratis(limiarBase: number | null, temPecaPromocional:
 // Meta, e volta sozinho ao preco normal depois do fim - sem gravar nada no Supabase nem no
 // Bling. O ajuste diario "Foxton 10% abaixo do site oficial" (scripts/foxton-preco-10.ts)
 // continua rodando; durante a promocao vale sempre o menor preco.
-export const PROMO_FOXTON_INICIO = "2026-12-12T00:00:00-03:00";
+export const PROMO_FOXTON_INICIO = "2026-12-11T00:00:00-03:00";
 export const PROMO_FOXTON_FIM = "2026-12-24T23:59:59-03:00";
 export const PROMO_FOXTON_PERCENTUAL = 30;
 const PROMO_FOXTON_ID_MINIMO = 16700000000;
