@@ -26,9 +26,10 @@ export default function OperacaoHoje({ pedidos: iniciais, hoje }: { pedidos: Ped
 
   const contar = (etapa: string) => pedidos.filter((p) => p.etapa === etapa).length;
   // Desde 11/12/2026 a etiqueta so' sai depois de separar: sem etiqueta antes disso e' normal.
-  const comFalha = pedidos.filter((p) => p.statusEnvio === "problema" || p.statusEnvio === "falha_etiqueta" || (p.formaEnvio === "correios" && !p.melhorEnvioId && p.etapa !== "separar"));
+  const comFalha = pedidos.filter((p) => p.statusEnvio === "problema" || (p.formaEnvio === "correios" && !p.melhorEnvioId && p.etapa !== "separar"));
   const paraImprimir = pedidos.filter((p) => p.etapa === "separar" || p.etapa === "embalar");
-  const comEtiquetaCorreios = paraImprimir.filter((p) => p.formaEnvio === "correios" && p.melhorEnvioId);
+  // Etiqueta dos Correios: todo pedido que ja' tem etiqueta e ainda nao foi postado.
+  const comEtiquetaCorreios = pedidos.filter((p) => p.formaEnvio === "correios" && p.melhorEnvioId && p.etapa !== "concluido");
 
   async function imprimirCorreios() {
     setImprimindo(true);
@@ -90,8 +91,17 @@ export default function OperacaoHoje({ pedidos: iniciais, hoje }: { pedidos: Ped
 
       {comFalha.map((p) => (
         <div key={p.numero} className="mt-3 border border-red-200 bg-red-50 p-3 text-sm text-red-900">
-          <p className="font-semibold">Etiqueta dos Correios não gerada · {p.numero}</p>
-          <p>Gere a etiqueta no Melhor Envio (o alerta por e-mail traz o motivo e o saldo).</p>
+          {p.statusEnvio === "problema" ? (
+            <>
+              <p className="font-semibold">Pedido com problema · {p.numero}</p>
+              <p>{p.problema ?? "Peça não encontrada na separação."} O Brunno está resolvendo com a cliente.</p>
+            </>
+          ) : (
+            <>
+              <p className="font-semibold">Etiqueta dos Correios não gerada · {p.numero}</p>
+              <p>Abra o pedido e toque em &quot;Gerar etiqueta dos Correios&quot;. Se não sair, falta saldo no Melhor Envio.</p>
+            </>
+          )}
         </div>
       ))}
 
@@ -145,9 +155,11 @@ export default function OperacaoHoje({ pedidos: iniciais, hoje }: { pedidos: Ped
                   <span className={`self-start px-1.5 py-0.5 text-xs font-semibold ${rotulo.classe}`}>{rotulo.texto}</span>
                 </div>
               </Link>
-              <button type="button" onClick={() => jaEnviado(p.numero)} className="w-full border-t border-stone-100 py-2 text-xs text-mozz-gray">
-                Já foi enviado antes do painel
-              </button>
+              {!p.separadoEm && (
+                <button type="button" onClick={() => jaEnviado(p.numero)} className="w-full border-t border-stone-100 py-2 text-xs text-mozz-gray">
+                  Já foi enviado antes do painel
+                </button>
+              )}
             </li>
           );
         })}
