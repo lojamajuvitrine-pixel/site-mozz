@@ -630,6 +630,7 @@ export async function exemploContaPagarBling() {
   const lista = await blingFetch<{ data: Array<{ id: number }> }>("/contas/pagar?limite=1");
   const id = lista.data?.[0]?.id;
   if (!id) return null;
+  await aguardar(1200); // Bling aceita so' 3 requisicoes por segundo
   const detalhe = await blingFetch<{ data: unknown }>(`/contas/pagar/${id}`);
   return detalhe.data ?? null;
 }

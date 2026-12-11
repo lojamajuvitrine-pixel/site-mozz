@@ -109,6 +109,7 @@ async function main() {
 
   if (modo === "conferir") {
     let exemplo: unknown = null;
+    await new Promise((r) => setTimeout(r, 1200)); // Bling: no maximo 3 requisicoes por segundo
     try {
       exemplo = await exemploContaPagarBling();
     } catch (erro) {
