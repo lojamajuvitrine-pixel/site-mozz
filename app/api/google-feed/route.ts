@@ -7,6 +7,7 @@ import { SITE_URL as siteUrl } from "@/lib/site";
 import { regraFretePromocionalAtiva } from "@/lib/campanha";
 import { feedComFretePagoDaBlack } from "@/lib/blackFridayDatas";
 import { nomeDaCorParaExibir } from "@/lib/coresFiltro";
+import { carregarDadosGiro, calcularGiroPorProduto, rotuloMargem } from "@/lib/etiquetasGiroFeed";
 
 // Feed de catalogo pro Google Merchant Center (Google Shopping / listagens gratuitas) - fica
 // publico em /api/google-feed, sem autenticacao (o Google busca isso sozinho via "busca
@@ -226,14 +227,6 @@ function corNoNomeDaPeca(nome: string): string {
   return "";
 }
 
-function faixaDePreco(preco: number): string {
-  if (preco <= 200) return "Até R$ 200";
-  if (preco <= 400) return "R$ 200 a 400";
-  if (preco <= 800) return "R$ 400 a 800";
-  if (preco <= 1500) return "R$ 800 a 1500";
-  return "Acima de R$ 1500";
-}
-
 function rotuloEstoque(tamanhosDisponiveis: number): string {
   if (tamanhosDisponiveis <= 1) return "1 tamanho em estoque";
   if (tamanhosDisponiveis >= 6) return "6 ou mais tamanhos em estoque";
@@ -291,7 +284,11 @@ function corasMescladas(produto: Produto): Array<{ cor: string; imagens: string[
   return Array.from(porChave.values());
 }
 
-function linhasDoProduto(produto: Produto, oficiais: Map<string, PrecoOficialFeed>): Array<Record<Coluna, string>> {
+function linhasDoProduto(
+  produto: Produto,
+  oficiais: Map<string, PrecoOficialFeed>,
+  giroPorProduto: Map<string, string>
+): Array<Record<Coluna, string>> {
   const temOferta = typeof produto.precoOriginal === "number" && produto.precoOriginal > produto.preco;
   const precoCheio = (produto.precoOriginal ?? produto.preco).toFixed(2);
   const precoAtual = produto.preco.toFixed(2);
@@ -364,8 +361,10 @@ function linhasDoProduto(produto: Produto, oficiais: Map<string, PrecoOficialFee
         product_type: tipoProduto,
         shipping_weight: PESO_ENVIO,
         shipping_label: etiquetaFrete,
-        custom_label_0: produto.marca,
-        custom_label_1: faixaDePreco(produto.preco),
+        // 12/12/2026: giro e margem (ver lib/etiquetasGiroFeed.ts). Marca e faixa de preco sairam:
+        // os grupos do Shopping usam o campo "brand" proprio do Google, nao estas etiquetas.
+        custom_label_0: giroPorProduto.get(produto.id) ?? "normal",
+        custom_label_1: rotuloMargem(produto, oficiais.get(String(produto.id))),
         custom_label_2: rotuloEstoque(tamanhosEmEstoque),
         custom_label_3: curadoria,
         // grupos do Shopping (03/12/2026): Outlet, Farm e "Ganha no preco" (ver lib/precosOficiaisFeed.ts)
@@ -384,8 +383,15 @@ function linhasDoProduto(produto: Produto, oficiais: Map<string, PrecoOficialFee
 }
 
 export async function GET() {
-  const [produtos, oficiais] = await Promise.all([listarProdutos(), carregarPrecosOficiais()]);
-  const linhas = produtos.filter((produto) => !!produto.imagem).flatMap((produto) => linhasDoProduto(produto, oficiais));
+  const [produtos, oficiais, dadosGiro] = await Promise.all([
+    listarProdutos(),
+    carregarPrecosOficiais(),
+    carregarDadosGiro()
+  ]);
+  const giroPorProduto = calcularGiroPorProduto(produtos, dadosGiro);
+  const linhas = produtos
+    .filter((produto) => !!produto.imagem)
+    .flatMap((produto) => linhasDoProduto(produto, oficiais, giroPorProduto));
 
   const csv =
     [COLUNAS.join(","), ...linhas.map((linha) => COLUNAS.map((coluna) => csvEscape(linha[coluna])).join(","))].join(
