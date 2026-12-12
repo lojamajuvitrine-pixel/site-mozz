@@ -1,5 +1,6 @@
 import { cache } from "react";
 import produtosData from "@/data/produtos.json";
+import { NOMES_ANIMALE } from "@/lib/nomesAnimale";
 import { categoriaDoProduto, type TabelaMedidas } from "@/lib/detalhesProduto";
 import { buscarConfigProdutos, type ConfigProduto } from "@/lib/produtoConfig";
 import { UNIFICACOES, idPrincipalUnificado } from "@/lib/unificacoes";
@@ -106,7 +107,9 @@ const DESCRICOES_CORRIGIDAS: Record<string, string> = {
 
 function normalizarNomeDoProduto(produto: Produto): Produto {
   const descricao = DESCRICOES_CORRIGIDAS[produto.id] ?? produto.descricao;
-  return { ...produto, nome: capitalizarNomeProduto(produto.nome), descricao };
+  // nome oficial da Animale quando a peca esta na lista (ver lib/nomesAnimale.ts)
+  const nome = NOMES_ANIMALE[produto.id] ?? capitalizarNomeProduto(produto.nome);
+  return { ...produto, nome, descricao };
 }
 
 // Devolve o id do produto NO BLING (numerico) que corresponde a uma cor+tamanho especificos -
