@@ -1,5 +1,7 @@
 "use client";
 
+import { registrarVisita } from "@/lib/trafego";
+
 // Eventos de ecommerce pro Meta Pixel e Google Analytics - sem isso, o pixel so' sabe que
 // alguem visitou o site (PageView), mas nao sabe quem colocou peca na sacola, quem chegou
 // perto de comprar ou quem comprou de fato. Sao esses 4 eventos (ViewContent, AddToCart,
@@ -46,6 +48,7 @@ function itensParaGA(itens: ItemRastreado[]) {
 // Purchase. Sem isso, o Pixel nao consegue montar publico de remarketing de "quem viu peca
 // X mas nao comprou", nem otimizar campanha por quem tem intencao real de compra.
 export function rastrearVisualizarProduto(item: ItemRastreado) {
+  registrarVisita("ver_peca", item.nome);
   window.fbq?.("track", "ViewContent", {
     content_ids: [item.id],
     content_name: item.nome,
@@ -67,6 +70,7 @@ export function rastrearVisualizarProduto(item: ItemRastreado) {
 const jaRastreadosNoCarrinho = new Set<string>();
 
 export function rastrearAdicionarAoCarrinho(item: ItemRastreado) {
+  registrarVisita("sacola", item.nome);
   if (jaRastreadosNoCarrinho.has(item.id)) return;
   jaRastreadosNoCarrinho.add(item.id);
   const valor = item.preco * item.quantidade;
@@ -85,6 +89,7 @@ export function rastrearAdicionarAoCarrinho(item: ItemRastreado) {
 }
 
 export function rastrearIniciarCheckout(itens: ItemRastreado[]) {
+  registrarVisita("checkout");
   const valor = itens.reduce((soma, i) => soma + i.preco * i.quantidade, 0);
   window.fbq?.("track", "InitiateCheckout", {
     content_ids: itens.map((i) => i.id),
@@ -101,6 +106,7 @@ export function rastrearIniciarCheckout(itens: ItemRastreado[]) {
 }
 
 export function rastrearCompra(pedidoId: string, itens: ItemRastreado[]) {
+  registrarVisita("compra");
   const valor = itens.reduce((soma, i) => soma + i.preco * i.quantidade, 0);
   window.fbq?.("track", "Purchase", {
     content_ids: itens.map((i) => i.id),
@@ -172,6 +178,7 @@ export function lerIdsGoogleAnalytics(): { gaClientId?: string; gaSessionId?: st
 // (importada do GA4 como "contato_whatsapp") e evento "Contact" no Pixel da Meta. Disparado
 // pelo components/RastreioWhatsapp.tsx, que escuta cliques no site inteiro.
 export function rastrearContatoWhatsapp(origem: string) {
+  registrarVisita("whatsapp");
   window.fbq?.("track", "Contact", { content_name: origem });
   window.gtag?.("event", "contato_whatsapp", { pagina_origem: origem });
 }

@@ -1,4 +1,7 @@
 import OrigemVisita from "@/components/OrigemVisita";
+import RastreioVisitas from "@/components/RastreioVisitas";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata } from "next";
 import Script from "next/script";
 import "./globals.css";
@@ -133,6 +136,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <BotaoWhatsapp />
             <RastreioWhatsapp />
             <OrigemVisita />
+            <RastreioVisitas />
+            <Analytics />
+            <SpeedInsights />
           </FavoritosProvider>
         </CartProvider>
       </body>
