@@ -1,4 +1,5 @@
-// Foxton sempre 10% abaixo do site oficial (10/12/2026, decisao do Brunno). Roda todo dia logo
+// Foxton sempre 10% abaixo do site oficial (10/12/2026, decisao do Brunno); algumas pecas 30%
+// abaixo (DESCONTO_ESPECIAL, 12/12/2026). Roda todo dia logo
 // depois do robo de precos (scripts/precos-oficiais.ts) e grava o preco especial de cada peca
 // Foxton em produtos_site:
 // - preco de referencia = o preco mais comum no foxtonbrasil.com.br entre as nossas cores com
@@ -20,8 +21,19 @@ import { UNIFICACOES } from "../lib/unificacoes";
 
 const soConferir = process.argv[2] === "conferir";
 
-function dezPorCentoAbaixo(valor: number): number {
-  return Math.round((Math.floor(valor * 0.9 - 0.9) + 0.9) * 100) / 100;
+// Excecoes (12/12/2026, Brunno): pecas Foxton mais clicadas no Google ficam 30% abaixo do site
+// oficial. Peca que o robo nao acha no site oficial usa o nosso preco cheio como referencia.
+const DESCONTO_ESPECIAL: Record<string, number> = {
+  "16708215303": 0.3, // Camisa Manga Curta Buzios
+  "16714545399": 0.3, // Camisa ML Linho Estival
+  "16718845179": 0.3, // Camisa MC Linho Estival
+  "16706317190": 0.3, // Polo Tricot Saint Michel
+  "16708158396": 0.3, // Bermuda Chino
+  "16458308923": 0.3 // Calca Chino Slim
+};
+
+function abaixo(valor: number, desconto: number): number {
+  return Math.round((Math.floor(valor * (1 - desconto) - 0.9) + 0.9) * 100) / 100;
 }
 
 async function main() {
@@ -46,10 +58,11 @@ async function main() {
   for (const p of produtos) {
     const id = String(p.id);
     if (absorvidos.has(id)) continue;
-    const oficial = oficialPorId.get(id);
+    const desconto = DESCONTO_ESPECIAL[id] ?? 0.1;
+    const cheio = Number(p.preco);
+    const oficial = oficialPorId.get(id) ?? (DESCONTO_ESPECIAL[id] ? { preco_por: cheio, preco_de: cheio, por_cor: [] } : undefined);
     const config = configPorId.get(id);
     if (!oficial || config?.outlet) continue;
-    const cheio = Number(p.preco);
     const coresComEstoque = new Set(((p.cores ?? []) as any[]).filter((c) => (c.tamanhosDisponiveis ?? []).length).map((c) => c.cor));
     const precosCor = ((oficial.por_cor ?? []) as any[]).filter((c) => coresComEstoque.has(c.cor)).map((c) => Number(c.por)).filter((v) => v > 0);
     let referencia = Number(oficial.preco_por);
@@ -60,7 +73,7 @@ async function main() {
     }
     const deles = Number(oficial.preco_de) || referencia;
     if (!(referencia > 0) || Math.abs(deles - cheio) / cheio > 0.35) continue;
-    let novo = dezPorCentoAbaixo(referencia);
+    let novo = abaixo(referencia, desconto);
     const piso = precoPisoMargem("Foxton", cheio);
     if (piso && novo < piso) novo = piso;
     const especial = novo < cheio ? novo : null;
