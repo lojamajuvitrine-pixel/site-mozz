@@ -23,6 +23,8 @@ export function mensagemNatal(agora = new Date()): string | null {
   const hoje = hojeEmBrasilia(agora);
   if (hoje <= "2026-12-15") return "Natal: compre até 15/12 com SEDEX e receba antes do dia 24";
   if (hoje <= "2026-12-17") return "Sul, Sudeste e Centro-Oeste: ainda dá tempo com SEDEX até 17/12";
+  // 12/12/2026 (Brunno aprovou): depois do ultimo prazo do SEDEX, so' retirada na loja ate' 24/12.
+  if (hoje <= "2026-12-24") return "Presente de última hora? Retire na loja em Reserva até 24/12";
   return null;
 }
 
