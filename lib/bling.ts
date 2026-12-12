@@ -651,6 +651,20 @@ export async function listarContasPagarBling(params: { pagina: number; venciment
   return r.data ?? [];
 }
 
+// GET /pedidos/vendas - pedidos de venda de um periodo (so' leitura) - base das comissoes.
+export async function listarPedidosVendaPeriodoBling(params: { pagina: number; dataInicial: string; dataFinal: string }) {
+  const r = await blingFetch<{ data: Array<{ id: number; loja?: { id?: number }; situacao?: { id?: number; valor?: number } }> }>(
+    `/pedidos/vendas?pagina=${params.pagina}&limite=100&dataInicial=${params.dataInicial}&dataFinal=${params.dataFinal}`,
+  );
+  return r.data ?? [];
+}
+
+// GET /pedidos/vendas/{id} - detalhe do pedido (traz vendedor e totais).
+export async function buscarPedidoVendaBling(id: number) {
+  const r = await blingFetch<{ data: unknown }>(`/pedidos/vendas/${id}`);
+  return r.data;
+}
+
 // POST /contas/pagar - cria a conta a pagar.
 export async function criarContaPagarBling(corpo: Record<string, unknown>) {
   return blingFetch<{ data?: { id?: number } }>("/contas/pagar", {
