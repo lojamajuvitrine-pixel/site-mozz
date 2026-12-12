@@ -392,9 +392,21 @@ function catalogoComEstoque(estoque: EstoqueAoVivo | null): Produto[] {
   if (catalogoMemorizado && catalogoMemorizado.estoque === estoque) return catalogoMemorizado.produtos;
   const base = produtosData as Produto[];
   const comEstoque = estoque ? base.map((p) => aplicarEstoqueAoVivo(p, estoque)) : base;
-  const produtos = aplicarUnificacoes(comEstoque);
+  const produtos = aplicarUnificacoes(comEstoque).map(esconderCoresSemFoto);
   catalogoMemorizado = { estoque, produtos };
   return produtos;
+}
+
+// Cor sem foto nao aparece no site (12/12/2026, pedido do Brunno): se a peca tem pelo menos uma
+// cor com foto, as cores sem nenhuma foto saem da lista (nao da' pra vender uma cor que a cliente
+// nao ve). Peca sem foto em nenhuma cor fica como esta' (segue a regra antiga do catalogo).
+// Roda depois das unificacoes, porque a cor absorvida de outro cadastro pode trazer as fotos.
+function esconderCoresSemFoto(produto: Produto): Produto {
+  if (!produto.cores || produto.cores.length < 2) return produto;
+  const comFoto = produto.cores.filter((c) => c.imagens.length > 0);
+  if (comFoto.length === 0 || comFoto.length === produto.cores.length) return produto;
+  const temEstoque = comFoto.some((c) => tamanhosDisponiveisDoColor(c).length > 0);
+  return { ...produto, cores: comFoto, temEstoque };
 }
 
 // Cor com estoque sempre na frente (16/10/2026, pedido do Brunno: "acho muito ruim a primeira
