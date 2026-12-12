@@ -2046,13 +2046,11 @@
         "tamanhos": [
           "38"
         ],
-        "tamanhosDisponiveis": [
-          "38"
-        ]
+        "tamanhosDisponiveis": []
       }
     ],
     "imagem": "/produtos/16643883905--unico--0.jpg",
-    "temEstoque": true
+    "temEstoque": false
   },
   {
     "id": "16629072113",
@@ -8337,8 +8335,7 @@
           "GG"
         ],
         "tamanhosDisponiveis": [
-          "GG",
-          "P"
+          "GG"
         ]
       }
     ],
@@ -11065,9 +11062,7 @@
           "G",
           "GG"
         ],
-        "tamanhosDisponiveis": [
-          "G"
-        ]
+        "tamanhosDisponiveis": []
       }
     ],
     "imagem": "/produtos/16434114422--preto-stoned--0.jpg",
@@ -12733,9 +12728,7 @@
           "G",
           "GG"
         ],
-        "tamanhosDisponiveis": [
-          "P"
-        ]
+        "tamanhosDisponiveis": []
       },
       {
         "cor": "Azul Marinho",
@@ -12775,7 +12768,7 @@
       }
     ],
     "imagem": "/produtos/16454777923--azul-claro--0.jpg",
-    "temEstoque": true
+    "temEstoque": false
   },
   {
     "id": "16453535504",
@@ -14016,8 +14009,7 @@
           "GG"
         ],
         "tamanhosDisponiveis": [
-          "GG",
-          "M"
+          "GG"
         ]
       }
     ],
@@ -14333,8 +14325,7 @@
           "GG"
         ],
         "tamanhosDisponiveis": [
-          "GG",
-          "P"
+          "GG"
         ]
       },
       {
@@ -14357,9 +14348,8 @@
           "GG"
         ],
         "tamanhosDisponiveis": [
-          "GG",
           "G",
-          "M",
+          "GG",
           "P"
         ]
       },
@@ -14595,13 +14585,11 @@
           "G",
           "GG"
         ],
-        "tamanhosDisponiveis": [
-          "P"
-        ]
+        "tamanhosDisponiveis": []
       }
     ],
     "imagem": "/produtos/16535291900--off-white--0.jpg",
-    "temEstoque": true
+    "temEstoque": false
   },
   {
     "id": "16535577364",
@@ -14625,13 +14613,11 @@
           "G",
           "GG"
         ],
-        "tamanhosDisponiveis": [
-          "P"
-        ]
+        "tamanhosDisponiveis": []
       }
     ],
     "imagem": "/produtos/16535577364--fuligem--0.jpg",
-    "temEstoque": true
+    "temEstoque": false
   },
   {
     "id": "16535596573",
@@ -16019,7 +16005,6 @@
           "GG"
         ],
         "tamanhosDisponiveis": [
-          "M",
           "GG"
         ]
       },
@@ -16385,8 +16370,7 @@
           "48"
         ],
         "tamanhosDisponiveis": [
-          "46",
-          "38"
+          "46"
         ]
       }
     ],
@@ -17369,7 +17353,6 @@
         ],
         "tamanhosDisponiveis": [
           "3G",
-          "M",
           "P"
         ]
       },
@@ -19504,7 +19487,6 @@
         ],
         "tamanhosDisponiveis": [
           "3G",
-          "M",
           "P"
         ]
       }
@@ -20379,8 +20361,7 @@
           "GG"
         ],
         "tamanhosDisponiveis": [
-          "GG",
-          "P"
+          "GG"
         ]
       },
       {
@@ -26337,8 +26318,7 @@
         ],
         "tamanhosDisponiveis": [
           "38",
-          "40",
-          "42"
+          "40"
         ]
       }
     ],
@@ -27190,7 +27170,6 @@
           "M"
         ],
         "tamanhosDisponiveis": [
-          "PP",
           "M"
         ]
       },
@@ -30842,7 +30821,6 @@
           "G"
         ],
         "tamanhosDisponiveis": [
-          "M",
           "G"
         ]
       }
@@ -32081,8 +32059,7 @@
           "GG"
         ],
         "tamanhosDisponiveis": [
-          "P",
-          "G"
+          "P"
         ]
       },
       {
