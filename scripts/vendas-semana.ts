@@ -51,6 +51,7 @@ async function main() {
   const porVendedora: Record<string, Soma> = {};
   const porLojaVendedora: Record<string, Record<string, Soma>> = {};
   const porSituacao: Record<string, number> = {};
+  const pedidosPorVendedora: Record<string, Array<Record<string, unknown>>> = {};
 
   for (const resumo of lista) {
     await pausa();
@@ -72,6 +73,14 @@ async function main() {
     if (lojasFisicas.has(loja)) {
       porVendedora[vendedora] ??= nova();
       somar(porVendedora[vendedora]);
+      pedidosPorVendedora[vendedora] ??= [];
+      pedidosPorVendedora[vendedora].push({
+        numero: p.numero,
+        data: p.data,
+        total: Number(p.total ?? 0),
+        cliente: String(p.contato?.nome ?? "").split(" ")[0],
+        situacao,
+      });
     }
   }
 
@@ -83,7 +92,7 @@ async function main() {
   Object.values(porLojaVendedora).forEach((m) => Object.values(m).forEach(arredondar));
 
   await supabase.from("vendas_semana").update({
-    resultado: { pedidosNoPeriodo: lista.length, lojasFisicas: [...lojasFisicas], porVendedora, porLojaVendedora, porSituacao },
+    resultado: { pedidosNoPeriodo: lista.length, lojasFisicas: [...lojasFisicas], porVendedora, pedidosPorVendedora, porLojaVendedora, porSituacao },
   }).eq("id", id);
   console.log(`Vendas da semana: ${lista.length} pedido(s) lidos - ver linha no Supabase`);
 }
