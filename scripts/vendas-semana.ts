@@ -4,8 +4,8 @@
 // id. O resultado (totais por vendedora, por loja e por situacao) volta pra propria linha; o log
 // publico nao mostra nomes nem valores.
 //
-// Loja fisica = pedido sem loja virtual vinculada (loja.id 0 ou vazio). Pedidos do site (loja
-// 206369243), Soma Place e Mercado Livre ficam de fora. Cancelados ficam de fora do total.
+// Loja fisica = as lojas do Bling listadas na coluna lojas_fisicas da linha (o resto - site
+// 206369243, Soma Place, Mercado Livre - aparece so' no detalhe por loja). Cancelados ficam de fora.
 //
 // Uso: tsx scripts/vendas-semana.ts <id>
 import { config as carregarEnv } from "dotenv";
@@ -45,40 +45,47 @@ async function main() {
     if (lote.length < 100) break;
   }
 
+  // lojas que contam como loja fisica: coluna lojas_fisicas da linha (ids das lojas no Bling);
+  // sem ela, so' pedido sem loja vinculada
+  const lojasFisicas = new Set<string>(((linha.lojas_fisicas as number[] | null) ?? [0]).map(String));
   const porVendedora: Record<string, Soma> = {};
-  const porLoja: Record<string, Soma> = {};
+  const porLojaVendedora: Record<string, Record<string, Soma>> = {};
   const porSituacao: Record<string, number> = {};
-  const fisicos = lista.filter((p) => !p.loja?.id);
 
-  for (const p of lista) {
-    const loja = String(p.loja?.id ?? 0);
-    porLoja[loja] ??= nova();
-    porLoja[loja].pedidos++;
-  }
-
-  for (const resumo of fisicos) {
+  for (const resumo of lista) {
     await pausa();
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const p: any = await buscarPedidoVendaBling(resumo.id);
+    const loja = String(p.loja?.id ?? 0);
     const situacao = `${p.situacao?.id ?? "?"}/${p.situacao?.valor ?? "?"}`;
     porSituacao[situacao] = (porSituacao[situacao] ?? 0) + 1;
     if (p.situacao?.valor === 2) continue; // cancelado
     const vendedora = p.vendedor?.id ? nomeVendedor.get(p.vendedor.id) ?? String(p.vendedor.id) : "(sem vendedor)";
-    porVendedora[vendedora] ??= nova();
-    porVendedora[vendedora].pedidos++;
-    porVendedora[vendedora].total += Number(p.total ?? 0);
-    porVendedora[vendedora].totalProdutos += Number(p.totalProdutos ?? 0);
+    const somar = (s: Soma) => {
+      s.pedidos++;
+      s.total += Number(p.total ?? 0);
+      s.totalProdutos += Number(p.totalProdutos ?? 0);
+    };
+    porLojaVendedora[loja] ??= {};
+    porLojaVendedora[loja][vendedora] ??= nova();
+    somar(porLojaVendedora[loja][vendedora]);
+    if (lojasFisicas.has(loja)) {
+      porVendedora[vendedora] ??= nova();
+      somar(porVendedora[vendedora]);
+    }
   }
 
-  for (const s of Object.values(porVendedora)) {
+  const arredondar = (s: Soma) => {
     s.total = arred(s.total);
     s.totalProdutos = arred(s.totalProdutos);
-  }
+  };
+  Object.values(porVendedora).forEach(arredondar);
+  Object.values(porLojaVendedora).forEach((m) => Object.values(m).forEach(arredondar));
 
   await supabase.from("vendas_semana").update({
-    resultado: { pedidosNoPeriodo: lista.length, pedidosLojaFisica: fisicos.length, porVendedora, porLoja, porSituacao },
+    resultado: { pedidosNoPeriodo: lista.length, lojasFisicas: [...lojasFisicas], porVendedora, porLojaVendedora, porSituacao },
   }).eq("id", id);
-  console.log(`Vendas da semana: ${fisicos.length} pedido(s) da loja fisica - ver linha no Supabase`);
+  console.log(`Vendas da semana: ${lista.length} pedido(s) lidos - ver linha no Supabase`);
 }
 
 main().catch((erro) => {
