@@ -5655,8 +5655,7 @@
           "42"
         ],
         "tamanhosDisponiveis": [
-          "42",
-          "38"
+          "42"
         ]
       }
     ],
@@ -8805,13 +8804,11 @@
           "42",
           "44"
         ],
-        "tamanhosDisponiveis": [
-          "42"
-        ]
+        "tamanhosDisponiveis": []
       }
     ],
     "imagem": null,
-    "temEstoque": true
+    "temEstoque": false
   },
   {
     "id": "16443333061",
@@ -29522,9 +29519,8 @@
           "GG"
         ],
         "tamanhosDisponiveis": [
-          "P",
-          "G",
-          "GG"
+          "GG",
+          "G"
         ]
       },
       {
@@ -29832,8 +29828,7 @@
           "40"
         ],
         "tamanhosDisponiveis": [
-          "36",
-          "40"
+          "36"
         ]
       }
     ],
@@ -31126,11 +31121,10 @@
           "XG"
         ],
         "tamanhosDisponiveis": [
-          "P",
-          "M",
           "G",
+          "XG",
           "GG",
-          "XG"
+          "M"
         ]
       },
       {
@@ -31143,10 +31137,9 @@
           "GG"
         ],
         "tamanhosDisponiveis": [
-          "P",
-          "M",
+          "GG",
           "G",
-          "GG"
+          "M"
         ]
       },
       {
@@ -31160,11 +31153,10 @@
           "XG"
         ],
         "tamanhosDisponiveis": [
-          "P",
           "M",
-          "G",
+          "XG",
           "GG",
-          "XG"
+          "G"
         ]
       },
       {
@@ -35041,7 +35033,6 @@
         ],
         "tamanhosDisponiveis": [
           "38",
-          "40",
           "42"
         ]
       }
@@ -37939,8 +37930,7 @@
           "M"
         ],
         "tamanhosDisponiveis": [
-          "P",
-          "M"
+          "P"
         ]
       }
     ],
@@ -45201,13 +45191,11 @@
         "tamanhos": [
           "G"
         ],
-        "tamanhosDisponiveis": [
-          "G"
-        ]
+        "tamanhosDisponiveis": []
       }
     ],
     "imagem": "/produtos/16705489556--unico--0.jpg",
-    "temEstoque": true,
+    "temEstoque": false,
     "_corCodigo": "04346"
   },
   {
