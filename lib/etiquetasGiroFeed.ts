@@ -141,7 +141,9 @@ export function calcularGiroPorProduto(produtos: Produto[], dados: DadosGiro): M
       vendasTotal += dados.vendasTotal.get(id) ?? 0;
     }
     const vendido = vendasTotal + pecas > 0 ? vendasTotal / (vendasTotal + pecas) : 0;
-    const verao26 = modelo.produtos.some((p) => /\b(VER|VRE)\s?26\b/i.test(p.nome));
+    // 13/12/2026: o nome do site ja' vem sem o "VER26" (limparNomeBase), entao a colecao vem de
+    // produto.novo, que o sync marca a partir do nome cru do Bling.
+    const verao26 = modelo.produtos.some((p) => p.novo || /\b(VER|VRE)\s?26\b/i.test(p.nome));
 
     let giro = "normal";
     if (vendas60 >= 2 && vendido >= 0.4) giro = "campea";
