@@ -58,8 +58,35 @@ const COLUNAS = [
   "custom_label_1",
   "custom_label_2",
   "custom_label_3",
-  "custom_label_4"
+  "custom_label_4",
+  "excluded_destination"
 ] as const;
+
+// 12/12/2026 (pedido do Brunno): cor com so' 1 tamanho em estoque das pecas mais vistas sai dos
+// anuncios do Shopping (continua no Google gratis e no site). "null" = qualquer cor da peca.
+// So' vale enquanto a cor tiver 1 tamanho: se repor e passar de 2, volta sozinha pros anuncios.
+const SEM_ANUNCIO_1_TAMANHO: Record<string, string[] | null> = {
+  "16454787788": ["vinho", "esmeralda", "marinho", "militar", "preto"],
+  "16705680653": null,
+  "16739164706": null,
+  "16706161127": null,
+  "16706231457": null,
+  "16706285847": null,
+  "16706254537": null,
+  "16541804447": null,
+  "16708470481": null,
+  "16708478186": null,
+  "16708247854": ["caqui"],
+  "16449069138": ["gelo claro"],
+  "16526010119": ["verde stoned"]
+};
+
+function semAnuncioPorUmTamanho(produtoId: string, cor: string, tamanhosEmEstoque: number): boolean {
+  if (tamanhosEmEstoque > 1) return false;
+  const regra = SEM_ANUNCIO_1_TAMANHO[String(produtoId)];
+  if (regra === undefined) return false;
+  return regra === null || regra.includes(cor.trim().toLowerCase());
+}
 
 type Coluna = (typeof COLUNAS)[number];
 
@@ -374,7 +401,8 @@ function linhasDoProduto(
             ? "farm"
             : ganhaNoPreco(oficiais.get(String(produto.id)), produto.preco, Number(precoCheio), corParaFeed || cor.cor)
               ? "ganha-preco"
-              : "nao-ganha"
+              : "nao-ganha",
+        excluded_destination: semAnuncioPorUmTamanho(produto.id, cor.cor, tamanhosEmEstoque) ? "Shopping_ads" : ""
       });
     }
   }
