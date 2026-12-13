@@ -39,8 +39,8 @@ export const CUPONS: Cupom[] = [
   // Vale em peca da Black, uma vez por CPF, so' ate 29/11.
   { codigo: "MOZZANA5", tipo: "percentual", valor: 5, usoUnicoPorCpf: true, validoAte: "2026-11-29", valeEmPromocao: true, ativo: true },
 
-  // 13/12/2026 (Brunno): 15% pra Juline. Uma vez por CPF; nao vale em peca em promocao (padrao).
-  { codigo: "JULINE15", tipo: "percentual", valor: 15, usoUnicoPorCpf: true, ativo: true }
+  // 13/12/2026 (Brunno): 15% pra Juline. Uma vez por CPF; vale tambem em peca em promocao (pedido do Brunno).
+  { codigo: "JULINE15", tipo: "percentual", valor: 15, usoUnicoPorCpf: true, valeEmPromocao: true, ativo: true }
 
   // exemplo de cupom de promocao comum (desativado) - qualquer pessoa pode usar, quantas
   // vezes quiser, enquanto estiver ativo:
