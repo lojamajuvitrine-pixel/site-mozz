@@ -1,5 +1,45 @@
 [
   {
+    "id": "16749431452",
+    "nome": "VESTIDO PONTAS TULE FLORAL M",
+    "marca": "Farm",
+    "preco": 398,
+    "novo": false,
+    "descricao": "",
+    "cores": [
+      {
+        "cor": "Único",
+        "imagens": [],
+        "tamanhos": [
+          "Único"
+        ],
+        "tamanhosDisponiveis": []
+      }
+    ],
+    "imagem": null,
+    "temEstoque": false
+  },
+  {
+    "id": "16748723112",
+    "nome": "VESTIDO PRESPONTO MIDI M VERDE",
+    "marca": "Farm",
+    "preco": 398,
+    "novo": true,
+    "descricao": "",
+    "cores": [
+      {
+        "cor": "Único",
+        "imagens": [],
+        "tamanhos": [
+          "Único"
+        ],
+        "tamanhosDisponiveis": []
+      }
+    ],
+    "imagem": null,
+    "temEstoque": false
+  },
+  {
     "id": "16745669980",
     "nome": "Jaqueta de Couro Motor Clássica - Marrom Biscoito - 38 -",
     "marca": "Animale",
@@ -14345,8 +14385,8 @@
           "GG"
         ],
         "tamanhosDisponiveis": [
-          "G",
           "GG",
+          "G",
           "P"
         ]
       },
@@ -20922,7 +20962,9 @@
           "G",
           "GG"
         ],
-        "tamanhosDisponiveis": []
+        "tamanhosDisponiveis": [
+          "M"
+        ]
       },
       {
         "cor": "Magenta",
@@ -22876,6 +22918,1266 @@
     "temEstoque": false
   },
   {
+    "id": "16708213642",
+    "nome": "Calça Puro Linho",
+    "marca": "Foxton",
+    "preco": 648,
+    "novo": true,
+    "descricao": "Com desenho direcionado ao uso urbano, a Calça Puro Linho Pier ganha identidade por meio de modelagem regular. O resultado é uma calça que organiza a produção com clareza e permite explorar diferentes graus de formalidade. Seu perfil parte de características objetivas do produto, criando uma alternativa relevante para renovar combinações cotidianas sem abandonar uma estética precisa\nOs atributos confirmados reforçam essa proposta: cós de elástico com cadarço, bolsos faca frontais e bolsos traseiros com botões, 100% linho. Em conjunto, essas informações ajudam a entender tanto a sensação esperada no uso quanto a forma de inserir a peça no guarda-roupa. A composição deve ser considerada como parte essencial da escolha, especialmente para quem valoriza materiais declarados com transparência e uma modelagem coerente com a identidade do produto",
+    "composicao": "deve ser considerada como parte essencial da escolha, especialmente para quem valoriza materiais declarados com transparência e uma modelagem coerente com a identidade do produto",
+    "cores": [
+      {
+        "cor": "Verde Oliva",
+        "imagens": [
+          "/produtos/16750344560--unico--0.jpg",
+          "/produtos/16750344560--unico--1.jpg",
+          "/produtos/16750344560--unico--2.jpg",
+          "/produtos/16750344560--unico--3.jpg"
+        ],
+        "tamanhos": [
+          "M",
+          "G"
+        ],
+        "tamanhosDisponiveis": [
+          "M",
+          "G"
+        ]
+      },
+      {
+        "cor": "Preto",
+        "imagens": [
+          "/produtos/16708973813--unico--0.jpg",
+          "/produtos/16708973813--unico--1.jpg",
+          "/produtos/16708973813--unico--2.jpg",
+          "/produtos/16708973813--unico--3.jpg",
+          "/produtos/16708973813--unico--4.jpg",
+          "/produtos/16708973813--unico--5.jpg"
+        ],
+        "tamanhos": [
+          "P",
+          "G",
+          "GG"
+        ],
+        "tamanhosDisponiveis": [
+          "G",
+          "GG"
+        ]
+      },
+      {
+        "cor": "Caqui",
+        "imagens": [
+          "/produtos/16708213784--unico--0.jpg",
+          "/produtos/16708213784--unico--1.jpg",
+          "/produtos/16708213784--unico--2.jpg"
+        ],
+        "tamanhos": [
+          "M",
+          "GG"
+        ],
+        "tamanhosDisponiveis": [
+          "M",
+          "GG"
+        ]
+      }
+    ],
+    "imagem": "/produtos/16750344560--unico--0.jpg",
+    "temEstoque": true,
+    "gruposBlingPorCorTamanho": {
+      "Verde Oliva": {
+        "M": [
+          "16750344560"
+        ],
+        "G": [
+          "16750343924"
+        ]
+      },
+      "Preto": {
+        "GG": [
+          "16708973813"
+        ],
+        "G": [
+          "16708973761"
+        ],
+        "P": [
+          "16708973676"
+        ]
+      },
+      "Caqui": {
+        "GG": [
+          "16708213784"
+        ],
+        "M": [
+          "16708213642"
+        ]
+      }
+    }
+  },
+  {
+    "id": "16708158396",
+    "nome": "Bermuda Chino",
+    "marca": "Foxton",
+    "preco": 448,
+    "novo": true,
+    "descricao": "Com visual casual e moderno, esta bermuda da Foxton é ideal para produções leves e versáteis. Combine com camisa de manga curta para um look equilibrado entre o despojado e o sofisticado. Perfeita para passeios, viagens ou ocasiões informais, pode ser usada com tênis minimalista para um toque contemporâneo.",
+    "cores": [
+      {
+        "cor": "Verde Oliva",
+        "imagens": [
+          "/produtos/16750337337--unico--0.jpg",
+          "/produtos/16750337337--unico--1.jpg",
+          "/produtos/16750337337--unico--2.jpg"
+        ],
+        "tamanhos": [
+          "38",
+          "40",
+          "42",
+          "44"
+        ],
+        "tamanhosDisponiveis": [
+          "38",
+          "42",
+          "44"
+        ]
+      },
+      {
+        "cor": "Preto",
+        "imagens": [
+          "/produtos/16722918508--unico--0.jpg",
+          "/produtos/16722918508--unico--1.jpg",
+          "/produtos/16722918508--unico--2.jpg",
+          "/produtos/16722918508--unico--3.jpg",
+          "/produtos/16722918508--unico--4.jpg",
+          "/produtos/16722918508--unico--5.jpg"
+        ],
+        "tamanhos": [
+          "38",
+          "40",
+          "42",
+          "44"
+        ],
+        "tamanhosDisponiveis": [
+          "38",
+          "40",
+          "42",
+          "44"
+        ]
+      },
+      {
+        "cor": "Caqui",
+        "imagens": [
+          "/produtos/16718855429--unico--0.jpg",
+          "/produtos/16718855429--unico--1.jpg",
+          "/produtos/16718855429--unico--2.jpg"
+        ],
+        "tamanhos": [
+          "38"
+        ],
+        "tamanhosDisponiveis": []
+      },
+      {
+        "cor": "Aveia",
+        "imagens": [
+          "/produtos/16708214155--unico--0.jpg",
+          "/produtos/16708214155--unico--1.jpg",
+          "/produtos/16708214155--unico--2.jpg"
+        ],
+        "tamanhos": [
+          "38",
+          "40",
+          "42",
+          "44"
+        ],
+        "tamanhosDisponiveis": [
+          "38",
+          "40",
+          "42",
+          "44"
+        ]
+      },
+      {
+        "cor": "Azul Ink",
+        "imagens": [
+          "/produtos/16708158428--unico--0.jpg",
+          "/produtos/16708158428--unico--1.jpg",
+          "/produtos/16708158428--unico--2.jpg",
+          "/produtos/16708158428--unico--3.jpg",
+          "/produtos/16708158428--unico--4.jpg",
+          "/produtos/16708158428--unico--5.jpg"
+        ],
+        "tamanhos": [
+          "40",
+          "42",
+          "44"
+        ],
+        "tamanhosDisponiveis": [
+          "40",
+          "42",
+          "44"
+        ]
+      }
+    ],
+    "imagem": "/produtos/16750337337--unico--0.jpg",
+    "temEstoque": true,
+    "gruposBlingPorCorTamanho": {
+      "Verde Oliva": {
+        "38": [
+          "16750337337"
+        ],
+        "40": [
+          "16708159922"
+        ],
+        "42": [
+          "16708159926"
+        ],
+        "44": [
+          "16708159932"
+        ]
+      },
+      "Preto": {
+        "38": [
+          "16722918508"
+        ],
+        "40": [
+          "16708159262"
+        ],
+        "42": [
+          "16708159271"
+        ],
+        "44": [
+          "16708159273"
+        ]
+      },
+      "Caqui": {
+        "38": [
+          "16718855429"
+        ]
+      },
+      "Aveia": {
+        "38": [
+          "16708214155"
+        ],
+        "40": [
+          "16708159661"
+        ],
+        "42": [
+          "16708159686"
+        ],
+        "44": [
+          "16708159705"
+        ]
+      },
+      "Azul Ink": {
+        "40": [
+          "16708158396"
+        ],
+        "42": [
+          "16708158425"
+        ],
+        "44": [
+          "16708158428"
+        ]
+      }
+    }
+  },
+  {
+    "id": "16750326531",
+    "nome": "Calça Sarja Colors New",
+    "marca": "Foxton",
+    "preco": 698,
+    "novo": true,
+    "descricao": "",
+    "cores": [
+      {
+        "cor": "Preto",
+        "imagens": [],
+        "tamanhos": [
+          "40",
+          "42"
+        ],
+        "tamanhosDisponiveis": [
+          "40",
+          "42"
+        ]
+      },
+      {
+        "cor": "Verde Oliva",
+        "imagens": [],
+        "tamanhos": [
+          "40",
+          "42"
+        ],
+        "tamanhosDisponiveis": [
+          "40",
+          "42"
+        ]
+      }
+    ],
+    "imagem": null,
+    "temEstoque": true,
+    "gruposBlingPorCorTamanho": {
+      "Preto": {
+        "40": [
+          "16750326531"
+        ],
+        "42": [
+          "16750330460"
+        ]
+      },
+      "Verde Oliva": {
+        "40": [
+          "16750330193"
+        ],
+        "42": [
+          "16750329764"
+        ]
+      }
+    }
+  },
+  {
+    "id": "16706150535",
+    "nome": "Vestido Cropped Ombro So Bicolor",
+    "marca": "Farm",
+    "preco": 298,
+    "novo": true,
+    "descricao": "Vestido Cropped Ombro Só Bicolor com design moderno e sofisticado, destacando a modelagem de um ombro só e a combinação bicolor que traz um toque contemporâneo ao visual. Seu caimento valoriza a silhueta com elegância e conforto, enquanto o comprimento cropped adiciona leveza e personalidade à peça. Perfeito para compor produções femininas e marcantes, é uma escolha versátil para diferentes ocasiões, unindo estilo e o DNA autêntico da Farm.",
+    "cores": [
+      {
+        "cor": "07806",
+        "imagens": [],
+        "tamanhos": [
+          "PP",
+          "P",
+          "M",
+          "G"
+        ],
+        "tamanhosDisponiveis": [
+          "G"
+        ]
+      },
+      {
+        "cor": "0013",
+        "imagens": [
+          "/produtos/16706159307--unico--0.jpg",
+          "/produtos/16706159307--unico--1.jpg",
+          "/produtos/16706159307--unico--2.jpg"
+        ],
+        "tamanhos": [
+          "PP",
+          "P",
+          "M",
+          "G"
+        ],
+        "tamanhosDisponiveis": []
+      }
+    ],
+    "imagem": "/produtos/16706159307--unico--0.jpg",
+    "temEstoque": true,
+    "gruposBlingPorCorTamanho": {
+      "07806": {
+        "G": [
+          "16750060259"
+        ],
+        "M": [
+          "16706151130"
+        ],
+        "P": [
+          "16706151087"
+        ],
+        "PP": [
+          "16706150535"
+        ]
+      },
+      "0013": {
+        "G": [
+          "16706159307"
+        ],
+        "M": [
+          "16706159255"
+        ],
+        "P": [
+          "16706159121"
+        ],
+        "PP": [
+          "16706158971"
+        ]
+      }
+    }
+  },
+  {
+    "id": "16750055347",
+    "nome": "Vestido Cropped Detalhe Busto",
+    "marca": "Farm",
+    "preco": 498,
+    "novo": true,
+    "descricao": "O vestido preto é confeccionado em malha com média elasticidade. A peça justa ao corpo possui decote redondo amplo, alças médias, recorte vazado frontal assimétrico com aplicação de esferas metálicas, forro, comprimento midi e barra reta.",
+    "cores": [
+      {
+        "cor": "0013",
+        "imagens": [
+          "/produtos/16750057358--unico--0.jpg",
+          "/produtos/16750057358--unico--1.jpg",
+          "/produtos/16750057358--unico--2.jpg",
+          "/produtos/16750057358--unico--3.jpg"
+        ],
+        "tamanhos": [
+          "PP",
+          "P",
+          "M"
+        ],
+        "tamanhosDisponiveis": [
+          "PP",
+          "P",
+          "M"
+        ]
+      }
+    ],
+    "imagem": "/produtos/16750057358--unico--0.jpg",
+    "temEstoque": true,
+    "gruposBlingPorCorTamanho": {
+      "0013": {
+        "PP": [
+          "16750057358"
+        ],
+        "M": [
+          "16750056887"
+        ],
+        "P": [
+          "16750055347"
+        ]
+      }
+    }
+  },
+  {
+    "id": "16706270291",
+    "nome": "Tshirt Media Rio de Renda",
+    "marca": "Farm",
+    "preco": 198,
+    "novo": true,
+    "descricao": "",
+    "cores": [
+      {
+        "cor": "09040",
+        "imagens": [],
+        "tamanhos": [
+          "P",
+          "M",
+          "G"
+        ],
+        "tamanhosDisponiveis": [
+          "P",
+          "M",
+          "G"
+        ]
+      }
+    ],
+    "imagem": null,
+    "temEstoque": true,
+    "gruposBlingPorCorTamanho": {
+      "09040": {
+        "G": [
+          "16750050873"
+        ],
+        "M": [
+          "16706271264"
+        ],
+        "P": [
+          "16706270291"
+        ]
+      }
+    }
+  },
+  {
+    "id": "16750035367",
+    "nome": "Blusa Gola Polo Tricot",
+    "marca": "Farm",
+    "preco": 198,
+    "novo": true,
+    "descricao": "blusa gola polo tricot. com um design que une charme e conforto, esta peça sem mangas é perfeita para um visual casual. a gola polo adiciona um toque diferenciado, enquanto a modelagem ajustada valoriza qualquer combinação, tornando-a ideal para encontros descontraídos ou eventos sociais.",
+    "cores": [
+      {
+        "cor": "0013",
+        "imagens": [
+          "/produtos/16750041511--unico--0.jpg",
+          "/produtos/16750041511--unico--1.jpg",
+          "/produtos/16750041511--unico--2.jpg"
+        ],
+        "tamanhos": [
+          "PP"
+        ],
+        "tamanhosDisponiveis": [
+          "PP"
+        ]
+      },
+      {
+        "cor": "04246",
+        "imagens": [
+          "/produtos/16750035367--unico--0.jpg",
+          "/produtos/16750035367--unico--1.jpg",
+          "/produtos/16750035367--unico--2.jpg"
+        ],
+        "tamanhos": [
+          "P"
+        ],
+        "tamanhosDisponiveis": [
+          "P"
+        ]
+      }
+    ],
+    "imagem": "/produtos/16750041511--unico--0.jpg",
+    "temEstoque": true,
+    "gruposBlingPorCorTamanho": {
+      "0013": {
+        "PP": [
+          "16750041511"
+        ]
+      },
+      "04246": {
+        "P": [
+          "16750035367"
+        ]
+      }
+    }
+  },
+  {
+    "id": "16705800628",
+    "nome": "Vestido Curto Alça Romance",
+    "marca": "Farm",
+    "preco": 398,
+    "novo": true,
+    "descricao": "",
+    "cores": [
+      {
+        "cor": "58934",
+        "imagens": [],
+        "tamanhos": [
+          "PP",
+          "P",
+          "M"
+        ],
+        "tamanhosDisponiveis": [
+          "M"
+        ]
+      }
+    ],
+    "imagem": null,
+    "temEstoque": true,
+    "gruposBlingPorCorTamanho": {
+      "58934": {
+        "M": [
+          "16750037366"
+        ],
+        "P": [
+          "16707612052"
+        ],
+        "PP": [
+          "16705800628"
+        ]
+      }
+    }
+  },
+  {
+    "id": "16708390248",
+    "nome": "Short Bandana Jardim",
+    "marca": "Farm",
+    "preco": 329,
+    "novo": true,
+    "descricao": "Short estampado bandana jardim da farm traz a fusão perfeita entre conforto e estilo. com cintura média e cós ajustável por cordão com tassel, permite um ajuste personalizado. o tecido leve e fluido garante liberdade de movimento, ideal para momentos casuais. destaque para a estampa única que eleva qualquer look.",
+    "cores": [
+      {
+        "cor": "58693",
+        "imagens": [
+          "/produtos/16750032216--unico--0.jpg",
+          "/produtos/16750032216--unico--1.jpg",
+          "/produtos/16750032216--unico--2.jpg"
+        ],
+        "tamanhos": [
+          "PP",
+          "P",
+          "M",
+          "G"
+        ],
+        "tamanhosDisponiveis": [
+          "PP",
+          "P",
+          "G"
+        ]
+      }
+    ],
+    "imagem": "/produtos/16750032216--unico--0.jpg",
+    "temEstoque": true,
+    "gruposBlingPorCorTamanho": {
+      "58693": {
+        "PP": [
+          "16750032216"
+        ],
+        "G": [
+          "16708390941"
+        ],
+        "M": [
+          "16708390905"
+        ],
+        "P": [
+          "16708390248"
+        ]
+      }
+    }
+  },
+  {
+    "id": "16708380306",
+    "nome": "Vestido Longo Boho do Amor",
+    "marca": "Farm",
+    "preco": 479,
+    "novo": true,
+    "descricao": "",
+    "cores": [
+      {
+        "cor": "57867",
+        "imagens": [
+          "/produtos/16750024214--unico--0.jpg",
+          "/produtos/16750024214--unico--1.jpg",
+          "/produtos/16750024214--unico--2.jpg"
+        ],
+        "tamanhos": [
+          "M",
+          "G"
+        ],
+        "tamanhosDisponiveis": [
+          "M"
+        ]
+      }
+    ],
+    "imagem": "/produtos/16750024214--unico--0.jpg",
+    "temEstoque": true,
+    "gruposBlingPorCorTamanho": {
+      "57867": {
+        "M": [
+          "16750024214"
+        ],
+        "G": [
+          "16708380306"
+        ]
+      }
+    }
+  },
+  {
+    "id": "16706276567",
+    "nome": "Vestido Longo Manga Tapete de Flor",
+    "marca": "Farm",
+    "preco": 698,
+    "novo": true,
+    "descricao": "Vestido longo manga estampado tapete de flor. com decote em v e delicadas mangas amplas, abraça a leveza e o frescor. a cintura levemente ajustada eleva a peça, enquanto os babados adicionam movimento ao caminhar. perfeito para um passeio ao ar livre ou um evento casual.",
+    "cores": [
+      {
+        "cor": "57837",
+        "imagens": [
+          "/produtos/16750019325--unico--0.jpg",
+          "/produtos/16750019325--unico--1.jpg"
+        ],
+        "tamanhos": [
+          "PP",
+          "P",
+          "M",
+          "G"
+        ],
+        "tamanhosDisponiveis": [
+          "PP",
+          "P",
+          "M",
+          "G"
+        ]
+      }
+    ],
+    "imagem": "/produtos/16750019325--unico--0.jpg",
+    "temEstoque": true,
+    "gruposBlingPorCorTamanho": {
+      "57837": {
+        "G": [
+          "16750019325"
+        ],
+        "P": [
+          "16707606629"
+        ],
+        "PP": [
+          "16707606602"
+        ],
+        "M": [
+          "16706276567"
+        ]
+      }
+    }
+  },
+  {
+    "id": "16707200251",
+    "nome": "Jaqueta Jeans Basica",
+    "marca": "Farm",
+    "preco": 498,
+    "novo": true,
+    "descricao": "",
+    "cores": [
+      {
+        "cor": "0101",
+        "imagens": [],
+        "tamanhos": [
+          "PP",
+          "M",
+          "G"
+        ],
+        "tamanhosDisponiveis": [
+          "PP"
+        ]
+      }
+    ],
+    "imagem": null,
+    "temEstoque": true,
+    "gruposBlingPorCorTamanho": {
+      "0101": {
+        "PP": [
+          "16750017191"
+        ],
+        "M": [
+          "16709763607"
+        ],
+        "G": [
+          "16707200251"
+        ]
+      }
+    }
+  },
+  {
+    "id": "16750011549",
+    "nome": "Short Jeans Básico Cintura Alta",
+    "marca": "Farm",
+    "preco": 329,
+    "novo": true,
+    "descricao": "Short jeans básico cintura alta. com cintura alta e modelagem clássica, esse short é o companheiro ideal para dias ensolarados. os bolsos frontais e traseiros são funcionais, enquanto a barra desfiada adiciona um toque casual. perfeito para um passeio à beira-mar ou uma tarde relaxante.",
+    "cores": [
+      {
+        "cor": "0105",
+        "imagens": [
+          "/produtos/16750015138--unico--0.jpg"
+        ],
+        "tamanhos": [
+          "36",
+          "38",
+          "40"
+        ],
+        "tamanhosDisponiveis": [
+          "36",
+          "38",
+          "40"
+        ]
+      }
+    ],
+    "imagem": "/produtos/16750015138--unico--0.jpg",
+    "temEstoque": true,
+    "gruposBlingPorCorTamanho": {
+      "0105": {
+        "36": [
+          "16750011549"
+        ],
+        "38": [
+          "16750015015"
+        ],
+        "40": [
+          "16750015138"
+        ]
+      }
+    }
+  },
+  {
+    "id": "16750005663",
+    "nome": "Vestido Reto Midi",
+    "marca": "Farm",
+    "preco": 349,
+    "novo": true,
+    "descricao": "Vestido reto midi. com um toque moderno e versátil, apresenta decote em v e alças finas, trazendo leveza ao visual. a modelagem reta e comprimento midi fazem dele uma escolha perfeita para momentos casuais ou eventos especiais. ideal para combinar com acessórios personalizados.",
+    "cores": [
+      {
+        "cor": "07742",
+        "imagens": [
+          "/produtos/16750007128--unico--0.jpg",
+          "/produtos/16750007128--unico--1.jpg",
+          "/produtos/16750007128--unico--2.jpg"
+        ],
+        "tamanhos": [
+          "P",
+          "M"
+        ],
+        "tamanhosDisponiveis": [
+          "P",
+          "M"
+        ]
+      }
+    ],
+    "imagem": "/produtos/16750007128--unico--0.jpg",
+    "temEstoque": true,
+    "gruposBlingPorCorTamanho": {
+      "07742": {
+        "P": [
+          "16750007128"
+        ],
+        "M": [
+          "16750005663"
+        ]
+      }
+    }
+  },
+  {
+    "id": "16706238491",
+    "nome": "Vestido Curto Alcinha Chita Pintada",
+    "marca": "Farm",
+    "preco": 349,
+    "novo": true,
+    "descricao": "vestido curto alcinha estampado chita pintada é a escolha perfeita para trazer leveza ao seu guarda-roupa. com alças finas e decote suave, este modelo oferece frescor e estilo. a estampa exclusiva eleva a peça, ideal para um passeio no parque ou um jantar casual. a modelagem fluida garante conforto em qualquer ocasião.",
+    "cores": [
+      {
+        "cor": "57833",
+        "imagens": [
+          "/produtos/16749954761--unico--0.jpg",
+          "/produtos/16749954761--unico--1.jpg",
+          "/produtos/16749954761--unico--2.jpg"
+        ],
+        "tamanhos": [
+          "P",
+          "M"
+        ],
+        "tamanhosDisponiveis": [
+          "P"
+        ]
+      }
+    ],
+    "imagem": "/produtos/16749954761--unico--0.jpg",
+    "temEstoque": true,
+    "gruposBlingPorCorTamanho": {
+      "57833": {
+        "P": [
+          "16749954761"
+        ],
+        "M": [
+          "16706238491"
+        ]
+      }
+    }
+  },
+  {
+    "id": "16739169970",
+    "nome": "Macacão Pantalona Luna",
+    "marca": "Farm",
+    "preco": 529,
+    "novo": true,
+    "descricao": "macacão pantalona estampado luna. destaca-se pelas alças duplas que garantem conforto e suporte. a modelagem ampla e fluida fornece um toque leve e casual, ideal para dias ensolarados. o decote quadrado proporciona um charme adicional, enquanto o comprimento alongado é perfeito para combinações com sandálias ou rasteirinhas.",
+    "cores": [
+      {
+        "cor": "58921",
+        "imagens": [
+          "/produtos/16749950086--unico--0.jpg",
+          "/produtos/16749950086--unico--1.jpg",
+          "/produtos/16749950086--unico--2.jpg"
+        ],
+        "tamanhos": [
+          "P",
+          "M",
+          "G"
+        ],
+        "tamanhosDisponiveis": [
+          "P",
+          "M",
+          "G"
+        ]
+      }
+    ],
+    "imagem": "/produtos/16749950086--unico--0.jpg",
+    "temEstoque": true,
+    "gruposBlingPorCorTamanho": {
+      "58921": {
+        "M": [
+          "16749950086"
+        ],
+        "G": [
+          "16739170209"
+        ],
+        "P": [
+          "16739169970"
+        ]
+      }
+    }
+  },
+  {
+    "id": "16749305291",
+    "nome": "Vestido Alcinha Tule Floral Maite",
+    "marca": "Farm",
+    "preco": 469,
+    "novo": true,
+    "descricao": "vestido alcinha tule estampado floral maité. um toque único com alças finas e delicadas e decote discreto que valorizam o visual. a peça conta com um caimento fluido que confere leveza e originalidade. ideal para ocasiões casuais ou um fim de tarde especial.",
+    "cores": [
+      {
+        "cor": "58134",
+        "imagens": [
+          "/produtos/16749948715--unico--0.jpg",
+          "/produtos/16749948715--unico--1.jpg"
+        ],
+        "tamanhos": [
+          "P",
+          "G"
+        ],
+        "tamanhosDisponiveis": [
+          "G"
+        ]
+      }
+    ],
+    "imagem": "/produtos/16749948715--unico--0.jpg",
+    "temEstoque": true,
+    "gruposBlingPorCorTamanho": {
+      "58134": {
+        "G": [
+          "16749948715"
+        ],
+        "P": [
+          "16749305291"
+        ]
+      }
+    }
+  },
+  {
+    "id": "16705470740",
+    "nome": "Vestido Longo Manga Floral Leni",
+    "marca": "Farm",
+    "preco": 698,
+    "novo": true,
+    "descricao": "Vestido longo manga estampado floral leni. possui decote em v profundo que valoriza a região do colo e costas, mangas bufantes que trazem movimento e um toque especial, além de amarração na cintura que define a peça com charme. ideal para eventos casuais e saídas especiais.",
+    "cores": [
+      {
+        "cor": "57826",
+        "imagens": [
+          "/produtos/16749944893--unico--0.jpg",
+          "/produtos/16749944893--unico--1.jpg"
+        ],
+        "tamanhos": [
+          "P",
+          "M",
+          "G"
+        ],
+        "tamanhosDisponiveis": [
+          "G"
+        ]
+      }
+    ],
+    "imagem": "/produtos/16749944893--unico--0.jpg",
+    "temEstoque": true,
+    "gruposBlingPorCorTamanho": {
+      "57826": {
+        "G": [
+          "16749944893"
+        ],
+        "M": [
+          "16708381585"
+        ],
+        "P": [
+          "16705470740"
+        ]
+      }
+    }
+  },
+  {
+    "id": "16705799397",
+    "nome": "Saia Cropped Florabela",
+    "marca": "Farm",
+    "preco": 479,
+    "novo": true,
+    "descricao": "saia cropped estampada florabela. confeccionada em tecido leve e fluido, possui caimento suave e elástico na cintura para ajuste confortável. a estampa colorida eleva o visual, perfeita para momentos casuais ou ocasiões especiais ao ar livre.",
+    "cores": [
+      {
+        "cor": "58914",
+        "imagens": [
+          "/produtos/16749944336--unico--0.jpg",
+          "/produtos/16749944336--unico--1.jpg"
+        ],
+        "tamanhos": [
+          "PP",
+          "P",
+          "G"
+        ],
+        "tamanhosDisponiveis": [
+          "PP",
+          "P",
+          "G"
+        ]
+      }
+    ],
+    "imagem": "/produtos/16749944336--unico--0.jpg",
+    "temEstoque": true,
+    "gruposBlingPorCorTamanho": {
+      "58914": {
+        "G": [
+          "16749944336"
+        ],
+        "P": [
+          "16739163110"
+        ],
+        "PP": [
+          "16705799397"
+        ]
+      }
+    }
+  },
+  {
+    "id": "16722831461",
+    "nome": "Biquini Correntes Liso",
+    "marca": "Farm",
+    "preco": 398,
+    "novo": true,
+    "descricao": "biquíni correntes liso. com design único, possui top triângulo com alças ajustáveis e fecho nas costas, garantindo conforto e segurança. a calcinha apresenta charmoso detalhe de correntes douradas nas laterais. ideal para aproveitar dias de sol na praia ou na piscina, este biquíni une estilo e praticidade.",
+    "cores": [
+      {
+        "cor": "02542",
+        "imagens": [
+          "/produtos/16749937636--unico--0.jpg",
+          "/produtos/16749937636--unico--1.jpg",
+          "/produtos/16749937636--unico--2.jpg",
+          "/produtos/16749937636--unico--3.jpg"
+        ],
+        "tamanhos": [
+          "P",
+          "M",
+          "G"
+        ],
+        "tamanhosDisponiveis": [
+          "P",
+          "M",
+          "G"
+        ]
+      },
+      {
+        "cor": "0001",
+        "imagens": [
+          "/produtos/16722832524--unico--0.jpg",
+          "/produtos/16722832524--unico--1.jpg",
+          "/produtos/16722832524--unico--2.jpg"
+        ],
+        "tamanhos": [
+          "P",
+          "M",
+          "G"
+        ],
+        "tamanhosDisponiveis": [
+          "P",
+          "M"
+        ]
+      }
+    ],
+    "imagem": "/produtos/16749937636--unico--0.jpg",
+    "temEstoque": true,
+    "gruposBlingPorCorTamanho": {
+      "02542": {
+        "P": [
+          "16749937636"
+        ],
+        "M": [
+          "16749937327"
+        ],
+        "G": [
+          "16749935792"
+        ]
+      },
+      "0001": {
+        "G": [
+          "16722832524"
+        ],
+        "M": [
+          "16722832326"
+        ],
+        "P": [
+          "16722831461"
+        ]
+      }
+    }
+  },
+  {
+    "id": "16739105419",
+    "nome": "Biquini Lacinho Floral Leni",
+    "marca": "Farm",
+    "preco": 598,
+    "novo": true,
+    "descricao": "biquíni lacinho floral leni. combina alças finas ajustáveis e detalhes delicados de crochet. seu design de triângulo favorece o ajuste perfeito, enquanto os lacinhos laterais trazem charme e praticidade. ideal para dias de sol na praia ou piscina, destacando sua originalidade em todas as ocasiões.",
+    "cores": [
+      {
+        "cor": "58447",
+        "imagens": [
+          "/produtos/16749929988--unico--0.jpg",
+          "/produtos/16749929988--unico--1.jpg",
+          "/produtos/16749929988--unico--2.jpg"
+        ],
+        "tamanhos": [
+          "P",
+          "M",
+          "G"
+        ],
+        "tamanhosDisponiveis": [
+          "P",
+          "M",
+          "G"
+        ]
+      }
+    ],
+    "imagem": "/produtos/16749929988--unico--0.jpg",
+    "temEstoque": true,
+    "gruposBlingPorCorTamanho": {
+      "58447": {
+        "P": [
+          "16749929988"
+        ],
+        "G": [
+          "16749929537"
+        ],
+        "M": [
+          "16739105419"
+        ]
+      }
+    }
+  },
+  {
+    "id": "16749909987",
+    "nome": "Jaqueta Nylon Poa Ararinha",
+    "marca": "Farm",
+    "preco": 498,
+    "novo": true,
+    "descricao": "jaqueta nylon poá ararinha. modelo com fechamento em zíper, gola alta e mangas amplas que proporcionam conforto e estilo. ideal para dias amenos, seu design versátil acompanha produções casuais com um toque moderno e original. perfeita para encontros ao ar livre ou passeios na cidade.",
+    "cores": [
+      {
+        "cor": "57895",
+        "imagens": [
+          "/produtos/16749925062--unico--0.jpg",
+          "/produtos/16749925062--unico--1.jpg",
+          "/produtos/16749925062--unico--2.jpg"
+        ],
+        "tamanhos": [
+          "P",
+          "M",
+          "G"
+        ],
+        "tamanhosDisponiveis": [
+          "P",
+          "M",
+          "G"
+        ]
+      }
+    ],
+    "imagem": "/produtos/16749925062--unico--0.jpg",
+    "temEstoque": true,
+    "gruposBlingPorCorTamanho": {
+      "57895": {
+        "M": [
+          "16749925062"
+        ],
+        "P": [
+          "16749913033"
+        ],
+        "G": [
+          "16749909987"
+        ]
+      }
+    }
+  },
+  {
+    "id": "16749916995",
+    "nome": "Short Nylon Bandana Jardim",
+    "marca": "Farm",
+    "preco": 298,
+    "novo": true,
+    "descricao": "Short nylon estampado bandana jardim. feito em material leve e com caimento fluído, garante conforto para os dias de verão. conta com cós elástico e cordão ajustável, proporcionando um ajuste perfeito. o toque de originalidade fica por conta da estampa bandana. perfeito para momentos de lazer ou um passeio casual.",
+    "cores": [
+      {
+        "cor": "58577",
+        "imagens": [
+          "/produtos/16749924217--unico--0.jpg",
+          "/produtos/16749924217--unico--1.jpg"
+        ],
+        "tamanhos": [
+          "P",
+          "M",
+          "G"
+        ],
+        "tamanhosDisponiveis": [
+          "P",
+          "M",
+          "G"
+        ]
+      }
+    ],
+    "imagem": "/produtos/16749924217--unico--0.jpg",
+    "temEstoque": true,
+    "gruposBlingPorCorTamanho": {
+      "58577": {
+        "P": [
+          "16749924217"
+        ],
+        "M": [
+          "16749923715"
+        ],
+        "G": [
+          "16749916995"
+        ]
+      }
+    }
+  },
+  {
+    "id": "16707236135",
+    "nome": "Vestido Slip Rendinha",
+    "marca": "Animale",
+    "preco": 1198,
+    "novo": true,
+    "descricao": "",
+    "cores": [
+      {
+        "cor": "07732",
+        "imagens": [],
+        "tamanhos": [
+          "38",
+          "40"
+        ],
+        "tamanhosDisponiveis": [
+          "38",
+          "40"
+        ]
+      },
+      {
+        "cor": "07717",
+        "imagens": [],
+        "tamanhos": [
+          "36",
+          "38",
+          "40"
+        ],
+        "tamanhosDisponiveis": [
+          "38"
+        ]
+      }
+    ],
+    "imagem": null,
+    "temEstoque": true,
+    "gruposBlingPorCorTamanho": {
+      "07732": {
+        "38": [
+          "16749755223"
+        ],
+        "40": [
+          "16749755197"
+        ]
+      },
+      "07717": {
+        "36": [
+          "16707236135"
+        ],
+        "38": [
+          "16707236833"
+        ],
+        "40": [
+          "16707236914"
+        ]
+      }
+    }
+  },
+  {
     "id": "16706044287",
     "nome": "Jaqueta Couro Kate",
     "marca": "NV",
@@ -23298,8 +24600,8 @@
           "G"
         ],
         "tamanhosDisponiveis": [
-          "G",
-          "P"
+          "P",
+          "G"
         ]
       }
     ],
@@ -23741,8 +25043,8 @@
           "GG"
         ],
         "tamanhosDisponiveis": [
-          "GG",
-          "P"
+          "P",
+          "GG"
         ]
       }
     ],
@@ -23976,7 +25278,6 @@
         ],
         "tamanhosDisponiveis": [
           "P",
-          "M",
           "G"
         ]
       }
@@ -23993,44 +25294,6 @@
         ],
         "P": [
           "16739170778"
-        ]
-      }
-    }
-  },
-  {
-    "id": "16739169970",
-    "nome": "Macacão Pantalona Luna",
-    "marca": "Farm",
-    "preco": 529,
-    "novo": true,
-    "descricao": "macacão pantalona estampado luna. destaca-se pelas alças duplas que garantem conforto e suporte. a modelagem ampla e fluida fornece um toque leve e casual, ideal para dias ensolarados. o decote quadrado proporciona um charme adicional, enquanto o comprimento alongado é perfeito para combinações com sandálias ou rasteirinhas.",
-    "cores": [
-      {
-        "cor": "58921",
-        "imagens": [
-          "/produtos/16739170209--unico--0.jpg",
-          "/produtos/16739170209--unico--1.jpg",
-          "/produtos/16739170209--unico--2.jpg"
-        ],
-        "tamanhos": [
-          "P",
-          "G"
-        ],
-        "tamanhosDisponiveis": [
-          "P",
-          "G"
-        ]
-      }
-    ],
-    "imagem": "/produtos/16739170209--unico--0.jpg",
-    "temEstoque": true,
-    "gruposBlingPorCorTamanho": {
-      "58921": {
-        "G": [
-          "16739170209"
-        ],
-        "P": [
-          "16739169970"
         ]
       }
     }
@@ -24056,7 +25319,6 @@
           "G"
         ],
         "tamanhosDisponiveis": [
-          "P",
           "M",
           "G"
         ]
@@ -24074,43 +25336,6 @@
         ],
         "G": [
           "16705472941"
-        ]
-      }
-    }
-  },
-  {
-    "id": "16705799397",
-    "nome": "Saia Cropped Florabela",
-    "marca": "Farm",
-    "preco": 479,
-    "novo": true,
-    "descricao": "saia cropped estampada florabela. confeccionada em tecido leve e fluido, possui caimento suave e elástico na cintura para ajuste confortável. a estampa colorida eleva o visual, perfeita para momentos casuais ou ocasiões especiais ao ar livre.",
-    "cores": [
-      {
-        "cor": "58914",
-        "imagens": [
-          "/produtos/16739163110--unico--0.jpg",
-          "/produtos/16739163110--unico--1.jpg"
-        ],
-        "tamanhos": [
-          "PP",
-          "P"
-        ],
-        "tamanhosDisponiveis": [
-          "PP",
-          "P"
-        ]
-      }
-    ],
-    "imagem": "/produtos/16739163110--unico--0.jpg",
-    "temEstoque": true,
-    "gruposBlingPorCorTamanho": {
-      "58914": {
-        "P": [
-          "16739163110"
-        ],
-        "PP": [
-          "16705799397"
         ]
       }
     }
@@ -24700,8 +25925,8 @@
           "GG"
         ],
         "tamanhosDisponiveis": [
-          "GG",
-          "G"
+          "G",
+          "GG"
         ]
       },
       {
@@ -24747,168 +25972,6 @@
         ],
         "M": [
           "16706316715"
-        ]
-      }
-    }
-  },
-  {
-    "id": "16708158396",
-    "nome": "Bermuda Chino",
-    "marca": "Foxton",
-    "preco": 448,
-    "novo": true,
-    "descricao": "A Bermuda Masculina Chino Casual é uma peça de sarja tinturada com elastano que possui modelagem casual em  corte de alfaiataria.  Com bolsos frontais faca e bolsos traseiros de alfaiataria com abotoamento externo, esta bermuda combina funcionalidade e estilo. O fecho frontal com zíper de metal e botão, juntamente com os passadores de cinto no cós, garantem um ajuste seguro e personalizado. Essa peça é funcional, versátil e indispensável no guarda-roupa do homem urbano contemporâneo, , ideal para combinar com  &lt;a href=\"https://www.foxtonbrasil.com.br/moda-masculina/camisas?O=OrderByscoreDESC\" style=\"max-width: 100%; font-family: __FONT_0649b7, __FONT_Fallback_0649b7; text-decoration: none; font-size: 13px;\"&gt;camisas&lt;/a&gt;  de botão.",
-    "cores": [
-      {
-        "cor": "Preto",
-        "imagens": [
-          "/produtos/16722918508--unico--0.jpg",
-          "/produtos/16722918508--unico--1.jpg",
-          "/produtos/16722918508--unico--2.jpg",
-          "/produtos/16722918508--unico--3.jpg",
-          "/produtos/16722918508--unico--4.jpg",
-          "/produtos/16722918508--unico--5.jpg"
-        ],
-        "tamanhos": [
-          "38",
-          "40",
-          "42",
-          "44"
-        ],
-        "tamanhosDisponiveis": [
-          "38",
-          "40",
-          "42",
-          "44"
-        ]
-      },
-      {
-        "cor": "Caqui",
-        "imagens": [
-          "/produtos/16718855429--unico--0.jpg",
-          "/produtos/16718855429--unico--1.jpg",
-          "/produtos/16718855429--unico--2.jpg"
-        ],
-        "tamanhos": [
-          "38"
-        ],
-        "tamanhosDisponiveis": []
-      },
-      {
-        "cor": "Aveia",
-        "imagens": [
-          "/produtos/16708214155--unico--0.jpg",
-          "/produtos/16708214155--unico--1.jpg",
-          "/produtos/16708214155--unico--2.jpg"
-        ],
-        "tamanhos": [
-          "38",
-          "40",
-          "42",
-          "44"
-        ],
-        "tamanhosDisponiveis": [
-          "38",
-          "40",
-          "42",
-          "44"
-        ]
-      },
-      {
-        "cor": "Verde Oliva",
-        "imagens": [
-          "/produtos/16708159932--unico--0.jpg",
-          "/produtos/16708159932--unico--1.jpg",
-          "/produtos/16708159932--unico--2.jpg"
-        ],
-        "tamanhos": [
-          "40",
-          "42",
-          "44"
-        ],
-        "tamanhosDisponiveis": [
-          "42",
-          "44"
-        ]
-      },
-      {
-        "cor": "Azul Ink",
-        "imagens": [
-          "/produtos/16708158428--unico--0.jpg",
-          "/produtos/16708158428--unico--1.jpg",
-          "/produtos/16708158428--unico--2.jpg",
-          "/produtos/16708158428--unico--3.jpg",
-          "/produtos/16708158428--unico--4.jpg",
-          "/produtos/16708158428--unico--5.jpg"
-        ],
-        "tamanhos": [
-          "40",
-          "42",
-          "44"
-        ],
-        "tamanhosDisponiveis": [
-          "40",
-          "42",
-          "44"
-        ]
-      }
-    ],
-    "imagem": "/produtos/16722918508--unico--0.jpg",
-    "temEstoque": true,
-    "gruposBlingPorCorTamanho": {
-      "Preto": {
-        "38": [
-          "16722918508"
-        ],
-        "40": [
-          "16708159262"
-        ],
-        "42": [
-          "16708159271"
-        ],
-        "44": [
-          "16708159273"
-        ]
-      },
-      "Caqui": {
-        "38": [
-          "16718855429"
-        ]
-      },
-      "Aveia": {
-        "38": [
-          "16708214155"
-        ],
-        "40": [
-          "16708159661"
-        ],
-        "42": [
-          "16708159686"
-        ],
-        "44": [
-          "16708159705"
-        ]
-      },
-      "Verde Oliva": {
-        "40": [
-          "16708159922"
-        ],
-        "42": [
-          "16708159926"
-        ],
-        "44": [
-          "16708159932"
-        ]
-      },
-      "Azul Ink": {
-        "40": [
-          "16708158396"
-        ],
-        "42": [
-          "16708158425"
-        ],
-        "44": [
-          "16708158428"
         ]
       }
     }
@@ -25324,48 +26387,6 @@
         ],
         "P": [
           "16722836717"
-        ]
-      }
-    }
-  },
-  {
-    "id": "16722831461",
-    "nome": "Biquini Correntes Liso",
-    "marca": "Farm",
-    "preco": 398,
-    "novo": true,
-    "descricao": "biquíni correntes liso textura. este modelo conta com alças ajustáveis e busto estruturado, proporcionando conforto e ajuste perfeito. o charme fica por conta dos detalhes em correntes douradas nas laterais da calcinha, elevando o look com um toque moderno e casual. ideal para um dia na praia ou na piscina.",
-    "cores": [
-      {
-        "cor": "0001",
-        "imagens": [
-          "/produtos/16722832524--unico--0.jpg",
-          "/produtos/16722832524--unico--1.jpg",
-          "/produtos/16722832524--unico--2.jpg"
-        ],
-        "tamanhos": [
-          "P",
-          "M",
-          "G"
-        ],
-        "tamanhosDisponiveis": [
-          "P",
-          "M"
-        ]
-      }
-    ],
-    "imagem": "/produtos/16722832524--unico--0.jpg",
-    "temEstoque": true,
-    "gruposBlingPorCorTamanho": {
-      "0001": {
-        "G": [
-          "16722832524"
-        ],
-        "M": [
-          "16722832326"
-        ],
-        "P": [
-          "16722831461"
         ]
       }
     }
@@ -29172,7 +30193,7 @@
     "id": "16710501215",
     "nome": "Vestido Emily",
     "marca": "NV",
-    "preco": 0,
+    "preco": 789,
     "novo": true,
     "descricao": "",
     "cores": [
@@ -29351,37 +30372,6 @@
     }
   },
   {
-    "id": "16707200251",
-    "nome": "Jaqueta Jeans Basica",
-    "marca": "Farm",
-    "preco": 498,
-    "novo": true,
-    "descricao": "",
-    "cores": [
-      {
-        "cor": "0101",
-        "imagens": [],
-        "tamanhos": [
-          "M",
-          "G"
-        ],
-        "tamanhosDisponiveis": []
-      }
-    ],
-    "imagem": null,
-    "temEstoque": false,
-    "gruposBlingPorCorTamanho": {
-      "0101": {
-        "M": [
-          "16709763607"
-        ],
-        "G": [
-          "16707200251"
-        ]
-      }
-    }
-  },
-  {
     "id": "16708215303",
     "nome": "Camisa Manga Curta Buzios New",
     "marca": "Foxton",
@@ -29490,76 +30480,6 @@
         ],
         "P": [
           "16708974480"
-        ]
-      }
-    }
-  },
-  {
-    "id": "16708213642",
-    "nome": "Calça Puro Linho",
-    "marca": "Foxton",
-    "preco": 648,
-    "novo": true,
-    "descricao": "Com desenho direcionado ao uso urbano, a Calça Puro Linho Pier ganha identidade por meio de modelagem regular. O resultado é uma calça que organiza a produção com clareza e permite explorar diferentes graus de formalidade. Seu perfil parte de características objetivas do produto, criando uma alternativa relevante para renovar combinações cotidianas sem abandonar uma estética precisa\nOs atributos confirmados reforçam essa proposta: cós de elástico com cadarço, bolsos faca frontais e bolsos traseiros com botões, 100% linho. Em conjunto, essas informações ajudam a entender tanto a sensação esperada no uso quanto a forma de inserir a peça no guarda-roupa. A composição deve ser considerada como parte essencial da escolha, especialmente para quem valoriza materiais declarados com transparência e uma modelagem coerente com a identidade do produto",
-    "composicao": "deve ser considerada como parte essencial da escolha, especialmente para quem valoriza materiais declarados com transparência e uma modelagem coerente com a identidade do produto",
-    "cores": [
-      {
-        "cor": "Preto",
-        "imagens": [
-          "/produtos/16708973813--unico--0.jpg",
-          "/produtos/16708973813--unico--1.jpg",
-          "/produtos/16708973813--unico--2.jpg",
-          "/produtos/16708973813--unico--3.jpg",
-          "/produtos/16708973813--unico--4.jpg",
-          "/produtos/16708973813--unico--5.jpg"
-        ],
-        "tamanhos": [
-          "P",
-          "G",
-          "GG"
-        ],
-        "tamanhosDisponiveis": [
-          "GG",
-          "G"
-        ]
-      },
-      {
-        "cor": "Caqui",
-        "imagens": [
-          "/produtos/16708213784--unico--0.jpg",
-          "/produtos/16708213784--unico--1.jpg",
-          "/produtos/16708213784--unico--2.jpg"
-        ],
-        "tamanhos": [
-          "M",
-          "GG"
-        ],
-        "tamanhosDisponiveis": [
-          "M",
-          "GG"
-        ]
-      }
-    ],
-    "imagem": "/produtos/16708973813--unico--0.jpg",
-    "temEstoque": true,
-    "gruposBlingPorCorTamanho": {
-      "Preto": {
-        "GG": [
-          "16708973813"
-        ],
-        "G": [
-          "16708973761"
-        ],
-        "P": [
-          "16708973676"
-        ]
-      },
-      "Caqui": {
-        "GG": [
-          "16708213784"
-        ],
-        "M": [
-          "16708213642"
         ]
       }
     }
@@ -30880,48 +31800,6 @@
     }
   },
   {
-    "id": "16708390248",
-    "nome": "Short Bandana Jardim",
-    "marca": "Farm",
-    "preco": 329,
-    "novo": true,
-    "descricao": "Short estampado bandana jardim da farm traz a fusão perfeita entre conforto e estilo. com cintura média e cós ajustável por cordão com tassel, permite um ajuste personalizado. o tecido leve e fluido garante liberdade de movimento, ideal para momentos casuais. destaque para a estampa única que eleva qualquer look.",
-    "cores": [
-      {
-        "cor": "58693",
-        "imagens": [
-          "/produtos/16708390941--unico--0.jpg",
-          "/produtos/16708390941--unico--1.jpg",
-          "/produtos/16708390941--unico--2.jpg"
-        ],
-        "tamanhos": [
-          "P",
-          "M",
-          "G"
-        ],
-        "tamanhosDisponiveis": [
-          "P",
-          "G"
-        ]
-      }
-    ],
-    "imagem": "/produtos/16708390941--unico--0.jpg",
-    "temEstoque": true,
-    "gruposBlingPorCorTamanho": {
-      "58693": {
-        "G": [
-          "16708390941"
-        ],
-        "M": [
-          "16708390905"
-        ],
-        "P": [
-          "16708390248"
-        ]
-      }
-    }
-  },
-  {
     "id": "16705788550",
     "nome": "Short Listra Gabi",
     "marca": "Farm",
@@ -31069,40 +31947,6 @@
     }
   },
   {
-    "id": "16705470740",
-    "nome": "Vestido Longo Manga Floral Leni",
-    "marca": "Farm",
-    "preco": 599,
-    "novo": true,
-    "descricao": "Vestido longo manga estampado floral leni. possui decote em v profundo que valoriza a região do colo e costas, mangas bufantes que trazem movimento e um toque especial, além de amarração na cintura que define a peça com charme. ideal para eventos casuais e saídas especiais.",
-    "cores": [
-      {
-        "cor": "57826",
-        "imagens": [
-          "/produtos/16708381585--unico--0.jpg",
-          "/produtos/16708381585--unico--1.jpg"
-        ],
-        "tamanhos": [
-          "P",
-          "M"
-        ],
-        "tamanhosDisponiveis": []
-      }
-    ],
-    "imagem": "/produtos/16708381585--unico--0.jpg",
-    "temEstoque": false,
-    "gruposBlingPorCorTamanho": {
-      "57826": {
-        "M": [
-          "16708381585"
-        ],
-        "P": [
-          "16705470740"
-        ]
-      }
-    }
-  },
-  {
     "id": "16707359085",
     "nome": "Tshirt Suedine Pima Classic",
     "marca": "Foxton",
@@ -31121,10 +31965,10 @@
           "XG"
         ],
         "tamanhosDisponiveis": [
+          "M",
           "G",
-          "XG",
           "GG",
-          "M"
+          "XG"
         ]
       },
       {
@@ -31137,9 +31981,9 @@
           "GG"
         ],
         "tamanhosDisponiveis": [
-          "GG",
+          "M",
           "G",
-          "M"
+          "GG"
         ]
       },
       {
@@ -31154,9 +31998,9 @@
         ],
         "tamanhosDisponiveis": [
           "M",
-          "XG",
+          "G",
           "GG",
-          "G"
+          "XG"
         ]
       },
       {
@@ -32326,12 +33170,10 @@
         "imagens": [],
         "tamanhos": [
           "34",
-          "38",
           "42"
         ],
         "tamanhosDisponiveis": [
           "34",
-          "38",
           "42"
         ]
       }
@@ -32342,9 +33184,6 @@
       "57580": {
         "34": [
           "16708070192"
-        ],
-        "38": [
-          "16708070510"
         ],
         "42": [
           "16708070552"
@@ -32520,37 +33359,6 @@
         ],
         "46": [
           "16707861387"
-        ]
-      }
-    }
-  },
-  {
-    "id": "16705800628",
-    "nome": "Vestido Curto Alça Romance",
-    "marca": "Farm",
-    "preco": 398,
-    "novo": true,
-    "descricao": "",
-    "cores": [
-      {
-        "cor": "58934",
-        "imagens": [],
-        "tamanhos": [
-          "PP",
-          "P"
-        ],
-        "tamanhosDisponiveis": []
-      }
-    ],
-    "imagem": null,
-    "temEstoque": false,
-    "gruposBlingPorCorTamanho": {
-      "58934": {
-        "P": [
-          "16707612052"
-        ],
-        "PP": [
-          "16705800628"
         ]
       }
     }
@@ -32833,48 +33641,6 @@
         ],
         "P": [
           "16707607175"
-        ]
-      }
-    }
-  },
-  {
-    "id": "16706276567",
-    "nome": "Vestido Longo Manga Tapete de Flor",
-    "marca": "Farm",
-    "preco": 698,
-    "novo": true,
-    "descricao": "Vestido longo manga estampado tapete de flor. com decote em v e delicadas mangas amplas, abraça a leveza e o frescor. a cintura levemente ajustada eleva a peça, enquanto os babados adicionam movimento ao caminhar. perfeito para um passeio ao ar livre ou um evento casual.",
-    "cores": [
-      {
-        "cor": "57837",
-        "imagens": [
-          "/produtos/16707606629--unico--0.jpg",
-          "/produtos/16707606629--unico--1.jpg"
-        ],
-        "tamanhos": [
-          "PP",
-          "P",
-          "M"
-        ],
-        "tamanhosDisponiveis": [
-          "PP",
-          "P",
-          "M"
-        ]
-      }
-    ],
-    "imagem": "/produtos/16707606629--unico--0.jpg",
-    "temEstoque": true,
-    "gruposBlingPorCorTamanho": {
-      "57837": {
-        "P": [
-          "16707606629"
-        ],
-        "PP": [
-          "16707606602"
-        ],
-        "M": [
-          "16706276567"
         ]
       }
     }
@@ -33282,43 +34048,6 @@
         ],
         "P": [
           "16707245013"
-        ]
-      }
-    }
-  },
-  {
-    "id": "16707236135",
-    "nome": "Vestido Slip Rendinha",
-    "marca": "Animale",
-    "preco": 1198,
-    "novo": true,
-    "descricao": "",
-    "cores": [
-      {
-        "cor": "07717",
-        "imagens": [],
-        "tamanhos": [
-          "36",
-          "38",
-          "40"
-        ],
-        "tamanhosDisponiveis": [
-          "38"
-        ]
-      }
-    ],
-    "imagem": null,
-    "temEstoque": true,
-    "gruposBlingPorCorTamanho": {
-      "07717": {
-        "36": [
-          "16707236135"
-        ],
-        "38": [
-          "16707236833"
-        ],
-        "40": [
-          "16707236914"
         ]
       }
     }
@@ -35285,7 +36014,6 @@
           "G"
         ],
         "tamanhosDisponiveis": [
-          "P",
           "M"
         ]
       }
@@ -35383,40 +36111,6 @@
         ],
         "P": [
           "16706277879"
-        ]
-      }
-    }
-  },
-  {
-    "id": "16706270291",
-    "nome": "Tshirt Media Rio de Renda",
-    "marca": "Farm",
-    "preco": 198,
-    "novo": true,
-    "descricao": "",
-    "cores": [
-      {
-        "cor": "09040",
-        "imagens": [],
-        "tamanhos": [
-          "P",
-          "M"
-        ],
-        "tamanhosDisponiveis": [
-          "P",
-          "M"
-        ]
-      }
-    ],
-    "imagem": null,
-    "temEstoque": true,
-    "gruposBlingPorCorTamanho": {
-      "09040": {
-        "M": [
-          "16706271264"
-        ],
-        "P": [
-          "16706270291"
         ]
       }
     }
@@ -36054,13 +36748,11 @@
           "PP",
           "P"
         ],
-        "tamanhosDisponiveis": [
-          "P"
-        ]
+        "tamanhosDisponiveis": []
       }
     ],
     "imagem": "/produtos/16706210886--unico--0.jpg",
-    "temEstoque": true,
+    "temEstoque": false,
     "gruposBlingPorCorTamanho": {
       "57835": {
         "P": [
@@ -36267,70 +36959,6 @@
         ],
         "P": [
           "16706167301"
-        ]
-      }
-    }
-  },
-  {
-    "id": "16706150535",
-    "nome": "Vestido Cropped Ombro So Bicolor",
-    "marca": "Farm",
-    "preco": 298,
-    "novo": true,
-    "descricao": "Vestido Cropped Ombro Só Bicolor com design moderno e sofisticado, destacando a modelagem de um ombro só e a combinação bicolor que traz um toque contemporâneo ao visual. Seu caimento valoriza a silhueta com elegância e conforto, enquanto o comprimento cropped adiciona leveza e personalidade à peça. Perfeito para compor produções femininas e marcantes, é uma escolha versátil para diferentes ocasiões, unindo estilo e o DNA autêntico da Farm.",
-    "cores": [
-      {
-        "cor": "0013",
-        "imagens": [
-          "/produtos/16706159307--unico--0.jpg",
-          "/produtos/16706159307--unico--1.jpg",
-          "/produtos/16706159307--unico--2.jpg"
-        ],
-        "tamanhos": [
-          "PP",
-          "P",
-          "M",
-          "G"
-        ],
-        "tamanhosDisponiveis": []
-      },
-      {
-        "cor": "07806",
-        "imagens": [],
-        "tamanhos": [
-          "PP",
-          "P",
-          "M"
-        ],
-        "tamanhosDisponiveis": []
-      }
-    ],
-    "imagem": "/produtos/16706159307--unico--0.jpg",
-    "temEstoque": false,
-    "gruposBlingPorCorTamanho": {
-      "0013": {
-        "G": [
-          "16706159307"
-        ],
-        "M": [
-          "16706159255"
-        ],
-        "P": [
-          "16706159121"
-        ],
-        "PP": [
-          "16706158971"
-        ]
-      },
-      "07806": {
-        "M": [
-          "16706151130"
-        ],
-        "P": [
-          "16706151087"
-        ],
-        "PP": [
-          "16706150535"
         ]
       }
     }
@@ -38567,7 +39195,6 @@
           "G"
         ],
         "tamanhosDisponiveis": [
-          "PP",
           "P",
           "G"
         ]
@@ -38711,6 +39338,53 @@
         ]
       }
     }
+  },
+  {
+    "id": "16749997340",
+    "nome": "T-shirt Tricot Basica Gola Alta Color - Branca",
+    "marca": "Animale",
+    "preco": 398,
+    "novo": true,
+    "descricao": "",
+    "cores": [
+      {
+        "cor": "Único",
+        "imagens": [
+          "/produtos/16749997340--unico--0.jpg",
+          "/produtos/16749997340--unico--1.jpg",
+          "/produtos/16749997340--unico--2.jpg",
+          "/produtos/16749997340--unico--3.jpg"
+        ],
+        "tamanhos": [
+          "PP"
+        ],
+        "tamanhosDisponiveis": []
+      }
+    ],
+    "imagem": "/produtos/16749997340--unico--0.jpg",
+    "temEstoque": false
+  },
+  {
+    "id": "16749993626",
+    "nome": "Calça Jeans Andy - Jeans Médio",
+    "marca": "NV",
+    "preco": 598,
+    "novo": true,
+    "descricao": "",
+    "cores": [
+      {
+        "cor": "Único",
+        "imagens": [],
+        "tamanhos": [
+          "36"
+        ],
+        "tamanhosDisponiveis": [
+          "36"
+        ]
+      }
+    ],
+    "imagem": null,
+    "temEstoque": true
   },
   {
     "id": "16747847986",
@@ -43468,6 +44142,86 @@
     "temEstoque": false
   },
   {
+    "id": "16750120212",
+    "nome": "Vestido Pesponto Midi - 01071",
+    "marca": "Farm",
+    "preco": 398,
+    "novo": true,
+    "descricao": "Vestido pesponto midi. com decote coração e alças grossas, é uma peça que une charme e conforto. a cintura marcada e a saia fluida garantem um caimento leve, perfeito para encontros casuais ou jantares especiais. acabamento em pesponto que dá um toque de originalidade ao modelo.",
+    "cores": [
+      {
+        "cor": "Único",
+        "imagens": [
+          "/produtos/16750120212--unico--0.jpg",
+          "/produtos/16750120212--unico--1.jpg",
+          "/produtos/16750120212--unico--2.jpg"
+        ],
+        "tamanhos": [
+          "G"
+        ],
+        "tamanhosDisponiveis": [
+          "G"
+        ]
+      }
+    ],
+    "imagem": "/produtos/16750120212--unico--0.jpg",
+    "temEstoque": true,
+    "_corCodigo": "01071"
+  },
+  {
+    "id": "16750026934",
+    "nome": "Vestido Longo Lenço Paraty - 57813",
+    "marca": "Farm",
+    "preco": 429,
+    "novo": true,
+    "descricao": "Vestido longo estampado lenço paraty. com decote profundo em v e alças finas ajustáveis, este modelo oferece leveza e movimento. a barra fluida complementa o design, sendo perfeito para dias casuais ou um passeio à beira-mar. confeccionado com tecido de toque suave, ele acompanha suas aventuras com charme e originalidade.",
+    "cores": [
+      {
+        "cor": "Único",
+        "imagens": [
+          "/produtos/16750026934--unico--0.jpg",
+          "/produtos/16750026934--unico--1.jpg",
+          "/produtos/16750026934--unico--2.jpg"
+        ],
+        "tamanhos": [
+          "P"
+        ],
+        "tamanhosDisponiveis": [
+          "P"
+        ]
+      }
+    ],
+    "imagem": "/produtos/16750026934--unico--0.jpg",
+    "temEstoque": true,
+    "_corCodigo": "57813"
+  },
+  {
+    "id": "16749894631",
+    "nome": "Vestido Cropped Coqueiro Sereno - 57808",
+    "marca": "Farm",
+    "preco": 498,
+    "novo": true,
+    "descricao": "vestido cropped estampado coqueiro sereno. confeccionado em viscose leve, este vestido traz decote em v com delicada amarração frontal. as mangas são amplas e se destacam pelo acabamento detalhado. modelagem solta e comprimento cropped oferecem frescor. ideal para ocasiões que pedem um toque casual e original.",
+    "cores": [
+      {
+        "cor": "Único",
+        "imagens": [
+          "/produtos/16749894631--unico--0.jpg",
+          "/produtos/16749894631--unico--1.jpg"
+        ],
+        "tamanhos": [
+          "P"
+        ],
+        "tamanhosDisponiveis": [
+          "P"
+        ]
+      }
+    ],
+    "imagem": "/produtos/16749894631--unico--0.jpg",
+    "temEstoque": true,
+    "_corCodigo": "57808"
+  },
+  {
     "id": "16747888091",
     "nome": "Regata Tricot Miranda - NV418",
     "marca": "NV",
@@ -43661,33 +44415,6 @@
     "imagem": "/produtos/16739155232--unico--0.jpg",
     "temEstoque": false,
     "_corCodigo": "58835"
-  },
-  {
-    "id": "16739105419",
-    "nome": "Biquini Lacinho Floral Leni - 58447",
-    "marca": "Farm",
-    "preco": 598,
-    "novo": true,
-    "descricao": "biquíni lacinho floral leni. combina alças finas ajustáveis e detalhes delicados de crochet. seu design de triângulo favorece o ajuste perfeito, enquanto os lacinhos laterais trazem charme e praticidade. ideal para dias de sol na praia ou piscina, destacando sua originalidade em todas as ocasiões.",
-    "cores": [
-      {
-        "cor": "Único",
-        "imagens": [
-          "/produtos/16739105419--unico--0.jpg",
-          "/produtos/16739105419--unico--1.jpg",
-          "/produtos/16739105419--unico--2.jpg"
-        ],
-        "tamanhos": [
-          "M"
-        ],
-        "tamanhosDisponiveis": [
-          "M"
-        ]
-      }
-    ],
-    "imagem": "/produtos/16739105419--unico--0.jpg",
-    "temEstoque": true,
-    "_corCodigo": "58447"
   },
   {
     "id": "16714577732",
@@ -44469,27 +45196,6 @@
     "_corCodigo": "57787"
   },
   {
-    "id": "16708380306",
-    "nome": "Vestido Longo Boho do Amor - 57867",
-    "marca": "Farm",
-    "preco": 479,
-    "novo": true,
-    "descricao": "",
-    "cores": [
-      {
-        "cor": "Único",
-        "imagens": [],
-        "tamanhos": [
-          "G"
-        ],
-        "tamanhosDisponiveis": []
-      }
-    ],
-    "imagem": null,
-    "temEstoque": false,
-    "_corCodigo": "57867"
-  },
-  {
     "id": "16708060496",
     "nome": "Macacão com Bolsos - 03362",
     "marca": "Animale",
@@ -44752,13 +45458,11 @@
         "tamanhos": [
           "36"
         ],
-        "tamanhosDisponiveis": [
-          "36"
-        ]
+        "tamanhosDisponiveis": []
       }
     ],
     "imagem": "/produtos/16706284636--unico--0.jpg",
-    "temEstoque": true,
+    "temEstoque": false,
     "_corCodigo": "07509"
   },
   {
@@ -44786,27 +45490,6 @@
     "imagem": "/produtos/16706266507--unico--0.jpg",
     "temEstoque": false,
     "_corCodigo": "07708"
-  },
-  {
-    "id": "16706238491",
-    "nome": "Vestido Curto Alcinha Chita Pintada - 57833",
-    "marca": "Farm",
-    "preco": 349,
-    "novo": true,
-    "descricao": "",
-    "cores": [
-      {
-        "cor": "Único",
-        "imagens": [],
-        "tamanhos": [
-          "M"
-        ],
-        "tamanhosDisponiveis": []
-      }
-    ],
-    "imagem": null,
-    "temEstoque": false,
-    "_corCodigo": "57833"
   },
   {
     "id": "16706225109",
