@@ -81,7 +81,6 @@ export function limiarFreteGratis(limiarBase: number | null, temPecaPromocional:
 export const PROMO_FOXTON_INICIO = "2026-12-11T00:00:00-03:00";
 export const PROMO_FOXTON_FIM = "2026-12-24T23:59:59-03:00";
 export const PROMO_FOXTON_PERCENTUAL = 30;
-const PROMO_FOXTON_ID_MINIMO = 16700000000;
 
 export function promoFoxtonAtiva(agora: Date = new Date()): boolean {
   const t = agora.getTime();
@@ -89,11 +88,9 @@ export function promoFoxtonAtiva(agora: Date = new Date()): boolean {
 }
 
 export function entraNaPromoFoxton(produto: { id: string; marca: string; nome: string }): boolean {
-  return (
-    produto.marca === "Foxton" &&
-    Number(produto.id) >= PROMO_FOXTON_ID_MINIMO &&
-    !/\b(cueca|meia)\b/i.test(produto.nome)
-  );
+  // 15/12/2026 (Brunno): a promocao vale para TODAS as pecas Foxton, de qualquer colecao
+  // (antes era so' VER26, id >= 16700000000, sem cueca e meia).
+  return produto.marca === "Foxton";
 }
 
 // 30% abaixo do preco cheio, terminando em ,90 para baixo (ex.: 348 -> 242,90).
