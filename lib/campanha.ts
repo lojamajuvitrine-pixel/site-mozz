@@ -93,8 +93,24 @@ export function entraNaPromoFoxton(produto: { id: string; marca: string; nome: s
   return produto.marca === "Foxton";
 }
 
-// 30% abaixo do preco cheio, terminando em ,90 para baixo (ex.: 348 -> 242,90).
-export function precoPromoFoxton(precoCheio: number): number {
-  const alvo = precoCheio * (1 - PROMO_FOXTON_PERCENTUAL / 100);
+// 15/12/2026 (Brunno): 40% nas camisetas M/M Logo e Suedine Pima Classic (ids do Bling do
+// anuncio principal e dos cadastros juntados nele - ver lib/unificacoes.ts). O resto da
+// Foxton segue com PROMO_FOXTON_PERCENTUAL.
+export const PROMO_FOXTON_PERCENTUAL_MAIOR = 40;
+export const PROMO_FOXTON_IDS_PERCENTUAL_MAIOR = new Set([
+  "16708247854", // M/M Logo
+  "16623366793", // TSHIRT M/M LOGO 26 (juntado na M/M Logo)
+  "16442954738", // Tshirt Suedine Pima Classic
+  "16623368339", // TSHIRT SUEDINE PIMA CLASSIC 26 (juntado)
+  "16707359085" // Tshirt Suedine Pima Classic (juntado)
+]);
+
+export function percentualPromoFoxton(produtoId: string): number {
+  return PROMO_FOXTON_IDS_PERCENTUAL_MAIOR.has(produtoId) ? PROMO_FOXTON_PERCENTUAL_MAIOR : PROMO_FOXTON_PERCENTUAL;
+}
+
+// X% abaixo do preco cheio, terminando em ,90 para baixo (ex.: 30% de 348 -> 242,90).
+export function precoPromoFoxton(precoCheio: number, percentual: number = PROMO_FOXTON_PERCENTUAL): number {
+  const alvo = precoCheio * (1 - percentual / 100);
   return Math.round((Math.floor(alvo - 0.9) + 0.9) * 100) / 100;
 }

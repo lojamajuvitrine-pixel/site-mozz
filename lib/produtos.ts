@@ -7,7 +7,7 @@ import { UNIFICACOES, idPrincipalUnificado } from "@/lib/unificacoes";
 import { aplicarEstoqueAoVivo, carregarEstoqueAoVivo, type EstoqueAoVivo } from "@/lib/estoqueAoVivo";
 import { buscarPrecosBlackFridayCache } from "@/lib/blackFriday";
 import { precosBlackFridayLiberados } from "@/lib/blackFridayDatas";
-import { entraNaPromoFoxton, precoPromoFoxton, promoFoxtonAtiva } from "@/lib/campanha";
+import { entraNaPromoFoxton, percentualPromoFoxton, precoPromoFoxton, promoFoxtonAtiva } from "@/lib/campanha";
 
 // Uma variacao de COR do produto - cada cor tem suas proprias fotos (pode ser mais de uma,
 // quando cadastradas no Bling) e sua propria lista de tamanhos disponiveis.
@@ -279,7 +279,7 @@ function aplicarPrecoBlackFriday(produto: Produto, precos: Map<string, number>):
 function aplicarPromoFoxton(produto: Produto, ativa: boolean): Produto {
   if (!ativa || !entraNaPromoFoxton(produto)) return produto;
   const precoCheio = produto.precoOriginal ?? produto.preco;
-  const precoPromo = precoPromoFoxton(precoCheio);
+  const precoPromo = precoPromoFoxton(precoCheio, percentualPromoFoxton(produto.id));
   if (!(precoPromo > 0) || precoPromo >= produto.preco) return produto;
   return { ...produto, preco: precoPromo, precoOriginal: precoCheio };
 }

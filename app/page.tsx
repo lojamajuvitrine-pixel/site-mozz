@@ -8,7 +8,7 @@ import VitrineDeMarca from "@/components/VitrineDeMarca";
 import Image from "next/image";
 import Link from "next/link";
 import { listarOutlet, listarPorMarca, produtosComFoto } from "@/lib/produtos";
-import { avisoNatal, blackNovemberAtiva, natalAtivo, PROMO_FOXTON_PERCENTUAL, promoFoxtonAtiva } from "@/lib/campanha";
+import { avisoNatal, blackNovemberAtiva, natalAtivo, PROMO_FOXTON_PERCENTUAL_MAIOR, promoFoxtonAtiva } from "@/lib/campanha";
 import FaixaBlackFriday from "@/components/FaixaBlackFriday";
 import { SITE_URL as siteUrl } from "@/lib/site";
 
@@ -137,7 +137,7 @@ export default async function Home() {
           marca: "Foxton",
           label: "Promoção Foxton",
           href: "/marca/foxton",
-          titulo: `Foxton com ${PROMO_FOXTON_PERCENTUAL}% off`,
+          titulo: `Foxton até ${PROMO_FOXTON_PERCENTUAL_MAIOR}% off`,
           subtitulo: "Camisetas, linho e bermudas do verão. Até 24/12 ou enquanto durar o estoque.",
           botao: "Ver ofertas Foxton"
         }
