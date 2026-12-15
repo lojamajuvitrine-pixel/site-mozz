@@ -528,11 +528,18 @@
     "marca": "Foxton",
     "preco": 349,
     "novo": false,
-    "descricao": "",
+    "descricao": "A Camiseta Interlock New, é uma peça que combina conforto e versatilidade em modelagem clássica. Confeccionada  em malha interlock fluida proporcionando toque macio e gelado  e decote arredondado, essa camiseta é uma escolha atemporal e versátil para o seu guarda-roupa.\nÉ uma Camiseta ideal para combinar com &lt;a href=\"https://www.foxtonbrasil.com.br/roupas/calcas\" style=\"max-width: 100%; text-decoration: none; font-family: var(--font-family) !important;\"&gt;Calças&lt;/a&gt;de sarja ou &lt;a href=\"https://www.foxtonbrasil.com.br/roupas/bermudas-e-shorts\" style=\"max-width: 100%; text-decoration: none; font-family: var(--font-family) !important;\"&gt;Bermudas.&lt;/a&gt;",
     "cores": [
       {
         "cor": "Conhaque",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16623360659--conhaque--0.jpg",
+          "/produtos/16623360659--conhaque--1.jpg",
+          "/produtos/16623360659--conhaque--2.jpg",
+          "/produtos/16623360659--conhaque--3.jpg",
+          "/produtos/16623360659--conhaque--4.jpg",
+          "/produtos/16623360659--conhaque--5.jpg"
+        ],
         "tamanhos": [
           "P",
           "M",
@@ -546,7 +553,14 @@
       },
       {
         "cor": "Branco",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16623360659--branco--0.jpg",
+          "/produtos/16623360659--branco--1.jpg",
+          "/produtos/16623360659--branco--2.jpg",
+          "/produtos/16623360659--branco--3.jpg",
+          "/produtos/16623360659--branco--4.jpg",
+          "/produtos/16623360659--branco--5.jpg"
+        ],
         "tamanhos": [
           "P",
           "M",
@@ -561,7 +575,13 @@
       },
       {
         "cor": "Caqui",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16623360659--caqui--0.jpg",
+          "/produtos/16623360659--caqui--1.jpg",
+          "/produtos/16623360659--caqui--2.jpg",
+          "/produtos/16623360659--caqui--3.jpg",
+          "/produtos/16623360659--caqui--4.jpg"
+        ],
         "tamanhos": [
           "P",
           "M",
@@ -577,7 +597,14 @@
       },
       {
         "cor": "Verde Oliva",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16623360659--verde-oliva--0.jpg",
+          "/produtos/16623360659--verde-oliva--1.jpg",
+          "/produtos/16623360659--verde-oliva--2.jpg",
+          "/produtos/16623360659--verde-oliva--3.jpg",
+          "/produtos/16623360659--verde-oliva--4.jpg",
+          "/produtos/16623360659--verde-oliva--5.jpg"
+        ],
         "tamanhos": [
           "P",
           "M",
@@ -593,7 +620,14 @@
       },
       {
         "cor": "Preto",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16623360659--preto--0.jpg",
+          "/produtos/16623360659--preto--1.jpg",
+          "/produtos/16623360659--preto--2.jpg",
+          "/produtos/16623360659--preto--3.jpg",
+          "/produtos/16623360659--preto--4.jpg",
+          "/produtos/16623360659--preto--5.jpg"
+        ],
         "tamanhos": [
           "P",
           "M",
@@ -610,7 +644,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16623360659--conhaque--0.jpg",
     "temEstoque": true
   },
   {
@@ -22918,6 +22952,187 @@
     "temEstoque": false
   },
   {
+    "id": "16750498344",
+    "nome": "Vestido Frente Unica Midi VER",
+    "marca": "Farm",
+    "preco": 449,
+    "novo": false,
+    "descricao": "Vestido frente única midi. apresenta decote alto com amarração no pescoço, revelando os ombros. a saia fluida e cintura marcada oferecem movimento e leveza. ideal para eventos casuais ou um passeio à beira-mar, essa peça adiciona charme ao dia a dia com sua modelagem diferenciada.",
+    "cores": [
+      {
+        "cor": "070806",
+        "imagens": [
+          "/produtos/16750499950--unico--0.jpg",
+          "/produtos/16750499950--unico--1.jpg",
+          "/produtos/16750499950--unico--2.jpg",
+          "/produtos/16750499950--unico--3.jpg"
+        ],
+        "tamanhos": [
+          "P",
+          "M",
+          "G"
+        ],
+        "tamanhosDisponiveis": [
+          "P",
+          "M",
+          "G"
+        ]
+      }
+    ],
+    "imagem": "/produtos/16750499950--unico--0.jpg",
+    "temEstoque": true,
+    "gruposBlingPorCorTamanho": {
+      "070806": {
+        "P": [
+          "16750499950"
+        ],
+        "M": [
+          "16750499890"
+        ],
+        "G": [
+          "16750498344"
+        ]
+      }
+    }
+  },
+  {
+    "id": "16750495607",
+    "nome": "Blusa Manga Longa Detalhe",
+    "marca": "Farm",
+    "preco": 349,
+    "novo": true,
+    "descricao": "Blusa manga longa detalhe. apresenta decote arredondado e elegante recorte frontal com ornamentos, proporcionando um visual único. confeccionada em tecido leve, possui mangas longas que garantem conforto em dias mais frescos. ideal para combinar com saias e calças, perfeita para jantares casuais ou encontros especiais.",
+    "cores": [
+      {
+        "cor": "0013",
+        "imagens": [
+          "/produtos/16750496046--unico--0.jpg",
+          "/produtos/16750496046--unico--1.jpg",
+          "/produtos/16750496046--unico--2.jpg"
+        ],
+        "tamanhos": [
+          "PP",
+          "P",
+          "M"
+        ],
+        "tamanhosDisponiveis": [
+          "PP",
+          "P",
+          "M"
+        ]
+      }
+    ],
+    "imagem": "/produtos/16750496046--unico--0.jpg",
+    "temEstoque": true,
+    "gruposBlingPorCorTamanho": {
+      "0013": {
+        "M": [
+          "16750496046"
+        ],
+        "P": [
+          "16750496004"
+        ],
+        "PP": [
+          "16750495607"
+        ]
+      }
+    }
+  },
+  {
+    "id": "16750485276",
+    "nome": "Short Jeans Evase",
+    "marca": "Farm",
+    "preco": 298,
+    "novo": true,
+    "descricao": "Short jeans evasê. modelagem prática e moderna, com caimento solto e barra desfiada que adiciona um toque casual e contemporâneo. bolsos frontais e traseiros. ideal para um dia de verão na cidade ou uma caminhada à beira-mar.",
+    "cores": [
+      {
+        "cor": "0101",
+        "imagens": [
+          "/produtos/16750486578--unico--0.jpg",
+          "/produtos/16750486578--unico--1.jpg",
+          "/produtos/16750486578--unico--2.jpg"
+        ],
+        "tamanhos": [
+          "34",
+          "38",
+          "40",
+          "42"
+        ],
+        "tamanhosDisponiveis": [
+          "34",
+          "38",
+          "40",
+          "42"
+        ]
+      }
+    ],
+    "imagem": "/produtos/16750486578--unico--0.jpg",
+    "temEstoque": true,
+    "gruposBlingPorCorTamanho": {
+      "0101": {
+        "34": [
+          "16750485276"
+        ],
+        "38": [
+          "16750486427"
+        ],
+        "40": [
+          "16750486538"
+        ],
+        "42": [
+          "16750486578"
+        ]
+      }
+    }
+  },
+  {
+    "id": "16750011549",
+    "nome": "Short Jeans Básico Cintura Alta",
+    "marca": "Farm",
+    "preco": 329,
+    "novo": true,
+    "descricao": "Short jeans básico cintura alta. com cintura alta e modelagem clássica, esse short é o companheiro ideal para dias ensolarados. os bolsos frontais e traseiros são funcionais, enquanto a barra desfiada adiciona um toque casual. perfeito para um passeio à beira-mar ou uma tarde relaxante.",
+    "cores": [
+      {
+        "cor": "0105",
+        "imagens": [
+          "/produtos/16750483584--unico--0.jpg"
+        ],
+        "tamanhos": [
+          "34",
+          "36",
+          "38",
+          "40"
+        ],
+        "tamanhosDisponiveis": [
+          "34",
+          "36",
+          "38",
+          "40"
+        ]
+      }
+    ],
+    "imagem": "/produtos/16750483584--unico--0.jpg",
+    "temEstoque": true,
+    "gruposBlingPorCorTamanho": {
+      "0105": {
+        "34": [
+          "16750483584"
+        ],
+        "36": [
+          "16750011549"
+        ],
+        "38": [
+          "16750015015"
+        ],
+        "40": [
+          "16750015138"
+        ]
+      }
+    }
+  },
+  {
     "id": "16708213642",
     "nome": "Calça Puro Linho",
     "marca": "Foxton",
@@ -23639,47 +23854,6 @@
         ],
         "G": [
           "16707200251"
-        ]
-      }
-    }
-  },
-  {
-    "id": "16750011549",
-    "nome": "Short Jeans Básico Cintura Alta",
-    "marca": "Farm",
-    "preco": 329,
-    "novo": true,
-    "descricao": "Short jeans básico cintura alta. com cintura alta e modelagem clássica, esse short é o companheiro ideal para dias ensolarados. os bolsos frontais e traseiros são funcionais, enquanto a barra desfiada adiciona um toque casual. perfeito para um passeio à beira-mar ou uma tarde relaxante.",
-    "cores": [
-      {
-        "cor": "0105",
-        "imagens": [
-          "/produtos/16750015138--unico--0.jpg"
-        ],
-        "tamanhos": [
-          "36",
-          "38",
-          "40"
-        ],
-        "tamanhosDisponiveis": [
-          "36",
-          "38",
-          "40"
-        ]
-      }
-    ],
-    "imagem": "/produtos/16750015138--unico--0.jpg",
-    "temEstoque": true,
-    "gruposBlingPorCorTamanho": {
-      "0105": {
-        "36": [
-          "16750011549"
-        ],
-        "38": [
-          "16750015015"
-        ],
-        "40": [
-          "16750015138"
         ]
       }
     }
@@ -27564,11 +27738,18 @@
     "marca": "Foxton",
     "preco": 278,
     "novo": true,
-    "descricao": "",
+    "descricao": "A Camiseta Interlock New, é uma peça que combina conforto e versatilidade em modelagem clássica. Confeccionada  em malha interlock fluida proporcionando toque macio e gelado  e decote arredondado, essa camiseta é uma escolha atemporal e versátil para o seu guarda-roupa.\nÉ uma Camiseta ideal para combinar com &lt;a href=\"https://www.foxtonbrasil.com.br/roupas/calcas\" style=\"max-width: 100%; text-decoration: none; font-family: var(--font-family) !important;\"&gt;Calças&lt;/a&gt;de sarja ou &lt;a href=\"https://www.foxtonbrasil.com.br/roupas/bermudas-e-shorts\" style=\"max-width: 100%; text-decoration: none; font-family: var(--font-family) !important;\"&gt;Bermudas.&lt;/a&gt;",
     "cores": [
       {
         "cor": "Preto",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16718851145--unico--0.jpg",
+          "/produtos/16718851145--unico--1.jpg",
+          "/produtos/16718851145--unico--2.jpg",
+          "/produtos/16718851145--unico--3.jpg",
+          "/produtos/16718851145--unico--4.jpg",
+          "/produtos/16718851145--unico--5.jpg"
+        ],
         "tamanhos": [
           "P"
         ],
@@ -27626,7 +27807,14 @@
       },
       {
         "cor": "Branco",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16708217927--unico--0.jpg",
+          "/produtos/16708217927--unico--1.jpg",
+          "/produtos/16708217927--unico--2.jpg",
+          "/produtos/16708217927--unico--3.jpg",
+          "/produtos/16708217927--unico--4.jpg",
+          "/produtos/16708217927--unico--5.jpg"
+        ],
         "tamanhos": [
           "P",
           "M",
@@ -27641,7 +27829,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16718851145--unico--0.jpg",
     "temEstoque": true,
     "gruposBlingPorCorTamanho": {
       "32321": {
@@ -30193,7 +30381,7 @@
     "id": "16710501215",
     "nome": "Vestido Emily",
     "marca": "NV",
-    "preco": 0,
+    "preco": 789,
     "novo": true,
     "descricao": "",
     "cores": [
@@ -32008,13 +32196,11 @@
         "imagens": [],
         "tamanhos": [
           "P",
-          "M",
           "G",
           "GG",
           "XG"
         ],
         "tamanhosDisponiveis": [
-          "M",
           "G",
           "GG"
         ]
@@ -32141,9 +32327,6 @@
       "Eucalipto": {
         "GG": [
           "16708216866"
-        ],
-        "M": [
-          "16708216862"
         ],
         "P": [
           "16708216847"
@@ -33170,10 +33353,12 @@
         "imagens": [],
         "tamanhos": [
           "34",
+          "38",
           "42"
         ],
         "tamanhosDisponiveis": [
           "34",
+          "38",
           "42"
         ]
       }
@@ -33184,6 +33369,9 @@
       "57580": {
         "34": [
           "16708070192"
+        ],
+        "38": [
+          "16708070510"
         ],
         "42": [
           "16708070552"
