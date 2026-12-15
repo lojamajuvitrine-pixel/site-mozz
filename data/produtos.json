@@ -23479,7 +23479,7 @@
     "id": "16708390248",
     "nome": "Short Bandana Jardim",
     "marca": "Farm",
-    "preco": 329,
+    "preco": 298,
     "novo": true,
     "descricao": "Short estampado bandana jardim da farm traz a fusão perfeita entre conforto e estilo. com cintura média e cós ajustável por cordão com tassel, permite um ajuste personalizado. o tecido leve e fluido garante liberdade de movimento, ideal para momentos casuais. destaque para a estampa única que eleva qualquer look.",
     "cores": [
@@ -30193,7 +30193,7 @@
     "id": "16710501215",
     "nome": "Vestido Emily",
     "marca": "NV",
-    "preco": 789,
+    "preco": 0,
     "novo": true,
     "descricao": "",
     "cores": [
@@ -39597,7 +39597,6 @@
         ],
         "tamanhosDisponiveis": [
           "34",
-          "36",
           "38",
           "40",
           "42"
