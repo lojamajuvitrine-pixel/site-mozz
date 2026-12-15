@@ -1,4 +1,3 @@
-import { freteGratisSuspensoNaBlack } from "./blackFridayDatas";
 // Calculo de frete por CEP via Melhor Envio (agregador de transportadoras - Correios,
 // Jadlog etc numa API so). Documentacao: docs.melhorenvio.com.br
 //
@@ -89,16 +88,15 @@ export function cepDeReserva(cep: string): boolean {
   return cep.replace(/\D/g, "").startsWith("84320");
 }
 
-// Frete fixo temporario (14/11/2026, pedido do Brunno): ate' a chegada dos envelopes mais baratos, a
-// loja cobra no maximo R$ 20 de frete pra Sul, Sudeste e Centro-Oeste, em pedidos de ate' 2 pecas,
-// e banca a diferenca pro PAC real. Se o PAC real sair abaixo de R$ 20, cobra o valor real.
-// Norte, Nordeste e pedidos de 3+ pecas continuam com o preco real do PAC.
-const FRETE_FIXO_REAIS = 20;
-const MAX_PECAS_FRETE_FIXO = 2;
+// Frete fixo (15/12/2026, pedido do Brunno): R$ 19 de PAC para TODO o Brasil, em qualquer pedido
+// (qualquer CEP e qualquer quantidade de pecas). A loja banca a diferenca para o PAC real. Se o
+// PAC real sair abaixo de R$ 19, cobra o valor real. SEDEX: R$ 19 + a diferenca entre o SEDEX e o
+// PAC reais. (Antes, de 14/11 a 15/12/2026: R$ 20 so' para Sul, Sudeste e Centro-Oeste, ate' 2 pecas.)
+const FRETE_FIXO_REAIS = 19;
 
 // Regiao pela faixa de CEP (5 primeiros digitos): Sudeste 01000-39999, Centro-Oeste (DF/GO
-// 70000-76799, MT 78000-78899, MS 79000-79999) e Sul 80000-99999. Fora disso (Norte/Nordeste,
-// RO e TO) nao entra no frete fixo.
+// 70000-76799, MT 78000-78899, MS 79000-79999) e Sul 80000-99999. Desde 15/12/2026 o frete fixo
+// vale para todo o Brasil e esta funcao nao entra mais no calculo (fica exportada por compatibilidade).
 export function cepComFreteFixo(cep: string): boolean {
   const n = Number(cep.replace(/\D/g, "").slice(0, 5));
   if (!Number.isFinite(n)) return false;
@@ -214,21 +212,26 @@ export async function calcularFrete(cepDestino: string, quantidadeItens: number)
 
   const escolhida = escolherOpcaoCorreios(opcoes);
   if (!escolhida) return [];
-  // 06/12/2026 (Brunno): "Precisa receber antes?" - o SEDEX entra como segunda opcao, com o preco
-  // real, so' quando chega antes do PAC. Com frete gratis, a cliente paga so' a diferenca (ver
-  // precoSedexComFreteGratis e lib/mercadopago.ts).
+  // 06/12/2026 (Brunno): "Precisa receber antes?" - o SEDEX entra como segunda opcao so' quando
+  // chega antes do PAC. 15/12/2026 (Brunno): o SEDEX custa o frete fixo do PAC + a diferenca entre
+  // o SEDEX e o PAC reais (precoPac guarda o PAC ja' com o frete fixo, assim a conta de frete gratis
+  // em precoSedexComFreteGratis continua dando so' a diferenca).
   const sedex = escolherSedex(opcoes, escolhida);
-  const comSedex = (pac: OpcaoFrete): OpcaoFrete[] => (sedex ? [pac, { ...sedex, precoPac: pac.preco }] : [pac]);
+  const comSedex = (pac: OpcaoFrete): OpcaoFrete[] =>
+    sedex
+      ? [
+          pac,
+          {
+            ...sedex,
+            preco: Math.round((pac.preco + Math.max(0, sedex.preco - escolhida.preco)) * 100) / 100,
+            precoPac: pac.preco
+          }
+        ]
+      : [pac];
 
-  // 27/11/2026 (Brunno): durante a Black, frete fixo de R$ 20 para qualquer CEP e qualquer
-  // quantidade de pecas (a diferenca do PAC e' subsidiada pela loja).
-  if (freteGratisSuspensoNaBlack()) {
-    return comSedex({ ...escolhida, preco: Math.min(escolhida.preco, FRETE_FIXO_REAIS) });
-  }
-  if (cepComFreteFixo(cepLimpo) && quantidadeItens <= MAX_PECAS_FRETE_FIXO) {
-    return comSedex({ ...escolhida, preco: Math.min(escolhida.preco, FRETE_FIXO_REAIS) });
-  }
-  return comSedex(escolhida);
+  // 15/12/2026 (Brunno): R$ 19 fixo para qualquer CEP do Brasil e qualquer quantidade de pecas
+  // (na Black tambem). A diferenca para o PAC real e' bancada pela loja.
+  return comSedex({ ...escolhida, preco: Math.min(escolhida.preco, FRETE_FIXO_REAIS) });
 }
 
 export function ehSedex(opcao: { servico: string }): boolean {
