@@ -162,6 +162,16 @@ function corEmTitulo(cor: string): string {
     .join(" ");
 }
 
+// 15/12/2026 (Brunno): cor com 1 ou 2 tamanhos em estoque leva o tamanho no titulo do anuncio
+// ("... - Tam. M", "... - Tam. P/M"), para so' clicar quem veste aquele tamanho - a maioria das
+// pecas Farm tem 1 peca por modelo. Tamanho unico nao entra. So' no feed do Google.
+function tituloComTamanho(titulo: string, tamanhos: string[]): string {
+  const validos = tamanhos.filter((t) => !/^(u|unico|único|un)$/i.test(t.trim()));
+  if (validos.length === 0 || validos.length > 2) return titulo;
+  const sufixo = ` - Tam. ${validos.join("/")}`;
+  return (titulo.length + sufixo.length > 150 ? titulo.slice(0, 150 - sufixo.length).trim() : titulo) + sufixo;
+}
+
 function montarTitulo(produto: Produto, corDaVariacao: string): string {
   let nome = limparNomeParaTitulo(produto.nome);
   const palavras = nome.split(" ");
@@ -365,7 +375,7 @@ function linhasDoProduto(
       linhas.push({
         id,
         item_group_id: produto.id,
-        title: montarTitulo(produto, corParaFeed),
+        title: tituloComTamanho(montarTitulo(produto, corParaFeed), cor.tamanhos.filter((t) => disponiveisAgora.has(t))),
         description: descricao,
         availability: "in stock",
         condition: "new",

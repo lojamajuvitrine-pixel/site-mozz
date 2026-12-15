@@ -14,6 +14,7 @@ import AvisoEstoque from "@/components/AvisoEstoque";
 import AvisoFreteGratis from "@/components/AvisoFreteGratis";
 import CompraSegura from "@/components/CompraSegura";
 import { rastrearVisualizarProduto } from "@/lib/tracking";
+import { mensagemNatal } from "@/lib/natal";
 import { limiarFreteGratis } from "@/lib/campanha";
 import { freteGratisSuspensoNaBlack } from "@/lib/blackFridayDatas";
 
@@ -403,6 +404,12 @@ export default function SeletorProduto({ produto }: { produto: Produto }) {
             {parcelasSelo > 1 && <span>· {parcelasSelo}x sem juros</span>}
             <span>· Primeira troca grátis</span>
           </p>
+
+          {/* 15/12/2026 (Brunno): prazo de Natal tambem na pagina da peca, logo abaixo do botao -
+              mesmo texto da faixa do topo (lib/natal.ts), que muda sozinho conforme a data. */}
+          {mensagemNatal() && (
+            <p className="mt-3 text-[12.5px] font-medium bg-mozz-black text-white px-3 py-2">{mensagemNatal()}</p>
+          )}
 
           <CalculoFrete quantidadeItens={1} />
 
