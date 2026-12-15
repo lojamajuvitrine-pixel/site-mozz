@@ -5,6 +5,9 @@ import { useEffect, useRef, useState } from "react";
 // Leitor de codigo de barras/QR pela camera do celular (06/12/2026) + campo para digitar ou
 // para leitor USB/Bluetooth (que "digita" o codigo e da' Enter). Ignora a mesma leitura repetida
 // por 2,5 s, porque a camera le o mesmo codigo varias vezes seguidas.
+// 15/12/2026: a camera fica ligada a leitura toda. Antes ela desligava e religava a cada peca lida
+// (enquanto o painel conferia a peca), e em varios celulares nao voltava - por isso pedido com 2+
+// pecas travava depois da primeira. Agora, enquanto confere, so' ignora o que a camera ler.
 export default function LeitorCodigo({ aoLer, ativo }: { aoLer: (codigo: string) => void; ativo: boolean }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const ultimo = useRef<{ codigo: string; quando: number }>({ codigo: "", quando: 0 });
@@ -13,10 +16,12 @@ export default function LeitorCodigo({ aoLer, ativo }: { aoLer: (codigo: string)
   const [digitado, setDigitado] = useState("");
   const aoLerRef = useRef(aoLer);
   aoLerRef.current = aoLer;
+  const ativoRef = useRef(ativo);
+  ativoRef.current = ativo;
 
   function entregar(codigo: string) {
     const limpo = codigo.trim();
-    if (!limpo) return;
+    if (!limpo || !ativoRef.current) return;
     const agora = Date.now();
     if (limpo === ultimo.current.codigo && agora - ultimo.current.quando < 2500) return;
     ultimo.current = { codigo: limpo, quando: agora };
@@ -24,7 +29,7 @@ export default function LeitorCodigo({ aoLer, ativo }: { aoLer: (codigo: string)
   }
 
   useEffect(() => {
-    if (!camera || !ativo || !videoRef.current) return;
+    if (!camera || !videoRef.current) return;
     let parar: (() => void) | null = null;
     let cancelado = false;
     (async () => {
@@ -50,7 +55,7 @@ export default function LeitorCodigo({ aoLer, ativo }: { aoLer: (codigo: string)
       parar?.();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [camera, ativo]);
+  }, [camera]);
 
   return (
     <div className="flex flex-col gap-2">
