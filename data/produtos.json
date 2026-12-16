@@ -17796,7 +17796,6 @@
         ],
         "tamanhosDisponiveis": [
           "GG",
-          "G",
           "P"
         ]
       }
@@ -20454,9 +20453,7 @@
           "G",
           "GG"
         ],
-        "tamanhosDisponiveis": [
-          "G"
-        ]
+        "tamanhosDisponiveis": []
       }
     ],
     "imagem": "/produtos/16454963041--preto--0.jpg",
@@ -23465,9 +23462,7 @@
           "M",
           "G"
         ],
-        "tamanhosDisponiveis": [
-          "G"
-        ]
+        "tamanhosDisponiveis": []
       },
       {
         "cor": "0013",
@@ -23486,7 +23481,7 @@
       }
     ],
     "imagem": "/produtos/16706159307--unico--0.jpg",
-    "temEstoque": true,
+    "temEstoque": false,
     "gruposBlingPorCorTamanho": {
       "07806": {
         "G": [
@@ -24273,8 +24268,7 @@
         ],
         "tamanhosDisponiveis": [
           "P",
-          "M",
-          "G"
+          "M"
         ]
       }
     ],
@@ -25798,10 +25792,9 @@
           "GG"
         ],
         "tamanhosDisponiveis": [
-          "P",
-          "M",
+          "GG",
           "G",
-          "GG"
+          "P"
         ]
       },
       {
@@ -28158,9 +28151,7 @@
           "P",
           "M"
         ],
-        "tamanhosDisponiveis": [
-          "PP"
-        ]
+        "tamanhosDisponiveis": []
       },
       {
         "cor": "07708",
@@ -30381,7 +30372,7 @@
     "id": "16710501215",
     "nome": "Vestido Emily",
     "marca": "NV",
-    "preco": 789,
+    "preco": 0,
     "novo": true,
     "descricao": "",
     "cores": [
@@ -33932,13 +33923,11 @@
           "M",
           "G"
         ],
-        "tamanhosDisponiveis": [
-          "M"
-        ]
+        "tamanhosDisponiveis": []
       }
     ],
     "imagem": "/produtos/16707603934--unico--0.jpg",
-    "temEstoque": true,
+    "temEstoque": false,
     "gruposBlingPorCorTamanho": {
       "57794": {
         "M": [
@@ -35350,7 +35339,6 @@
           "G"
         ],
         "tamanhosDisponiveis": [
-          "P",
           "M",
           "G"
         ]
@@ -36785,9 +36773,8 @@
           "GG"
         ],
         "tamanhosDisponiveis": [
-          "P",
           "G",
-          "GG"
+          "P"
         ]
       },
       {
@@ -38122,10 +38109,9 @@
           "G"
         ],
         "tamanhosDisponiveis": [
-          "PP",
-          "P",
+          "G",
           "M",
-          "G"
+          "PP"
         ]
       }
     ],
