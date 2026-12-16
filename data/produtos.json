@@ -24816,7 +24816,6 @@
         ],
         "tamanhosDisponiveis": [
           "G",
-          "GG",
           "XG"
         ]
       },
@@ -25566,7 +25565,6 @@
           "G"
         ],
         "tamanhosDisponiveis": [
-          "P",
           "G"
         ]
       }
@@ -27300,7 +27298,6 @@
           "42"
         ],
         "tamanhosDisponiveis": [
-          "38",
           "42"
         ]
       },
@@ -28073,8 +28070,7 @@
           "M"
         ],
         "tamanhosDisponiveis": [
-          "P",
-          "M"
+          "P"
         ]
       }
     ],
@@ -29451,7 +29447,6 @@
           "40"
         ],
         "tamanhosDisponiveis": [
-          "36",
           "38",
           "40"
         ]
@@ -31642,8 +31637,7 @@
           "40"
         ],
         "tamanhosDisponiveis": [
-          "36",
-          "40"
+          "36"
         ]
       }
     ],
@@ -33139,9 +33133,8 @@
           "XG"
         ],
         "tamanhosDisponiveis": [
-          "P",
-          "GG",
-          "XG"
+          "XG",
+          "GG"
         ]
       }
     ],
