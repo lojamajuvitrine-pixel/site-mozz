@@ -1,0 +1,33 @@
+name: E-mail de Natal personalizado
+
+# Disparo manual. modo=previa manda 3 exemplos so' para o Brunno; modo=enviar manda para as
+# clientes do site em lotes de 20 a cada 10 min. Ver scripts/email-natal.mjs.
+# Repositorio publico: o script so' imprime contagem, nunca dado de cliente.
+on:
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "previa ou enviar"
+        required: true
+        default: previa
+
+concurrency:
+  group: email-natal
+  cancel-in-progress: false
+
+jobs:
+  email:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Enviar e-mails
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          MODO: ${{ github.event.inputs.modo }}
+        run: node scripts/email-natal.mjs
