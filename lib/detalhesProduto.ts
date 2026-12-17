@@ -516,6 +516,25 @@ function normalizarParaComparar(t: string): string {
 
 export function limparDescricao(descricao: string | undefined, nome: string): string {
   let t = (descricao ?? "").replace(/_x000D_/g, "").replace(/\r/g, "").replace(/\u00a0/g, " ");
+  // 16/12/2026 (Brunno viu codigo de link aparecendo na descricao de uma bermuda Foxton): o texto
+  // da marca as vezes chega com HTML "escapado" (&lt;a href=... style=...&gt;Camiseta&lt;/a&gt;).
+  // Desfaz o escape, tira qualquer tag (fica so' o texto de dentro) e tira endereco de site solto.
+  for (let i = 0; i < 2; i++) {
+    t = t
+      .replace(/&nbsp;/gi, " ")
+      .replace(/&lt;/gi, "<")
+      .replace(/&gt;/gi, ">")
+      .replace(/&quot;/gi, '"')
+      .replace(/&#0?39;|&apos;/gi, "'")
+      .replace(/&amp;/gi, "&");
+  }
+  t = t
+    .replace(/<br\s*\/?>(\s*)/gi, "\n")
+    .replace(/<\/(p|div|li|h[1-6])>/gi, "\n")
+    .replace(/<[a-zA-Z\/!][^>]*>/g, " ")
+    .replace(/(?:https?:\/\/|www\.)\S+/gi, "")
+    .replace(/&#\d+;|&[a-z]{2,8};/gi, " ")
+    .replace(/[ \t]{2,}/g, " ");
   t = t.replace(RE_BLOCO_TABELA, "").trim();
   t = t.replace(PREFIXO_DESCRICAO_DUPLICADO, "").trim();
   // rodape tecnico que algumas marcas mandam ("Especificações & Cuidados : ... Marca : X")
