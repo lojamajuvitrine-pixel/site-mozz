@@ -74,6 +74,18 @@ function lerComposicao(htmlBruto) {
   return { motivo: !achouPalavra ? "sem_palavra" : achouPercentual ? "nao_fecha_100" : "sem_percentual" };
 }
 
+function somaDoTexto(texto) {
+  let soma = 0;
+  const vistas = new Set();
+  for (const p of texto.matchAll(RE_PARTE)) {
+    const k = `${p[1]}-${p[2].toLowerCase()}`;
+    if (vistas.has(k)) continue;
+    vistas.add(k);
+    soma += Number(p[1].replace(",", "."));
+  }
+  return Math.round(soma);
+}
+
 const catalogo = JSON.parse(readFileSync(new URL("../data/produtos.json", import.meta.url), "utf8"));
 const porId = new Map(catalogo.map((p) => [String(p.id), p]));
 const oficiais = (await supabase("precos_oficiais?encontrado=is.true&url=not.is.null&select=produto_id,marca,url")) ?? [];
@@ -100,6 +112,8 @@ const fila = oficiais.filter((o) => {
   const conhecida = composicaoConhecida.get(String(o.produto_id)) ?? (p.composicao ?? "").trim();
   if (MODO === "validar") { if (!chave(conhecida)) return false; }
   else if (comComposicao.has(String(o.produto_id)) || (p.composicao ?? "").trim()) return false;
+  // a descricao da propria peca ja' traz a composicao (o site le dali): nao troca pela oficial
+  else if (somaDoTexto(String(p.descricao ?? "").replace(/tabela de medidas[\s\S]*$/i, "")) === 100) return false;
   return MARCAS.length === 0 || MARCAS.includes(o.marca);
 });
 
