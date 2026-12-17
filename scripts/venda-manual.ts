@@ -57,6 +57,10 @@ async function registrarNoPainel(
     itens: Array<{ produtoId: number; quantidade: number; valor: number; nome?: string }>;
     frete: number;
     origem: string;
+    // 17/12/2026 (Brunno): PAC ou SEDEX escolhido no carrinho de origem + WhatsApp da cliente - sem
+    // isso o painel nao conseguia gerar a etiqueta da venda manual ("nao tem PAC ou SEDEX definido").
+    servico: "PAC" | "SEDEX" | null;
+    telefone: string | null;
   }
 ) {
   const subtotal = Math.round(v.itens.reduce((s, i) => s + i.quantidade * i.valor, 0) * 100) / 100;
@@ -71,6 +75,10 @@ async function registrarNoPainel(
       frete: v.frete,
       valor_total: Math.round((subtotal + v.frete) * 100) / 100,
       forma_envio: "correios",
+      transportadora: v.servico ? "Correios" : null,
+      servico: v.servico,
+      envio_servico_id: v.servico === "SEDEX" ? 2 : v.servico === "PAC" ? 1 : null,
+      telefone: v.telefone,
       endereco: v.endereco,
       status_envio: "aguardando_etiqueta",
       origem: v.origem
@@ -105,6 +113,7 @@ async function main() {
   let itens = (venda.itens ?? null) as ItemManual[] | null;
   let frete = venda.frete as number | null;
   let origemDaVenda = "whatsapp";
+  let servicoEnvio: "PAC" | "SEDEX" | null = null;
   if (venda.checkout_id) {
     const { data: c } = await supabase.from("checkouts").select("*").eq("id", venda.checkout_id).single();
     if (!c) throw new Error("Carrinho de origem nao encontrado");
@@ -112,6 +121,8 @@ async function main() {
     cliente = cliente ?? { nome: c.nome, cpf: c.cpf, email: c.email ?? "", telefone: c.whatsapp ?? "" };
     endereco = endereco ?? c.endereco;
     frete = frete ?? Number(c.frete?.preco ?? 0);
+    const servicoDoCarrinho = String(c.frete?.servico ?? "").trim().toUpperCase();
+    servicoEnvio = servicoDoCarrinho === "SEDEX" || servicoDoCarrinho === "PAC" ? servicoDoCarrinho : null;
     itens =
       itens ??
       (c.itens as Array<{ id: string; cor: string; tamanho: string; nome: string; quantidade: number; preco: number }>).map(
@@ -250,7 +261,9 @@ async function main() {
     endereco,
     itens: itensBling,
     frete: frete ?? 0,
-    origem: origemDaVenda
+    origem: origemDaVenda,
+    servico: servicoEnvio,
+    telefone: cliente?.telefone ? String(cliente.telefone) : null
   });
   console.log(`Lancado no Bling: pedido ${blingId} (${numeroPedidoLoja})`);
   await avisarGoogle(id);
