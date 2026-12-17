@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { formatarPreco } from "@/lib/formato";
+import { createClient } from "@/lib/supabase/client";
 
 type ItemCheckout = {
   nome: string | null;
@@ -30,7 +31,12 @@ export type LinhaCheckout = {
   total: number | null;
   pago: boolean;
   origem?: string | null;
+  atendente?: string | null;
 };
+
+// Quem pode estar atendendo a cliente (17/12/2026, pedido do Brunno). A mesma lista e' conferida
+// no banco pela funcao definir_atendente_checkout - incluir um nome novo nos dois lugares.
+const ATENDENTES = ["Brunno", "Eloísa", "Fernanda", "Izabella"];
 
 type Filtro = "abertos" | "pagos" | "todos";
 
@@ -90,6 +96,25 @@ function linkWhatsApp(linha: LinhaCheckout): string | null {
 
 export default function PainelCarrinhosAbandonados({ linhas }: { linhas: LinhaCheckout[] }) {
   const [filtro, setFiltro] = useState<Filtro>("abertos");
+  // Quem esta atendendo cada carrinho: grava na hora em que troca a selecao.
+  const [atendentes, setAtendentes] = useState<Record<string, string>>(() =>
+    Object.fromEntries(linhas.filter((l) => l.atendente).map((l) => [l.id, String(l.atendente)]))
+  );
+  const [salvandoId, setSalvandoId] = useState<string | null>(null);
+  const [erroId, setErroId] = useState<string | null>(null);
+
+  async function trocarAtendente(id: string, novo: string) {
+    const anterior = atendentes[id] ?? "";
+    setErroId(null);
+    setSalvandoId(id);
+    setAtendentes((a) => ({ ...a, [id]: novo }));
+    const { error } = await createClient().rpc("definir_atendente_checkout", { p_id: id, p_atendente: novo || null });
+    if (error) {
+      setAtendentes((a) => ({ ...a, [id]: anterior }));
+      setErroId(id);
+    }
+    setSalvandoId(null);
+  }
 
   // Linhas sem nenhuma peca nao interessam (cliente esvaziou o carrinho no meio)
   const validas = useMemo(() => linhas.filter((l) => (l.itens ?? []).length > 0), [linhas]);
@@ -163,7 +188,26 @@ export default function PainelCarrinhosAbandonados({ linhas }: { linhas: LinhaCh
                   )}
                 </p>
                 <p className="text-[13px] text-mozz-gray">há {ha(l.atualizado_em)}</p>
-                <div>
+                <div className="flex flex-col gap-2 md:items-end">
+                  <label className="flex items-center gap-2 text-[13px] text-mozz-gray">
+                    Atendendo
+                    <select
+                      value={atendentes[l.id] ?? ""}
+                      onChange={(e) => trocarAtendente(l.id, e.target.value)}
+                      disabled={salvandoId === l.id}
+                      className={`h-10 px-2 text-[13.5px] bg-white border ${
+                        atendentes[l.id] ? "border-mozz-black text-mozz-black font-medium" : "border-black/20 text-mozz-gray"
+                      }`}
+                    >
+                      <option value="">Ninguém ainda</option>
+                      {ATENDENTES.map((nome) => (
+                        <option key={nome} value={nome}>
+                          {nome}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  {erroId === l.id && <span className="text-[12.5px] text-red-600">Não salvou. Tente de novo.</span>}
                   {l.pago ? (
                     <span className="text-[13.5px] text-green-700">Pago ✓</span>
                   ) : link ? (
