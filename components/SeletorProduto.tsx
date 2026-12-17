@@ -458,12 +458,8 @@ export default function SeletorProduto({ produto, parecidas = [] }: { produto: P
             </p>
           )}
 
-          {/* Selos abaixo do botao (28/11/2026, pedido do Brunno) - quem chega pelo Google entra direto na peca */}
-          <p className="flex flex-wrap gap-x-3 gap-y-1 text-[12.5px] text-mozz-gray mt-3">
-            <span>{textoSeloFrete}</span>
-            {parcelasSelo > 1 && <span>· {parcelasSelo}x sem juros</span>}
-            <span>· Primeira troca grátis</span>
-          </p>
+          {/* 16/12/2026 (Brunno): tirada a linha de selos "Enviamos para todo o Brasil · 10x sem juros ·
+              Primeira troca grátis" - parcelamento ja' aparece ao lado do preco e o frete no calculo por CEP. */}
 
           {/* 15/12/2026 (Brunno): prazo de Natal tambem na pagina da peca, logo abaixo do botao -
               mesmo texto da faixa do topo (lib/natal.ts), que muda sozinho conforme a data. */}
