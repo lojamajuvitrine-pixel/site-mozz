@@ -7,7 +7,10 @@ import SecaoMarcas from "@/components/SecaoMarcas";
 import VitrineDeMarca from "@/components/VitrineDeMarca";
 import Image from "next/image";
 import Link from "next/link";
-import { listarOutlet, listarPorMarca, produtosComFoto } from "@/lib/produtos";
+import { generoDaMarca, listarOutlet, listarPorMarca, listarProdutos, produtosComFoto } from "@/lib/produtos";
+import { tipoDoProduto } from "@/lib/detalhesProduto";
+import ProductCard from "@/components/ProductCard";
+import CadastroCupom from "@/components/CadastroCupom";
 import { avisoNatal, blackNovemberAtiva, natalAtivo, PROMO_FOXTON_PERCENTUAL_MAIOR, promoFoxtonAtiva } from "@/lib/campanha";
 import FaixaBlackFriday from "@/components/FaixaBlackFriday";
 import { SITE_URL as siteUrl } from "@/lib/site";
@@ -184,6 +187,45 @@ export default async function Home() {
       ]
     : [...bannersCampanha, ...bannersFinal];
 
+  // ---- Home nova (17/12/2026, desenho aprovado pelo Brunno): um banner de foto, Para elas /
+  // Para eles, categorias com foto, UMA vitrine de novidades, outlet, marcas, loja e cadastro.
+  const todos = await listarProdutos();
+  const novos = todos.filter((p) => p.novo && p.imagem);
+  // mistura as marcas (uma de cada por vez) para a vitrine nao sair so' com uma marca
+  const baseNovidades = novos.length >= 4 ? novos : comFoto;
+  const filas = new Map<string, typeof baseNovidades>();
+  for (const p of baseNovidades) filas.set(p.marca, [...(filas.get(p.marca) ?? []), p]);
+  const vitrineNovidades: typeof baseNovidades = [];
+  for (let i = 0; vitrineNovidades.length < 10 && i < 10; i++) {
+    for (const fila of filas.values()) if (fila[i] && vitrineNovidades.length < 10) vitrineNovidades.push(fila[i]);
+  }
+  const CATEGORIAS = [
+    { rotulo: "Vestidos", tipo: "Vestido", busca: "vestido", genero: "Feminino" },
+    { rotulo: "Blazers", tipo: "Blazer", busca: "blazer", genero: "Feminino" },
+    { rotulo: "Blusas", tipo: "Blusa", busca: "blusa", genero: "Feminino" },
+    { rotulo: "Calças", tipo: "Calça", busca: "calça", genero: "Feminino" },
+    { rotulo: "Camisas", tipo: "Camisa", busca: "camisa", genero: "Masculino" },
+    { rotulo: "Polos", tipo: "Polo", busca: "polo", genero: "Masculino" }
+  ];
+  const categorias = CATEGORIAS.map((c) => {
+    const daCategoria = comFoto.filter((p) => tipoDoProduto(p.nome) === c.tipo && generoDaMarca(p.marca) === c.genero);
+    const foto = (daCategoria.find((p) => p.destaque) ?? daCategoria[0])?.imagem;
+    return foto ? { ...c, foto } : null;
+  }).filter((c): c is { rotulo: string; tipo: string; busca: string; genero: string; foto: string } => !!c);
+  const natal = natalAtivo();
+  const heroi = natal
+    ? { sobre: "Natal Mozz", titulo: "Presentes para quem você ama", botao: "Ver presentes", href: "/presentes" }
+    : { sobre: "Novidades", titulo: "O melhor de cinco marcas em um só lugar", botao: "Ver novidades", href: "/novidades" };
+  const ATALHOS = [
+    ...(natal ? [{ rotulo: "Natal", href: "/presentes", destaque: true }] : []),
+    { rotulo: "Novidades", href: "/novidades", destaque: false },
+    { rotulo: "Feminino", href: "/feminino", destaque: false },
+    { rotulo: "Masculino", href: "/masculino", destaque: false },
+    { rotulo: "Marcas", href: "#marcas", destaque: false },
+    { rotulo: "Outlet", href: "/outlet", destaque: false }
+  ];
+  const linkWhatsappLoja = `https://wa.me/5542988351888?text=${encodeURIComponent("Oi! Vim pelo site da Mozz e quero falar com a loja.")}`;
+
   return (
     <div>
       <FaixaBlackFriday />
@@ -204,77 +246,122 @@ export default async function Home() {
           />
         </Link>
       )}
-      {bannersCampanha.length > 0 && (
-        <div className="md:hidden">
-          <BannerHero banners={bannersCampanha} />
+      {/* atalhos por ocasiao logo abaixo do cabecalho */}
+      <nav aria-label="Atalhos" className="md:hidden -mx-6 px-6 flex justify-between gap-2 overflow-x-auto whitespace-nowrap border-b border-black/10 py-3 text-[12.5px]">
+        {ATALHOS.map((a) => (
+          <Link key={a.rotulo} href={a.href} className={a.destaque ? "font-semibold text-[#7A5F24]" : ""}>
+            {a.rotulo}
+          </Link>
+        ))}
+      </nav>
+
+      {/* banner principal: uma foto, um titulo, um botao */}
+      <section className="-mx-6 md:mx-0 md:mt-6 grid md:grid-cols-2 bg-mozz-black text-white">
+        <div className="relative h-[540px] md:h-[620px]">
+          <Image src="/capa-nv.jpg" alt="Campanha NV na Mozz" fill priority sizes="(min-width: 768px) 50vw, 100vw" className="object-cover object-top" />
+          <div className="md:hidden absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/75" />
+          <div className="md:hidden absolute left-5 right-5 bottom-7 flex flex-col items-start gap-2.5">
+            <p className="text-[12px] tracking-[0.3em] uppercase text-[#E3C98C]">{heroi.sobre}</p>
+            <h1 className="font-serif text-[36px] leading-[1.1]">{heroi.titulo}</h1>
+            <p className="text-[14px] text-white/90">Animale, NV, Farm, Reserva e Foxton em um só lugar</p>
+            <Link href={heroi.href} className="mt-1.5 bg-white text-mozz-black text-[14px] font-semibold px-6 py-3.5">
+              {heroi.botao}
+            </Link>
+          </div>
         </div>
+        <div className="hidden md:flex flex-col items-start justify-center gap-4 px-14">
+          <p className="text-[13px] tracking-[0.3em] uppercase text-[#E3C98C]">{heroi.sobre}</p>
+          <p className="font-serif text-[52px] leading-[1.08]">{heroi.titulo}</p>
+          <p className="text-[16px] text-white/85">Animale, NV, Farm, Reserva e Foxton em um só lugar</p>
+          <Link href={heroi.href} className="mt-2 bg-white text-mozz-black text-[15px] font-semibold px-8 py-4">
+            {heroi.botao}
+          </Link>
+        </div>
+      </section>
+
+      {/* para elas / para eles */}
+      <section className="-mx-4 md:mx-0 mt-2 md:mt-6 grid grid-cols-2 gap-2 md:gap-6">
+        {[
+          { rotulo: "Para elas", href: "/feminino", foto: "/capa-animale.jpg" },
+          { rotulo: "Para eles", href: "/masculino", foto: "/capa-foxton.jpg" }
+        ].map((g) => (
+          <Link key={g.href} href={g.href} className="relative block h-[250px] md:h-[520px] overflow-hidden">
+            <Image src={g.foto} alt={g.rotulo} fill sizes="50vw" className="object-cover object-top" />
+            <span className="absolute inset-x-0 bottom-0 bg-gradient-to-b from-transparent to-black/70 text-white font-serif text-[21px] md:text-[30px] px-3 md:px-6 pt-10 pb-3 md:pb-5">
+              {g.rotulo}
+            </span>
+          </Link>
+        ))}
+      </section>
+
+      {/* categorias com foto */}
+      {categorias.length >= 3 && (
+        <section className="mt-10 md:mt-16">
+          <h2 className="font-serif text-2xl md:text-3xl text-center mb-5 md:mb-8">Compre por categoria</h2>
+          <div className="grid grid-cols-3 md:grid-cols-6 gap-2.5 md:gap-4">
+            {categorias.map((c) => (
+              <Link key={c.rotulo} href={`/produtos?busca=${encodeURIComponent(c.busca)}`} className="flex flex-col gap-2 text-center text-[13px] md:text-[14.5px]">
+                <span className="relative block aspect-[3/4] overflow-hidden bg-stone-100">
+                  <Image src={c.foto} alt={c.rotulo} fill sizes="(min-width: 768px) 16vw, 33vw" className={c.tipo === "Calça" ? "object-cover object-center" : "object-cover object-top"} />
+                </span>
+                {c.rotulo}
+              </Link>
+            ))}
+          </div>
+        </section>
       )}
-      <BannerGenero banners={bannersGenero} />
-      {/* carrossel so' no desktop - no celular os dois banners acima ocupam o lugar dele */}
-      <div className="hidden md:block">
-        <BannerHero banners={bannersCarrossel} />
-      </div>
-      <PorQueComprar />
-      {/* faixa de parcelamento/troca/frete/compra segura: saiu do topo de todas as paginas e ficou so aqui */}
-      <div className="-mx-6">
-        <FaixaBeneficios />
+
+      {/* uma vitrine so', de novidades */}
+      {vitrineNovidades.length > 0 && (
+        <section className="mt-12 md:mt-16">
+          <div className="flex items-baseline justify-between mb-4">
+            <h2 className="font-serif text-2xl md:text-3xl">Novidades</h2>
+            <Link href="/novidades" className="text-[13.5px] underline underline-offset-4">
+              Ver todas
+            </Link>
+          </div>
+          <div className="flex gap-3 md:gap-5 overflow-x-auto snap-x pb-2">
+            {vitrineNovidades.map((p) => (
+              <div key={p.id} className="flex-none w-[44%] md:w-[19%] snap-start">
+                <ProductCard produto={p} />
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* outlet */}
+      {pecasOutlet.length > 0 && (
+        <section className="-mx-4 md:mx-0 mt-10 md:mt-16 bg-mozz-black text-white px-6 md:px-14 py-10 md:py-14 flex flex-col items-start gap-2.5">
+          <p className="text-[12px] tracking-[0.3em] uppercase text-[#E3C98C]">Outlet Mozz · {tituloOutlet}</p>
+          <h2 className="font-serif text-[28px] md:text-[40px] leading-[1.15]">Últimas peças das coleções anteriores</h2>
+          <Link href="/outlet" className="mt-2 border border-white text-[14px] font-semibold px-6 py-3.5">
+            Ver outlet
+          </Link>
+        </section>
+      )}
+
+      <div id="marcas" className="mt-10 scroll-mt-24">
+        <SecaoMarcas />
       </div>
 
-      <SecaoMarcas />
+      {/* loja fisica: confianca para quem chega sem conhecer a Mozz */}
+      <section className="mt-6 md:mt-10 grid md:grid-cols-2 gap-4 md:gap-10 md:items-center">
+        <div className="relative aspect-[16/9] overflow-hidden">
+          <Image src="/loja/fachada.jpg" alt="Fachada da loja Mozz em Reserva-PR" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+        </div>
+        <div className="flex flex-col items-start gap-3">
+          <h2 className="font-serif text-2xl md:text-3xl">Uma loja de verdade, em Reserva-PR</h2>
+          <p className="text-[14.5px] leading-relaxed text-mozz-gray">
+            Você compra de uma boutique com endereço, vitrine e vendedoras. Primeira troca grátis e atendimento direto pelo WhatsApp.
+          </p>
+          <a href={linkWhatsappLoja} target="_blank" rel="noopener noreferrer" className="border border-mozz-black text-[14px] font-semibold px-5 py-3.5">
+            Falar com a loja no WhatsApp
+          </a>
+        </div>
+      </section>
 
-      <VitrineDeMarca
-        marca="Animale"
-        slug="animale"
-        categoria="Animale"
-        headline="Elegância que atravessa estações"
-        descricao="Alfaiataria e tecidos nobres pra quem não abre mão de sofisticação no dia a dia."
-        produtos={destaquesAnimale}
-        fotoCapa="/capa-animale.jpg"
-        corDestaque="#b29ea3"
-      />
-      <VitrineDeMarca
-        marca="NV"
-        slug="nv"
-        categoria="NV"
-        headline="Conforto com design autoral"
-        descricao="Modelagens exclusivas e tecidos selecionados, pensados pra acompanhar a rotina real da mulher."
-        produtos={destaquesNV}
-        fotoCapa="/capa-nv.jpg"
-        corDestaque="#86583a"
-      />
-      <VitrineDeMarca
-        marca="Reserva"
-        slug="reserva"
-        categoria="Reserva"
-        headline="Essenciais com atitude"
-        descricao="Camisetas, jaquetas e calças que resolvem o guarda-roupa masculino sem esforço."
-        produtos={destaquesReserva}
-        fotoCapa="/capa-reserva.jpg"
-        corDestaque="#64492e"
-      />
-      <VitrineDeMarca
-        marca="Foxton"
-        slug="foxton"
-        categoria="Foxton"
-        headline="Básicos premium, sem enrolação"
-        descricao="Algodão Pima e cortes atuais pra um visual limpo em qualquer ocasião."
-        produtos={destaquesFoxton}
-        fotoCapa="/capa-foxton.jpg"
-        corDestaque="#4aa8ce"
-      />
-      {/* Farm ainda nao tem foto de campanha propria (nenhuma em public/, so' fotos de peca
-          individual vindas do Bling) - sem passar fotoCapa, VitrineDeMarca cai sozinha no
-          fallback de usar a foto do primeiro produto da lista (ver componente). Troca por
-          "/capa-farm.jpg" se um dia existir uma foto de campanha de verdade da marca. */}
-      <VitrineDeMarca
-        marca="Farm"
-        slug="farm"
-        categoria="Farm"
-        headline="Estampas que contam histórias"
-        descricao="Peças com estampas autorais e muita cor pra um verão com personalidade, sem abrir mão do conforto."
-        produtos={destaquesFarm}
-        corDestaque="#6f8f52"
-      />
+      <CadastroCupom />
     </div>
   );
 }
