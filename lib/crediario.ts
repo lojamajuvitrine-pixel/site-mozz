@@ -224,6 +224,11 @@ function montarCliente(l: LinhaBanco, r: ResumoBanco): ClienteCrediario {
 
   let situacao: SituacaoCrediario;
   const novaNaFicha = !!r.ficha_anterior && l.debito_ant === null;
+  // Parcelamento ativo no Asaas sem nada vencido. Os recebimentos do Asaas nem sempre sao lancados
+  // na ficha do Bling, entao a ficha pode ficar bem maior que a divida real (caso Luana Leniar,
+  // 17/12/2026): quem esta' em dia la' e tem ao menos 30% do saldo no Asaas fica em "Asaas", e nao
+  // em "Sem pagamento".
+  const asaasEmDia = n(l.asaas_pendente) > 0 && n(l.asaas_vencido) === 0;
   if (l.grupo === "familia") situacao = "familia";
   else if (l.grupo === "juridico") situacao = "juridico";
   else if (l.grupo === "nao_cobrar") situacao = "nao_cobrar";
@@ -231,7 +236,7 @@ function montarCliente(l: LinhaBanco, r: ResumoBanco): ClienteCrediario {
   else if (l.grupo !== "loja" && l.tem_online && !l.tem_loja) situacao = "online";
   else if (saldoHoje <= 1) situacao = "quitada";
   else if (l.grupo !== "loja" && novaNaFicha && n(l.credito) === 0 && !l.ultimo_dia && !l.tem_loja) situacao = "conferir";
-  else if (asaasTotal >= 0.8 * saldoHoje) situacao = "asaas";
+  else if (asaasTotal >= 0.8 * saldoHoje || (asaasEmDia && asaasTotal >= 0.3 * saldoHoje)) situacao = "asaas";
   else if (comprasPrazoRecentes >= 0.8 * saldoHoje && n(l.pago_45d) === 0) situacao = "compra_recente";
   else if (n(l.pago_45d) > 0) situacao = "pagando";
   else situacao = "sem_pagamento";
@@ -259,7 +264,12 @@ function montarCliente(l: LinhaBanco, r: ResumoBanco): ClienteCrediario {
       sinalMotivo = "No ritmo atual leva mais de um ano para quitar.";
     } else {
       sinal = "pode";
-      sinalMotivo = situacao === "compra_recente" ? "Compra recente, ainda dentro do prazo." : "Pagamentos em dia nos últimos 45 dias.";
+      sinalMotivo =
+        situacao === "compra_recente"
+          ? "Compra recente, ainda dentro do prazo."
+          : situacao === "asaas"
+            ? "Parcelas do Asaas em dia."
+            : "Pagamentos em dia nos últimos 45 dias.";
     }
   }
 
