@@ -153,10 +153,27 @@ async function processar() {
     const hora = new Date(c.atualizado_em).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", timeZone: "America/Sao_Paulo" });
     const mensagem = `Oi, ${primeiroNome(c.nome)}! Aqui é da Mozz. Vi que você começou a compra da ${peca} e não chegou a finalizar. Posso te ajudar? No Pix você ainda ganha 10% off, ou te mando um link de cartão.`;
     const whatsapp = c.whatsapp ? linkWhatsappCliente(c.whatsapp, mensagem) : null;
+    // Dados completos no aviso (17/12/2026, pedido do Brunno): CPF, endereco e frete que a cliente ja'
+    // tiver preenchido - quem parou na etapa de dados ainda nao informou nenhum dos tres.
+    const { data: extra } = await supabase.from("checkouts").select("cpf, endereco, frete, origem").eq("id", c.id).maybeSingle();
+    const e = (extra?.endereco ?? null) as Record<string, string | null> | null;
+    const f = (extra?.frete ?? null) as { transportadora?: string | null; servico?: string | null; preco?: number | null } | null;
+    const naoInformou = "ainda não informou";
+    const endereco = e && (e.rua || e.cep || e.cidade)
+      ? [[e.rua, e.numero].filter(Boolean).join(", ") + (e.complemento ? ` (${e.complemento})` : ""), e.bairro, [e.cidade, e.uf].filter(Boolean).join("/"), e.cep ? `CEP ${e.cep}` : null]
+          .filter(Boolean)
+          .join(" · ")
+      : naoInformou;
+    const freteEscolhido = f && (f.servico || f.transportadora)
+      ? `${[f.transportadora, f.servico].filter(Boolean).join(" ")}${f.preco == null ? "" : ` · ${Number(f.preco) === 0 ? "grátis" : brl(Number(f.preco))}`}`
+      : naoInformou;
     const linhas = [
       `<b>${escapar(c.nome || "Cliente sem nome")}</b> ${ETAPAS[c.etapa ?? ""] ?? "parou no checkout"} às ${hora} e não pagou.`,
       `Peças: ${escapar(pecas || "-")} · Total: ${brl(c.total)}`,
-      `WhatsApp: ${escapar(c.whatsapp || "-")} · E-mail: ${escapar(c.email || "-")}`
+      `WhatsApp: ${escapar(c.whatsapp || "-")} · E-mail: ${escapar(c.email || "-")}`,
+      `CPF: ${escapar(String(extra?.cpf || naoInformou))} · Origem: ${escapar(String(extra?.origem || "não registrada"))}`,
+      `Endereço: ${escapar(endereco)}`,
+      `Frete escolhido: ${escapar(freteEscolhido)}`
     ];
     const htmlAlerta = `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#1a1a1a">${linhas.map((l) => `<p style="margin:0 0 8px">${l}</p>`).join("")}${
       whatsapp ? `<p style="margin:20px 0"><a href="${escapar(whatsapp)}" style="background:#1a1a1a;color:#fff;padding:12px 20px;text-decoration:none;display:inline-block">Chamar no WhatsApp</a></p>` : ""

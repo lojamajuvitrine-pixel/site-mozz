@@ -24,8 +24,16 @@ export type LinhaCheckout = {
   email: string | null;
   aceita_marketing: boolean;
   cpf: string | null;
-  endereco: { cidade?: string | null; uf?: string | null } | null;
-  frete: { transportadora?: string | null; preco?: number | null } | null;
+  endereco: {
+    rua?: string | null;
+    numero?: string | null;
+    complemento?: string | null;
+    bairro?: string | null;
+    cidade?: string | null;
+    uf?: string | null;
+    cep?: string | null;
+  } | null;
+  frete: { transportadora?: string | null; servico?: string | null; preco?: number | null } | null;
   itens: ItemCheckout[] | null;
   subtotal: number | null;
   total: number | null;
@@ -82,6 +90,59 @@ function resumoPecas(itens: ItemCheckout[]): string {
   return `${qtd} peças: ${lista}${itens.length > 3 ? " e mais" : ""}`;
 }
 
+// Dados completos de cada carrinho (17/12/2026, pedido do Brunno): tudo o que a cliente ja'
+// preencheu aparece na linha, sem precisar abrir outro lugar. O que ela ainda nao informou
+// aparece como "ainda não informou" - quem parou na etapa de dados nao tem CPF nem endereco.
+const NAO_INFORMOU = "ainda não informou";
+
+function enderecoCompleto(e: LinhaCheckout["endereco"]): string {
+  if (!e || !(e.rua || e.cep || e.cidade)) return NAO_INFORMOU;
+  const rua = [e.rua, e.numero].filter(Boolean).join(", ") + (e.complemento ? ` (${e.complemento})` : "");
+  return [rua, e.bairro, [e.cidade, e.uf].filter(Boolean).join("/"), e.cep ? `CEP ${e.cep}` : null].filter(Boolean).join(" · ");
+}
+
+function freteEscolhido(f: LinhaCheckout["frete"]): string {
+  if (!f || !(f.servico || f.transportadora)) return NAO_INFORMOU;
+  const nome = [f.transportadora, f.servico].filter(Boolean).join(" ");
+  return f.preco == null ? nome : `${nome} · ${Number(f.preco) === 0 ? "grátis" : formatarPreco(Number(f.preco))}`;
+}
+
+function dataHora(iso: string): string {
+  return new Date(iso).toLocaleString("pt-BR", {
+    day: "2-digit",
+    month: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    timeZone: "America/Sao_Paulo"
+  });
+}
+
+function pecaCompleta(i: ItemCheckout): string {
+  const detalhes = [i.marca, i.cor && i.cor !== "Único" ? `cor ${i.cor}` : null, i.tamanho ? `tam. ${i.tamanho}` : null]
+    .filter(Boolean)
+    .join(", ");
+  return `${i.quantidade || 1}x ${i.nome ?? "peça"}${detalhes ? ` (${detalhes})` : ""}${i.preco != null ? ` · ${formatarPreco(Number(i.preco))}` : ""}`;
+}
+
+function dadosCompletos(l: LinhaCheckout, atendente: string): Array<[string, string]> {
+  return [
+    ["Nome", l.nome ?? NAO_INFORMOU],
+    ["WhatsApp", l.whatsapp ?? NAO_INFORMOU],
+    ["E-mail", l.email ?? NAO_INFORMOU],
+    ["CPF", l.cpf ?? NAO_INFORMOU],
+    ["Endereço", enderecoCompleto(l.endereco)],
+    ["Frete escolhido", freteEscolhido(l.frete)],
+    ["Peças", (l.itens ?? []).map(pecaCompleta).join("; ") || "-"],
+    ["Total", formatarPreco(Number(l.total ?? l.subtotal ?? 0))],
+    ["Parou em", NOME_ETAPA[l.etapa]],
+    ["Origem", l.origem ?? "não registrada"],
+    ["Começou", dataHora(l.criado_em)],
+    ["Última atividade", dataHora(l.atualizado_em)],
+    ["Aceita ofertas", l.aceita_marketing ? "sim" : "não"],
+    ["Atendendo", atendente || "ninguém ainda"]
+  ];
+}
+
 function linkWhatsApp(linha: LinhaCheckout): string | null {
   let d = (linha.whatsapp ?? "").replace(/\D/g, "");
   if (d.length === 10 || d.length === 11) d = `55${d}`;
@@ -102,6 +163,20 @@ export default function PainelCarrinhosAbandonados({ linhas }: { linhas: LinhaCh
   );
   const [salvandoId, setSalvandoId] = useState<string | null>(null);
   const [erroId, setErroId] = useState<string | null>(null);
+  const [copiadoId, setCopiadoId] = useState<string | null>(null);
+
+  async function copiarDados(l: LinhaCheckout) {
+    const texto = dadosCompletos(l, atendentes[l.id] ?? "")
+      .map(([rotulo, valor]) => `${rotulo}: ${valor}`)
+      .join("\n");
+    try {
+      await navigator.clipboard.writeText(texto);
+      setCopiadoId(l.id);
+      setTimeout(() => setCopiadoId((atual) => (atual === l.id ? null : atual)), 2500);
+    } catch {
+      setCopiadoId(null);
+    }
+  }
 
   async function trocarAtendente(id: string, novo: string) {
     const anterior = atendentes[id] ?? "";
@@ -222,6 +297,25 @@ export default function PainelCarrinhosAbandonados({ linhas }: { linhas: LinhaCh
                   ) : (
                     <span className="text-[13px] text-mozz-gray">WhatsApp inválido</span>
                   )}
+                </div>
+                <div className="md:col-span-6 bg-mozz-stone/60 px-3 py-2.5 text-[13px] leading-relaxed">
+                  <div className="grid gap-x-8 gap-y-0.5 md:grid-cols-2">
+                    {dadosCompletos(l, atendentes[l.id] ?? "")
+                      .filter(([rotulo]) => ["CPF", "Endereço", "Frete escolhido", "Peças", "Começou", "Última atividade"].includes(rotulo))
+                      .map(([rotulo, valor]) => (
+                        <p key={rotulo} className={rotulo === "Endereço" || rotulo === "Peças" ? "md:col-span-2" : ""}>
+                          <span className="text-mozz-gray">{rotulo}: </span>
+                          <span className={valor === NAO_INFORMOU ? "text-mozz-gray italic" : ""}>{valor}</span>
+                        </p>
+                      ))}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => copiarDados(l)}
+                    className="mt-2 h-9 px-3 border border-black/20 bg-white text-[13px]"
+                  >
+                    {copiadoId === l.id ? "Dados copiados ✓" : "Copiar todos os dados"}
+                  </button>
                 </div>
               </div>
             );
