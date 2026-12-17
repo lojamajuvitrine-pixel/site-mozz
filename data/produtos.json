@@ -10952,9 +10952,7 @@
           "G",
           "GG"
         ],
-        "tamanhosDisponiveis": [
-          "M"
-        ]
+        "tamanhosDisponiveis": []
       },
       {
         "cor": "Preto",
@@ -20993,9 +20991,7 @@
           "G",
           "GG"
         ],
-        "tamanhosDisponiveis": [
-          "M"
-        ]
+        "tamanhosDisponiveis": []
       },
       {
         "cor": "Magenta",
@@ -23664,13 +23660,11 @@
           "P",
           "M"
         ],
-        "tamanhosDisponiveis": [
-          "M"
-        ]
+        "tamanhosDisponiveis": []
       }
     ],
     "imagem": null,
-    "temEstoque": true,
+    "temEstoque": false,
     "gruposBlingPorCorTamanho": {
       "58934": {
         "M": [
@@ -24577,7 +24571,6 @@
           "M"
         ],
         "tamanhosDisponiveis": [
-          "P",
           "M"
         ]
       },
@@ -25321,8 +25314,7 @@
           "G"
         ],
         "tamanhosDisponiveis": [
-          "P",
-          "G"
+          "P"
         ]
       }
     ],
@@ -34438,9 +34430,8 @@
           "G"
         ],
         "tamanhosDisponiveis": [
-          "P",
           "M",
-          "G"
+          "P"
         ]
       },
       {
@@ -38100,8 +38091,7 @@
         ],
         "tamanhosDisponiveis": [
           "G",
-          "M",
-          "PP"
+          "M"
         ]
       }
     ],
