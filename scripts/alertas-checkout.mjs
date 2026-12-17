@@ -4,6 +4,8 @@
 //
 // Repositorio PUBLICO: os logs do Actions sao publicos, entao aqui so' se imprime contagem,
 // nunca nome, e-mail ou telefone de cliente.
+import { criarMontadorEmailSacola } from "./email-sacola.mjs";
+
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const CHAVE = process.env.SUPABASE_SERVICE_ROLE_KEY;
 const RESEND = process.env.RESEND_API_KEY;
@@ -49,6 +51,33 @@ if (!destino) {
 const checkouts = (await supabase("rpc/checkouts_para_alerta", { method: "POST", body: "{}" })) ?? [];
 let enviados = 0;
 
+// 17/12/2026 (Brunno): alem do aviso para a loja, a cliente recebe UMA vez o e-mail "sua sacola
+// ficou guardada" (scripts/email-sacola.mjs). Nao manda para quem recebeu e-mail da loja nos
+// ultimos 3 dias (campanha) nem para quem ja' recebeu um de sacola nos ultimos 7 dias.
+const REMETENTE_CLIENTE = "Loja Mozz <loja@notificacoes.lojamozz.com.br>";
+const montarEmailSacola = criarMontadorEmailSacola((await supabase("produtos_site?select=produto_id,preco_especial,ativo")) ?? []);
+let sacolasEnviadas = 0;
+async function enviarEmailSacola(c) {
+  const email = String(c.email ?? "").trim().toLowerCase();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return;
+  const haTresDias = new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString();
+  const haSeteDias = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
+  const campanha = await supabase(`emails_campanha?email=eq.${encodeURIComponent(email)}&enviado_em=gte.${haTresDias}&select=email&limit=1`);
+  if (campanha?.length) return;
+  const anteriores = await supabase(`checkouts?email=ilike.${encodeURIComponent(email)}&email_sacola_enviado_em=gte.${haSeteDias}&select=id&limit=1`);
+  if (anteriores?.length) return;
+  const mensagem = montarEmailSacola({ nome: c.nome, itens: Array.isArray(c.itens) ? c.itens : [] });
+  if (!mensagem) return;
+  const r = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${RESEND}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ from: REMETENTE_CLIENTE, to: [email], reply_to: destino, subject: mensagem.assunto, html: mensagem.html, headers: { "List-Unsubscribe": `<mailto:${destino}?subject=sair>` } })
+  });
+  if (!r.ok) return;
+  await supabase(`checkouts?id=eq.${c.id}`, { method: "PATCH", headers: { Prefer: "return=minimal" }, body: JSON.stringify({ email_sacola_enviado_em: new Date().toISOString() }) });
+  sacolasEnviadas += 1;
+}
+
 for (const c of checkouts) {
   const itens = Array.isArray(c.itens) ? c.itens : [];
   const pecas = itens
@@ -87,6 +116,11 @@ for (const c of checkouts) {
     body: JSON.stringify({ alerta_enviado_em: new Date().toISOString() })
   });
   enviados += 1;
+  try {
+    await enviarEmailSacola(c);
+  } catch {
+    console.log("E-mail de sacola nao enviado nesta rodada.");
+  }
 }
 
-console.log(`Checkouts parados: ${checkouts.length}, alertas enviados: ${enviados}`);
+console.log(`Checkouts parados: ${checkouts.length}, alertas enviados: ${enviados}, e-mails de sacola para clientes: ${sacolasEnviadas}`);

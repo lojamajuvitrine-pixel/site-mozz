@@ -8,6 +8,7 @@ import { regraFretePromocionalAtiva } from "@/lib/campanha";
 import { feedComFretePagoDaBlack } from "@/lib/blackFridayDatas";
 import { nomeDaCorParaExibir } from "@/lib/coresFiltro";
 import { carregarDadosGiro, calcularGiroPorProduto, rotuloMargem } from "@/lib/etiquetasGiroFeed";
+import { carregarPausasAnuncio } from "@/lib/pausasAnuncio";
 
 // Feed de catalogo pro Google Merchant Center (Google Shopping / listagens gratuitas) - fica
 // publico em /api/google-feed, sem autenticacao (o Google busca isso sozinho via "busca
@@ -324,7 +325,8 @@ function corasMescladas(produto: Produto): Array<{ cor: string; imagens: string[
 function linhasDoProduto(
   produto: Produto,
   oficiais: Map<string, PrecoOficialFeed>,
-  giroPorProduto: Map<string, string>
+  giroPorProduto: Map<string, string>,
+  pausadas: Set<string>
 ): Array<Record<Coluna, string>> {
   const temOferta = typeof produto.precoOriginal === "number" && produto.precoOriginal > produto.preco;
   const precoCheio = (produto.precoOriginal ?? produto.preco).toFixed(2);
@@ -412,7 +414,8 @@ function linhasDoProduto(
             : ganhaNoPreco(oficiais.get(String(produto.id)), produto.preco, Number(precoCheio), corParaFeed || cor.cor)
               ? "ganha-preco"
               : "nao-ganha",
-        excluded_destination: semAnuncioPorUmTamanho(produto.id, cor.cor, tamanhosEmEstoque) ? "Shopping_ads" : ""
+        excluded_destination:
+          semAnuncioPorUmTamanho(produto.id, cor.cor, tamanhosEmEstoque) || pausadas.has(String(produto.id)) ? "Shopping_ads" : ""
       });
     }
   }
@@ -421,15 +424,16 @@ function linhasDoProduto(
 }
 
 export async function GET() {
-  const [produtos, oficiais, dadosGiro] = await Promise.all([
+  const [produtos, oficiais, dadosGiro, pausadas] = await Promise.all([
     listarProdutos(),
     carregarPrecosOficiais(),
-    carregarDadosGiro()
+    carregarDadosGiro(),
+    carregarPausasAnuncio()
   ]);
   const giroPorProduto = calcularGiroPorProduto(produtos, dadosGiro);
   const linhas = produtos
     .filter((produto) => !!produto.imagem)
-    .flatMap((produto) => linhasDoProduto(produto, oficiais, giroPorProduto));
+    .flatMap((produto) => linhasDoProduto(produto, oficiais, giroPorProduto, pausadas));
 
   const csv =
     [COLUNAS.join(","), ...linhas.map((linha) => COLUNAS.map((coluna) => csvEscape(linha[coluna])).join(","))].join(

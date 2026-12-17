@@ -1,0 +1,35 @@
+name: Rotina diaria dos anuncios
+
+# Todo dia as 7h40 (Brasilia): tira do anuncio do Google por 7 dias as pecas com muito clique
+# e nenhuma sacola, e manda o resumo do dia anterior para o e-mail de alertas da loja.
+# Ver scripts/rotina-anuncios.mjs. Disparo manual com modo=conferir so' mostra o que faria.
+on:
+  schedule:
+    - cron: "40 10 * * *"
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "rodar ou conferir"
+        required: true
+        default: conferir
+
+concurrency:
+  group: rotina-anuncios
+  cancel-in-progress: false
+
+jobs:
+  rotina:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Rodar rotina
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          MODO: ${{ github.event.inputs.modo || 'rodar' }}
+        run: node scripts/rotina-anuncios.mjs
