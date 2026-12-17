@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import type { Produto } from "@/lib/produtos";
+import type { PecaParecida, Produto } from "@/lib/produtos";
 import { coresDoProduto, estoqueDaVariante, tamanhosDisponiveisDoColor } from "@/lib/produtos";
 import { calcularDescontoPix, entraNoDescontoPix, formatarParcelamento, formatarPreco, parcelasMaximasProduto, PERCENTUAL_DESCONTO_PIX } from "@/lib/formato";
 import { useCart } from "@/lib/cart-context";
@@ -47,7 +47,9 @@ function textoLimiteEstoque(quantidade: number): string {
     : `Só temos ${quantidade} unidades desse tamanho, e elas já estão no seu carrinho.`;
 }
 
-export default function SeletorProduto({ produto }: { produto: Produto }) {
+const NUMERO_WHATSAPP_LOJA = "5542988351888";
+
+export default function SeletorProduto({ produto, parecidas = [] }: { produto: Produto; parecidas?: PecaParecida[] }) {
   const cores = coresDoProduto(produto);
   const [corIndex, setCorIndex] = useState(0);
   const corAtual = cores[corIndex];
@@ -55,6 +57,10 @@ export default function SeletorProduto({ produto }: { produto: Produto }) {
   // comeca no primeiro tamanho que ainda tem estoque - so' cai pro primeiro tamanho
   // qualquer (que vai aparecer esgotado) se a cor inteira estiver sem nenhum tamanho.
   const [tamanho, setTamanho] = useState(disponiveisAtual[0] ?? corAtual.tamanhos[0]);
+  // 16/12/2026 (Brunno): tamanho esgotado que a cliente tocou - mostra "parecidas no seu tamanho"
+  // ali mesmo, em vez de ela ir embora. null = nao tocou em nenhum esgotado.
+  const [tamanhoDesejado, setTamanhoDesejado] = useState<string | null>(null);
+  const parecidasNoTamanho = tamanhoDesejado ? parecidas.filter((p) => p.tamanhos.includes(tamanhoDesejado)).slice(0, 4) : [];
   // Guarda QUAL combinacao (cor + tamanho) acabou de ir pra sacola - o aviso "Adicionado" + o
   // botao "Ver sacola e finalizar" ficam na tela ate' a cliente mudar de cor/tamanho (antes
   // sumiam em 1,5s e a cliente ficava sem saber como chegar no carrinho - 17/10/2026, pedido do
@@ -148,6 +154,7 @@ export default function SeletorProduto({ produto }: { produto: Produto }) {
   }
 
   function selecionarCor(index: number) {
+    setTamanhoDesejado(null);
     setCorIndex(index);
     const disponiveisDaCor = tamanhosDisponiveisDoColor(cores[index]);
     setTamanho(disponiveisDaCor[0] ?? cores[index].tamanhos[0]);
@@ -345,15 +352,24 @@ export default function SeletorProduto({ produto }: { produto: Produto }) {
               return (
                 <button
                   key={t}
-                  onClick={() => disponivel && setTamanho(t)}
-                  disabled={!disponivel}
-                  title={disponivel ? undefined : "Esgotado"}
+                  onClick={() => {
+                    if (disponivel) {
+                      setTamanho(t);
+                      setTamanhoDesejado(null);
+                    } else {
+                      setTamanhoDesejado(t);
+                    }
+                  }}
+                  aria-disabled={!disponivel}
+                  title={disponivel ? undefined : "Esgotado - toque para ver parecidas neste tamanho"}
                   className={`relative w-9 h-9 text-[13.5px] border ${
                     tamanho === t && disponivel
                       ? "bg-mozz-black text-white border-mozz-black"
                       : disponivel
                         ? "border-black/20"
-                        : "border-black/10 text-mozz-gray/50 cursor-not-allowed overflow-hidden"
+                        : tamanhoDesejado === t
+                          ? "border-mozz-black text-mozz-gray/60 overflow-hidden"
+                          : "border-black/10 text-mozz-gray/50 overflow-hidden"
                   }`}
                 >
                   {t}
@@ -372,6 +388,32 @@ export default function SeletorProduto({ produto }: { produto: Produto }) {
 
           {!tamanhoEstaDisponivel && <AvisoEstoque produtoId={produto.id} tamanho={tamanho} />}
 
+          {tamanhoDesejado && (
+            <div className="mb-5 border border-black/10 p-3">
+              <p className="text-[13.5px] mb-1">
+                O tamanho <strong>{tamanhoDesejado}</strong> desta peça esgotou.
+              </p>
+              {parecidasNoTamanho.length > 0 ? (
+                <>
+                  <p className="text-[13.5px] text-mozz-gray mb-3">Peças parecidas que temos no {tamanhoDesejado}:</p>
+                  <div className="grid grid-cols-4 gap-2">
+                    {parecidasNoTamanho.map((p) => (
+                      <Link key={p.id} href={`/produto/${p.id}`} className="block">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={p.imagem} alt={p.nome} loading="lazy" className="w-full aspect-[3/4] object-cover" />
+                        <span className="block text-[11.5px] leading-tight mt-1 line-clamp-2">{p.nome}</span>
+                        <span className="block text-[12px] font-medium">{formatarPreco(p.preco)}</span>
+                      </Link>
+                    ))}
+                  </div>
+                </>
+              ) : (
+                <p className="text-[13.5px] text-mozz-gray">Chame a loja no WhatsApp que a gente procura uma opção no seu tamanho.</p>
+              )}
+              {tamanhoEstaDisponivel && <AvisoEstoque produtoId={produto.id} tamanho={tamanhoDesejado} />}
+            </div>
+          )}
+
           {/* Ultimas unidades (28/11/2026, pedido do Brunno): so' com 1 ou 2 pecas no tamanho escolhido */}
           {tamanhoEstaDisponivel && estoqueDoTamanho !== null && estoqueDoTamanho > 0 && estoqueDoTamanho <= 2 && (
             <p className="text-[13.5px] font-medium text-[#A8873E] mb-2">
@@ -386,6 +428,24 @@ export default function SeletorProduto({ produto }: { produto: Produto }) {
           >
             {!tamanhoEstaDisponivel ? "Esgotado" : adicionado ? "Adicionado" : "Adicionar ao carrinho"}
           </button>
+
+          {/* 16/12/2026 (Brunno): comprar falando com a loja - em 5 dias, 24 pessoas clicaram no
+              WhatsApp e so' 12 chegaram ao pagamento. A conversa ja' abre com peca, cor e tamanho. */}
+          <a
+            href={`https://wa.me/${NUMERO_WHATSAPP_LOJA}?text=${encodeURIComponent(
+              `Oi! Quero comprar esta peça pelo WhatsApp: ${produto.nome} (${produto.marca})` +
+                (cores.length > 1 ? `, cor ${nomeDaCorParaExibir(corAtual.cor, produto.marca)}` : "") +
+                `, tamanho ${tamanhoDesejado ?? tamanho}. https://lojamozz.com.br/produto/${produto.id}`
+            )}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-2 block w-full text-center text-[14.5px] py-3 border border-mozz-black text-mozz-black"
+          >
+            Comprar pelo WhatsApp
+          </a>
+          <p className="text-[12.5px] text-mozz-gray mt-1 text-center">
+            Fale com uma vendedora da loja e pague por Pix ou link de cartão.
+          </p>
 
           {avisoLimite && <p className="text-[13.5px] mt-3 text-mozz-black">{avisoLimite}</p>}
 

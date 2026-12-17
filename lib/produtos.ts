@@ -582,6 +582,34 @@ export async function produtosRelacionados(produto: Produto, quantidade = 8): Pr
   return [...mesmaMarcaPrimeiro, ...complemento].slice(0, quantidade);
 }
 
+// "Parecidas no seu tamanho" (16/12/2026, pedido do Brunno): quando a cliente toca num tamanho
+// esgotado, a pagina mostra ali mesmo pecas que TEM aquele tamanho. Lista enxuta (so' o que o
+// cartao precisa) com ate' 60 pecas do mesmo genero, com foto e estoque: mesma marca e mesmo
+// tipo de peca primeiro. O filtro pelo tamanho tocado e' feito no navegador (SeletorProduto).
+export type PecaParecida = { id: string; nome: string; marca: string; preco: number; imagem: string; tamanhos: string[] };
+
+export async function pecasParecidasPorTamanho(produto: Produto, limite = 60): Promise<PecaParecida[]> {
+  const categoriaAtual = categoriaDoProduto(produto.nome);
+  const generoAtual = generoDaMarca(produto.marca);
+  const todos = await listarProdutos();
+  const candidatos = todos
+    .filter((p) => p.id !== produto.id && !!p.imagem && generoDaMarca(p.marca) === generoAtual)
+    .map((p) => ({
+      peca: {
+        id: p.id,
+        nome: p.nome,
+        marca: p.marca,
+        preco: p.preco,
+        imagem: p.imagem as string,
+        tamanhos: Array.from(new Set(coresDoProduto(p).flatMap((c) => (c.imagens.length > 0 ? tamanhosDisponiveisDoColor(c) : []))))
+      },
+      pontos: (p.marca === produto.marca ? 2 : 0) + (categoriaDoProduto(p.nome) === categoriaAtual ? 1 : 0)
+    }))
+    .filter((c) => c.peca.tamanhos.length > 0)
+    .sort((a, b) => b.pontos - a.pontos);
+  return candidatos.slice(0, limite).map((c) => c.peca);
+}
+
 export function coresDoProduto(produto: Produto): VarianteCor[] {
   if (produto.cores && produto.cores.length > 0) return produto.cores;
   const legado = produto as unknown as { tamanhos?: string[] };

@@ -1,6 +1,6 @@
 import { temAcessoVipBlackFriday } from "@/lib/blackFridayVip";
 import type { Metadata } from "next";
-import { buscarProduto, coresDoProduto } from "@/lib/produtos";
+import { buscarProduto, coresDoProduto, pecasParecidasPorTamanho } from "@/lib/produtos";
 import { notFound } from "next/navigation";
 import SeletorProduto from "@/components/SeletorProduto";
 import DetalhesProduto from "@/components/DetalhesProduto";
@@ -90,7 +90,7 @@ export default async function PaginaProduto({ params }: { params: { slug: string
     <div className="pb-20 md:pb-0">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdBreadcrumb) }} />
-      <SeletorProduto produto={produto} />
+      <SeletorProduto produto={produto} parecidas={await pecasParecidasPorTamanho(produto)} />
       <DetalhesProduto produto={produto} />
       <ProdutosRelacionados produto={produto} />
     </div>
