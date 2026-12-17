@@ -1,0 +1,41 @@
+name: Composicao das pecas (pagina oficial da marca)
+
+# Disparo manual. modo=conferir so' conta; modo=gravar preenche a composicao das pecas que
+# estao sem (nunca troca o que a loja digitou no painel). Ver scripts/composicao-oficial.mjs.
+on:
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "conferir ou gravar"
+        required: true
+        default: conferir
+      limite:
+        description: "Maximo de pecas por marca (0 = todas)"
+        required: false
+        default: "0"
+      marcas:
+        description: "Marcas separadas por espaco (vazio = todas)"
+        required: false
+        default: ""
+
+concurrency:
+  group: composicao-oficial
+  cancel-in-progress: false
+
+jobs:
+  composicao:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Ler composicao
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          MODO: ${{ github.event.inputs.modo }}
+          LIMITE: ${{ github.event.inputs.limite }}
+          MARCAS: ${{ github.event.inputs.marcas }}
+        run: node scripts/composicao-oficial.mjs
