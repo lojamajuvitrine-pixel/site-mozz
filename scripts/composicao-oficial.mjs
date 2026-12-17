@@ -12,7 +12,9 @@ import { readFileSync } from "node:fs";
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const CHAVE = process.env.SUPABASE_SERVICE_ROLE_KEY;
-const MODO = process.env.MODO === "gravar" ? "gravar" : "conferir";
+// MODO=validar: le a pagina oficial das pecas que JA' tem composicao conhecida e compara, para
+// medir o quanto a leitura acerta antes de gravar nas outras.
+const MODO = ["gravar", "validar"].includes(process.env.MODO) ? process.env.MODO : "conferir";
 const LIMITE = Number(process.env.LIMITE || 0); // por marca; 0 = todas
 const MARCAS = (process.env.MARCAS || "").split(/\s+/).filter(Boolean);
 const USER_AGENT = "MozzPrecos/1.0 (+https://www.lojamozz.com.br; composicao das pecas)";
@@ -77,12 +79,27 @@ const porId = new Map(catalogo.map((p) => [String(p.id), p]));
 const oficiais = (await supabase("precos_oficiais?encontrado=is.true&url=not.is.null&select=produto_id,marca,url")) ?? [];
 const site = (await supabase("produtos_site?select=produto_id,composicao_customizada")) ?? [];
 const comComposicao = new Set(site.filter((s) => (s.composicao_customizada ?? "").trim()).map((s) => String(s.produto_id)));
+const composicaoConhecida = new Map(site.filter((s) => (s.composicao_customizada ?? "").trim()).map((s) => [String(s.produto_id), s.composicao_customizada]));
+const semAcento = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+// tecido principal (ate' fechar 100%), em forma comparavel: "26 poliester|73 algodao|1 elastano"
+function chave(texto) {
+  const partes = [];
+  let soma = 0;
+  for (const p of String(texto ?? "").matchAll(RE_PARTE)) {
+    soma += Number(p[1].replace(",", "."));
+    partes.push(`${Number(p[1].replace(",", "."))} ${semAcento(p[2])}`);
+    if (soma >= 99.5) break;
+  }
+  return partes.sort().join("|");
+}
 const temLinhaNoSite = new Set(site.map((s) => String(s.produto_id)));
 
 const fila = oficiais.filter((o) => {
   const p = porId.get(String(o.produto_id));
   if (!p || !p.temEstoque) return false;
-  if (comComposicao.has(String(o.produto_id)) || (p.composicao ?? "").trim()) return false;
+  const conhecida = composicaoConhecida.get(String(o.produto_id)) ?? (p.composicao ?? "").trim();
+  if (MODO === "validar") { if (!chave(conhecida)) return false; }
+  else if (comComposicao.has(String(o.produto_id)) || (p.composicao ?? "").trim()) return false;
   return MARCAS.length === 0 || MARCAS.includes(o.marca);
 });
 
@@ -111,6 +128,16 @@ for (const o of fila) {
   }
   r.achadas++;
   const nome = porId.get(String(o.produto_id))?.nome ?? "";
+  if (MODO === "validar") {
+    const conhecida = composicaoConhecida.get(String(o.produto_id)) ?? porId.get(String(o.produto_id))?.composicao ?? "";
+    if (chave(conhecida) === chave(resultado.composicao)) r.iguais = (r.iguais ?? 0) + 1;
+    else {
+      r.diferentes = (r.diferentes ?? 0) + 1;
+      if (r.exemplos.length < 8) r.exemplos.push(`DIFERENTE ${nome}: nosso "${conhecida}" x oficial "${resultado.composicao}"`);
+    }
+    await dormir(PAUSA_MS);
+    continue;
+  }
   if (r.exemplos.length < 6) r.exemplos.push(`${nome} => ${resultado.composicao}`);
   if (MODO === "gravar") {
     const id = String(o.produto_id);
