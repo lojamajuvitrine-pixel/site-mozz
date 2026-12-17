@@ -21,6 +21,8 @@ export default function BotaoWhatsapp() {
   // Nas paginas de produto, no celular, ha' uma barra fixa embaixo com o botao "Adicionar ao
   // carrinho" - o botao verde ficava em cima dela e atrapalhava o toque (17/10/2026). So' la' ele
   // sobe (bottom-32); no resto do site e no computador continua no canto de sempre.
+  // 17/12/2026 (Brunno): no celular, na pagina da peca, o botao verde sai - cobria fotos e texto, e
+  // a barra fixa de compra ja' tem o WhatsApp (ver SeletorProduto.tsx).
   const pathname = usePathname();
   const naPaginaDeProduto = pathname?.startsWith("/produto/") ?? false;
 
@@ -30,7 +32,7 @@ export default function BotaoWhatsapp() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Falar no WhatsApp"
-      className={`fixed right-5 z-40 ${naPaginaDeProduto ? "bottom-32 md:bottom-5" : "bottom-5"} w-14 h-14 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-lg hover:scale-105 transition-transform`}
+      className={`fixed right-5 bottom-5 z-40 ${naPaginaDeProduto ? "hidden md:flex" : "flex"} w-14 h-14 rounded-full bg-[#25D366] text-white items-center justify-center shadow-lg hover:scale-105 transition-transform`}
     >
       <IconeWhatsapp />
     </a>

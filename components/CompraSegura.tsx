@@ -41,7 +41,19 @@ export default function CompraSegura({
         <IconeEscudo />
         Compra segura
       </p>
-      <ul className="space-y-1.5 text-mozz-gray leading-relaxed">
+      {/* celular (17/12/2026): 4 linhas curtas no lugar do bloco de texto */}
+      <ul className="md:hidden space-y-1.5 text-mozz-gray">
+        <li>Pagamento protegido pelo Mercado Pago</li>
+        <li>Peça original, com nota fiscal</li>
+        <li>Postamos em até 1 dia útil</li>
+        <li>
+          Troca em 30 dias, a primeira é grátis.{" "}
+          <Link href="/trocas" className="underline underline-offset-2">
+            Ver as regras
+          </Link>
+        </li>
+      </ul>
+      <ul className="hidden md:block space-y-1.5 text-mozz-gray leading-relaxed">
         <li>Pagamento protegido pelo Mercado Pago. Os dados do seu cartão não passam pelo nosso servidor.</li>
         <li>Revenda oficial: peça original, com nota fiscal.</li>
         <li>Postamos em até 1 dia útil.</li>

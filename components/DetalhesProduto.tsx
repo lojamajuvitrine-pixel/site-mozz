@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Produto } from "@/lib/produtos";
 import {
   categoriaDoProduto,
@@ -114,7 +114,7 @@ export default function DetalhesProduto({ produto }: { produto: Produto }) {
   return (
     <section className="mt-10 border-t border-black/10 max-w-2xl">
       {secoes.map((secao) => (
-        <ItemAcordeao key={secao.titulo} titulo={secao.titulo}>
+        <ItemAcordeao key={secao.titulo} titulo={secao.titulo} id={secao.titulo === "Tabela de medidas" ? "tabela-de-medidas" : undefined}>
           {secao.conteudo}
         </ItemAcordeao>
       ))}
@@ -122,10 +122,23 @@ export default function DetalhesProduto({ produto }: { produto: Produto }) {
   );
 }
 
-function ItemAcordeao({ titulo, children }: { titulo: string; children: React.ReactNode }) {
+function ItemAcordeao({ titulo, children, id }: { titulo: string; children: React.ReactNode; id?: string }) {
   const [aberto, setAberto] = useState(false);
+  const caixaRef = useRef<HTMLDivElement>(null);
+  // 17/12/2026: o link "Tabela de medidas" ao lado dos tamanhos (SeletorProduto.tsx) abre esta
+  // secao e rola a pagina ate' ela.
+  useEffect(() => {
+    if (!id) return;
+    function abrir(evento: Event) {
+      if ((evento as CustomEvent).detail !== id) return;
+      setAberto(true);
+      setTimeout(() => caixaRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+    }
+    window.addEventListener("mozz:abrir-secao", abrir);
+    return () => window.removeEventListener("mozz:abrir-secao", abrir);
+  }, [id]);
   return (
-    <div className="border-b border-black/10">
+    <div id={id} ref={caixaRef} className="border-b border-black/10 scroll-mt-32">
       <button
         onClick={() => setAberto((v) => !v)}
         className="w-full flex items-center justify-between py-4 text-[14.5px]"

@@ -22,7 +22,12 @@ export default function SeletorTamanhoMobile({
   corIndex,
   onTrocarCor,
   parcelamento,
-  onFechar
+  onFechar,
+  naPaginaDaPeca = false,
+  precoPix = null,
+  linkWhatsapp,
+  onVerMedidas,
+  onAdicionado
 }: {
   produto: Produto;
   cores: VarianteCor[];
@@ -30,6 +35,13 @@ export default function SeletorTamanhoMobile({
   onTrocarCor: (index: number) => void;
   parcelamento: string | null;
   onFechar: () => void;
+  // 17/12/2026 (Brunno): a mesma folha passou a abrir tambem na pagina da peca (botao "Escolher
+  // tamanho" da barra fixa) - la' ganha tabela de medidas, WhatsApp e a linha da troca.
+  naPaginaDaPeca?: boolean;
+  precoPix?: string | null;
+  linkWhatsapp?: (tamanho: string | null) => string;
+  onVerMedidas?: () => void;
+  onAdicionado?: (tamanho: string) => void;
 }) {
   const router = useRouter();
   const { adicionar } = useCart();
@@ -70,6 +82,7 @@ export default function SeletorTamanhoMobile({
     if (!tamanho || !disponiveis.includes(tamanho)) return;
     adicionar(produto, corAtual.cor, tamanho);
     setAdicionado(tamanho);
+    onAdicionado?.(tamanho);
   }
 
   // Arrastar a barra pra baixo fecha (passou de 80px).
@@ -121,6 +134,7 @@ export default function SeletorTamanhoMobile({
                 <span className="text-mozz-gray/50 line-through mr-1.5">{formatarPreco(produto.precoOriginal)}</span>
               )}
               {formatarPreco(produto.preco)}
+              {precoPix && <span className="text-[#17663a]"> · {precoPix} no Pix</span>}
             </p>
             {parcelamento && <p className="text-[12px] text-mozz-gray/80">{parcelamento}</p>}
           </div>
@@ -166,7 +180,14 @@ export default function SeletorTamanhoMobile({
           </div>
         ) : (
           <>
-            <p className="text-[13px] mt-5 mb-2">Escolha o tamanho</p>
+            <div className="flex items-baseline justify-between mt-5 mb-2">
+              <p className="text-[13px]">Escolha o tamanho</p>
+              {onVerMedidas && (
+                <button onClick={onVerMedidas} className="text-[13px] underline underline-offset-2">
+                  Tabela de medidas
+                </button>
+              )}
+            </div>
             {disponiveis.length === 0 ? (
               <p className="text-[14px] text-mozz-gray">Esgotado nesta cor.</p>
             ) : (
@@ -200,14 +221,34 @@ export default function SeletorTamanhoMobile({
               disabled={!tamanho}
               className="w-full mt-5 bg-mozz-black text-white py-3.5 text-[14.5px] disabled:opacity-40"
             >
-              {tamanho ? "Adicionar à sacola" : "Selecione um tamanho"}
+              {tamanho ? (naPaginaDaPeca ? `Adicionar à sacola · Tam. ${tamanho}` : "Adicionar à sacola") : "Selecione um tamanho"}
             </button>
+            {linkWhatsapp && (
+              <a
+                href={linkWhatsapp(tamanho)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block w-full mt-2 border border-mozz-black text-mozz-black text-center py-3.5 text-[14.5px]"
+              >
+                Comprar pelo WhatsApp
+              </a>
+            )}
+            {naPaginaDaPeca && (
+              <>
+                <p className="text-[12.5px] text-mozz-gray mt-3">
+                  Na dúvida entre dois tamanhos? Uma vendedora da loja responde no WhatsApp.
+                </p>
+                <p className="text-[12px] text-mozz-gray text-center mt-3">Troca em 30 dias, com a primeira troca grátis.</p>
+              </>
+            )}
           </>
         )}
 
-        <Link href={`/produto/${produto.id}`} onClick={fechar} className="block text-center text-[13px] underline mt-4">
-          Ver detalhes da peça →
-        </Link>
+        {!naPaginaDaPeca && (
+          <Link href={`/produto/${produto.id}`} onClick={fechar} className="block text-center text-[13px] underline mt-4">
+            Ver detalhes da peça →
+          </Link>
+        )}
       </div>
     </div>,
     document.body
