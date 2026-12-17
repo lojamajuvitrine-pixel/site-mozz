@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -104,6 +104,10 @@ export default function ProductCard({
   // muda algo, ja que o sync poe cor com foto primeiro.
   // Peca em promocao: ate 3x sem juros (09/11/2026)
   const parcelamento = formatarParcelamento(produto.preco, parcelasMaximasProduto(produto));
+  // Celular (17/12/2026): parcela em uma linha so', ao lado do preco ("7x R$ 64,14").
+  const parcelamentoCurto = parcelamento
+    ? parcelamento.replace(/^ou /, "").replace(" de ", " ").replace(" sem juros", "")
+    : null;
   const disponiveisAtual = tamanhosDisponiveisDoColor(corAtual);
   // % de desconto pra mostrar na badge da foto - calculado em cima do preco original vs o
   // preco especial (cadastrados no painel /admin/produtos), arredondado pro inteiro mais
@@ -138,6 +142,39 @@ export default function ProductCard({
     setFotoIndex((i) => (i === corAtual.imagens.length - 1 ? 0 : i + 1));
   }
 
+  // Celular (17/12/2026, Brunno aprovou o desenho): as setas saem da foto e a troca e' arrastando o
+  // dedo de lado; as bolinhas mostram em qual foto esta'. Rolagem pra cima/baixo continua normal.
+  const inicioToque = useRef<{ x: number; y: number } | null>(null);
+  const arrastou = useRef(false);
+  const trocaPorDedo = mostrarCarrosselFoto && corAtual.imagens.length > 1;
+
+  function aoTocarNaFoto(evento: React.TouchEvent) {
+    if (!trocaPorDedo) return;
+    arrastou.current = false;
+    inicioToque.current = { x: evento.touches[0].clientX, y: evento.touches[0].clientY };
+  }
+
+  function aoSoltarNaFoto(evento: React.TouchEvent) {
+    if (!trocaPorDedo || !inicioToque.current) return;
+    const dx = evento.changedTouches[0].clientX - inicioToque.current.x;
+    const dy = evento.changedTouches[0].clientY - inicioToque.current.y;
+    inicioToque.current = null;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
+    arrastou.current = true;
+    setFotoIndex((i) => {
+      const total = corAtual.imagens.length;
+      return dx < 0 ? (i === total - 1 ? 0 : i + 1) : i === 0 ? total - 1 : i - 1;
+    });
+  }
+
+  function aoClicarNoCard(evento: React.MouseEvent) {
+    // o arrasto que trocou a foto nao pode abrir a pagina da peca
+    if (arrastou.current) {
+      evento.preventDefault();
+      arrastou.current = false;
+    }
+  }
+
   function selecionarTamanho(evento: React.MouseEvent, tamanho: string) {
     evento.preventDefault();
     evento.stopPropagation();
@@ -163,8 +200,12 @@ export default function ProductCard({
 
   return (
     <div className="group">
-      <Link href={`/produto/${produto.id}`} className="block">
-        <div className="relative aspect-[3/4] bg-mozz-stone flex items-center justify-center overflow-hidden">
+      <Link href={`/produto/${produto.id}`} className="block" onClick={aoClicarNoCard}>
+        <div
+          className={`relative aspect-[3/4] bg-mozz-stone flex items-center justify-center overflow-hidden ${trocaPorDedo ? "touch-pan-y" : ""}`}
+          onTouchStart={aoTocarNaFoto}
+          onTouchEnd={aoSoltarNaFoto}
+        >
           <div className="absolute top-2 left-2 z-10 flex flex-col gap-1 items-start">
             {/* Etiqueta "NOVIDADE" removida em 28/09/2026 (pedido do Brunno: "vamos tirar esse
                 simbolo de novidade de toda as fotos") - antes so' tinha sumido da home, agora
@@ -178,7 +219,7 @@ export default function ProductCard({
             <button
               onClick={alternarFavoritoClick}
               aria-label={favoritado ? "Remover dos favoritos" : "Adicionar aos favoritos"}
-              className="absolute top-2 right-2 z-20 w-7 h-7 rounded-full bg-white/90 flex items-center justify-center hover:bg-white transition-colors"
+              className="absolute top-2 right-2 z-20 w-8 h-8 md:w-7 md:h-7 rounded-full bg-white/90 flex items-center justify-center hover:bg-white transition-colors"
             >
               <span className={favoritado ? "text-mozz-black" : "text-mozz-gray"}>
                 <IconeCoracao preenchido={favoritado} />
@@ -209,17 +250,25 @@ export default function ProductCard({
               <button
                 onClick={fotoAnterior}
                 aria-label="Foto anterior"
-                className="absolute left-0.5 top-1/2 -translate-y-1/2 z-10 w-8 h-8 text-mozz-black flex items-center justify-center opacity-80 hover:opacity-100 transition-opacity [filter:drop-shadow(0_0_2px_rgba(255,255,255,0.9))]"
+                className="absolute left-0.5 top-1/2 -translate-y-1/2 z-10 w-8 h-8 text-mozz-black hidden md:flex items-center justify-center opacity-80 hover:opacity-100 transition-opacity [filter:drop-shadow(0_0_2px_rgba(255,255,255,0.9))]"
               >
                 <IconeSeta direcao="esquerda" />
               </button>
               <button
                 onClick={proximaFoto}
                 aria-label="Próxima foto"
-                className="absolute right-0.5 top-1/2 -translate-y-1/2 z-10 w-8 h-8 text-mozz-black flex items-center justify-center opacity-80 hover:opacity-100 transition-opacity [filter:drop-shadow(0_0_2px_rgba(255,255,255,0.9))]"
+                className="absolute right-0.5 top-1/2 -translate-y-1/2 z-10 w-8 h-8 text-mozz-black hidden md:flex items-center justify-center opacity-80 hover:opacity-100 transition-opacity [filter:drop-shadow(0_0_2px_rgba(255,255,255,0.9))]"
               >
                 <IconeSeta direcao="direita" />
               </button>
+              <span className="md:hidden absolute bottom-3 inset-x-0 z-10 flex justify-center gap-1 pointer-events-none" aria-hidden>
+                {corAtual.imagens.slice(0, 6).map((imagem, i) => (
+                  <span
+                    key={imagem}
+                    className={`w-1.5 h-1.5 rounded-full ${i === Math.min(fotoIndex, 5) ? "bg-mozz-black" : "bg-white/90"}`}
+                  />
+                ))}
+              </span>
             </>
           )}
 
@@ -336,12 +385,27 @@ export default function ProductCard({
         {produto.precoOriginal ? (
           <p className="text-[14px]">
             <span className="text-mozz-gray/50 line-through mr-1.5">{formatarPreco(produto.precoOriginal)}</span>
-            <span>{formatarPreco(produto.preco)}</span>
+            <span className="font-semibold md:font-normal">{formatarPreco(produto.preco)}</span>
+            {parcelamentoCurto && <span className="md:hidden text-[12px] text-mozz-gray ml-1.5 whitespace-nowrap">{parcelamentoCurto}</span>}
           </p>
         ) : (
-          <p className="text-[14px]">{formatarPreco(produto.preco)}</p>
+          <p className="text-[14px]">
+            <span className="font-semibold md:font-normal">{formatarPreco(produto.preco)}</span>
+            {parcelamentoCurto && <span className="md:hidden text-[12px] text-mozz-gray ml-1.5 whitespace-nowrap">{parcelamentoCurto}</span>}
+          </p>
         )}
-        {parcelamento && <p className="text-[12.5px] text-mozz-gray/80">{parcelamento}</p>}
+        {parcelamento && <p className="hidden md:block text-[12.5px] text-mozz-gray/80">{parcelamento}</p>}
+        {/* Celular: tamanhos com estoque embaixo do preco - com grade quebrada, a cliente ve se tem o
+            dela antes de tocar (no computador eles ja' aparecem ao passar o mouse na foto). */}
+        {disponiveisAtual.length > 0 && (
+          <span className="md:hidden flex flex-wrap gap-1 mt-1.5" aria-label={`Tamanhos disponíveis: ${disponiveisAtual.join(", ")}`}>
+            {disponiveisAtual.map((t) => (
+              <span key={t} className="min-w-[26px] h-6 px-1.5 border border-black/20 text-[11.5px] leading-[22px] text-center text-mozz-black/80">
+                {t}
+              </span>
+            ))}
+          </span>
+        )}
       </Link>
     </div>
   );

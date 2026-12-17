@@ -547,11 +547,36 @@ export default function GradeProdutos({
       </aside>
 
       <div className="flex-1 min-w-0">
-        <div className="flex flex-wrap items-center gap-3 mb-6">
+        {/* Celular (17/12/2026): atalhos de categoria deslizando no topo - marcam o mesmo filtro do
+            painel "Filtrar", sem precisar abrir o painel. */}
+        {opcoes.categorias.length > 1 && (
+          <div className="md:hidden -mx-6 px-3 mb-3 flex gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            {[...opcoes.categorias]
+              // mais pecas primeiro; "Outras peças" sempre por ultimo
+              .sort((a, b) => Number(a.valor === "Outras peças") - Number(b.valor === "Outras peças") || b.quantidade - a.quantidade)
+              .map((opcao) => {
+              const marcado = filtros.categorias.includes(opcao.valor);
+              return (
+                <button
+                  key={opcao.valor}
+                  type="button"
+                  onClick={() => alternar("categorias", opcao.valor)}
+                  aria-pressed={marcado}
+                  className={`shrink-0 h-10 px-4 rounded-full border text-[13px] whitespace-nowrap ${
+                    marcado ? "bg-mozz-black text-white border-mozz-black" : "border-black/20 text-mozz-black"
+                  }`}
+                >
+                  {opcao.valor}
+                </button>
+              );
+            })}
+          </div>
+        )}
+        <div className="flex flex-wrap items-center gap-2.5 md:gap-3 mb-4 md:mb-6">
           <button
             type="button"
             onClick={() => setPainelAberto(true)}
-            className="md:hidden flex items-center gap-2 border border-mozz-black px-4 py-2 text-[14px] font-semibold"
+            className="md:hidden flex-1 flex items-center justify-center gap-2 border border-mozz-black px-4 h-11 text-[14px] font-semibold"
           >
             <IconeFiltro />
             Filtrar{totalMarcados > 0 ? ` (${totalMarcados})` : ""}
@@ -568,13 +593,13 @@ export default function GradeProdutos({
             value={ordenacao}
             onChange={(e) => setOrdenacao(e.target.value as Ordenacao)}
             aria-label="Ordenar"
-            className="border border-black/20 px-3 py-2 text-[14px] bg-white"
+            className="flex-1 md:flex-none min-w-0 border border-black/20 px-3 h-11 md:h-auto md:py-2 text-[14px] bg-white"
           >
             <option value="relevancia">Ordenar por relevância</option>
             <option value="menor-preco">Preço: menor para maior</option>
             <option value="maior-preco">Preço: maior para menor</option>
           </select>
-          <span className="text-[13.5px] text-mozz-gray ml-auto">{textoPecas}</span>
+          <span className="text-[13.5px] text-mozz-gray ml-auto basis-full md:basis-auto text-right">{textoPecas}</span>
 
           {/* Seletor de densidade - so' faz diferenca no computador. */}
           <div className="hidden md:flex border border-black/20">
@@ -637,8 +662,8 @@ export default function GradeProdutos({
             <div
               className={
                 densidade === 6
-                  ? "grid grid-cols-2 md:grid-cols-4 xl:grid-cols-6 gap-3 md:gap-4"
-                  : "grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-6"
+                  ? "grid grid-cols-2 md:grid-cols-4 xl:grid-cols-6 -mx-3 md:mx-0 gap-x-2.5 gap-y-7 md:gap-4"
+                  : "grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 -mx-3 md:mx-0 gap-x-2.5 gap-y-7 md:gap-6"
               }
               onClickCapture={lembrarPosicao}
             >

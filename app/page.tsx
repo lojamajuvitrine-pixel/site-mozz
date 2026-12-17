@@ -323,7 +323,7 @@ export default async function Home() {
           <div className="flex gap-3 md:gap-5 overflow-x-auto snap-x pb-2">
             {vitrineNovidades.map((p) => (
               <div key={p.id} className="flex-none w-[44%] md:w-[19%] snap-start">
-                <ProductCard produto={p} />
+                <ProductCard produto={p} mostrarCarrosselFoto={false} />
               </div>
             ))}
           </div>
