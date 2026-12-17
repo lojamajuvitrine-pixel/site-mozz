@@ -425,11 +425,159 @@ function pareceSoComposicao(texto: string): boolean {
   return texto.length < 60 && /^\d{1,3}%\s*[A-Za-zÀ-ú]/.test(texto);
 }
 
+// ---------------------------------------------------------------------------------------
+// 16/12/2026 (pedido do Brunno: revisar descricao, composicao e medidas de todas as pecas).
+// A descricao que vem do Bling chega com sujeira (lixo "_x000D_", o nome da peca repetido,
+// a tabela de medidas da marca despejada como texto corrido, linha so' de composicao, texto
+// todo em minuscula). As funcoes abaixo limpam isso NA HORA DE MOSTRAR, para todas as pecas
+// de uma vez, sem mexer no cadastro do Bling:
+// - textoDescricao: so' o texto de venda, limpo e com os detalhes em topicos;
+// - tabelaDaDescricao: a tabela de medidas da propria marca, quando ela veio dentro do texto;
+// - composicaoReal: a composicao verdadeira (painel > campo do sync > lida do texto). Quando
+//   nao existe, a pagina NAO mostra mais uma composicao "tipica" inventada pelo tipo de peca.
+// ---------------------------------------------------------------------------------------
+const RE_BLOCO_TABELA = new RegExp("\\n?[ \\t]*tabela de medidas[\\s\\S]*$", "i");
+const RE_TAMANHO = /^(pp|p|m|g|gg|xg|xgg|eg|egg|g1|g2|g3|[2-5]g|u|[2-5][0-9])$/i;
+
+export function tabelaDaDescricao(descricao?: string): TabelaMedidas | null {
+  if (!descricao) return null;
+  const inicio = descricao.search(/tabela de medidas/i);
+  if (inicio === -1) return null;
+  const celulas = descricao
+    .slice(inicio)
+    .replace(/_x000D_/g, "")
+    .split("\n")
+    .map((l) => l.trim())
+    .filter(Boolean)
+    .slice(1);
+  if (!/^tamanho$/i.test(celulas[0] ?? "")) return null;
+  let n = 1;
+  while (n < celulas.length && !RE_TAMANHO.test(celulas[n])) n++;
+  if (n < 2 || n > 6) return null;
+  const colunas = celulas.slice(0, n).map((c, i) => (i === 0 ? "Tamanho" : `${c} (cm)`));
+  const linhas: string[][] = [];
+  for (let i = n; i + n <= celulas.length; i += n) {
+    const linha = celulas.slice(i, i + n);
+    if (!RE_TAMANHO.test(linha[0])) break;
+    if (!linha.slice(1).every((v) => /^\d/.test(v))) break;
+    linhas.push([linha[0].toUpperCase(), ...linha.slice(1).map((v) => v.replace(/\s*cm$/i, "").replace(/\s*-\s*/g, " a "))]);
+  }
+  return linhas.length >= 2 ? { colunas, linhas } : null;
+}
+
+const FIBRAS =
+  "algod[aã]o(?: pima| peruano| org[aâ]nico| eg[ií]pcio)?|poli[eé]ster|viscose|elastano|linho|poliamida|l[aã]|seda|acetato|acr[ií]lico|liocel|lyocell|modal|couro|poliuretano|cupro|nylon|n[aá]ilon|rayon|tencel|cashmere|caxemira|alpaca|mohair|elastodieno|elastomultiester|fibra met[aá]lica|metalizad[ao]|polipropileno|triacetato|ramie|juta|r[aá]fia|lurex";
+const RE_PARTE_COMPOSICAO = new RegExp(`(\\d{1,3}(?:[.,]\\d)?)\\s?%\\s*(?:de\\s+|em\\s+)?(${FIBRAS})(?![a-zà-ú])`, "gi");
+
+const ACENTOS_FIBRA: Record<string, string> = {
+  algodao: "algodão", poliester: "poliéster", la: "lã", acrilico: "acrílico", nailon: "náilon", rafia: "ráfia",
+  organico: "orgânico", egipcio: "egípcio", metalica: "metálica"
+};
+function maiusculaInicial(t: string): string {
+  const palavra = ACENTOS_FIBRA[t.toLowerCase()] ?? t.toLowerCase();
+  return palavra.charAt(0).toUpperCase() + palavra.slice(1);
+}
+
+// Le a composicao que a marca escreveu dentro do texto ("73% Algodão 26% Poliester 1% Elastano"
+// ou "feita 100% em algodão"). So' aceita quando as porcentagens fecham 100% (ou 200%, 300%,
+// quando vem tecido + forro) - se nao fechar, prefere nao mostrar nada a mostrar errado.
+function composicaoDoTexto(descricao?: string): string | null {
+  if (!descricao) return null;
+  const texto = descricao.replace(RE_BLOCO_TABELA, "");
+  const partes: string[] = [];
+  const vistas = new Set<string>();
+  let soma = 0;
+  for (const m of texto.matchAll(RE_PARTE_COMPOSICAO)) {
+    const fibra = m[2].toLowerCase();
+    const chave = `${m[1]}-${fibra}`;
+    if (vistas.has(chave)) continue;
+    vistas.add(chave);
+    soma += Number(m[1].replace(",", "."));
+    partes.push(`${m[1]}% ${fibra.split(" ").map(maiusculaInicial).join(" ")}`);
+  }
+  if (partes.length === 0) return null;
+  const resto = soma % 100;
+  if (resto > 0.5 && resto < 99.5) return null;
+  if (soma > 100.5) {
+    // tecido + forro: mantem a linha original da marca, que diz o que e' de cada parte
+    const linha = texto.split("\n").map((l) => l.trim()).find((l) => /\d\s?%/.test(l) && l.length < 160);
+    return linha ? linha.replace(/^composi[cç][aã]o\s*[:\-]?\s*/i, "").replace(/(\d)\s?%\s*/g, "$1% ") : null;
+  }
+  return partes.join(", ");
+}
+
+export function composicaoReal(produto: Produto): string | null {
+  return produto.composicaoCustomizada?.trim() || produto.composicao?.trim() || composicaoDoTexto(produto.descricao) || null;
+}
+
+function normalizarParaComparar(t: string): string {
+  return normalizarTexto(t).replace(/[^a-z0-9]+/g, " ").trim();
+}
+
+export function limparDescricao(descricao: string | undefined, nome: string): string {
+  let t = (descricao ?? "").replace(/_x000D_/g, "").replace(/\r/g, "").replace(/\u00a0/g, " ");
+  t = t.replace(RE_BLOCO_TABELA, "").trim();
+  t = t.replace(PREFIXO_DESCRICAO_DUPLICADO, "").trim();
+  // rodape tecnico que algumas marcas mandam ("Especificações & Cuidados : ... Marca : X")
+  t = t.replace(/\n[ \t]*especifica[cç][oõ]es\s*(&|e)\s*cuidados[\s\S]*$/i, "").trim();
+  t = t.split("\n").filter((l) => !/^\s*marca\s*:/i.test(l)).join("\n");
+
+  // nome da peca repetido no comeco ("Camiseta Regular Luca : visual moderno..." ou
+  // "Biquíni lacinho double floral leni. a peça une...")
+  const nomeNorm = normalizarParaComparar(nome);
+  const primeiraLinha = t.split("\n")[0] ?? "";
+  if (nomeNorm && normalizarParaComparar(primeiraLinha) === nomeNorm) {
+    t = t.slice(primeiraLinha.length).trim();
+  } else {
+    const corte = t.search(/\s[:.]\s|\.\s|:\s/);
+    if (corte > 0 && corte < 90 && normalizarParaComparar(t.slice(0, corte)) === nomeNorm) {
+      t = t.slice(corte).replace(/^[\s:.]+/, "").trim();
+    }
+  }
+
+  // linhas que sao so' a composicao saem do texto (aparecem na secao Composicao)
+  t = t
+    .split("\n")
+    .filter((l) => !pareceSoComposicao(l.trim().replace(/^composi[cç][aã]o\s*[:\-]?\s*/i, "")))
+    .join("\n");
+
+  // "DETALHES – a – b" / "Detalhes : - a; - b;" / "Detalhes da peça: • a • b" viram topicos
+  t = t.replace(/\s*(detalhes(?: da pe[cç]a)?)\s*:?\s*(?=[–•-]\s)/gi, "\n\nDetalhes:\n");
+  t = t.replace(/[ \t]*;?[ \t]+[–•][ \t]+/g, "\n• ").replace(/;[ \t]+-[ \t]+/g, "\n• ");
+  t = t.replace(/(Detalhes:\n)[–•-]\s*/g, "$1• ").replace(/\n[–-][ \t]+/g, "\n• ");
+  t = t.replace(/\s*(Sugest[aã]o de uso)\s*:\s*/gi, "\n\n$1: ");
+
+  // "Detalhes da peça" numa linha e os itens nas linhas de baixo, sem marcador
+  t = t.replace(/\n[ \t]*detalhes(?: da pe[cç]a)?[ \t]*:?[ \t]*\n((?:[^\n•]+\n?)+)/i, (_, itens: string) => {
+    const linhas = itens.split("\n").map((l) => l.trim()).filter(Boolean);
+    return "\n\nDetalhes:\n" + linhas.map((l) => `• ${l}`).join("\n");
+  });
+  t = t.replace(/[ \t]+([,.;])/g, "$1");
+
+  // texto todo em minuscula (comum na Farm): maiuscula no comeco de cada frase
+  const letras = t.replace(/[^A-Za-zÀ-ú]/g, "");
+  const maiusculas = letras.replace(/[^A-ZÀ-Ú]/g, "").length;
+  if (letras.length > 40 && maiusculas / letras.length < 0.01) {
+    t = t.replace(/(^|[.!?]\s+|\n\s*(?:•\s*)?)([a-zà-ú])/g, (_, antes, letra) => antes + letra.toUpperCase());
+    t = t.replace(/\bfarm\b/g, "Farm");
+  }
+  t = t.replace(/(^|\n)(•\s*)?([a-zà-ú])/g, (_, a, b, c) => a + (b ?? "") + c.toUpperCase());
+
+  return t
+    .split("\n")
+    .map((l) => l.replace(/[ \t]{2,}/g, " ").trim())
+    .join("\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+}
+
 export function textoDescricao(produto: Produto): string {
-  const bruto = produto.descricao?.trim();
-  const real = bruto?.replace(PREFIXO_DESCRICAO_DUPLICADO, "").trim();
-  if (real && !pareceSoComposicao(real)) return real;
+  const real = limparDescricao(produto.descricao, produto.nome);
+  // so' o nome da peca em caixa alta (sem nenhuma frase) nao conta como descricao
+  const soTitulo = real.length < 60 && !/[.!?]/.test(real) && real === real.toUpperCase();
+  if (real && !soTitulo && !pareceSoComposicao(real)) return real;
   const categoria = categoriaDoProduto(produto.nome);
-  const descritor = DESCRITOR_POR_CATEGORIA[categoria];
+  // "saia" vem de categoriaDoProduto mas nao tinha descritor (aparecia "undefined" no site)
+  const descritor = DESCRITOR_POR_CATEGORIA[categoria] ?? "peça de caimento leve, fácil de combinar do dia à noite";
   return `${produto.nome}, da ${produto.marca} — ${descritor}.`;
 }

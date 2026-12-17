@@ -4,7 +4,8 @@ import { useState } from "react";
 import type { Produto } from "@/lib/produtos";
 import {
   categoriaDoProduto,
-  composicaoDoProduto,
+  composicaoReal,
+  tabelaDaDescricao,
   instrucoesDeCuidado,
   tabelaDeMedidas,
   textoDescricao
@@ -27,9 +28,15 @@ export default function DetalhesProduto({ produto }: { produto: Produto }) {
   const categoria = categoriaDoProduto(produto.nome);
   // Prioriza a medida REAL dessa peca (cadastrada no painel /admin/produtos) sobre a tabela
   // generica da categoria - ver medidasCustomizadas em lib/produtos.ts.
-  const tabela = produto.medidasCustomizadas ?? tabelaDeMedidas(categoria);
-  const composicao = composicaoDoProduto(produto);
-  const cuidados = instrucoesDeCuidado(composicao);
+  const tabelaDaPeca = produto.medidasCustomizadas ?? tabelaDaDescricao(produto.descricao);
+  // A tabela de referencia e' de numeracao feminina: nao serve para as marcas masculinas.
+  const marcaMasculina = produto.marca === "Foxton" || produto.marca === "Reserva";
+  const tabela = tabelaDaPeca ?? (marcaMasculina ? null : tabelaDeMedidas(categoria));
+  // 16/12/2026: so' mostra composicao verdadeira; sem ela, convida a perguntar no WhatsApp
+  // em vez de mostrar uma composicao "tipica" do tipo de peca (ver composicaoReal).
+  const composicao = composicaoReal(produto);
+  const cuidados = instrucoesDeCuidado(composicao ?? undefined);
+  const linkDuvida = `https://wa.me/5542988351888?text=${encodeURIComponent(`Oi! Quero confirmar o tecido e as medidas da peça ${produto.nome} (${produto.marca}).`)}`;
 
   const secoes: Secao[] = [
     {
@@ -38,7 +45,17 @@ export default function DetalhesProduto({ produto }: { produto: Produto }) {
     },
     {
       titulo: "Composição",
-      conteudo: <p>{composicao}</p>
+      conteudo: composicao ? (
+        <p>{composicao}</p>
+      ) : (
+        <p>
+          A composição completa está na etiqueta da peça. Quer confirmar o tecido antes de comprar?{" "}
+          <a href={linkDuvida} target="_blank" rel="noopener noreferrer" className="underline">
+            A loja responde no WhatsApp
+          </a>
+          .
+        </p>
+      )
     },
     {
       titulo: "Como cuidar",
@@ -80,7 +97,14 @@ export default function DetalhesProduto({ produto }: { produto: Produto }) {
             </tbody>
           </table>
           <p className="text-mozz-gray mt-3">
-            Compare com uma peça que você já tenha em casa pra escolher o tamanho ideal.
+            {tabelaDaPeca
+              ? "Compare com uma peça que você já tenha em casa pra escolher o tamanho ideal."
+              : "Medidas de referência do corpo para cada numeração, não desta peça. Quer a medida exata desta peça? "}
+            {!tabelaDaPeca && (
+              <a href={linkDuvida} target="_blank" rel="noopener noreferrer" className="underline">
+                Peça para a loja no WhatsApp
+              </a>
+            )}
           </p>
         </div>
       )
