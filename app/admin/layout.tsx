@@ -14,6 +14,7 @@ const ITENS: Array<{ href: string; rotulo: string; area?: AreaAdmin }> = [
   { href: "/admin/produtos", rotulo: "Produtos e preços", area: "produtos" },
   { href: "/admin/black-friday", rotulo: "Campanhas", area: "campanhas" },
   { href: "/admin/trafego", rotulo: "Tráfego", area: "campanhas" },
+  { href: "/admin/crediario", rotulo: "Crediário", area: "crediario" },
   { href: "/admin/acessos", rotulo: "Acessos", area: "acessos" }
 ];
 

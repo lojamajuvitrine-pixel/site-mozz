@@ -7,17 +7,19 @@
 const DONOS_FIXOS = ["brbo15@hotmail.com"];
 
 export type NivelAdmin = "dono" | "equipe";
-export type AreaAdmin = "operacao" | "pedidos" | "carrinhos" | "produtos" | "campanhas" | "acessos";
+export type AreaAdmin = "operacao" | "pedidos" | "carrinhos" | "produtos" | "campanhas" | "crediario" | "acessos";
 export const AREAS_ADMIN: Array<{ area: AreaAdmin; rotulo: string }> = [
   { area: "operacao", rotulo: "Hoje: separação e envio" },
   { area: "pedidos", rotulo: "Pedidos" },
   { area: "carrinhos", rotulo: "Carrinhos parados" },
   { area: "produtos", rotulo: "Produtos, preços e loja" },
-  { area: "campanhas", rotulo: "Campanhas" }
+  { area: "campanhas", rotulo: "Campanhas" },
+  // 17/12/2026 (Brunno): acompanhamento do crediario cliente por cliente (/admin/crediario).
+  { area: "crediario", rotulo: "Crediário e cobrança" }
 ];
 export type AcessoAdmin = { email: string; nome: string; nivel: NivelAdmin; areas: AreaAdmin[] };
 
-const TODAS_AS_AREAS: AreaAdmin[] = ["operacao", "pedidos", "carrinhos", "produtos", "campanhas", "acessos"];
+const TODAS_AS_AREAS: AreaAdmin[] = ["operacao", "pedidos", "carrinhos", "produtos", "campanhas", "crediario", "acessos"];
 
 export async function acessoAdmin(email: string | null | undefined): Promise<AcessoAdmin | null> {
   if (!email) return null;
