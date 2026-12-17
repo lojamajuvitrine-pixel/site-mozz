@@ -22,7 +22,7 @@ import Link from "next/link";
 import CalculoFrete, { type OpcaoFrete, type ConfigLojaFrete } from "@/components/CalculoFrete";
 import CompraSegura from "@/components/CompraSegura";
 import AvisoFreteGratis from "@/components/AvisoFreteGratis";
-import { ehEntregaExpressa, ehRetirada, ehSedex, precoSedexComFreteGratis } from "@/lib/frete";
+import { ehEntregaExpressa, ehRetirada, ehSedex, precoSedexComFreteGratis, FRETE_FIXO_REAIS } from "@/lib/frete";
 import { lerIdsGoogleAnalytics, rastrearIniciarCheckout } from "@/lib/tracking";
 import { limiarFreteGratis, nomeVitrinePromocional } from "@/lib/campanha";
 import { validarCpf, formatarCpf } from "@/lib/cpf";
@@ -47,6 +47,7 @@ const PERCENTUAL_MAXIMO_CREDITO = 0.3;
 // checkout ficam no navegador (localStorage) pra a mesma cliente atualizar a mesma linha se
 // voltar depois - e so' ela consegue (o token nunca sai do navegador dela).
 const CHAVE_CHECKOUT = "mozz_checkout";
+const NUMERO_WHATSAPP_LOJA = "5542988351888";
 
 type IdentidadeCheckout = { id: string; token: string };
 type Etapa = "dados" | "entrega" | "pagamento";
@@ -186,6 +187,9 @@ export default function PaginaCarrinho() {
   // Em vez de travar com um aviso, o codigo fica "guardado" e e' aplicado sozinho assim que o
   // CPF for preenchido (19/10/2026).
   const [cupomPendente, setCupomPendente] = useState<string | null>(null);
+  // 17/12/2026 (Brunno aprovou o desenho da sacola): o campo de cupom fica recolhido atras do link
+  // "Tem cupom de desconto?" - abre no toque, ou sozinho se ja' houver cupom digitado/aplicado.
+  const [cupomAberto, setCupomAberto] = useState(false);
 
   // Credito de loja (cashback) - saldo buscado automaticamente assim que o CPF digitado fica
   // valido (ver useEffect abaixo), mesmo padrao do preenchimento automatico via login. O valor
@@ -343,6 +347,38 @@ export default function PaginaCarrinho() {
   const creditoAplicadoPix = Math.min(creditoDisponivel, tetoCreditoPix, Math.max(0, Number(valorCreditoUsar) || 0));
   const totalFinalPix = Math.max(0, totalComFretePix - creditoAplicadoPix);
   const economiaPix = Math.max(0, Math.round((totalFinal - totalFinalPix) * 100) / 100);
+
+  // Resumo do topo da sacola (17/12/2026): a cliente ve frete e total, no Pix e no cartao, antes de
+  // preencher qualquer dado. Sem frete escolhido ainda, usa o PAC fixo (o valor real nunca passa
+  // dele - ver lib/frete.ts); depois da etapa de entrega, mostra o frete e os totais de verdade.
+  const freteResumo = freteSelecionado ? precoFreteEfetivo : freteGratisAtivo ? 0 : FRETE_FIXO_REAIS;
+  const totalCartaoResumo = freteSelecionado ? totalFinal : Math.max(0, totalComDesconto + freteResumo);
+  const totalPixResumo = freteSelecionado ? totalFinalPix : Math.round((subtotalPix + freteResumo) * 100) / 100;
+  const mostraPixResumo = totalPixResumo < totalCartaoResumo - 0.004;
+  // Parcelas do resumo: antes de escolher o frete, conta so' sobre as pecas (nunca promete mais
+  // parcelas do que a cliente vai ter se retirar na loja); com o frete escolhido, e' a conta do pagamento.
+  const parcelasResumo = calcularParcelamento(
+    freteSelecionado ? totalFinal : totalComDesconto,
+    parcelasMaximasCarrinho(itens.map((i) => i.produto))
+  );
+
+  // Cor so' aparece quando tem nome ("Marrom"); codigo de cor da marca ("070806") nao diz nada pra cliente.
+  function corLegivel(item: { cor: string; produto: { marca: string } }): string {
+    if (!item.cor || item.cor === "Único") return "";
+    const nome = nomeDaCorParaExibir(item.cor, item.produto.marca);
+    return /\d/.test(nome) ? "" : nome;
+  }
+
+  const linkWhatsappSacola = `https://wa.me/${NUMERO_WHATSAPP_LOJA}?text=${encodeURIComponent(
+    "Oi! Quero finalizar esta sacola pelo WhatsApp:\n" +
+      itens
+        .map((i) => {
+          const cor = corLegivel(i);
+          return `- ${i.quantidade}x ${i.produto.nome} (${i.produto.marca})${cor ? `, ${cor}` : ""}, tam. ${i.tamanho} - ${formatarPreco(i.produto.preco * i.quantidade)}`;
+        })
+        .join("\n") +
+      `\nSubtotal: ${formatarPreco(totalComDesconto)}`
+  )}`;
 
   const nomeValido = nomeCompleto.trim().split(/\s+/).length >= 2 && nomeCompleto.trim().length > 3;
   const cpfValido = validarCpf(cpf);
@@ -565,11 +601,11 @@ export default function PaginaCarrinho() {
       return (
         <section className="py-16 max-w-xl mx-auto">
           <AvisosEstoque avisos={avisosEstoque} />
-          <p className="mt-6 text-center text-mozz-gray text-[14.5px]">Seu carrinho esta vazio.</p>
+          <p className="mt-6 text-center text-mozz-gray text-[14.5px]">Sua sacola está vazia.</p>
         </section>
       );
     }
-    return <p className="py-16 text-center text-mozz-gray text-[14.5px]">Seu carrinho esta vazio.</p>;
+    return <p className="py-16 text-center text-mozz-gray text-[14.5px]">Sua sacola está vazia.</p>;
   }
 
   const resumoDados = [nomeCompleto.trim(), telefone, email.trim()].filter(Boolean).join(" · ");
@@ -581,9 +617,16 @@ export default function PaginaCarrinho() {
 
   return (
     <section className="py-8 max-w-xl">
-      <p className="font-serif text-3xl mb-2">Carrinho</p>
+      <div className="flex items-baseline justify-between mb-2">
+        <h1 className="font-serif text-3xl">Sacola</h1>
+        <span className="text-[13.5px] text-mozz-gray">
+          {quantidadeTotal} {quantidadeTotal === 1 ? "peça" : "peças"}
+        </span>
+      </div>
       <AvisoFreteGratis limiar={configLojaEfetiva?.freteGratisAcimaDe ?? null} subtotal={totalComDesconto} />
-      <CompraSegura compacto parcelas={parcelasMaximasCarrinho(itens.map((i) => i.produto))} />
+      {/* 17/12/2026 (Brunno): mostra o numero de parcelas que ESTA sacola alcanca (parcela minima de
+          R$ 60 e teto de promocao), nao o teto geral de 10x. */}
+      <CompraSegura compacto parcelas={parcelasResumo?.parcelas ?? 1} />
       {avisosEstoque.length > 0 && (
         <div className="mt-4">
           <AvisosEstoque avisos={avisosEstoque} />
@@ -603,7 +646,7 @@ export default function PaginaCarrinho() {
                 pagina do produto. Sem foto da cor, cai na foto de capa do produto. */}
             <Link
               href={`/produto/${item.produto.id}`}
-              className="relative w-[72px] h-[96px] shrink-0 bg-mozz-stone overflow-hidden"
+              className="relative w-[84px] h-[112px] shrink-0 bg-mozz-stone overflow-hidden"
               aria-label={`Ver ${item.produto.nome}`}
             >
               {fotoDoItem(item) && (
@@ -611,17 +654,18 @@ export default function PaginaCarrinho() {
                   src={fotoDoItem(item) as string}
                   alt={item.produto.nome}
                   fill
-                  sizes="72px"
+                  sizes="84px"
                   className="object-cover"
                 />
               )}
             </Link>
             <div className="flex-1 min-w-0">
+              <p className="text-[11.5px] uppercase tracking-[0.1em] text-mozz-gray">{item.produto.marca}</p>
               <Link href={`/produto/${item.produto.id}`} className="block hover:underline">
                 {item.produto.nome}
               </Link>
               <p className="text-mozz-gray mb-2">
-                {item.cor && item.cor !== "Único" ? `Cor ${nomeDaCorParaExibir(item.cor, item.produto.marca)} · ` : ""}
+                {corLegivel(item) ? `${corLegivel(item)} · ` : ""}
                 Tam. {item.tamanho}
               </p>
               <div className="flex items-center border border-black/20 w-fit">
@@ -631,7 +675,7 @@ export default function PaginaCarrinho() {
                     atualizarQuantidade(item.produto.id, item.cor, item.tamanho, item.quantidade - 1);
                   }}
                   aria-label="Diminuir quantidade"
-                  className="w-7 h-7 flex items-center justify-center hover:bg-black/5"
+                  className="w-9 h-9 flex items-center justify-center hover:bg-black/5"
                 >
                   −
                 </button>
@@ -647,7 +691,7 @@ export default function PaginaCarrinho() {
                   }}
                   aria-label="Aumentar quantidade"
                   aria-disabled={noLimite}
-                  className={`w-7 h-7 flex items-center justify-center hover:bg-black/5 ${noLimite ? "opacity-40" : ""}`}
+                  className={`w-9 h-9 flex items-center justify-center hover:bg-black/5 ${noLimite ? "opacity-40" : ""}`}
                 >
                   +
                 </button>
@@ -659,7 +703,7 @@ export default function PaginaCarrinho() {
               )}
             </div>
             <div className="text-right">
-              <p>{formatarPreco(item.produto.preco * item.quantidade)}</p>
+              <p className="font-semibold">{formatarPreco(item.produto.preco * item.quantidade)}</p>
               <button
                 onClick={() => remover(item.produto.id, item.cor, item.tamanho)}
                 className="text-mozz-gray underline mt-1"
@@ -672,7 +716,16 @@ export default function PaginaCarrinho() {
         })}
       </div>
 
-      {CUPOM_VISIVEL && (
+      {CUPOM_VISIVEL && !(cupomAberto || codigoCupom || cupomPendente || cupomAplicado) && (
+        <button
+          type="button"
+          onClick={() => setCupomAberto(true)}
+          className="mt-2 h-11 text-[14px] underline underline-offset-2 text-mozz-black"
+        >
+          Tem cupom de desconto?
+        </button>
+      )}
+      {CUPOM_VISIVEL && (cupomAberto || codigoCupom || cupomPendente || cupomAplicado) && (
       <div className="mt-4">
         <label htmlFor="cupom-codigo" className="text-[13.5px] text-mozz-gray mb-2 block">
           Cupom de desconto
@@ -715,9 +768,37 @@ export default function PaginaCarrinho() {
       </div>
       )}
 
-      <div className="flex justify-between pt-4 mt-4 border-t border-black/10 text-[14.5px]">
-        <span className="text-mozz-gray">Subtotal</span>
-        <span>{formatarPreco(totalComDesconto)}</span>
+      <div className="mt-4 bg-mozz-stone p-4 text-[14.5px] flex flex-col gap-2">
+        <div className="flex justify-between">
+          <span className="text-mozz-gray">Subtotal</span>
+          <span>{formatarPreco(totalComDesconto)}</span>
+        </div>
+        <div className="flex justify-between">
+          <span className="text-mozz-gray">
+            {freteSelecionado ? (ehRetirada(freteSelecionado) ? "Retirada na loja" : `Frete (${freteSelecionado.servico})`) : "Frete (PAC)"}
+          </span>
+          <span>
+            {freteResumo === 0 ? "Grátis" : freteSelecionado ? formatarPreco(freteResumo) : `até ${formatarPreco(freteResumo)}`}
+          </span>
+        </div>
+        <div className="border-t border-black/10" />
+        {mostraPixResumo && (
+          <>
+            <div className="flex justify-between text-[16px] font-semibold text-[#17663a]">
+              <span>Total no Pix</span>
+              <span>{formatarPreco(totalPixResumo)}</span>
+            </div>
+            <p className="text-[12.5px] text-mozz-gray -mt-1.5">{PERCENTUAL_DESCONTO_PIX}% OFF nas peças pagando por Pix</p>
+          </>
+        )}
+        <div className="flex justify-between text-[16px] font-semibold">
+          <span>{mostraPixResumo ? "Total no cartão" : "Total"}</span>
+          <span>{formatarPreco(totalCartaoResumo)}</span>
+        </div>
+        {parcelasResumo && <p className="text-[12.5px] text-mozz-gray -mt-1.5">em até {parcelasResumo.parcelas}x sem juros</p>}
+        {!freteSelecionado && (
+          <p className="text-[12.5px] text-mozz-gray">SEDEX e retirada na loja aparecem na etapa de entrega.</p>
+        )}
       </div>
 
       {/* ---------------- Etapa 1: Seus dados ---------------- */}
@@ -986,7 +1067,7 @@ export default function PaginaCarrinho() {
             )}
             {temPecaEmPromocao && (
               <p className="pb-3 text-[12.5px] text-mozz-gray">
-                Com peça em promoção no carrinho, o cartão vai até {MAX_PARCELAS_PROMOCAO}x sem juros.
+                Com peça em promoção na sacola, o cartão vai até {MAX_PARCELAS_PROMOCAO}x sem juros.
               </p>
             )}
             {desconto > 0 && descontoPixAplicado === 0 && (
@@ -1032,6 +1113,20 @@ export default function PaginaCarrinho() {
           )}
         </div>
       </div>
+
+      {/* 17/12/2026 (Brunno): fechar a sacola falando com a loja - em 5 dias, 24 pessoas clicaram no
+          WhatsApp e so' 12 chegaram ao pagamento. A conversa ja' abre com as pecas e o subtotal. */}
+      <a
+        href={linkWhatsappSacola}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="mt-4 block w-full text-center text-[14.5px] py-3 border border-mozz-black text-mozz-black"
+      >
+        Finalizar pelo WhatsApp
+      </a>
+      <p className="text-[12.5px] text-mozz-gray mt-1 text-center">
+        Uma vendedora da loja fecha o pedido com você por Pix ou link de cartão.
+      </p>
     </section>
   );
 }

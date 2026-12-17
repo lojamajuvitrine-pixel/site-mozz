@@ -24,7 +24,8 @@ export default function BotaoWhatsapp() {
   // 17/12/2026 (Brunno): no celular, na pagina da peca, o botao verde sai - cobria fotos e texto, e
   // a barra fixa de compra ja' tem o WhatsApp (ver SeletorProduto.tsx).
   const pathname = usePathname();
-  const naPaginaDeProduto = pathname?.startsWith("/produto/") ?? false;
+  // 17/12/2026: na sacola tambem (cobria o campo do WhatsApp; la' ja' tem "Finalizar pelo WhatsApp").
+  const naPaginaDeProduto = (pathname?.startsWith("/produto/") || pathname === "/carrinho") ?? false;
 
   return (
     <a

@@ -92,7 +92,7 @@ export function cepDeReserva(cep: string): boolean {
 // (qualquer CEP e qualquer quantidade de pecas). A loja banca a diferenca para o PAC real. Se o
 // PAC real sair abaixo de R$ 19, cobra o valor real. SEDEX: R$ 19 + a diferenca entre o SEDEX e o
 // PAC reais. (Antes, de 14/11 a 15/12/2026: R$ 20 so' para Sul, Sudeste e Centro-Oeste, ate' 2 pecas.)
-const FRETE_FIXO_REAIS = 19;
+export const FRETE_FIXO_REAIS = 19;
 
 // Regiao pela faixa de CEP (5 primeiros digitos): Sudeste 01000-39999, Centro-Oeste (DF/GO
 // 70000-76799, MT 78000-78899, MS 79000-79999) e Sul 80000-99999. Desde 15/12/2026 o frete fixo

@@ -26,7 +26,7 @@ export default function CompraSegura({
       <div className="flex items-center gap-2 text-[13px] px-3 py-2 border mt-3 bg-mozz-stone border-black/10 text-mozz-black">
         <IconeEscudo />
         <span>
-          Pagamento seguro pelo Mercado Pago · Cartão em até {parcelas}x sem juros ·{" "}
+          Pagamento seguro pelo Mercado Pago · {parcelas >= 2 ? `Cartão em até ${parcelas}x sem juros` : "Pix ou cartão"} ·{" "}
           <Link href="/trocas" className="underline">
             Troca em 30 dias
           </Link>
