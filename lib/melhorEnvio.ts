@@ -329,6 +329,38 @@ export async function rastreioDaEtiqueta(orderId: string) {
   return consultarRastreio(orderId);
 }
 
+// Rotina de postagens (18/12/2026): situacao de varias etiquetas de uma vez - se os Correios ja'
+// receberam o pacote ("posted"), se entregaram ("delivered"), quando, e o codigo de rastreio (que
+// o Melhor Envio so' devolve depois da postagem).
+export type SituacaoEtiqueta = { status: string | null; codigoRastreio: string | null; postadoEm: string | null; entregueEm: string | null };
+
+export async function situacaoDasEtiquetas(orderIds: string[]): Promise<Record<string, SituacaoEtiqueta>> {
+  if (orderIds.length === 0) return {};
+  const accessToken = await obterAccessToken();
+  const resposta = await fetch(`${hostMelhorEnvio()}/me/shipment/tracking`, {
+    method: "POST",
+    headers: headersPadrao(accessToken),
+    body: JSON.stringify({ orders: orderIds })
+  });
+  if (!resposta.ok) throw new Error(`Melhor Envio respondeu ${resposta.status} ao consultar o rastreio`);
+  const dados = (await resposta.json()) as Record<
+    string,
+    { status?: string | null; tracking?: string | null; posted_at?: string | null; delivered_at?: string | null } | undefined
+  >;
+  const saida: Record<string, SituacaoEtiqueta> = {};
+  for (const id of orderIds) {
+    const d = dados[id];
+    if (!d) continue;
+    saida[id] = {
+      status: d.status ?? null,
+      codigoRastreio: d.tracking ?? null,
+      postadoEm: d.posted_at ?? null,
+      entregueEm: d.delivered_at ?? null
+    };
+  }
+  return saida;
+}
+
 // Painel de separacao (06/12/2026): PDF com as etiquetas dos Correios dos pedidos escolhidos.
 export async function linkImpressaoEtiquetas(orderIds: string[]): Promise<string> {
   const accessToken = await obterAccessToken();
