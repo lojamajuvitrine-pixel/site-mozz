@@ -7919,10 +7919,9 @@
           "GG"
         ],
         "tamanhosDisponiveis": [
-          "GG",
           "G",
-          "M",
-          "P"
+          "GG",
+          "M"
         ]
       },
       {
@@ -32192,10 +32191,9 @@
           "XG"
         ],
         "tamanhosDisponiveis": [
-          "P",
-          "M",
+          "GG",
           "G",
-          "GG"
+          "M"
         ]
       },
       {
@@ -33124,8 +33122,7 @@
           "XG"
         ],
         "tamanhosDisponiveis": [
-          "XG",
-          "GG"
+          "XG"
         ]
       }
     ],
