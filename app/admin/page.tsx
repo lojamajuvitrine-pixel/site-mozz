@@ -39,7 +39,7 @@ export default async function PaginaInicioAdmin() {
     const [{ data: abertos }, { data: checkouts }, { data: pedidosHoje }] = await Promise.all([
       supabase
         .from("pedidos")
-        .select("forma_envio, status_envio, melhor_envio_id, separado_em, embalado_em, postado_em")
+        .select("forma_envio, status_envio, melhor_envio_id, separado_em, embalado_em, postado_em, aguarda_cliente_postar")
         .is("postado_em", null)
         .gte("criado_em", INICIO_OPERACAO),
       supabase.from("checkouts").select("email, numeros_pedido").gte("atualizado_em", hoje),
@@ -50,7 +50,7 @@ export default async function PaginaInicioAdmin() {
       if (etapa === "separar") contagem.separar++;
       else if (etapa === "embalar") contagem.embalar++;
       else if (etapa === "postar" || etapa === "entregar") contagem.postar++;
-      if (linha.status_envio === "falha_etiqueta" || linha.status_envio === "problema" || (linha.forma_envio === "correios" && !linha.melhor_envio_id && linha.separado_em)) contagem.atencao++;
+      if (linha.status_envio === "falha_etiqueta" || linha.status_envio === "problema" || (linha.forma_envio === "correios" && !linha.melhor_envio_id && linha.separado_em && !linha.aguarda_cliente_postar)) contagem.atencao++;
     }
     const numerosPagos = new Set((pedidosHoje ?? []).map((p) => String(p.numero_pedido)));
     const emailsPagos = new Set((pedidosHoje ?? []).map((p) => String(p.email ?? "").toLowerCase()));

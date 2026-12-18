@@ -584,6 +584,16 @@ export async function lancarEstoquePedidoBling(idPedido: number): Promise<"lanca
 // foi conferida entra de novo no deposito padrao do Bling ("MOZZ"). O site le o saldo do Bling a
 // cada poucos minutos, entao a peca volta a aparecer a' venda sozinha.
 export async function entradaEstoqueBling(idProduto: number, quantidade: number, observacoes: string): Promise<void> {
+  await movimentarEstoqueBling(idProduto, quantidade, "E", observacoes);
+}
+
+// Saida de estoque de uma peca (18/12/2026): a peca nova de uma troca sai do estoque quando o
+// pedido de troca e' aberto, para o site nao vender a peca que ja' esta' prometida.
+export async function saidaEstoqueBling(idProduto: number, quantidade: number, observacoes: string): Promise<void> {
+  await movimentarEstoqueBling(idProduto, quantidade, "S", observacoes);
+}
+
+async function movimentarEstoqueBling(idProduto: number, quantidade: number, operacao: "E" | "S", observacoes: string): Promise<void> {
   const depositos = await blingFetch<{ data: Array<{ id: number; padrao?: boolean; situacao?: number }> }>(`/depositos`);
   const ativos = (depositos.data ?? []).filter((d) => d.situacao !== 0);
   const deposito = ativos.find((d) => d.padrao) ?? ativos[0];
@@ -593,7 +603,7 @@ export async function entradaEstoqueBling(idProduto: number, quantidade: number,
     body: JSON.stringify({
       produto: { id: idProduto },
       deposito: { id: deposito.id },
-      operacao: "E",
+      operacao,
       quantidade,
       observacoes: observacoes.slice(0, 200)
     })

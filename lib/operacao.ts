@@ -67,6 +67,10 @@ export type PedidoOperacao = {
   etapa: Etapa;
   qrLido: boolean;
   itens: ItemOperacao[];
+  // Pedido de troca (18/12/2026): numero do pedido original e se ainda espera a cliente postar a
+  // peca que volta - enquanto espera, pode separar e embalar, mas a etiqueta dos Correios nao sai.
+  trocaDe: string | null;
+  aguardaClientePostar: boolean;
 };
 
 export type LinhaPedido = Record<string, unknown> & {
@@ -76,7 +80,7 @@ export type LinhaPedido = Record<string, unknown> & {
 };
 
 export const COLUNAS_PEDIDO =
-  "numero_pedido, nome, endereco, itens, forma_envio, servico, status_envio, problema, codigo_rastreio, link_rastreio, melhor_envio_id, criado_em, separado_em, separado_por, embalado_em, embalado_por, postado_em, conferencia, email_rastreio_enviado_em";
+  "numero_pedido, nome, endereco, itens, forma_envio, servico, status_envio, problema, codigo_rastreio, link_rastreio, melhor_envio_id, criado_em, separado_em, separado_por, embalado_em, embalado_por, postado_em, conferencia, email_rastreio_enviado_em, troca_de, aguarda_cliente_postar";
 
 export function clienteServico(): SupabaseClient | null {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -215,7 +219,9 @@ export async function montarPedido(
     postadoEm: linha.postado_em ? String(linha.postado_em) : null,
     etapa: etapaDoPedido(linha),
     qrLido: Boolean(conferencia.qr),
-    itens
+    itens,
+    trocaDe: linha.troca_de ? String(linha.troca_de) : null,
+    aguardaClientePostar: Boolean(linha.aguarda_cliente_postar)
   };
 }
 
@@ -231,7 +237,7 @@ export function normalizarLeitura(texto: string): string {
 
 // O QR da etiqueta interna e' o link do pedido no painel - le o numero de dentro dele.
 export function numeroDoQr(lido: string): string | null {
-  const m = lido.match(/(MOZZ-[A-Z0-9]+|MANUAL-[A-Z0-9]+)/i);
+  const m = lido.match(/(MOZZ-[A-Z0-9]+|MANUAL-[A-Z0-9]+|TROCA-[A-Z0-9]+)/i);
   return m ? m[1].toUpperCase() : null;
 }
 

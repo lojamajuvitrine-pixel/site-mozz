@@ -92,7 +92,7 @@ const ontemBr = ontem.split("-").reverse().slice(0, 2).join("/");
 const funil = (await supabase("rpc/rotina_funil_por_origem", { method: "POST", body: JSON.stringify({ dia: ontem }) })) ?? [];
 const inicio = new Date(`${ontem}T03:00:00Z`).toISOString();
 const fim = new Date(new Date(`${ontem}T03:00:00Z`).getTime() + DIA_MS).toISOString();
-const pedidos = (await supabase(`pedidos?select=valor_total,origem&criado_em=gte.${inicio}&criado_em=lt.${fim}`)) ?? [];
+const pedidos = (await supabase(`pedidos?select=valor_total,origem&troca_de=is.null&criado_em=gte.${inicio}&criado_em=lt.${fim}`)) ?? [];
 const sacolasEnviadas = (await supabase(`checkouts?select=id&email_sacola_enviado_em=gte.${inicio}&email_sacola_enviado_em=lt.${fim}`)) ?? [];
 const cadastros = (await supabase(`cadastros_cupom?select=email&criado_em=gte.${inicio}&criado_em=lt.${fim}`)) ?? [];
 

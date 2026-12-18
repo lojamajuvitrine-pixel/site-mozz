@@ -135,6 +135,14 @@ export default function OperacaoPedido({ inicial }: { inicial: PedidoOperacao })
         <span className="text-sm text-mozz-gray">
           {pedido.numero} · {pedido.nome} · {pedido.cidade ?? "-"}/{pedido.uf ?? ""}
         </span>
+        {pedido.trocaDe && (
+          <p className={`mt-1 px-2 py-1.5 text-[13px] border ${pedido.aguardaClientePostar ? "border-amber-600/50 bg-amber-50 text-amber-900" : "border-green-700/40 bg-green-50 text-green-800"}`}>
+            <b>Pedido de troca</b> (do pedido {pedido.trocaDe}).{" "}
+            {pedido.aguardaClientePostar
+              ? "Separe e embale, mas NÃO poste: a etiqueta dos Correios só sai quando a cliente postar a peça que volta."
+              : "A cliente já postou a peça que volta: pode enviar."}
+          </p>
+        )}
       </header>
 
       <div className="flex items-center gap-2">

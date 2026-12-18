@@ -40,6 +40,10 @@ export type Troca = {
   atendente: string | null;
   itens: ItemTroca[];
   peca_nova: string | null;
+  peca_nova_id: number | null;
+  peca_reservada_em: string | null;
+  pedido_troca: string | null;
+  cliente_postou_em: string | null;
   observacoes: string | null;
   etapa: EtapaTroca;
   como_volta: string | null;
@@ -66,6 +70,9 @@ export type PedidoParaTroca = {
   itens: ItemTroca[];
   trocaAberta: boolean;
 };
+
+// Peca que pode ir no lugar (tamanhos do mesmo modelo, ou outra peca achada pelo nome).
+export type OpcaoPeca = { id: number; nome: string; saldo: number };
 
 export function ehTroca(tipo: TipoTroca): boolean {
   return tipo === "troca_tamanho" || tipo === "troca_peca";

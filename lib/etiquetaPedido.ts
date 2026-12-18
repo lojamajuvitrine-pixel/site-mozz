@@ -14,12 +14,16 @@ export type ResultadoEtiquetaPedido = { ok: boolean; mensagem: string };
 export async function gerarEtiquetaDoPedido(supabase: SupabaseClient, numero: string): Promise<ResultadoEtiquetaPedido> {
   const { data: p } = await supabase
     .from("pedidos")
-    .select("numero_pedido, nome, cpf, email, endereco, itens, forma_envio, transportadora, servico, envio_servico_id, telefone, melhor_envio_id")
+    .select("numero_pedido, nome, cpf, email, endereco, itens, forma_envio, transportadora, servico, envio_servico_id, telefone, melhor_envio_id, aguarda_cliente_postar")
     .eq("numero_pedido", numero)
     .maybeSingle();
   if (!p) return { ok: false, mensagem: "Pedido não encontrado." };
   if (p.forma_envio !== "correios") return { ok: true, mensagem: "Pedido sem envio pelos Correios." };
   if (p.melhor_envio_id) return { ok: true, mensagem: "A etiqueta já estava gerada." };
+  // Pedido de troca (18/12/2026): a peca certa so' viaja depois que a cliente posta a que volta.
+  if (p.aguarda_cliente_postar) {
+    return { ok: true, mensagem: "Pedido de troca: a etiqueta dos Correios só sai quando a cliente postar a peça que volta. Embale e deixe guardado." };
+  }
 
   const servicoId = Number(p.envio_servico_id) || SERVICO_POR_NOME[String(p.servico ?? "").trim().toUpperCase()] || 0;
   if (!servicoId) {

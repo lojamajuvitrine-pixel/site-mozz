@@ -10,6 +10,7 @@ import {
   PRAZO_TROCA_DIAS,
   TIPOS_TROCA,
   ehTroca,
+  type OpcaoPeca,
   type PedidoParaTroca,
   type Troca
 } from "@/lib/trocas";
@@ -17,7 +18,7 @@ import {
 // Trocas e devolucoes (18/12/2026, pedido do Brunno) - ver lib/trocas.ts e app/api/admin/trocas.
 // Uma fila so': o caso mais antigo primeiro, com o proximo passo de cada um na propria linha.
 
-type Resposta = { ok: boolean; mensagem?: string; abertas?: Troca[]; encerradas?: Troca[]; pedidos?: PedidoParaTroca[] };
+type Resposta = { ok: boolean; mensagem?: string; abertas?: Troca[]; encerradas?: Troca[]; pedidos?: PedidoParaTroca[]; opcoes?: OpcaoPeca[] };
 
 const CAMPO = "w-full h-11 px-3 border border-black/20 bg-white text-[14.5px]";
 const BOTAO = "h-11 px-4 bg-mozz-black text-white text-[14px] disabled:opacity-40";
@@ -54,8 +55,11 @@ export default function PainelTrocas() {
   const [tipo, setTipo] = useState("");
   const [motivo, setMotivo] = useState("");
   const [atendente, setAtendente] = useState("");
-  const [pecaNova, setPecaNova] = useState("");
   const [observacoes, setObservacoes] = useState("");
+  // peca que vai no lugar: tamanhos do mesmo modelo ou outra peca achada pelo nome
+  const [opcoes, setOpcoes] = useState<OpcaoPeca[]>([]);
+  const [pecaNovaId, setPecaNovaId] = useState<number | null>(null);
+  const [buscaPeca, setBuscaPeca] = useState("");
 
   // proximo passo de cada caso (um rascunho por caso)
   const [rascunho, setRascunho] = useState<Record<string, Record<string, string | boolean>>>({});
@@ -94,8 +98,23 @@ export default function PainelTrocas() {
     setTipo("");
     setMotivo("");
     setAtendente("");
-    setPecaNova("");
     setObservacoes("");
+    setOpcoes([]);
+    setPecaNovaId(null);
+    setBuscaPeca("");
+  }
+
+  async function carregarTamanhos(idPeca: number | string | null) {
+    setPecaNovaId(null);
+    if (!idPeca) return setOpcoes([]);
+    const r = await chamar({ acao: "opcoes-peca", idPeca });
+    setOpcoes(r.opcoes ?? []);
+  }
+
+  async function buscarOutraPeca() {
+    setPecaNovaId(null);
+    const r = await chamar({ acao: "buscar-peca", busca: buscaPeca });
+    setOpcoes(r.opcoes ?? []);
   }
 
   async function buscarPedidos() {
@@ -108,11 +127,25 @@ export default function PainelTrocas() {
     setPedido(p);
     setIndices(p.itens.length === 1 ? [0] : []);
     setAviso(null);
+    setOpcoes([]);
+    setPecaNovaId(null);
+    if (p.itens.length === 1) carregarTamanhos(p.itens[0].id);
+  }
+
+  function marcarPeca(i: number, marcada: boolean) {
+    if (!pedido) return;
+    const novos = marcada ? [...indices, i] : indices.filter((x) => x !== i);
+    setIndices(novos);
+    if (novos.length === 1) carregarTamanhos(pedido.itens[novos[0]].id);
+    else {
+      setOpcoes([]);
+      setPecaNovaId(null);
+    }
   }
 
   async function abrirCaso() {
     if (!pedido) return;
-    const r = await chamar({ acao: "abrir", numero: pedido.numero, indices, tipo, motivo, atendente, pecaNova, observacoes });
+    const r = await chamar({ acao: "abrir", numero: pedido.numero, indices, tipo, motivo, atendente, pecaNovaId, observacoes });
     if (r.ok) limparFormulario();
   }
 
@@ -180,7 +213,7 @@ export default function PainelTrocas() {
                 <legend className="text-[13.5px] text-mozz-gray mb-1">2. Qual peça vai voltar</legend>
                 {pedido.itens.map((item, i) => (
                   <label key={i} className="flex items-center gap-2 py-1.5 text-[14.5px]">
-                    <input type="checkbox" className="w-5 h-5" checked={indices.includes(i)} onChange={(e) => setIndices((atual) => (e.target.checked ? [...atual, i] : atual.filter((x) => x !== i)))} />
+                    <input type="checkbox" className="w-5 h-5" checked={indices.includes(i)} onChange={(e) => marcarPeca(i, e.target.checked)} />
                     {item.qtd > 1 ? `${item.qtd}x ` : ""}
                     {item.nome}
                     {item.valor != null ? ` · ${formatarPreco(item.valor)}` : ""}
@@ -225,10 +258,30 @@ export default function PainelTrocas() {
               </div>
 
               {tipoEhTroca && (
-                <label className="text-[13.5px] text-mozz-gray">
-                  O que ela quer no lugar (peça, cor e tamanho)
-                  <input value={pecaNova} onChange={(e) => setPecaNova(e.target.value)} placeholder="Ex.: o mesmo vestido no tamanho M" className={`${CAMPO} mt-1 text-mozz-black`} />
-                </label>
+                <div>
+                  <p className="text-[13.5px] text-mozz-gray mb-1">6. Peça que vai no lugar (toque na peça certa)</p>
+                  {opcoes.length === 0 && <p className="text-[13.5px] text-mozz-gray">Marque uma peça acima para ver os tamanhos do mesmo modelo, ou procure outra peça pelo nome.</p>}
+                  <div className="grid gap-1.5">
+                    {opcoes.map((o) => (
+                      <button
+                        key={o.id}
+                        type="button"
+                        disabled={o.saldo <= 0}
+                        onClick={() => setPecaNovaId(o.id)}
+                        aria-pressed={pecaNovaId === o.id}
+                        className={`text-left px-3 py-2.5 border text-[14px] ${pecaNovaId === o.id ? "border-mozz-black bg-mozz-black text-white" : "border-black/20 bg-white"} disabled:opacity-40`}
+                      >
+                        {o.nome} · {o.saldo > 0 ? `${o.saldo} em estoque` : "sem estoque"}
+                      </button>
+                    ))}
+                  </div>
+                  <div className="flex gap-2 mt-2">
+                    <input value={buscaPeca} onChange={(e) => setBuscaPeca(e.target.value)} onKeyDown={(e) => e.key === "Enter" && buscarOutraPeca()} placeholder="Outra peça: digite o nome" className={CAMPO} />
+                    <button type="button" onClick={buscarOutraPeca} disabled={ocupado || buscaPeca.trim().length < 3} className={BOTAO_CLARO}>
+                      Procurar
+                    </button>
+                  </div>
+                </div>
               )}
               <label className="text-[13.5px] text-mozz-gray">
                 Observações
@@ -296,6 +349,12 @@ export default function PainelTrocas() {
                       {t.codigo_postagem ? ` · código ${t.codigo_postagem}` : ""}
                     </p>
                   )}
+                  {t.pedido_troca && (
+                    <p className={t.cliente_postou_em ? "text-green-800" : "text-amber-800"}>
+                      Pedido de troca {t.pedido_troca} em Separar e enviar:{" "}
+                      {t.cliente_postou_em ? `liberado para envio em ${data(t.cliente_postou_em)}.` : "pode separar e embalar; só envia quando a cliente postar a peça que volta."}
+                    </p>
+                  )}
                   {t.etapa === "recebida" && (
                     <p className={t.estoque_devolvido_em ? "text-green-800" : "text-red-700"}>
                       {t.estoque_devolvido_em
@@ -338,6 +397,15 @@ export default function PainelTrocas() {
                     </>
                   )}
 
+                  {t.etapa === "codigo_enviado" && t.pedido_troca && !t.cliente_postou_em && (
+                    <div className="pb-3 mb-1 border-b border-black/10 grid gap-2">
+                      <p className="text-[13.5px] font-medium">A cliente já postou a peça que volta?</p>
+                      <p className="text-[13px] text-mozz-gray">Marque quando ela mandar o comprovante ou o rastreio mostrar a postagem. Isso libera o envio da peça nova.</p>
+                      <button type="button" disabled={ocupado} onClick={() => chamar({ acao: "cliente-postou", id: t.id })} className={BOTAO}>
+                        Cliente postou a peça
+                      </button>
+                    </div>
+                  )}
                   {t.etapa === "codigo_enviado" && (
                     <>
                       <p className="text-[13.5px] font-medium">Próximo passo: a peça chegou? Confira antes de confirmar</p>
@@ -363,7 +431,7 @@ export default function PainelTrocas() {
                       {!ehTroca(t.tipo) && (
                         <input value={String(campo(t.id, "valorDevolvido") ?? "")} onChange={(e) => escrever(t.id, "valorDevolvido", e.target.value)} inputMode="decimal" placeholder="Valor devolvido (ex.: 349,00)" className={CAMPO} />
                       )}
-                      {ehTroca(t.tipo) && (
+                      {ehTroca(t.tipo) && !t.peca_reservada_em && (
                         <label className="flex items-center gap-2 text-[14px]">
                           <input type="checkbox" className="w-5 h-5" checked={campo(t.id, "baixaPecaNova") === true} onChange={(e) => escrever(t.id, "baixaPecaNova", e.target.checked)} />
                           A peça nova já saiu do estoque no Bling

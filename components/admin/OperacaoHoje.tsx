@@ -26,7 +26,7 @@ export default function OperacaoHoje({ pedidos: iniciais, hoje }: { pedidos: Ped
 
   const contar = (etapa: string) => pedidos.filter((p) => p.etapa === etapa).length;
   // Desde 11/12/2026 a etiqueta so' sai depois de separar: sem etiqueta antes disso e' normal.
-  const comFalha = pedidos.filter((p) => p.statusEnvio === "problema" || (p.formaEnvio === "correios" && !p.melhorEnvioId && p.etapa !== "separar"));
+  const comFalha = pedidos.filter((p) => p.statusEnvio === "problema" || (p.formaEnvio === "correios" && !p.melhorEnvioId && p.etapa !== "separar" && !p.aguardaClientePostar));
   const paraImprimir = pedidos.filter((p) => p.etapa === "separar" || p.etapa === "embalar");
   // Etiqueta dos Correios: todo pedido que ja' tem etiqueta e ainda nao foi postado.
   const comEtiquetaCorreios = pedidos.filter((p) => p.formaEnvio === "correios" && p.melhorEnvioId && p.etapa !== "concluido");
@@ -152,6 +152,11 @@ export default function OperacaoHoje({ pedidos: iniciais, hoje }: { pedidos: Ped
                   <span className="text-xs text-mozz-gray">
                     {p.numero} · {pecas} {pecas === 1 ? "peça" : "peças"}
                   </span>
+                  {p.trocaDe && (
+                    <span className={`self-start px-1.5 py-0.5 text-xs font-semibold ${p.aguardaClientePostar ? "bg-amber-100 text-amber-900" : "bg-green-100 text-green-800"}`}>
+                      Troca · {p.aguardaClientePostar ? "aguardando a cliente postar" : "liberada para envio"}
+                    </span>
+                  )}
                   <span className={`self-start px-1.5 py-0.5 text-xs font-semibold ${rotulo.classe}`}>{rotulo.texto}</span>
                 </div>
               </Link>
