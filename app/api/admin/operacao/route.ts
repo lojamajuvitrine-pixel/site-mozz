@@ -33,7 +33,7 @@ import { enviarEmailRastreioPedido } from "@/lib/emailRastreio";
 // acoes: "ler" (codigo lido pela camera ou digitado), "entregue-retirada", "enviado-antigo"
 // (tira da lista um pedido que ja tinha sido enviado antes do painel) e "imprimir-correios".
 type Corpo = {
-  acao?: "ler" | "entregue-retirada" | "enviado-antigo" | "imprimir-correios" | "nao-encontrei" | "gerar-etiqueta";
+  acao?: "ler" | "entregue-retirada" | "enviado-antigo" | "imprimir-correios" | "nao-encontrei" | "gerar-etiqueta" | "postado-na-caixa";
   observacao?: string;
   itensProblema?: number[];
   motivo?: string;
@@ -95,6 +95,31 @@ export async function POST(request: NextRequest) {
   }
 
   const pedido = await montarPedido(supabase, linha, { buscarCodigos: true });
+
+  // 18/12/2026: check na lista "Hoje" - a vendedora marca que o pacote ja' esta' nos Correios, sem
+  // precisar ler a etiqueta. So' vale para pedido ja' embalado e com etiqueta. O codigo de rastreio
+  // que o Melhor Envio ainda nao devolveu e' completado depois pela rotina de postagens.
+  if (corpo.acao === "postado-na-caixa") {
+    if (pedido.etapa !== "postar") return resposta({ ok: false, mensagem: "Este pedido ainda não está na etapa de postar.", pedido });
+    if (!pedido.melhorEnvioId) return resposta({ ok: false, mensagem: "Este pedido ainda não tem etiqueta dos Correios.", pedido });
+    const campos: Record<string, unknown> = {};
+    let rastreio = pedido.codigoRastreio;
+    if (!rastreio) {
+      const r = await rastreioDaEtiqueta(pedido.melhorEnvioId).catch(() => null);
+      if (r?.codigoRastreio) {
+        rastreio = r.codigoRastreio;
+        campos.codigo_rastreio = r.codigoRastreio;
+        campos.link_rastreio = r.linkRastreio;
+      }
+    }
+    const resultado = await atualizar(
+      { ...campos, postado_em: agora, postado_por: `${operador ?? "painel"} (marcou na lista)`, status_envio: "postado" },
+      "Pedido marcado como postado."
+    );
+    if (rastreio && !linha.email_rastreio_enviado_em) await enviarEmailRastreioPedido(numero);
+    await atendidoNoBling(numero);
+    return resultado;
+  }
 
   // 11/12/2026: peca nao encontrada -> pedido para, sem etiqueta, e o Brunno e' avisado.
   if (corpo.acao === "nao-encontrei") {

@@ -23,6 +23,7 @@ export default function OperacaoHoje({ pedidos: iniciais, hoje }: { pedidos: Ped
   const [pedidos, setPedidos] = useState(iniciais);
   const [aviso, setAviso] = useState<string | null>(null);
   const [imprimindo, setImprimindo] = useState(false);
+  const [marcando, setMarcando] = useState<string | null>(null);
 
   const contar = (etapa: string) => pedidos.filter((p) => p.etapa === etapa).length;
   // Desde 11/12/2026 a etiqueta so' sai depois de separar: sem etiqueta antes disso e' normal.
@@ -57,6 +58,27 @@ export default function OperacaoHoje({ pedidos: iniciais, hoje }: { pedidos: Ped
     });
     if (r.ok) setPedidos((lista) => lista.filter((p) => p.numero !== numero));
     else setAviso(r.status === 401 ? "Entre de novo no painel com a senha de admin." : "Não consegui tirar o pedido da lista.");
+  }
+
+  // 18/12/2026: check "Postado" na propria lista - a vendedora marca quando o pacote ja' esta' nos
+  // Correios e o pedido sai do "Postar", sem precisar abrir o pedido nem ler a etiqueta.
+  async function marcarPostado(numero: string, nome: string) {
+    if (marcando) return;
+    if (!window.confirm(`O pacote de ${nome} já está nos Correios?`)) return;
+    setMarcando(numero);
+    setAviso(null);
+    try {
+      const r = await fetch("/api/admin/operacao", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ acao: "postado-na-caixa", numero, operador: operador() })
+      });
+      const dados = (await r.json().catch(() => null)) as { ok: boolean; mensagem: string } | null;
+      if (r.ok && dados?.ok) setPedidos((lista) => lista.filter((p) => p.numero !== numero));
+      else setAviso(r.status === 401 ? "Entre de novo no painel com a senha de admin." : (dados?.mensagem ?? "Não consegui marcar o pedido como postado."));
+    } finally {
+      setMarcando(null);
+    }
   }
 
   return (
@@ -133,7 +155,8 @@ export default function OperacaoHoje({ pedidos: iniciais, hoje }: { pedidos: Ped
           const envio = p.formaEnvio === "correios" ? (p.servico ?? "Correios") : "Retirada";
           return (
             <li key={p.numero} className="border border-stone-200 bg-white">
-              <Link href={`/admin/operacao/${encodeURIComponent(p.numero)}`} className="flex gap-3 p-3">
+              <div className="flex">
+              <Link href={`/admin/operacao/${encodeURIComponent(p.numero)}`} className="flex min-w-0 flex-1 gap-3 p-3">
                 {p.itens[0]?.imagem ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={p.itens[0].imagem} alt="" className="h-[72px] w-14 bg-mozz-stone object-cover" />
@@ -145,7 +168,7 @@ export default function OperacaoHoje({ pedidos: iniciais, hoje }: { pedidos: Ped
                     <span className="text-sm font-semibold">
                       {p.nome.split(" ")[0]} {p.nome.split(" ").slice(-1)[0]?.charAt(0)}. · {p.cidade ?? "-"}/{p.uf ?? ""}
                     </span>
-                    <span className={`px-1.5 py-0.5 text-[11px] font-semibold ${envio.toUpperCase().includes("SEDEX") ? "bg-mozz-black text-white" : "border border-mozz-black"}`}>
+                    <span className={`self-start px-1.5 py-0.5 text-[11px] font-semibold ${envio.toUpperCase().includes("SEDEX") ? "bg-mozz-black text-white" : "border border-mozz-black"}`}>
                       {envio.toUpperCase()}
                     </span>
                   </div>
@@ -160,6 +183,21 @@ export default function OperacaoHoje({ pedidos: iniciais, hoje }: { pedidos: Ped
                   <span className={`self-start px-1.5 py-0.5 text-xs font-semibold ${rotulo.classe}`}>{rotulo.texto}</span>
                 </div>
               </Link>
+              {p.etapa === "postar" && p.melhorEnvioId && (
+                <button
+                  type="button"
+                  onClick={() => marcarPostado(p.numero, p.nome.split(" ")[0])}
+                  disabled={marcando === p.numero}
+                  aria-label={`Marcar o pedido de ${p.nome.split(" ")[0]} como postado`}
+                  className="flex w-[76px] shrink-0 flex-col items-center justify-center gap-1 border-l border-stone-200 text-[11px] font-semibold disabled:opacity-50"
+                >
+                  <span className={`flex h-7 w-7 items-center justify-center border-2 border-mozz-black text-base leading-none ${marcando === p.numero ? "bg-mozz-black text-white" : "bg-white"}`}>
+                    {marcando === p.numero ? "✓" : ""}
+                  </span>
+                  Postado
+                </button>
+              )}
+              </div>
               {!p.separadoEm && (
                 <button type="button" onClick={() => jaEnviado(p.numero)} className="w-full border-t border-stone-100 py-2 text-xs text-mozz-gray">
                   Já foi enviado antes do painel
