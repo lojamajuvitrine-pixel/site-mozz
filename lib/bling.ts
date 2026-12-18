@@ -580,6 +580,26 @@ export async function lancarEstoquePedidoBling(idPedido: number): Promise<"lanca
   }
 }
 
+// Entrada de estoque de uma peca (18/12/2026, trocas e devolucoes): a peca que voltou da cliente e
+// foi conferida entra de novo no deposito padrao do Bling ("MOZZ"). O site le o saldo do Bling a
+// cada poucos minutos, entao a peca volta a aparecer a' venda sozinha.
+export async function entradaEstoqueBling(idProduto: number, quantidade: number, observacoes: string): Promise<void> {
+  const depositos = await blingFetch<{ data: Array<{ id: number; padrao?: boolean; situacao?: number }> }>(`/depositos`);
+  const ativos = (depositos.data ?? []).filter((d) => d.situacao !== 0);
+  const deposito = ativos.find((d) => d.padrao) ?? ativos[0];
+  if (!deposito) throw new Error("Bling: nenhum depósito ativo encontrado");
+  await blingFetch<unknown>(`/estoques`, {
+    method: "POST",
+    body: JSON.stringify({
+      produto: { id: idProduto },
+      deposito: { id: deposito.id },
+      operacao: "E",
+      quantidade,
+      observacoes: observacoes.slice(0, 200)
+    })
+  });
+}
+
 // Pedidos "Em andamento" da loja do site (pra lancar o estoque dos que ficaram pra tras)
 export async function listarPedidosSiteEmAndamentoBling(dataInicial: string) {
   const r = await blingFetch<{ data: Array<{ id: number; numero: number; numeroLoja?: string; data?: string }> }>(
