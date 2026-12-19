@@ -62,7 +62,11 @@ export function produtoNaCor<T extends Produto>(produto: T, cor: string): T {
   const chave = chaveDaCor(cor);
   const entrada = Object.entries(produto.precoPorCor).find(([nome]) => chaveDaCor(nome) === chave)?.[1];
   if (!entrada) return produto;
-  return { ...produto, preco: entrada.preco, precoOriginal: entrada.precoOriginal, precoAPartirDe: false };
+  // Outlet por cor (19/12/2026): a peca da regra so' fica no Outlet por causa da cor do "piso"
+  // (preco antigo de promocao, bem abaixo do cheio). As outras cores dela - preco cheio ou 10%
+  // abaixo da marca - nao sao outlet: seguem em ate' 10x e, no preco cheio, com cupom.
+  const outletNaCor = !!produto.outlet && entrada.regra === "piso" && !!entrada.precoOriginal;
+  return { ...produto, preco: entrada.preco, precoOriginal: entrada.precoOriginal, precoAPartirDe: false, outlet: outletNaCor };
 }
 
 // false quando a regra de preco tirou aquela cor do anuncio pago (preco oficial abaixo do piso).

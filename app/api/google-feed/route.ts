@@ -417,7 +417,7 @@ function linhasDoProduto(
         custom_label_2: rotuloEstoque(tamanhosEmEstoque),
         custom_label_3: curadoria,
         // grupos do Shopping (03/12/2026): Outlet, Farm e "Ganha no preco" (ver lib/precosOficiaisFeed.ts)
-        custom_label_4: produto.outlet
+        custom_label_4: naCor.outlet
           ? "outlet"
           : produto.marca === "Farm"
             ? "farm"

@@ -2,6 +2,8 @@
 // Roda depois do robo de precos (workflow precos-oficiais.yml). Grava so' em
 // produtos_site.preco_por_cor (e tira o preco especial e o outlet das pecas que a regra passa a
 // governar). Nunca mexe no preco do Bling. Uso: npx tsx scripts/nv-preco-regra.ts [conferir]
+// Outlet (19/12/2026, Brunno): a peca com cor no "piso" que segue abaixo do preco cheio (preco
+// antigo de promocao) CONTINUA na pagina Outlet - sem isso ela ficava sem Outlet e sem anuncio.
 import { config as carregarEnv } from "dotenv";
 carregarEnv({ path: ".env.local" });
 
@@ -46,7 +48,7 @@ async function main() {
   if (erroConfigs) throw new Error(`Falha ao ler produtos_site: ${erroConfigs.code}`);
   const configPorId = new Map(((configs ?? []) as Config[]).map((c) => [String(c.produto_id), c]));
 
-  const gravar: { produto_id: string; preco_por_cor: Record<string, PrecoDaRegra>; preco_especial: null; outlet: false; atualizado_em: string }[] = [];
+  const gravar: { produto_id: string; preco_por_cor: Record<string, PrecoDaRegra>; preco_especial: null; outlet: boolean; atualizado_em: string }[] = [];
   for (const p of produtos) {
     const id = String(p.id);
     // peca que o robo ainda nao leu fica como esta' (so' entra na regra depois de lida)
@@ -56,14 +58,15 @@ async function main() {
     const atualDaCor = (cor: string) => Number(config?.preco_por_cor?.[cor]?.preco) || Number(config?.preco_especial) || cheio;
     const mapa = precosPelaRegraNv(p, oficialPorId.get(id), atualDaCor);
     if (!mapa) continue;
-    if (igual(config?.preco_por_cor ?? null, mapa) && config?.preco_especial === null && !config?.outlet) continue;
+    const outlet = Object.values(mapa).some((v) => v.regra === "piso" && v.preco < cheio);
+    if (igual(config?.preco_por_cor ?? null, mapa) && config?.preco_especial === null && !!config?.outlet === outlet) continue;
     for (const [cor, v] of Object.entries(mapa)) {
       const antes = atualDaCor(cor);
       if (antes !== v.preco || v.anuncio === false) {
         console.log(`${String(p.nome).slice(0, 34).padEnd(34)} ${cor.slice(0, 18).padEnd(18)} ${antes} -> ${v.preco} (${v.regra}${v.anuncio === false ? ", fora do anuncio" : ""})`);
       }
     }
-    gravar.push({ produto_id: id, preco_por_cor: mapa, preco_especial: null, outlet: false, atualizado_em: new Date().toISOString() });
+    gravar.push({ produto_id: id, preco_por_cor: mapa, preco_especial: null, outlet, atualizado_em: new Date().toISOString() });
   }
   if (!soConferir && gravar.length) {
     const { error } = await supabase.from("produtos_site").upsert(gravar, { onConflict: "produto_id" });
