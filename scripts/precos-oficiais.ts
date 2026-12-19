@@ -297,23 +297,30 @@ async function main() {
         }
 
         // preco por cor: menor preco disponivel de cada cor nossa no site deles
-        const porCor: { cor: string; por: number; de: number; url: string | null }[] = [];
+        // 19/12/2026 (regra de preco da NV, pedido do Brunno): alem do preco, guarda quais TAMANHOS
+        // de cada cor o site deles ainda tem em estoque. O codigo da cor (ex.: "NV875", "089") e'
+        // procurado tambem no endereco da pagina deles, que termina com esse codigo.
+        const porCor: { cor: string; por: number; de: number; url: string | null; tamanhos: string[] }[] = [];
         for (const { cor } of peca.cores ?? []) {
           if (!cor || semAcento(cor) === "unico") continue;
           let daCor: { por: number; de: number; url: string | null } | null = null;
+          const tamanhos = new Set<string>();
           for (const p of melhores) {
+            const endereco = (p.linkText ?? "").replace(/[-_/]+/g, " ");
             for (const item of p.items ?? []) {
-              if (!corBate(cor, `${p.productName} ${item.nameComplete ?? ""} ${item.name ?? ""}`)) continue;
+              if (!corBate(cor, `${p.productName} ${item.nameComplete ?? ""} ${item.name ?? ""} ${endereco}`)) continue;
               for (const vendedor of item.sellers ?? []) {
                 const o = vendedor.commertialOffer;
                 if (!o || !(o.AvailableQuantity > 0) || !(o.Price > 0)) continue;
+                const tamanho = ((item.name ?? item.nameComplete ?? "").trim().split(/\s+/).pop() ?? "").toUpperCase();
+                if (tamanho) tamanhos.add(tamanho);
                 if (!daCor || o.Price < daCor.por) {
                   daCor = { por: o.Price, de: Math.max(o.ListPrice, o.Price), url: urlDoProduto(peca.marca, p) };
                 }
               }
             }
           }
-          if (daCor) porCor.push({ cor, ...daCor });
+          if (daCor) porCor.push({ cor, ...daCor, tamanhos: [...tamanhos] });
         }
 
         if (melhor) {
