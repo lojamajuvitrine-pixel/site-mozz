@@ -1,3 +1,5 @@
+import { aplicarPrecoPorCor } from "@/lib/precoPorCor";
+export { aplicarPrecoPorCor, anuncioLiberadoNaCor, produtoNaCor } from "@/lib/precoPorCor";
 import { cache } from "react";
 import produtosData from "@/data/produtos.json";
 import { NOMES_ANIMALE } from "@/lib/nomesAnimale";
@@ -150,6 +152,8 @@ export function estoqueDaVariante(produto: Produto, cor: string, tamanho: string
   return typeof quantidade === "number" ? quantidade : null;
 }
 
+export type PrecoDaCor = { preco: number; precoOriginal?: number; anuncio?: boolean; regra?: string };
+
 export type Produto = {
   id: string;
   nome: string;
@@ -187,6 +191,14 @@ export type Produto = {
   // lib/produtoConfig.ts). Usado pra mostrar o "de/por" riscado no card e na pagina do
   // produto. Ausente = "preco" ja e' o preco normal do Bling, sem oferta ativa.
   precoOriginal?: number;
+  // 19/12/2026 (Brunno): preco por COR vindo da regra de preco da marca (ver
+  // scripts/nv-preco-regra.ts). Quando presente, "preco" acima e' o MENOR preco entre as cores
+  // com estoque (o que a vitrine mostra) e o preco de verdade de cada cor sai de produtoNaCor().
+  // precoRegra: o desconto da regra NAO conta como promocao (segue em ate' 10x - ver emPromocao).
+  // precoAPartirDe: as cores com estoque tem precos diferentes (a vitrine mostra "a partir de").
+  precoPorCor?: Record<string, PrecoDaCor>;
+  precoRegra?: boolean;
+  precoAPartirDe?: boolean;
   // 26/11/2026: true quando o preco atual veio da Black Friday (so' Pix sem desconto ou cartao 1x)
   blackFriday?: boolean;
   // Configs "so' do site" (painel /admin/produtos), sem nada equivalente no Bling.
@@ -255,10 +267,11 @@ function aplicarConfigEspecial(produto: Produto, config: ConfigProduto | undefin
     composicaoCustomizada: config.composicaoCustomizada ?? undefined,
     capaPorCor: config.capaPorCor ?? undefined
   };
-  if (config.precoEspecial !== null && config.precoEspecial !== produto.preco) {
-    return { ...comFlags, preco: config.precoEspecial, precoOriginal: produto.preco };
-  }
-  return comFlags;
+  const comEspecial: Produto =
+    config.precoEspecial !== null && config.precoEspecial !== produto.preco
+      ? { ...comFlags, preco: config.precoEspecial, precoOriginal: produto.preco }
+      : comFlags;
+  return aplicarPrecoPorCor(comEspecial, produto.preco, config.precoPorCor);
 }
 
 // Preco da Black Friday (painel /admin/black-friday, ver lib/blackFriday.ts) - passa por cima do
@@ -269,7 +282,8 @@ function aplicarPrecoBlackFriday(produto: Produto, precos: Map<string, number>):
   if (!precoBlack) return produto;
   const precoCheio = produto.precoOriginal ?? produto.preco;
   if (precoBlack >= precoCheio) return produto;
-  return { ...produto, preco: precoBlack, precoOriginal: precoCheio, blackFriday: true };
+  // preco de Black vale para todas as cores: sai o preco por cor da regra da marca
+  return { ...produto, preco: precoBlack, precoOriginal: precoCheio, blackFriday: true, precoPorCor: undefined, precoRegra: false, precoAPartirDe: false };
 }
 
 // Promocao Foxton de verao (ver lib/campanha.ts): durante a janela, peca que entra na promo

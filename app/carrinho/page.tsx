@@ -9,6 +9,7 @@ import {
   calcularParcelamento,
   calcularDescontoPix,
   emPromocao,
+  semCupom,
   entraNoDescontoPix,
   CUPOM_VISIVEL,
   maxParcelas,
@@ -290,7 +291,7 @@ export default function PaginaCarrinho() {
   const quantidadeTotal = itens.reduce((soma, i) => soma + i.quantidade, 0);
   // Cupom nao vale em peca de outlet/Black November (05/11/2026) - so' desconta sobre as outras
   // pecas. Mesma regra recalculada no servidor em lib/mercadopago.ts (prepararPedido).
-  const subtotalElegivelCupom = itens.reduce((soma, i) => soma + (emPromocao(i.produto) ? 0 : i.produto.preco * i.quantidade), 0);
+  const subtotalElegivelCupom = itens.reduce((soma, i) => soma + (semCupom(i.produto) ? 0 : i.produto.preco * i.quantidade), 0);
   const temPecaPromocional = itens.some((i) => i.produto.outlet);
   // Peca em promocao (preco riscado ou outlet - 09/11/2026): nao tem desconto no Pix e, se tiver
   // pelo menos uma no carrinho, o pedido inteiro vai ate 5x sem juros. Mesma regra no servidor

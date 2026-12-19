@@ -25,7 +25,15 @@ export type ConfigProduto = {
   // reordena - nunca remove foto nenhuma. Cor sem entrada aqui continua na ordem normal que
   // vem do Bling. Aplicado em lib/produtos.ts (aplicarCapaPorCor).
   capaPorCor: Record<string, string> | null;
+  // 19/12/2026 (Brunno): preco por COR, gravado pela regra de preco da marca (ver
+  // scripts/nv-preco-regra.ts) - 10% abaixo do site oficial onde a marca tem a cor e o tamanho,
+  // preco cheio onde ela nao tem mais. Mapa "nome da cor" -> preco. Cor sem entrada usa o preco
+  // normal do produto. "anuncio: false" tira aquela cor do anuncio pago (preco oficial abaixo do
+  // nosso piso). Aplicado em lib/produtos.ts (aplicarPrecoPorCor).
+  precoPorCor: Record<string, PrecoDaCorConfig> | null;
 };
+
+export type PrecoDaCorConfig = { preco: number; regra?: string; anuncio?: boolean };
 
 type LinhaProdutoSite = {
   produto_id: string;
@@ -36,7 +44,23 @@ type LinhaProdutoSite = {
   composicao_customizada?: string | null;
   ativo?: boolean;
   capa_por_cor?: unknown;
+  preco_por_cor?: unknown;
 };
+
+// Confere que o jsonb salvo e' um mapa "cor -> { preco }" com preco valido antes de usar. Qualquer
+// coisa fora disso (coluna ainda nao existe, null, formato errado) vira "sem preco por cor".
+function validarPrecoPorCor(valor: unknown): Record<string, PrecoDaCorConfig> | null {
+  if (!valor || typeof valor !== "object" || Array.isArray(valor)) return null;
+  const saida: Record<string, PrecoDaCorConfig> = {};
+  for (const [cor, bruto] of Object.entries(valor as Record<string, unknown>)) {
+    if (!cor.trim() || !bruto || typeof bruto !== "object") continue;
+    const v = bruto as { preco?: unknown; regra?: unknown; anuncio?: unknown };
+    const preco = Number(v.preco);
+    if (!(preco > 0)) continue;
+    saida[cor] = { preco, regra: typeof v.regra === "string" ? v.regra : undefined, anuncio: v.anuncio === false ? false : undefined };
+  }
+  return Object.keys(saida).length > 0 ? saida : null;
+}
 
 // Confere que o jsonb salvo e' mesmo um mapa "cor -> caminho de imagem" antes de usar -
 // protege contra linha antiga (coluna ainda nao existia), null, array, ou qualquer coisa fora
@@ -79,7 +103,7 @@ export async function buscarConfigProdutos(): Promise<Map<string, ConfigProduto>
     const { data, error } = await supabase
       .from("produtos_site")
       .select(
-        "produto_id, preco_especial, destaque, outlet, medidas_customizadas, composicao_customizada, ativo, capa_por_cor"
+        "produto_id, preco_especial, destaque, outlet, medidas_customizadas, composicao_customizada, ativo, capa_por_cor, preco_por_cor"
       );
     if (error || !data) return new Map();
 
@@ -95,7 +119,8 @@ export async function buscarConfigProdutos(): Promise<Map<string, ConfigProduto>
           // so' false quando explicitamente desativado - linha antiga sem essa coluna, ou
           // qualquer valor que nao seja exatamente false, conta como ativa.
           ativo: linha.ativo !== false,
-          capaPorCor: validarCapaPorCor(linha.capa_por_cor)
+          capaPorCor: validarCapaPorCor(linha.capa_por_cor),
+          precoPorCor: validarPrecoPorCor(linha.preco_por_cor)
         }
       ])
     );

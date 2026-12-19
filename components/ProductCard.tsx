@@ -112,8 +112,11 @@ export default function ProductCard({
   // % de desconto pra mostrar na badge da foto - calculado em cima do preco original vs o
   // preco especial (cadastrados no painel /admin/produtos), arredondado pro inteiro mais
   // proximo (ex: 19,6% -> "-20%") pra ficar com cara de vitrine, nao de planilha.
-  const percentualDesconto = produto.precoOriginal
-    ? Math.round((1 - produto.preco / produto.precoOriginal) * 100)
+  // preco por cor (19/12/2026): quando as cores tem precos diferentes a vitrine mostra
+  // "a partir de" o menor, sem o "de" riscado nem a badge de % (que so' vale para uma das cores).
+  const precoDe = produto.precoOriginal && !produto.precoAPartirDe ? produto.precoOriginal : null;
+  const percentualDesconto = precoDe
+    ? Math.round((1 - produto.preco / precoDe) * 100)
     : null;
 
   function alternarFavoritoClick(evento: React.MouseEvent) {
@@ -382,16 +385,21 @@ export default function ProductCard({
         {/* marca em cima do nome, em maiusculas e negrito (07/11/2026, pedido do Brunno) */}
         <p className="text-[13px] mt-2 font-bold uppercase tracking-wide text-mozz-black">{produto.marca}</p>
         <p className="text-[14px]">{produto.nome}</p>
-        {produto.precoOriginal ? (
+        {precoDe ? (
           <p className="text-[14px]">
-            <span className="text-mozz-gray/50 line-through mr-1.5">{formatarPreco(produto.precoOriginal)}</span>
-            <span className="font-semibold md:font-normal">{formatarPreco(produto.preco)}</span>
-            {parcelamentoCurto && <span className="md:hidden text-[12px] text-mozz-gray ml-1.5 whitespace-nowrap">{parcelamentoCurto}</span>}
+            <span className="whitespace-nowrap">
+              <span className="text-mozz-gray/50 line-through mr-1.5">{formatarPreco(precoDe)}</span>
+              <span className="font-semibold md:font-normal">{formatarPreco(produto.preco)}</span>
+            </span>{" "}
+            {parcelamentoCurto && <span className="md:hidden text-[12px] text-mozz-gray whitespace-nowrap">{parcelamentoCurto}</span>}
           </p>
         ) : (
           <p className="text-[14px]">
-            <span className="font-semibold md:font-normal">{formatarPreco(produto.preco)}</span>
-            {parcelamentoCurto && <span className="md:hidden text-[12px] text-mozz-gray ml-1.5 whitespace-nowrap">{parcelamentoCurto}</span>}
+            <span className="whitespace-nowrap">
+              {produto.precoAPartirDe && <span className="text-[12px] text-mozz-gray mr-1">a partir de</span>}
+              <span className="font-semibold md:font-normal">{formatarPreco(produto.preco)}</span>
+            </span>{" "}
+            {parcelamentoCurto && !produto.precoAPartirDe && <span className="md:hidden text-[12px] text-mozz-gray whitespace-nowrap">{parcelamentoCurto}</span>}
           </p>
         )}
         {parcelamento && <p className="hidden md:block text-[12.5px] text-mozz-gray/80">{parcelamento}</p>}

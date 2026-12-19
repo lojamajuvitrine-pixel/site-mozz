@@ -13,8 +13,22 @@ export const MAX_PARCELAS_SEM_JUROS = 10;
 // 04/12/2026 (Brunno): promocao/outlet passa de 3x para 5x sem juros (ticket alto travava no pagamento).
 export const MAX_PARCELAS_PROMOCAO = 5;
 
-export function emPromocao(produto: { precoOriginal?: number | null; outlet?: boolean | null }): boolean {
-  return !!produto.precoOriginal || !!produto.outlet;
+type ProdutoParaRegras = {
+  precoOriginal?: number | null;
+  outlet?: boolean | null;
+  blackFriday?: boolean | null;
+  precoRegra?: boolean | null;
+};
+
+// 19/12/2026 (Brunno): o preco da regra por cor (10% abaixo do site oficial da marca) NAO conta
+// como promocao - a peca segue em ate' 10x e com o desconto do Pix. So' o cupom nao soma (semCupom).
+export function emPromocao(produto: ProdutoParaRegras): boolean {
+  return (!!produto.precoOriginal && !produto.precoRegra) || !!produto.outlet;
+}
+
+// Cupom nao vale em promocao/outlet nem em peca que ja' esta' abaixo do preco cheio pela regra da marca.
+export function semCupom(produto: ProdutoParaRegras): boolean {
+  return emPromocao(produto) || (!!produto.precoRegra && !!produto.precoOriginal);
 }
 
 // 22/11/2026 (Brunno): o Pix de 10% vale em TODAS as pecas, inclusive promocao/Black. Para voltar
@@ -25,16 +39,16 @@ export const PIX_VALE_EM_PROMOCAO = true;
 // (credito ou debito). Carrinho com pelo menos uma peca da Black vai em 1x no pedido inteiro.
 export const PARCELAS_BLACK_FRIDAY = 3; // 27/11 12h: Brunno liberou 3x sem juros na Black
 
-export function entraNoDescontoPix(produto: { precoOriginal?: number | null; outlet?: boolean | null; blackFriday?: boolean | null }): boolean {
+export function entraNoDescontoPix(produto: ProdutoParaRegras): boolean {
   if (produto.blackFriday) return false;
   return PIX_VALE_EM_PROMOCAO || !emPromocao(produto);
 }
 
-export function parcelasMaximasProduto(produto: { precoOriginal?: number | null; outlet?: boolean | null; blackFriday?: boolean | null }): number {
+export function parcelasMaximasProduto(produto: ProdutoParaRegras): number {
   return produto.blackFriday ? PARCELAS_BLACK_FRIDAY : maxParcelas(emPromocao(produto));
 }
 
-export function parcelasMaximasCarrinho(produtos: Array<{ precoOriginal?: number | null; outlet?: boolean | null; blackFriday?: boolean | null }>): number {
+export function parcelasMaximasCarrinho(produtos: Array<ProdutoParaRegras>): number {
   if (produtos.length === 0) return MAX_PARCELAS_SEM_JUROS;
   return Math.min(...produtos.map(parcelasMaximasProduto));
 }

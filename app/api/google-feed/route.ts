@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { carregarPrecosOficiais, ganhaNoPreco, type PrecoOficialFeed } from "@/lib/precosOficiaisFeed";
 import { tituloFoxton } from "@/lib/tituloFoxton";
-import { listarProdutos, coresDoProduto, idVarianteProduto, type Produto } from "@/lib/produtos";
+import { anuncioLiberadoNaCor, listarProdutos, coresDoProduto, idVarianteProduto, produtoNaCor, type Produto } from "@/lib/produtos";
 import { textoDescricao, tipoDoProduto } from "@/lib/detalhesProduto";
 import { SITE_URL as siteUrl } from "@/lib/site";
 import { regraFretePromocionalAtiva } from "@/lib/campanha";
@@ -336,9 +336,6 @@ function linhasDoProduto(
   giroPorProduto: Map<string, string>,
   pausadas: Set<string>
 ): Array<Record<Coluna, string>> {
-  const temOferta = typeof produto.precoOriginal === "number" && produto.precoOriginal > produto.preco;
-  const precoCheio = (produto.precoOriginal ?? produto.preco).toFixed(2);
-  const precoAtual = produto.preco.toFixed(2);
   const genero = GENERO_POR_MARCA[produto.marca] ?? "unisex";
   // NV: a descricao no Google comeca dizendo de quem e' a marca (29/11/2026)
   const descricao = limparTexto(
@@ -364,6 +361,11 @@ function linhasDoProduto(
     feedComFretePagoDaBlack() || (produto.outlet && regraFretePromocionalAtiva()) ? "black-november" : "padrao";
 
   for (const cor of corasMescladas(produto)) {
+    // preco por cor (19/12/2026): cada cor vai ao anuncio com o preco dela
+    const naCor = produtoNaCor(produto, cor.cor);
+    const temOferta = typeof naCor.precoOriginal === "number" && naCor.precoOriginal > naCor.preco;
+    const precoCheio = (naCor.precoOriginal ?? naCor.preco).toFixed(2);
+    const precoAtual = naCor.preco.toFixed(2);
     const imagemCor = cor.imagens[0] ?? produto.imagem ?? "";
     // fotos extras da MESMA cor (ate 9 alem da capa; o Google aceita no maximo 10 no total)
     const fotosExtras = cor.imagens
@@ -419,11 +421,14 @@ function linhasDoProduto(
           ? "outlet"
           : produto.marca === "Farm"
             ? "farm"
-            : ganhaNoPreco(oficiais.get(String(produto.id)), produto.preco, Number(precoCheio), corParaFeed || cor.cor)
+            : ganhaNoPreco(oficiais.get(String(produto.id)), naCor.preco, Number(precoCheio), corParaFeed || cor.cor)
               ? "ganha-preco"
               : "nao-ganha",
         excluded_destination:
-          semGradeNoCadastro(tamanho) || semAnuncioPorUmTamanho(produto.id, cor.cor, tamanhosEmEstoque) || pausadas.has(String(produto.id))
+          semGradeNoCadastro(tamanho) ||
+          !anuncioLiberadoNaCor(produto, cor.cor) ||
+          semAnuncioPorUmTamanho(produto.id, cor.cor, tamanhosEmEstoque) ||
+          pausadas.has(String(produto.id))
             ? "Shopping_ads"
             : ""
       });

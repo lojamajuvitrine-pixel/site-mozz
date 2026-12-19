@@ -19,6 +19,7 @@ import {
   buscarProduto,
   coresDoProduto,
   estoqueDaVariante,
+  produtoNaCor,
   tamanhosDisponiveisDoColor
 } from "@/lib/produtos";
 import { carregarEstoqueAoVivo } from "@/lib/estoqueAoVivo";
@@ -27,7 +28,7 @@ import { limiarFreteGratis } from "@/lib/campanha";
 import { validarCpf } from "@/lib/cpf";
 import { calcularFrete, cepDeReserva, ehEntregaExpressa, ehRetirada, ehSedex, FRETE_ENTREGA_EXPRESSA, precoSedexComFreteGratis } from "@/lib/frete";
 import { calcularDescontoPix, calcularParcelamento, emPromocao, entraNoDescontoPix, maxParcelas,
-  parcelasMaximasCarrinho, MAX_PARCELAS_SEM_JUROS } from "@/lib/formato";
+  parcelasMaximasCarrinho, MAX_PARCELAS_SEM_JUROS, semCupom } from "@/lib/formato";
 import { buscarConfiguracaoLoja } from "@/lib/configLoja";
 import { nomeDaCorParaExibir } from "@/lib/coresFiltro";
 import { buscarSaldoCredito, calcularCreditoAplicavel } from "@/lib/creditos";
@@ -226,7 +227,9 @@ async function prepararPedido(
   const acessoVip = temAcessoVipBlackFriday();
   const itensValidados = await Promise.all(
     itens.map(async (item) => {
-      const produtoReal = await buscarProduto(item.produto.id, { acessoVip });
+      // preco por cor (19/12/2026): o preco cobrado e' o da COR escolhida, lido agora do catalogo
+      const produtoDoCatalogo = await buscarProduto(item.produto.id, { acessoVip });
+      const produtoReal = produtoDoCatalogo ? produtoNaCor(produtoDoCatalogo, item.cor) : null;
       if (!produtoReal) {
         throw new ErroValidacaoPedido(`"${item.produto.nome}" não está mais disponível`);
       }
@@ -260,7 +263,7 @@ async function prepararPedido(
   // desconto da campanha mais o cupom a venda ficava abaixo do custo) - ele so' desconta sobre
   // as outras pecas do carrinho.
   const subtotalElegivelCupom = itensValidados.reduce(
-    (soma, { item, produtoReal }) => soma + (emPromocao(produtoReal) ? 0 : produtoReal.preco * item.quantidade),
+    (soma, { item, produtoReal }) => soma + (semCupom(produtoReal) ? 0 : produtoReal.preco * item.quantidade),
     0
   );
   let descontoCupom = 0;
@@ -300,7 +303,7 @@ async function prepararPedido(
       ? entraNoDescontoPix(produto)
         ? fatorPix
         : 1
-      : codigoCupomAplicado && (cupomValeEmPromocao || !emPromocao(produto))
+      : codigoCupomAplicado && (cupomValeEmPromocao || !semCupom(produto))
         ? fatorCupom
         : 1;
   const subtotalComDesconto =

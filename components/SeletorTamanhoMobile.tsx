@@ -10,10 +10,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { Produto, VarianteCor } from "@/lib/produtos";
-import { tamanhosDisponiveisDoColor } from "@/lib/produtos";
+import { produtoNaCor, tamanhosDisponiveisDoColor } from "@/lib/produtos";
 import { corAproximada } from "@/lib/cor";
 import { nomeDaCorParaExibir } from "@/lib/coresFiltro";
-import { formatarPreco } from "@/lib/formato";
+import { calcularDescontoPix, entraNoDescontoPix, formatarPreco } from "@/lib/formato";
 import { useCart } from "@/lib/cart-context";
 
 export default function SeletorTamanhoMobile({
@@ -53,6 +53,12 @@ export default function SeletorTamanhoMobile({
   const inicioToque = useRef<number | null>(null);
 
   const corAtual = cores[corIndex];
+  // preco por cor (19/12/2026): mostra o preco da cor escolhida (e o Pix em cima dele)
+  const naCor = produtoNaCor(produto, corAtual.cor);
+  const precoPixDaCor =
+    precoPix && produto.precoPorCor && entraNoDescontoPix(naCor)
+      ? formatarPreco(naCor.preco - calcularDescontoPix(naCor.preco))
+      : precoPix;
   const disponiveis = tamanhosDisponiveisDoColor(corAtual);
   const foto = corAtual.imagens[0] ?? produto.imagem;
 
@@ -130,11 +136,11 @@ export default function SeletorTamanhoMobile({
             <p className="text-[12.5px] font-bold uppercase tracking-wide">{produto.marca}</p>
             <p className="text-[14px] leading-snug">{produto.nome}</p>
             <p className="text-[14px]">
-              {produto.precoOriginal && (
-                <span className="text-mozz-gray/50 line-through mr-1.5">{formatarPreco(produto.precoOriginal)}</span>
+              {naCor.precoOriginal && (
+                <span className="text-mozz-gray/50 line-through mr-1.5">{formatarPreco(naCor.precoOriginal)}</span>
               )}
-              {formatarPreco(produto.preco)}
-              {precoPix && <span className="text-[#17663a]"> · {precoPix} no Pix</span>}
+              {formatarPreco(naCor.preco)}
+              {precoPixDaCor && <span className="text-[#17663a]"> · {precoPixDaCor} no Pix</span>}
             </p>
             {parcelamento && <p className="text-[12px] text-mozz-gray/80">{parcelamento}</p>}
           </div>

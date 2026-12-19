@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { listarProdutos, coresDoProduto, idVarianteProduto, type Produto } from "@/lib/produtos";
+import { listarProdutos, coresDoProduto, idVarianteProduto, produtoNaCor, type Produto } from "@/lib/produtos";
 import { textoDescricao } from "@/lib/detalhesProduto";
 import { SITE_URL as siteUrl } from "@/lib/site";
 
@@ -133,9 +133,6 @@ function corasMescladas(produto: Produto): Array<{ cor: string; imagens: string[
 }
 
 function linhasDoProduto(produto: Produto): Array<Record<Coluna, string>> {
-  const temOferta = typeof produto.precoOriginal === "number" && produto.precoOriginal > produto.preco;
-  const precoCheio = (produto.precoOriginal ?? produto.preco).toFixed(2);
-  const precoAtual = produto.preco.toFixed(2);
   const genero = GENERO_POR_MARCA[produto.marca] ?? "unisex";
   const descricao = limparTexto(textoDescricao(produto), 5000);
   const linkProduto = `${siteUrl}/produto/${produto.id}`;
@@ -144,6 +141,11 @@ function linhasDoProduto(produto: Produto): Array<Record<Coluna, string>> {
   const idsVistos = new Set<string>();
 
   for (const cor of corasMescladas(produto)) {
+    // preco por cor (19/12/2026): cada cor vai ao catalogo com o preco dela
+    const naCor = produtoNaCor(produto, cor.cor);
+    const temOferta = typeof naCor.precoOriginal === "number" && naCor.precoOriginal > naCor.preco;
+    const precoCheio = (naCor.precoOriginal ?? naCor.preco).toFixed(2);
+    const precoAtual = naCor.preco.toFixed(2);
     const imagemCor = cor.imagens[0] ?? produto.imagem ?? "";
     const corParaFeed = corValidaParaFeed(cor.cor);
     // TODOS os tamanhos ja cadastrados dessa cor (nao so' os disponiveis agora) - respeita o

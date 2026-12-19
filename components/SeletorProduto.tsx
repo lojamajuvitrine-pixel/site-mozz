@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import type { PecaParecida, Produto } from "@/lib/produtos";
-import { coresDoProduto, estoqueDaVariante, tamanhosDisponiveisDoColor } from "@/lib/produtos";
+import { coresDoProduto, estoqueDaVariante, produtoNaCor, tamanhosDisponiveisDoColor } from "@/lib/produtos";
 import { calcularDescontoPix, entraNoDescontoPix, formatarParcelamento, formatarPreco, parcelasMaximasProduto, PERCENTUAL_DESCONTO_PIX } from "@/lib/formato";
 import { useCart } from "@/lib/cart-context";
 import { corAproximada } from "@/lib/cor";
@@ -72,6 +72,8 @@ export default function SeletorProduto({ produto, parecidas = [] }: { produto: P
   const cores = coresDoProduto(produto);
   const [corIndex, setCorIndex] = useState(0);
   const corAtual = cores[corIndex];
+  // preco por cor (19/12/2026): o preco mostrado e' o da cor escolhida
+  const naCor = produtoNaCor(produto, corAtual.cor);
   const disponiveisAtual = tamanhosDisponiveisDoColor(corAtual);
   // comeca no primeiro tamanho que ainda tem estoque - so' cai pro primeiro tamanho
   // qualquer (que vai aparecer esgotado) se a cor inteira estiver sem nenhum tamanho.
@@ -139,7 +141,7 @@ export default function SeletorProduto({ produto, parecidas = [] }: { produto: P
       : limiarSelo !== null
       ? `Frete grátis acima de ${formatarPreco(limiarSelo)}`
       : "Enviamos para todo o Brasil";
-  const parcelasSelo = parcelasMaximasProduto(produto);
+  const parcelasSelo = parcelasMaximasProduto(naCor);
   useEffect(() => {
     setTemTabelaMedidas(!!document.getElementById("tabela-de-medidas"));
   }, []);
@@ -247,7 +249,7 @@ export default function SeletorProduto({ produto, parecidas = [] }: { produto: P
     )}`;
   }
   const tamanhoParaWhatsapp = tamanhoDesejado ?? (tamanhoEscolhido ? tamanho : null);
-  const precoPix = entraNoDescontoPix(produto) ? formatarPreco(produto.preco - calcularDescontoPix(produto.preco)) : null;
+  const precoPix = entraNoDescontoPix(naCor) ? formatarPreco(naCor.preco - calcularDescontoPix(naCor.preco)) : null;
 
   function fotoAnterior() {
     setFotoIndex((i) => (i === 0 ? corAtual.imagens.length - 1 : i - 1));
@@ -389,33 +391,33 @@ export default function SeletorProduto({ produto, parecidas = [] }: { produto: P
       <div>
         <p className="text-[11.5px] uppercase tracking-[0.1em] md:text-[13.5px] md:normal-case md:tracking-normal text-mozz-gray">{produto.marca}</p>
         <h1 className="font-serif text-[22px] leading-tight md:text-3xl mt-1">{produto.nome}</h1>
-        {produto.precoOriginal ? (
+        {naCor.precoOriginal ? (
           <p className="mt-2">
-            <span className="text-[14px] text-mozz-gray/60 line-through mr-2">{formatarPreco(produto.precoOriginal)}</span>
-            <span className="text-[20px] font-semibold md:text-[19px] md:font-normal">{formatarPreco(produto.preco)}</span>
+            <span className="text-[14px] text-mozz-gray/60 line-through mr-2">{formatarPreco(naCor.precoOriginal)}</span>
+            <span className="text-[20px] font-semibold md:text-[19px] md:font-normal">{formatarPreco(naCor.preco)}</span>
           </p>
         ) : (
-          <p className="text-[20px] font-semibold md:text-[17px] md:font-normal mt-2">{formatarPreco(produto.preco)}</p>
+          <p className="text-[20px] font-semibold md:text-[17px] md:font-normal mt-2">{formatarPreco(naCor.preco)}</p>
         )}
         {/* Peca em promocao: ate 5x sem juros (04/12/2026; era 3x) */}
-        {formatarParcelamento(produto.preco, parcelasMaximasProduto(produto)) && (
+        {formatarParcelamento(naCor.preco, parcelasMaximasProduto(naCor)) && (
           <p className="text-[13.5px] text-mozz-gray mt-1">
-            {formatarParcelamento(produto.preco, parcelasMaximasProduto(produto))}
+            {formatarParcelamento(naCor.preco, parcelasMaximasProduto(naCor))}
           </p>
         )}
         {produto.blackFriday && (
           <p className="text-[13px] text-mozz-gray mt-1">Preço de Black: o valor já é o mesmo no Pix e no cartão.</p>
         )}
-        {entraNoDescontoPix(produto) && (
+        {entraNoDescontoPix(naCor) && (
           <p className="text-[15px] font-semibold text-[#17663a] md:text-[13.5px] md:font-normal md:text-mozz-black mt-1">
-            {formatarPreco(produto.preco - calcularDescontoPix(produto.preco))} no Pix{" "}
+            {formatarPreco(naCor.preco - calcularDescontoPix(naCor.preco))} no Pix{" "}
             <span className="font-normal md:text-mozz-gray">({PERCENTUAL_DESCONTO_PIX}% OFF)</span>
           </p>
         )}
         {disponiveisAtual.length > 0 && (
           <p className="md:hidden text-[13px] text-mozz-gray mt-1.5">Tamanhos disponíveis: {disponiveisAtual.join(" · ")}</p>
         )}
-        <AvisoFreteGratis limiar={limiarFreteGratis(freteGratisAcimaDe, !!produto.outlet)} subtotal={produto.preco} />
+        <AvisoFreteGratis limiar={limiarFreteGratis(freteGratisAcimaDe, !!produto.outlet)} subtotal={naCor.preco} />
 
         <div className="mt-6">
           {cores.length > 1 && (
@@ -609,7 +611,7 @@ export default function SeletorProduto({ produto, parecidas = [] }: { produto: P
             {avisoLimite && <p className="text-[12.5px] text-mozz-black mb-2">{avisoLimite}</p>}
           <div className="flex items-center gap-2.5">
             <div className="shrink-0 leading-tight">
-              <span className="block text-[15px] font-semibold">{formatarPreco(produto.preco)}</span>
+              <span className="block text-[15px] font-semibold">{formatarPreco(naCor.preco)}</span>
               {precoPix && (
                 <span className="block text-[11.5px]" style={{ color: VERDE_PIX }}>
                   {precoPix} no Pix
@@ -643,7 +645,7 @@ export default function SeletorProduto({ produto, parecidas = [] }: { produto: P
           cores={cores}
           corIndex={corIndex}
           onTrocarCor={selecionarCor}
-          parcelamento={formatarParcelamento(produto.preco, parcelasMaximasProduto(produto))}
+          parcelamento={formatarParcelamento(naCor.preco, parcelasMaximasProduto(naCor))}
           onFechar={() => setFolhaAberta(false)}
           naPaginaDaPeca
           precoPix={precoPix}

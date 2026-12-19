@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState, ReactNode } from "react";
-import { estoqueDaVariante, idVarianteProduto, type Produto } from "@/lib/produtos";
+import { estoqueDaVariante, idVarianteProduto, produtoNaCor, type Produto } from "@/lib/produtos";
 import { rastrearAdicionarAoCarrinho } from "@/lib/tracking";
 
 // maximo = quantas unidades tem no estoque dessa cor/tamanho, conferido quando a cliente abre o
@@ -59,7 +59,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
     }
   }, [itens, carregado]);
 
-  function adicionar(produto: Produto, cor: string, tamanho: string): boolean {
+  function adicionar(produtoDaPagina: Produto, cor: string, tamanho: string): boolean {
+    // preco por cor (19/12/2026): a sacola guarda o produto ja' com o preco DAQUELA cor
+    const produto = produtoNaCor(produtoDaPagina, cor);
     // Estoque de agora vem com o produto da pagina (estoque ao vivo) - se todas as unidades ja'
     // estao no carrinho, nao adiciona (a pagina do produto mostra o aviso).
     const limite = estoqueDaVariante(produto, cor, tamanho);
