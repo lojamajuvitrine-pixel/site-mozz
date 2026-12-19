@@ -82,6 +82,14 @@ const SEM_ANUNCIO_1_TAMANHO: Record<string, string[] | null> = {
   "16526010119": ["verde stoned"]
 };
 
+// 19/12/2026 (Brunno): peca com tamanho "Unico" nao entra em anuncio pago em hipotese alguma. E'
+// erro de cadastro das pecas antigas (inverno 26 e anteriores), que entraram no Bling so' com o
+// nome, sem cor nem tamanho - a cliente nao tem como escolher o tamanho. Continua no site e na
+// listagem gratuita; so' sai do Shopping pago. Volta sozinha quando o cadastro ganhar a grade.
+function semGradeNoCadastro(tamanho: string): boolean {
+  return /^(u|un|unico|único)$/i.test(tamanho.trim());
+}
+
 function semAnuncioPorUmTamanho(produtoId: string, cor: string, tamanhosEmEstoque: number): boolean {
   if (tamanhosEmEstoque > 1) return false;
   const regra = SEM_ANUNCIO_1_TAMANHO[String(produtoId)];
@@ -415,7 +423,9 @@ function linhasDoProduto(
               ? "ganha-preco"
               : "nao-ganha",
         excluded_destination:
-          semAnuncioPorUmTamanho(produto.id, cor.cor, tamanhosEmEstoque) || pausadas.has(String(produto.id)) ? "Shopping_ads" : ""
+          semGradeNoCadastro(tamanho) || semAnuncioPorUmTamanho(produto.id, cor.cor, tamanhosEmEstoque) || pausadas.has(String(produto.id))
+            ? "Shopping_ads"
+            : ""
       });
     }
   }
