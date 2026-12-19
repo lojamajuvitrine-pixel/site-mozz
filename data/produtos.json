@@ -23097,7 +23097,6 @@
         ],
         "tamanhosDisponiveis": [
           "34",
-          "36",
           "40"
         ]
       }
@@ -30054,13 +30053,11 @@
           "36",
           "38"
         ],
-        "tamanhosDisponiveis": [
-          "36"
-        ]
+        "tamanhosDisponiveis": []
       }
     ],
     "imagem": null,
-    "temEstoque": true,
+    "temEstoque": false,
     "gruposBlingPorCorTamanho": {
       "1194": {
         "36": [
@@ -32397,10 +32394,9 @@
           "GG"
         ],
         "tamanhosDisponiveis": [
-          "P",
-          "M",
+          "GG",
           "G",
-          "GG"
+          "M"
         ]
       },
       {
@@ -32461,11 +32457,10 @@
           "XG"
         ],
         "tamanhosDisponiveis": [
-          "P",
-          "M",
-          "G",
+          "XG",
           "GG",
-          "XG"
+          "G",
+          "M"
         ]
       },
       {
