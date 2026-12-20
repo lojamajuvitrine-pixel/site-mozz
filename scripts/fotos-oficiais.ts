@@ -14,6 +14,7 @@ carregarEnv({ path: ".env.local" });
 import { readFileSync } from "fs";
 import { createClient } from "@supabase/supabase-js";
 import { buscarProdutoDetalheBling, definirFotosProdutoBling } from "../lib/bling";
+import { extrairCor } from "../lib/blingParse";
 import { UNIFICACOES } from "../lib/unificacoes";
 
 const USER_AGENT = "MozzPrecos/1.0 (+https://www.lojamozz.com.br; comparacao de precos 1x ao dia)";
@@ -36,7 +37,10 @@ type Produto = {
   gruposBlingPorTamanho?: Record<string, string[]>;
 };
 type CorOficial = { cor?: string; url?: string | null; de?: number };
-type DetalheBling = { data?: { midia?: { imagens?: { internas?: unknown[]; externas?: unknown[] } } } };
+type MidiaBling = { imagens?: { internas?: unknown[]; externas?: unknown[] } };
+type DetalheBling = { data?: { formato?: string; midia?: MidiaBling; variacoes?: { id: number; nome?: string; midia?: MidiaBling }[] } };
+const temFoto = (m?: MidiaBling) => (m?.imagens?.internas ?? []).length > 0 || (m?.imagens?.externas ?? []).length > 0;
+const mesmaCor = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
 
 const dormir = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const semGrade = (t: string) => ["u", "un", "unico"].includes(t.normalize("NFD").replace(/\p{Diacritic}/gu, "").trim().toLowerCase());
@@ -127,9 +131,39 @@ async function main() {
     try {
       await dormir(400);
       const detalhe = (await buscarProdutoDetalheBling(alvo.idBling)) as DetalheBling;
-      const midia = detalhe.data?.midia?.imagens;
-      if ((midia?.internas ?? []).length > 0 || (midia?.externas ?? []).length > 0) {
+      // Onde a foto entra no Bling:
+      // - produto simples (um cadastro por tamanho, convencao VER26): no proprio produto;
+      // - produto com variacoes que trazem "Cor:X" no nome: numa VARIACAO daquela cor. Foto posta
+      //   no produto-pai o Bling replica para todas as variacoes, e ai' uma cor ganharia a foto
+      //   da outra. O site ja' reaproveita a foto de uma variacao para os outros tamanhos da cor.
+      let idDestino = alvo.idBling;
+      const variacoes = detalhe.data?.variacoes ?? [];
+      const comCor = variacoes.filter((v) => extrairCor(v.nome ?? ""));
+      if (comCor.length > 0) {
+        const daCor = comCor.filter((v) => mesmaCor(extrairCor(v.nome ?? "") ?? "", alvo.cor));
+        if (daCor.length === 0) {
+          semImagem++;
+          console.log(`- cor nao achada nas variacoes do Bling: ${rotulo}`);
+          continue;
+        }
+        if (temFoto(detalhe.data?.midia) || daCor.some((v) => temFoto(v.midia))) {
+          jaTinham++;
+          continue;
+        }
+        idDestino = daCor[0].id;
+        await dormir(400);
+        const variacao = (await buscarProdutoDetalheBling(idDestino)) as DetalheBling;
+        if (temFoto(variacao.data?.midia)) {
+          jaTinham++;
+          continue;
+        }
+      } else if (temFoto(detalhe.data?.midia) || variacoes.some((v) => temFoto(v.midia))) {
         jaTinham++;
+        continue;
+      } else if ((alvo.produto.cores ?? []).length > 1 && variacoes.length > 0) {
+        // peca com varias cores no site, mas variacoes sem cor no nome: nao da' para saber onde por
+        semImagem++;
+        console.log(`- variacoes sem cor no Bling: ${rotulo}`);
         continue;
       }
       await dormir(1500);
@@ -146,14 +180,14 @@ async function main() {
       // cada foto vai com um nome proprio.
       const links = fotos.map((u, i) => {
         const base = u.match(/^(https:\/\/[^/]+\/arquivos\/ids\/[\d-]+)\//)?.[1];
-        return base ? `${base}/foto-${alvo.idBling}-${i + 1}.jpg` : u;
+        return base ? `${base}/foto-${idDestino}-${i + 1}.jpg` : u;
       });
       if (modo === "gravar") {
         await dormir(400);
-        await definirFotosProdutoBling(alvo.idBling, links);
+        await definirFotosProdutoBling(idDestino, links);
       }
       gravadas++;
-      console.log(`${modo === "gravar" ? "gravada" : "gravaria"}: ${rotulo} | ${fotos.length} fotos`);
+      console.log(`${modo === "gravar" ? "gravada" : "gravaria"}: ${rotulo} | ${fotos.length} fotos | ${idDestino === alvo.idBling ? "produto" : "variacao"} ${idDestino}`);
     } catch (erro) {
       falhas++;
       console.log(`- falhou: ${rotulo} (${erro instanceof Error ? erro.message.slice(0, 120) : "erro"})`);
