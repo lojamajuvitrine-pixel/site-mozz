@@ -1,0 +1,26 @@
+name: Diagnostico de pagina do site oficial
+
+# 19/12/2026: mostra no log como a pagina de produto de uma marca chega para o robo de precos
+# (scripts/diagnostico-pagina-oficial.mjs). So' leitura: nao grava nada e nao mexe em preco.
+on:
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: "Paginas de produto do site da marca, separadas por espaco"
+        required: true
+
+jobs:
+  diagnostico:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Ler as paginas
+        env:
+          URLS: ${{ github.event.inputs.urls }}
+        run: node scripts/diagnostico-pagina-oficial.mjs
