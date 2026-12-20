@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import BarraBusca from "@/components/BarraBusca";
-import { caminhoVitrinePromocional, menuEhBlackFriday, rotuloMenuVitrine } from "@/lib/campanha";
+import { caminhoVitrinePromocional, menuEhBlackFriday, rotuloMenuVitrine, reveillonAtivo } from "@/lib/campanha";
 import { useFavoritos } from "@/lib/favoritos-context";
 import { useCart } from "@/lib/cart-context";
 
@@ -350,6 +350,11 @@ export default function Nav({
             <PainelMarcas />
           </div>
 
+          {reveillonAtivo() && (
+            <Link href="/reveillon" className="py-1 hover:opacity-70 transition-opacity">
+              Réveillon
+            </Link>
+          )}
           <Link href="/presentes" className="py-1 hover:opacity-70 transition-opacity">
             Presentes
           </Link>
@@ -480,6 +485,11 @@ export default function Nav({
                 aoEscolher={fecharMenu}
                 classeTitulo={classeItemMenu}
               />
+              {reveillonAtivo() && (
+                <Link href="/reveillon" onClick={fecharMenu} className={classeItemMenu}>
+                  Réveillon
+                </Link>
+              )}
               <Link href="/presentes" onClick={fecharMenu} className={classeItemMenu}>
                 Presentes
               </Link>

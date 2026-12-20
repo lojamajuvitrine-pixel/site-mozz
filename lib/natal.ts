@@ -25,15 +25,29 @@ export function mensagemNatal(agora = new Date()): string | null {
   if (hoje <= "2026-12-17") return "Sul, Sudeste e Centro-Oeste: ainda dá tempo com SEDEX até 17/12";
   // 12/12/2026 (Brunno aprovou): depois do ultimo prazo do SEDEX, so' retirada na loja ate' 24/12.
   if (hoje <= "2026-12-24") return "Presente de última hora? Retire na loja em Reserva até 24/12";
+  // Reveillon (20/12/2026, Brunno aprovou): depois do Natal, retirada na loja ate' 30/12.
+  if (hoje <= "2026-12-30") return "Look da virada: retire na loja em Reserva até 30/12";
   return null;
 }
 
 // Selo do SEDEX no carrinho: so' aparece quando o prazo calculado para o CEP da cliente cabe
 // ate' 23/12, contando a postagem no dia util seguinte a compra.
-export function chegaAntesDoNatal(prazoDias: number, agora = new Date()): boolean {
-  if (!prazoDias || prazoDias <= 0) return false;
+function dataDeChegada(prazoDias: number, agora: Date): string {
   const postagem = proximoDiaUtil(hojeEmBrasilia(agora));
   let chegada = postagem;
   for (let i = 0; i < prazoDias; i++) chegada = proximoDiaUtil(chegada);
-  return chegada <= CHEGADA_LIMITE;
+  return chegada;
+}
+
+export function chegaAntesDoNatal(prazoDias: number, agora = new Date()): boolean {
+  if (!prazoDias || prazoDias <= 0) return false;
+  return dataDeChegada(prazoDias, agora) <= CHEGADA_LIMITE;
+}
+
+// Reveillon (20/12/2026): selo "Chega antes da virada" quando o SEDEX para o CEP chega ate' 30/12.
+const CHEGADA_LIMITE_REVEILLON = "2026-12-30";
+
+export function chegaAntesDoReveillon(prazoDias: number, agora = new Date()): boolean {
+  if (!prazoDias || prazoDias <= 0) return false;
+  return dataDeChegada(prazoDias, agora) <= CHEGADA_LIMITE_REVEILLON;
 }

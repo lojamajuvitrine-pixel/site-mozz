@@ -6,6 +6,7 @@ import { NOMES_ANIMALE } from "@/lib/nomesAnimale";
 import { categoriaDoProduto, type TabelaMedidas } from "@/lib/detalhesProduto";
 import { buscarConfigProdutos, type ConfigProduto } from "@/lib/produtoConfig";
 import { UNIFICACOES, idPrincipalUnificado } from "@/lib/unificacoes";
+import { nomeDaCorParaExibir } from "@/lib/coresFiltro";
 import { aplicarEstoqueAoVivo, carregarEstoqueAoVivo, type EstoqueAoVivo } from "@/lib/estoqueAoVivo";
 import { buscarPrecosBlackFridayCache } from "@/lib/blackFriday";
 import { precosBlackFridayLiberados } from "@/lib/blackFridayDatas";
@@ -544,6 +545,36 @@ export async function produtosComFoto(): Promise<Produto[]> {
 // Pecas marcadas como "outlet" no painel /admin/produtos - aparecem na aba /outlet, ALEM de
 // continuarem aparecendo normalmente na marca/catalogo de origem (outlet e' uma curadoria
 // cruzada, nao uma remocao).
+// Reveillon (20/12/2026, Brunno aprovou): pecas com uma cor branca/off white ou de festa (seda,
+// renda, strass, brilho, metal) que tenha foto e estoque. A cor da virada vai para o primeiro
+// lugar, para o card e a pagina abrirem nela. Tamanho "Unico" sozinho fica de fora (erro de
+// cadastro das pecas antigas).
+const COR_REVEILLON = /\b(branc[oa]|off[- ]?white|off|nata|gelo|perola|pérola|marfim|cru)\b/i;
+const PECA_FESTA = /paet|brilh|lurex|dourad|prata|metal|strass|cetim|seda|glitter|renda/i;
+
+export async function listarReveillon(): Promise<Produto[]> {
+  const produtos = await listarProdutos();
+  const saida: Produto[] = [];
+  for (const p of produtos) {
+    const cores = coresDoProduto(p);
+    const servem = cores.filter((c) => {
+      const tamanhos = tamanhosDisponiveisDoColor(c).filter((t) => !/^[úu]nico$/i.test(t));
+      if (c.imagens.length === 0 || tamanhos.length === 0) return false;
+      const cor = nomeDaCorParaExibir(c.cor, p.marca);
+      return COR_REVEILLON.test(cor) || PECA_FESTA.test(p.nome);
+    });
+    if (servem.length === 0) continue;
+    const brancas = servem.filter((c) => COR_REVEILLON.test(nomeDaCorParaExibir(c.cor, p.marca)));
+    const primeira = brancas[0] ?? servem[0];
+    saida.push({
+      ...p,
+      cores: [primeira, ...cores.filter((c) => c !== primeira)],
+      imagem: primeira.imagens[0] ?? p.imagem
+    });
+  }
+  return saida;
+}
+
 export async function listarOutlet(): Promise<Produto[]> {
   const produtos = await listarProdutos();
   return produtos.filter((p) => p.outlet);

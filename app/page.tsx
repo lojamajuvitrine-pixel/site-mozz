@@ -7,11 +7,11 @@ import SecaoMarcas from "@/components/SecaoMarcas";
 import VitrineDeMarca from "@/components/VitrineDeMarca";
 import Image from "next/image";
 import Link from "next/link";
-import { generoDaMarca, listarOutlet, listarPorMarca, listarProdutos, produtosComFoto } from "@/lib/produtos";
+import { generoDaMarca, listarOutlet, listarPorMarca, listarProdutos, listarReveillon, produtosComFoto } from "@/lib/produtos";
 import { tipoDoProduto } from "@/lib/detalhesProduto";
 import ProductCard from "@/components/ProductCard";
 import CadastroCupom from "@/components/CadastroCupom";
-import { avisoNatal, blackNovemberAtiva, natalAtivo, PROMO_FOXTON_PERCENTUAL_MAIOR, promoFoxtonAtiva } from "@/lib/campanha";
+import { avisoNatal, blackNovemberAtiva, natalAtivo, reveillonAtivo, PROMO_FOXTON_PERCENTUAL_MAIOR, promoFoxtonAtiva } from "@/lib/campanha";
 import FaixaBlackFriday from "@/components/FaixaBlackFriday";
 import { SITE_URL as siteUrl } from "@/lib/site";
 
@@ -145,6 +145,26 @@ export default async function Home() {
           botao: "Ver ofertas Foxton"
         }
       : null;
+  // Reveillon (21 a 30/12/2026, aprovado pelo Brunno em 20/12): foto de uma peca branca da
+  // pagina /reveillon (parte de cima primeiro). Entra depois do Natal e assume o primeiro lugar
+  // quando o Natal sai, em 26/12.
+  const pecasReveillon = reveillonAtivo() || previa ? await listarReveillon() : [];
+  const fotoReveillon =
+    pecasReveillon.find((p) => p.imagem && generoDaMarca(p.marca) === "Feminino" && PARTE_DE_CIMA.test(p.nome))?.imagem ??
+    pecasReveillon.find((p) => p.imagem)?.imagem ??
+    "";
+  const bannerReveillon: BannerItem | null =
+    (reveillonAtivo() || previa) && fotoReveillon
+      ? {
+          imagem: fotoReveillon,
+          marca: "Réveillon",
+          label: "Réveillon Mozz",
+          href: "/reveillon",
+          titulo: "Branco para a virada",
+          subtitulo: "NV, Animale, Farm, Foxton e Reserva",
+          botao: "Ver looks"
+        }
+      : null;
   const bannersCampanha: BannerItem[] = ([
     natalAtivo()
       ? {
@@ -160,6 +180,7 @@ export default async function Home() {
           aviso: avisoNatal()
         }
       : null,
+    bannerReveillon,
     bannerPromoFoxton,
     (pecasOutlet.length > 0 || previa) && fotoOutlet
       ? {
@@ -213,11 +234,15 @@ export default async function Home() {
     return foto ? { ...c, foto } : null;
   }).filter((c): c is { rotulo: string; tipo: string; busca: string; genero: string; foto: string } => !!c);
   const natal = natalAtivo();
+  const reveillon = reveillonAtivo();
   const heroi = natal
     ? { sobre: "Natal Mozz", titulo: "Presentes para quem você ama", botao: "Ver presentes", href: "/presentes" }
-    : { sobre: "Novidades", titulo: "O melhor de cinco marcas em um só lugar", botao: "Ver novidades", href: "/novidades" };
+    : reveillon
+      ? { sobre: "Réveillon Mozz", titulo: "Branco para a virada", botao: "Ver looks", href: "/reveillon" }
+      : { sobre: "Novidades", titulo: "O melhor de cinco marcas em um só lugar", botao: "Ver novidades", href: "/novidades" };
   const ATALHOS = [
     ...(natal ? [{ rotulo: "Natal", href: "/presentes", destaque: true }] : []),
+    ...(reveillon ? [{ rotulo: "Réveillon", href: "/reveillon", destaque: !natal }] : []),
     { rotulo: "Novidades", href: "/novidades", destaque: false },
     { rotulo: "Feminino", href: "/feminino", destaque: false },
     { rotulo: "Masculino", href: "/masculino", destaque: false },

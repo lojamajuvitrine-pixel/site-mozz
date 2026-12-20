@@ -13,7 +13,7 @@ import {
   precoSedexComFreteGratis,
   previsaoEntregaExpressa
 } from "@/lib/frete";
-import { chegaAntesDoNatal } from "@/lib/natal";
+import { chegaAntesDoNatal, chegaAntesDoReveillon } from "@/lib/natal";
 
 export type OpcaoFrete = { servico: string; transportadora: string; preco: number; prazoDias: number; precoPac?: number; precoCheio?: number };
 
@@ -247,6 +247,12 @@ export default function CalculoFrete({
                       {sedex && chegaAntesDoNatal(opcao.prazoDias) && (
                         <span className="inline-block mt-1 text-[11.5px] font-medium bg-mozz-black text-white px-2 py-0.5">
                           Chega antes do Natal
+                        </span>
+                      )}
+                      {/* Reveillon 2026: quando nao chega ate' o Natal mas chega ate' 30/12 */}
+                      {sedex && !chegaAntesDoNatal(opcao.prazoDias) && chegaAntesDoReveillon(opcao.prazoDias) && (
+                        <span className="inline-block mt-1 text-[11.5px] font-medium bg-mozz-black text-white px-2 py-0.5">
+                          Chega antes da virada
                         </span>
                       )}
                     </span>
