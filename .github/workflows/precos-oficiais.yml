@@ -47,3 +47,10 @@ jobs:
       - name: NV preco por cor
         if: success()
         run: npx tsx scripts/nv-preco-regra.ts
+
+      # 19/12/2026: Farm - preco por cor pela regra do Brunno (10% abaixo do que a Farm oferece onde
+      # ela tem a cor e o nosso tamanho, preco cheio onde nao tem mais, sem piso) -
+      # scripts/farm-preco-regra.ts. Roda mesmo se o passo da Foxton ou da NV falhar.
+      - name: Farm preco por cor
+        if: ${{ !cancelled() }}
+        run: npx tsx scripts/farm-preco-regra.ts

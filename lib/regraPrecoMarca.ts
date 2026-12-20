@@ -13,9 +13,14 @@ export const PISO_SOBRE_PRECO_CHEIO = 0.65;
 
 export type CorDoCatalogo = { cor: string; tamanhos?: string[]; tamanhosDisponiveis?: string[] };
 export type ProdutoDoCatalogo = { id: string; nome: string; preco: number; cores?: CorDoCatalogo[] };
-export type CorNoOficial = { cor: string; por: number; de?: number; tamanhos?: string[] };
+export type CorNoOficial = { cor: string; por: number; de?: number; tamanhos?: string[]; esgotado?: boolean };
 export type LeituraOficial = { encontrado: boolean; por_cor: CorNoOficial[] | null };
-export type PrecoDaRegra = { preco: number; regra: "nv-10" | "nv-nao-tem" | "piso"; anuncio?: false };
+export type PrecoDaRegra = {
+  preco: number;
+  regra: "nv-10" | "nv-nao-tem" | "piso" | "farm-10" | "farm-nao-tem" | "mantido";
+  anuncio?: false;
+  outlet?: true;
+};
 
 function chave(texto: string): string {
   return texto
@@ -62,4 +67,59 @@ export function precosPelaRegraNv(
     else saida[cor.cor] = { preco: alvo, regra: "nv-10" };
   }
   return Object.keys(saida).length > 0 ? saida : null;
+}
+
+// ---------- Farm (19/12/2026, decisao do Brunno: seguir a Farm em tudo, SEM piso) ----------
+// - cor que a Farm tem em estoque em pelo menos um dos NOSSOS tamanhos -> 10% abaixo do preco
+//   dela, inclusive quando ela esta' em liquidacao (ele assumiu vender perto ou abaixo do custo);
+// - cor que a Farm so' tem em tamanhos que nao temos, ou esgotada la' -> preco cheio;
+// - pagina achada com preco cheio mais de 15% diferente do nosso (pode ser outro modelo), cor que
+//   o robo nao achou, ou leitura antiga sem os tamanhos -> a regra NAO decide: a cor fica com o
+//   preco que ja' tinha ("mantido"). Diferente da NV, "nao achei" nao vira preco cheio, porque
+//   parte das pecas existe na Farm com outro nome;
+// - cor da regra abaixo de 70% do preco cheio conta como Outlet (pagina Outlet e ate' 5x);
+// - tamanho "Unico" (cadastro sem grade) nao entra. Cor "Unico" COM grade entra: na Farm o
+//   cadastro antigo traz a cor no nome da peca, e o robo casa por ele.
+// Peca sem nenhuma cor decidida pela regra volta null e fica exatamente como esta'.
+export const FARM_DIFERENCA_MAXIMA_DO_CHEIO = 0.15;
+export const OUTLET_ABAIXO_DE = 0.7;
+
+export function precosPelaRegraFarm(
+  produto: ProdutoDoCatalogo,
+  oficial: LeituraOficial | undefined,
+  precoAtualDaCor: (cor: string) => number,
+  outletAtualDaCor: (cor: string) => boolean
+): Record<string, PrecoDaRegra> | null {
+  const cheio = Number(produto.preco);
+  if (!(cheio > 0)) return null;
+  const saida: Record<string, PrecoDaRegra> = {};
+  let algumaDaRegra = false;
+  for (const cor of produto.cores ?? []) {
+    const nossos = (cor.tamanhosDisponiveis ?? cor.tamanhos ?? []).map((t) => t.trim().toUpperCase());
+    if (nossos.length === 0 || nossos.some((t) => SEM_GRADE.has(chave(t)))) continue;
+    const manter = () => {
+      const atual = precoAtualDaCor(cor.cor);
+      saida[cor.cor] = { preco: atual, regra: "mantido", ...(atual < cheio && outletAtualDaCor(cor.cor) ? { outlet: true as const } : {}) };
+    };
+    const naFarm = oficial?.encontrado ? (oficial.por_cor ?? []).find((c) => chave(c.cor) === chave(cor.cor)) : undefined;
+    if (!naFarm || !Array.isArray(naFarm.tamanhos)) {
+      manter();
+      continue;
+    }
+    const cheioDela = Number(naFarm.de);
+    if (cheioDela > 0 && Math.abs(cheioDela - cheio) / cheio > FARM_DIFERENCA_MAXIMA_DO_CHEIO) {
+      manter();
+      continue;
+    }
+    algumaDaRegra = true;
+    const tamanhosDela = naFarm.tamanhos.map((t) => t.trim().toUpperCase());
+    const temNosso = !naFarm.esgotado && Number(naFarm.por) > 0 && nossos.some((t) => tamanhosDela.includes(t));
+    if (!temNosso) {
+      saida[cor.cor] = { preco: cheio, regra: "farm-nao-tem" };
+      continue;
+    }
+    const alvo = Math.min(Math.floor(Number(naFarm.por) * (1 - DESCONTO_SOBRE_OFICIAL)), cheio);
+    saida[cor.cor] = { preco: alvo, regra: "farm-10", ...(alvo < cheio * OUTLET_ABAIXO_DE ? { outlet: true as const } : {}) };
+  }
+  return algumaDaRegra ? saida : null;
 }

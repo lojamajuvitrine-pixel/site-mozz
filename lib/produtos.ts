@@ -152,7 +152,7 @@ export function estoqueDaVariante(produto: Produto, cor: string, tamanho: string
   return typeof quantidade === "number" ? quantidade : null;
 }
 
-export type PrecoDaCor = { preco: number; precoOriginal?: number; anuncio?: boolean; regra?: string };
+export type PrecoDaCor = { preco: number; precoOriginal?: number; anuncio?: boolean; regra?: string; outlet?: boolean };
 
 export type Produto = {
   id: string;

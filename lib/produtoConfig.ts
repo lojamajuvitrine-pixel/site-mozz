@@ -33,7 +33,7 @@ export type ConfigProduto = {
   precoPorCor: Record<string, PrecoDaCorConfig> | null;
 };
 
-export type PrecoDaCorConfig = { preco: number; regra?: string; anuncio?: boolean };
+export type PrecoDaCorConfig = { preco: number; regra?: string; anuncio?: boolean; outlet?: boolean };
 
 type LinhaProdutoSite = {
   produto_id: string;
@@ -54,10 +54,15 @@ function validarPrecoPorCor(valor: unknown): Record<string, PrecoDaCorConfig> | 
   const saida: Record<string, PrecoDaCorConfig> = {};
   for (const [cor, bruto] of Object.entries(valor as Record<string, unknown>)) {
     if (!cor.trim() || !bruto || typeof bruto !== "object") continue;
-    const v = bruto as { preco?: unknown; regra?: unknown; anuncio?: unknown };
+    const v = bruto as { preco?: unknown; regra?: unknown; anuncio?: unknown; outlet?: unknown };
     const preco = Number(v.preco);
     if (!(preco > 0)) continue;
-    saida[cor] = { preco, regra: typeof v.regra === "string" ? v.regra : undefined, anuncio: v.anuncio === false ? false : undefined };
+    saida[cor] = {
+      preco,
+      regra: typeof v.regra === "string" ? v.regra : undefined,
+      anuncio: v.anuncio === false ? false : undefined,
+      outlet: v.outlet === true ? true : undefined
+    };
   }
   return Object.keys(saida).length > 0 ? saida : null;
 }
