@@ -560,7 +560,8 @@ export async function listarReveillon(): Promise<Produto[]> {
       const tamanhos = tamanhosDisponiveisDoColor(c).filter((t) => !/^[úu]nico$/i.test(t));
       if (c.imagens.length === 0 || tamanhos.length === 0) return false;
       const cor = nomeDaCorParaExibir(c.cor, p.marca);
-      return COR_REVEILLON.test(cor);
+      // bicolor ("Preto/Branco") nao conta como peca branca
+      return COR_REVEILLON.test(cor) && !/\//.test(cor);
     });
     if (servem.length === 0) continue;
     const primeira = servem[0];
