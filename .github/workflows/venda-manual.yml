@@ -11,7 +11,7 @@ on:
         description: "id da linha em vendas_manuais"
         required: true
       modo:
-        description: "conferir, lancar, conta-pagar-conferir, conta-pagar-lancar (id = linha em contas_pagar), holerite-teste, holerite-enviar (id = linha em holerites), corrigir-valor, rastreio-email (id = numero do pedido), estoque-conferir ou estoque-lancar (nos de estoque, id = data inicial AAAA-MM-DD)"
+        description: "conferir, lancar, conta-pagar-conferir, conta-pagar-lancar (id = linha em contas_pagar), holerite-teste, holerite-enviar (id = linha em holerites), corrigir-valor, rastreio-email (id = numero do pedido), estoque-conferir ou estoque-lancar (nos de estoque, id = data inicial AAAA-MM-DD), fotos-conferir ou fotos-gravar (fotos oficiais das marcas; id = limite de cores, 0 = todas)"
         required: true
         default: conferir
 
@@ -56,6 +56,8 @@ jobs:
           elif [ "$MODO" = "rastreio-email" ]; then
             # id = numero do pedido (MOZZ-... ou MANUAL-...) que ja' tem codigo de rastreio
             npx tsx scripts/enviar-email-rastreio.ts "$ID_VENDA"
+          elif [ "$MODO" = "fotos-conferir" ] || [ "$MODO" = "fotos-gravar" ]; then
+            npx tsx scripts/fotos-oficiais.ts "${MODO#fotos-}" "$ID_VENDA"
           elif [ "$MODO" = "gtin-conferir" ]; then
             npx tsx scripts/conferir-gtin.ts
           elif [ "$MODO" = "corrigir-valor" ]; then

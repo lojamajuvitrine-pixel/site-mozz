@@ -1,0 +1,161 @@
+// Fotos oficiais das marcas para as pecas SEM foto (19/12/2026). O Brunno confirmou que a Mozz,
+// como revenda oficial, tem autorizacao das marcas para usar as fotos do site delas.
+//
+// So' entra a cor que tem pagina DA MESMA COR no site da marca (lida pelo robo de precos, tabela
+// precos_oficiais.por_cor) e com preco cheio igual ao nosso (ate' 15% de diferenca) - e' o que
+// garante que e' o mesmo modelo. Peca com tamanho "Unico" (cadastro sem grade) fica de fora.
+// Grava SO' a foto no produto do Bling (PATCH com o campo de midia); preco, nome, estoque e o
+// resto do cadastro nao mudam. O site recebe a foto no sync completo do Bling, como qualquer
+// foto nova. Produto que ja' tem foto no Bling nao e' tocado.
+// Uso: npx tsx scripts/fotos-oficiais.ts conferir|gravar [limite]
+import { config as carregarEnv } from "dotenv";
+carregarEnv({ path: ".env.local" });
+
+import { readFileSync } from "fs";
+import { createClient } from "@supabase/supabase-js";
+import { acrescentarFotosProdutoBling, buscarProdutoDetalheBling } from "../lib/bling";
+import { UNIFICACOES } from "../lib/unificacoes";
+
+const USER_AGENT = "MozzPrecos/1.0 (+https://www.lojamozz.com.br; comparacao de precos 1x ao dia)";
+const HOSTS = new Set(["www.farmrio.com.br", "www.animale.com.br", "www.foxtonbrasil.com.br", "www.bynv.com.br", "www.usereserva.com"]);
+const DIFERENCA_MAXIMA_DO_CHEIO = 0.15;
+const MAXIMO_DE_FOTOS = 6;
+const modo = process.argv[2] === "gravar" ? "gravar" : "conferir";
+const limite = Number(process.argv[3]) > 0 ? Number(process.argv[3]) : Infinity;
+
+type Cor = { cor: string; imagens?: string[]; tamanhos?: string[]; tamanhosDisponiveis?: string[] };
+type Produto = {
+  id: string;
+  nome: string;
+  marca: string;
+  preco: number;
+  imagem?: string | null;
+  temEstoque?: boolean;
+  cores?: Cor[];
+  gruposBlingPorCorTamanho?: Record<string, Record<string, string[]>>;
+  gruposBlingPorTamanho?: Record<string, string[]>;
+};
+type CorOficial = { cor?: string; url?: string | null; de?: number };
+type DetalheBling = { data?: { midia?: { imagens?: { internas?: unknown[]; externas?: unknown[] } } } };
+
+const dormir = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const semGrade = (t: string) => ["u", "un", "unico"].includes(t.normalize("NFD").replace(/\p{Diacritic}/gu, "").trim().toLowerCase());
+
+// Fotos da pagina: evento view_item (Farm, site em Deco) ou JSON-LD (Animale, Foxton).
+function imagensDaPagina(html: string): string[] {
+  const urls: string[] = [];
+  const juntar = (v: unknown): void => {
+    if (!v) return;
+    if (typeof v === "string") urls.push(v);
+    else if (Array.isArray(v)) v.forEach(juntar);
+    else if (typeof v === "object") juntar((v as { url?: unknown; contentUrl?: unknown }).url ?? (v as { contentUrl?: unknown }).contentUrl);
+  };
+  const bruto = html.match(/data-dt-event="(%7B%22name%22%3A%22view_item%22[^"]*)"/)?.[1];
+  if (bruto) {
+    try {
+      juntar((JSON.parse(decodeURIComponent(bruto)) as { params?: { products?: { image?: unknown }[] } })?.params?.products?.[0]?.image);
+    } catch {
+      // segue para o JSON-LD
+    }
+  }
+  if (urls.length === 0) {
+    for (const m of html.matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/g)) {
+      try {
+        const dados = JSON.parse(m[1]) as unknown;
+        for (const o of (Array.isArray(dados) ? dados : [dados]) as Record<string, unknown>[]) {
+          if (o && (o["@type"] === "Product" || o["@type"] === "ProductGroup")) juntar(o.image);
+        }
+      } catch {
+        // bloco que nao e' JSON
+      }
+    }
+  }
+  // "_10-" no nome do arquivo e' a amostra da cor/estampa, nao foto da peca
+  return [...new Set(urls)].filter((u) => /^https:\/\//.test(u) && !/_10-/.test(u)).slice(0, MAXIMO_DE_FOTOS);
+}
+
+async function main() {
+  const supabase = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, {
+    auth: { persistSession: false }
+  });
+  const absorvidos = new Set(UNIFICACOES.flatMap((u) => u.absorver.map((a) => a.id)));
+  const catalogo = JSON.parse(readFileSync("data/produtos.json", "utf8")) as Produto[];
+  // cor com estoque e sem nenhuma foto (a peca pode ter outra cor ja' fotografada)
+  const corSemFoto = (c: Cor) => (c.imagens ?? []).length === 0 && (c.tamanhosDisponiveis ?? []).length > 0;
+  const semFoto = catalogo.filter((p) => p.temEstoque && !absorvidos.has(String(p.id)) && (p.cores ?? []).some(corSemFoto));
+  const { data: oficiais, error } = await supabase
+    .from("precos_oficiais")
+    .select("produto_id, encontrado, por_cor")
+    .in("produto_id", semFoto.map((p) => String(p.id)));
+  if (error) throw new Error(`Falha ao ler precos_oficiais: ${error.code}`);
+  const oficialPorId = new Map((oficiais ?? []).map((o) => [String(o.produto_id), o as { encontrado: boolean; por_cor: CorOficial[] | null }]));
+
+  const alvos: { produto: Produto; cor: string; idBling: number; url: string }[] = [];
+  for (const p of semFoto) {
+    const oficial = oficialPorId.get(String(p.id));
+    if (!oficial?.encontrado) continue;
+    for (const c of p.cores ?? []) {
+      if (!corSemFoto(c)) continue;
+      const tamanhos = c.tamanhos ?? [];
+      if (tamanhos.some(semGrade)) continue;
+      const deles = (oficial.por_cor ?? []).find((x) => x.cor === c.cor && x.url);
+      if (!deles?.url) continue;
+      const cheioDeles = Number(deles.de);
+      if (!(cheioDeles > 0) || Math.abs(cheioDeles - Number(p.preco)) / Number(p.preco) > DIFERENCA_MAXIMA_DO_CHEIO) continue;
+      let host = "";
+      try {
+        host = new URL(deles.url).host;
+      } catch {
+        continue;
+      }
+      if (!HOSTS.has(host)) continue;
+      const ids = tamanhos.flatMap((t) => p.gruposBlingPorCorTamanho?.[c.cor]?.[t] ?? p.gruposBlingPorTamanho?.[t] ?? []);
+      const idBling = Number(ids[0] ?? p.id);
+      if (!(idBling > 0)) continue;
+      alvos.push({ produto: p, cor: c.cor, idBling, url: deles.url });
+    }
+  }
+  console.log(`${semFoto.length} pecas com alguma cor em estoque sem foto | ${alvos.length} cores com pagina da mesma cor e mesmo preco cheio | modo ${modo}`);
+
+  let gravadas = 0;
+  let jaTinham = 0;
+  let semImagem = 0;
+  let falhas = 0;
+  for (const alvo of alvos) {
+    if (gravadas >= limite) break;
+    const rotulo = `${alvo.produto.marca} | ${String(alvo.produto.nome).slice(0, 40)} | ${alvo.cor}`;
+    try {
+      await dormir(400);
+      const detalhe = (await buscarProdutoDetalheBling(alvo.idBling)) as DetalheBling;
+      const midia = detalhe.data?.midia?.imagens;
+      if ((midia?.internas ?? []).length > 0 || (midia?.externas ?? []).length > 0) {
+        jaTinham++;
+        continue;
+      }
+      await dormir(1500);
+      const resposta = await fetch(alvo.url, { headers: { "User-Agent": USER_AGENT } });
+      if (!resposta.ok) throw new Error(`pagina da marca respondeu ${resposta.status}`);
+      const fotos = imagensDaPagina(await resposta.text());
+      if (fotos.length === 0) {
+        semImagem++;
+        console.log(`- sem foto lida: ${rotulo}`);
+        continue;
+      }
+      if (modo === "gravar") {
+        await dormir(400);
+        await acrescentarFotosProdutoBling(alvo.idBling, fotos);
+      }
+      gravadas++;
+      console.log(`${modo === "gravar" ? "gravada" : "gravaria"}: ${rotulo} | ${fotos.length} fotos`);
+    } catch (erro) {
+      falhas++;
+      console.log(`- falhou: ${rotulo} (${erro instanceof Error ? erro.message.slice(0, 120) : "erro"})`);
+    }
+  }
+  console.log(`${modo === "gravar" ? "Gravadas" : "Gravaria"}: ${gravadas} cores | ja tinham foto no Bling: ${jaTinham} | sem foto lida na pagina: ${semImagem} | falhas: ${falhas}`);
+}
+
+main().catch((e) => {
+  console.error(e instanceof Error ? e.message.slice(0, 200) : "erro");
+  process.exit(1);
+});

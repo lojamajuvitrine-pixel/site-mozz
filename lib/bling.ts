@@ -310,6 +310,17 @@ export async function buscarProdutoDetalheBling(id: number) {
   return blingFetch<{ data: unknown }>(`/produtos/${id}`);
 }
 
+// PATCH /Api/v3/produtos/{id} - acrescenta fotos por link a um produto (19/12/2026, fotos
+// oficiais das marcas - ver scripts/fotos-oficiais.ts). So' o campo de midia vai no corpo: o
+// PATCH do Bling altera apenas o que e' informado, entao preco, nome e estoque nao mudam
+// (conferido num produto de teste antes de usar). O Bling baixa a foto e guarda como interna.
+export async function acrescentarFotosProdutoBling(id: number, links: string[]) {
+  return blingFetch<{ data: unknown }>(`/produtos/${id}`, {
+    method: "PATCH",
+    body: JSON.stringify({ midia: { imagens: { imagensURL: links.map((link) => ({ link })) } } }),
+  });
+}
+
 // POST /Api/v3/pedidos/vendas - cria um pedido de venda no Bling a partir de um pedido
 // aprovado no site. O mapeamento exato de campos (deposito, categoria, forma de pagamento,
 // numeracao) depende de como a conta Bling da MOZZ esta configurada hoje - o formato abaixo
