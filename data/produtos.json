@@ -1,5 +1,89 @@
 [
   {
+    "id": "16752911527",
+    "nome": "POLO PIQUET BASICA RIO 26",
+    "marca": "Foxton",
+    "preco": 228,
+    "novo": false,
+    "descricao": "",
+    "cores": [
+      {
+        "cor": "Branco",
+        "imagens": [],
+        "tamanhos": [
+          "XG"
+        ],
+        "tamanhosDisponiveis": [
+          "XG"
+        ]
+      }
+    ],
+    "imagem": null,
+    "temEstoque": true
+  },
+  {
+    "id": "16752911377",
+    "nome": "POLO PIQUET BASICA RIO 26",
+    "marca": "Foxton",
+    "preco": 228,
+    "novo": false,
+    "descricao": "",
+    "cores": [
+      {
+        "cor": "Preto",
+        "imagens": [],
+        "tamanhos": [
+          "XG"
+        ],
+        "tamanhosDisponiveis": [
+          "XG"
+        ]
+      }
+    ],
+    "imagem": null,
+    "temEstoque": true
+  },
+  {
+    "id": "16752707037",
+    "nome": "Jaqueta de Couro Motor Clássica - Marrom Biscoito - 40 -",
+    "marca": "Animale",
+    "preco": 3998,
+    "novo": true,
+    "descricao": "",
+    "cores": [
+      {
+        "cor": "Único",
+        "imagens": [],
+        "tamanhos": [
+          "Único"
+        ],
+        "tamanhosDisponiveis": []
+      }
+    ],
+    "imagem": null,
+    "temEstoque": false
+  },
+  {
+    "id": "16751185347",
+    "nome": "Jaqueta de Couro Motor Clássica - Marrom Biscoito - 42 -",
+    "marca": "Animale",
+    "preco": 3998,
+    "novo": true,
+    "descricao": "",
+    "cores": [
+      {
+        "cor": "Único",
+        "imagens": [],
+        "tamanhos": [
+          "Único"
+        ],
+        "tamanhosDisponiveis": []
+      }
+    ],
+    "imagem": null,
+    "temEstoque": false
+  },
+  {
     "id": "16749431452",
     "nome": "VESTIDO PONTAS TULE FLORAL M",
     "marca": "Farm",
@@ -1544,11 +1628,16 @@
     "marca": "Animale",
     "preco": 2498,
     "novo": false,
-    "descricao": "",
+    "descricao": "Autêntico e sofisticado, este vestido longo estampado traz leveza e personalidade para a temporada. Com shape fluido e barra de movimento suave, o modelo conta com nesgas nas mangas longas que criam um volume elegante, equilibrado pelo decote em V com abotoamento frontal e pela cintura marcável. Uma peça versátil e cheia de charme, ideal para transitar de almoços ao ar livre a eventos especiais.",
     "cores": [
       {
         "cor": "55893",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16629064401--55893--0.jpg",
+          "/produtos/16629064401--55893--1.jpg",
+          "/produtos/16629064401--55893--2.jpg",
+          "/produtos/16629064401--55893--3.jpg"
+        ],
         "tamanhos": [
           "34",
           "38",
@@ -1561,7 +1650,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16629064401--55893--0.jpg",
     "temEstoque": true
   },
   {
@@ -6693,11 +6782,16 @@
     "marca": "Animale",
     "preco": 1698,
     "novo": false,
-    "descricao": "",
+    "descricao": "Elegância clássica com uma leitura atual e versátil. Este blazer em padronagem risca de giz une a estrutura impecável da alfaiataria a recortes que acinturam levemente a silhueta, criando um caimento sofisticado sem perder o conforto. Uma peça atemporal e autêntica, ideal para compor tanto looks de trabalho quanto produções urbanas cheias de estilo.",
     "cores": [
       {
         "cor": "CINZA",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16628453055--cinza--0.jpg",
+          "/produtos/16628453055--cinza--1.jpg",
+          "/produtos/16628453055--cinza--2.jpg",
+          "/produtos/16628453055--cinza--3.jpg"
+        ],
         "tamanhos": [
           "36",
           "38",
@@ -6712,7 +6806,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16628453055--cinza--0.jpg",
     "temEstoque": true
   },
   {
@@ -7919,8 +8013,8 @@
           "GG"
         ],
         "tamanhosDisponiveis": [
-          "G",
           "GG",
+          "G",
           "M"
         ]
       },
@@ -20455,54 +20549,6 @@
     "temEstoque": true
   },
   {
-    "id": "16454900410",
-    "nome": "Polo Piquet Pima Continua",
-    "marca": "Foxton",
-    "preco": 428,
-    "novo": false,
-    "descricao": "Polo Piquet Pima Contínua : elegância com conforto o dia todo\nCom modelagem clássica e tecido de alta qualidade, a Polo Piquet Pima Contínua é daquelas peças que não têm erro. Feita com algodão Pima peruano — famoso pelas fibras longas e macias — ela tem um toque suave, caimento encorpado e ainda conta com elastano pra garantir mais conforto e liberdade de movimento.\nA gola e as mangas têm acabamento em ribana, o que reforça o visual polo tradicional, enquanto o logo Foxton no peito dá aquele toque de assinatura discreta. O peitilho com 3 botões permite usar a gola mais aberta ou fechada, conforme o estilo do dia.\nVai bem com jeans, sarja ou bermuda — seja no trabalho ou no fim de semana.\nDestaques :\nAlgodão Pima peruano com toque macio e durabilidade\nPiquet encorpado com leve brilho e cor intensa\nElastano na composição: mais conforto e mobilidade\nAcabamentos em ribana na gola e nas mangas\nLogo Foxton bordado no peito\nPeitilho com 3 botões\nTabela de Medidas\nTamanho\nTórax\nCintura\nQuadril\nP\n88 - 92\n80 - 84\n94 - 98\nM\n92 - 96\n84 - 88\n98 - 102\nG\n100 - 104\n92 - 96\n106 - 110\nGG\n104 - 108\n96 - 100\n110 - 114\n3G\n108 - 112\n100 - 104\n118",
-    "composicao": "mais conforto e mobilidade",
-    "cores": [
-      {
-        "cor": "Preto",
-        "imagens": [
-          "/produtos/16454900410--preto--0.jpg",
-          "/produtos/16454900410--preto--1.jpg",
-          "/produtos/16454900410--preto--2.jpg",
-          "/produtos/16454900410--preto--3.jpg"
-        ],
-        "tamanhos": [
-          "GGG",
-          "P",
-          "M",
-          "G",
-          "GG"
-        ],
-        "tamanhosDisponiveis": []
-      },
-      {
-        "cor": "Azul Marinho",
-        "imagens": [
-          "/produtos/16454900410--azul-marinho--0.jpg",
-          "/produtos/16454900410--azul-marinho--1.jpg",
-          "/produtos/16454900410--azul-marinho--2.jpg",
-          "/produtos/16454900410--azul-marinho--3.jpg",
-          "/produtos/16454900410--azul-marinho--4.jpg"
-        ],
-        "tamanhos": [
-          "GGG",
-          "P",
-          "M",
-          "G",
-          "GG"
-        ],
-        "tamanhosDisponiveis": []
-      }
-    ],
-    "imagem": "/produtos/16454900410--preto--0.jpg",
-    "temEstoque": false
-  },
-  {
     "id": "16454786905",
     "nome": "Polo Piquet Bordado Pica-Pau",
     "marca": "Reserva",
@@ -22942,6 +22988,137 @@
     "temEstoque": false
   },
   {
+    "id": "16750120212",
+    "nome": "Vestido Pesponto Midi",
+    "marca": "Farm",
+    "preco": 398,
+    "novo": true,
+    "descricao": "Vestido pesponto midi. com decote coração e alças grossas, é uma peça que une charme e conforto. a cintura marcada e a saia fluida garantem um caimento leve, perfeito para encontros casuais ou jantares especiais. acabamento em pesponto que dá um toque de originalidade ao modelo.",
+    "cores": [
+      {
+        "cor": "01071",
+        "imagens": [
+          "/produtos/16750120212--unico--0.jpg",
+          "/produtos/16750120212--unico--1.jpg",
+          "/produtos/16750120212--unico--2.jpg"
+        ],
+        "tamanhos": [
+          "G"
+        ],
+        "tamanhosDisponiveis": []
+      }
+    ],
+    "imagem": "/produtos/16750120212--unico--0.jpg",
+    "temEstoque": false,
+    "gruposBlingPorCorTamanho": {
+      "01071": {
+        "G": [
+          "16752959471",
+          "16750120212"
+        ]
+      }
+    }
+  },
+  {
+    "id": "16708154143",
+    "nome": "Polo Piquet Basica Rio",
+    "marca": "Foxton",
+    "preco": 228,
+    "novo": true,
+    "descricao": "",
+    "cores": [
+      {
+        "cor": "Caqui",
+        "imagens": [],
+        "tamanhos": [
+          "M"
+        ],
+        "tamanhosDisponiveis": [
+          "M"
+        ]
+      },
+      {
+        "cor": "Branco",
+        "imagens": [],
+        "tamanhos": [
+          "P"
+        ],
+        "tamanhosDisponiveis": [
+          "P"
+        ]
+      },
+      {
+        "cor": "Verde Oliva",
+        "imagens": [],
+        "tamanhos": [
+          "G"
+        ],
+        "tamanhosDisponiveis": [
+          "G"
+        ]
+      }
+    ],
+    "imagem": null,
+    "temEstoque": true,
+    "gruposBlingPorCorTamanho": {
+      "Caqui": {
+        "M": [
+          "16752841220"
+        ]
+      },
+      "Branco": {
+        "P": [
+          "16721687727"
+        ]
+      },
+      "Verde Oliva": {
+        "G": [
+          "16708154143"
+        ]
+      }
+    }
+  },
+  {
+    "id": "16749305291",
+    "nome": "Vestido Alcinha Tule Floral Maite",
+    "marca": "Farm",
+    "preco": 469,
+    "novo": true,
+    "descricao": "vestido alcinha tule estampado floral maité. um toque único com alças finas e delicadas e decote discreto que valorizam o visual. a peça conta com um caimento fluido que confere leveza e originalidade. ideal para ocasiões casuais ou um fim de tarde especial.",
+    "cores": [
+      {
+        "cor": "58134",
+        "imagens": [
+          "/produtos/16749948715--unico--0.jpg",
+          "/produtos/16749948715--unico--1.jpg"
+        ],
+        "tamanhos": [
+          "P",
+          "M",
+          "G"
+        ],
+        "tamanhosDisponiveis": [
+          "G"
+        ]
+      }
+    ],
+    "imagem": "/produtos/16749948715--unico--0.jpg",
+    "temEstoque": true,
+    "gruposBlingPorCorTamanho": {
+      "58134": {
+        "M": [
+          "16751966801"
+        ],
+        "G": [
+          "16749948715"
+        ],
+        "P": [
+          "16749305291"
+        ]
+      }
+    }
+  },
+  {
     "id": "16750498344",
     "nome": "Vestido Frente Unica Midi VER",
     "marca": "Farm",
@@ -23938,8 +24115,8 @@
           "G"
         ],
         "tamanhosDisponiveis": [
-          "M",
-          "P"
+          "P",
+          "M"
         ]
       }
     ],
@@ -23955,42 +24132,6 @@
         ],
         "P": [
           "16739169970"
-        ]
-      }
-    }
-  },
-  {
-    "id": "16749305291",
-    "nome": "Vestido Alcinha Tule Floral Maite",
-    "marca": "Farm",
-    "preco": 469,
-    "novo": true,
-    "descricao": "vestido alcinha tule estampado floral maité. um toque único com alças finas e delicadas e decote discreto que valorizam o visual. a peça conta com um caimento fluido que confere leveza e originalidade. ideal para ocasiões casuais ou um fim de tarde especial.",
-    "cores": [
-      {
-        "cor": "58134",
-        "imagens": [
-          "/produtos/16749948715--unico--0.jpg",
-          "/produtos/16749948715--unico--1.jpg"
-        ],
-        "tamanhos": [
-          "P",
-          "G"
-        ],
-        "tamanhosDisponiveis": [
-          "G"
-        ]
-      }
-    ],
-    "imagem": "/produtos/16749948715--unico--0.jpg",
-    "temEstoque": true,
-    "gruposBlingPorCorTamanho": {
-      "58134": {
-        "G": [
-          "16749948715"
-        ],
-        "P": [
-          "16749305291"
         ]
       }
     }
@@ -24432,8 +24573,8 @@
           "G"
         ],
         "tamanhosDisponiveis": [
-          "G",
-          "PP"
+          "PP",
+          "G"
         ]
       },
       {
@@ -25771,9 +25912,9 @@
           "GG"
         ],
         "tamanhosDisponiveis": [
-          "GG",
+          "P",
           "G",
-          "P"
+          "GG"
         ]
       },
       {
@@ -26733,50 +26874,6 @@
     }
   },
   {
-    "id": "16708154143",
-    "nome": "Polo Piquet Basica Rio",
-    "marca": "Foxton",
-    "preco": 228,
-    "novo": true,
-    "descricao": "",
-    "cores": [
-      {
-        "cor": "Branco",
-        "imagens": [],
-        "tamanhos": [
-          "P"
-        ],
-        "tamanhosDisponiveis": [
-          "P"
-        ]
-      },
-      {
-        "cor": "Verde Oliva",
-        "imagens": [],
-        "tamanhos": [
-          "G"
-        ],
-        "tamanhosDisponiveis": [
-          "G"
-        ]
-      }
-    ],
-    "imagem": null,
-    "temEstoque": true,
-    "gruposBlingPorCorTamanho": {
-      "Branco": {
-        "P": [
-          "16721687727"
-        ]
-      },
-      "Verde Oliva": {
-        "G": [
-          "16708154143"
-        ]
-      }
-    }
-  },
-  {
     "id": "16719516091",
     "nome": "Regata Luciana",
     "marca": "NV",
@@ -27388,7 +27485,11 @@
     "cores": [
       {
         "cor": "57905",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16718886815--unico--0.jpg",
+          "/produtos/16718886815--unico--1.jpg",
+          "/produtos/16718886815--unico--2.jpg"
+        ],
         "tamanhos": [
           "P",
           "M",
@@ -27401,7 +27502,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16718886815--unico--0.jpg",
     "temEstoque": true,
     "gruposBlingPorCorTamanho": {
       "57905": {
@@ -30339,7 +30440,7 @@
     "id": "16710501215",
     "nome": "Vestido Emily",
     "marca": "NV",
-    "preco": 0,
+    "preco": 789,
     "novo": true,
     "descricao": "",
     "cores": [
@@ -30656,8 +30757,8 @@
           "GG"
         ],
         "tamanhosDisponiveis": [
-          "G",
           "P",
+          "G",
           "GG"
         ]
       }
@@ -32150,11 +32251,13 @@
         "imagens": [],
         "tamanhos": [
           "P",
+          "M",
           "G",
           "GG",
           "XG"
         ],
         "tamanhosDisponiveis": [
+          "M",
           "G",
           "GG"
         ]
@@ -32170,14 +32273,16 @@
           "XG"
         ],
         "tamanhosDisponiveis": [
-          "GG",
+          "M",
           "G",
-          "M"
+          "GG"
         ]
       },
       {
         "cor": "Preto",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16707360128--unico--0.jpg"
+        ],
         "tamanhos": [
           "P",
           "M",
@@ -32209,7 +32314,9 @@
       },
       {
         "cor": "Mogno",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16707362594--unico--0.jpg"
+        ],
         "tamanhos": [
           "P",
           "M",
@@ -32226,7 +32333,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16707360128--unico--0.jpg",
     "temEstoque": true,
     "gruposBlingPorCorTamanho": {
       "Verde Oliva": {
@@ -32280,6 +32387,9 @@
       "Eucalipto": {
         "GG": [
           "16708216866"
+        ],
+        "M": [
+          "16708216862"
         ],
         "P": [
           "16708216847"
@@ -32394,9 +32504,9 @@
           "GG"
         ],
         "tamanhosDisponiveis": [
-          "GG",
+          "M",
           "G",
-          "M"
+          "GG"
         ]
       },
       {
@@ -32457,10 +32567,10 @@
           "XG"
         ],
         "tamanhosDisponiveis": [
-          "XG",
-          "GG",
+          "M",
           "G",
-          "M"
+          "GG",
+          "XG"
         ]
       },
       {
@@ -32621,8 +32731,8 @@
           "G"
         ],
         "tamanhosDisponiveis": [
-          "G",
-          "P"
+          "P",
+          "G"
         ]
       },
       {
@@ -34402,8 +34512,8 @@
           "G"
         ],
         "tamanhosDisponiveis": [
-          "M",
-          "P"
+          "P",
+          "M"
         ]
       },
       {
@@ -36724,8 +36834,8 @@
           "GG"
         ],
         "tamanhosDisponiveis": [
-          "G",
-          "P"
+          "P",
+          "G"
         ]
       },
       {
@@ -38060,8 +38170,8 @@
           "G"
         ],
         "tamanhosDisponiveis": [
-          "G",
-          "M"
+          "M",
+          "G"
         ]
       }
     ],
@@ -38320,11 +38430,15 @@
     "marca": "Animale",
     "preco": 2398,
     "novo": true,
-    "descricao": "",
+    "descricao": "Elegância atemporal com um toque contemporâneo. Este blazer listrado em tom caramelo combina a sofisticação da alfaiataria reta com a leveza da padronagem risca de giz, criando uma peça-chave que transita com facilidade do escritório a produções casuais chic. Uma escolha versátil e duradoura para elevar o guarda-roupa do dia a dia.",
     "cores": [
       {
         "cor": "0600",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16705769173--unico--0.jpg",
+          "/produtos/16705769173--unico--1.jpg",
+          "/produtos/16705769173--unico--2.jpg"
+        ],
         "tamanhos": [
           "34",
           "36",
@@ -38339,7 +38453,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16705769173--unico--0.jpg",
     "temEstoque": true,
     "gruposBlingPorCorTamanho": {
       "0600": {
@@ -38364,11 +38478,16 @@
     "marca": "Animale",
     "preco": 5998,
     "novo": true,
-    "descricao": "",
+    "descricao": "Sofisticação e presença em uma peça atemporal. Este vestido midi em couro legítimo combina a modelagem ajustada no corpo com a leveza da saia evasê, criando um contraste equilibrado entre estrutura e movimento. O decote V e os recortes estratégicos valorizam a silhueta de forma natural, resultando em um visual marcante e elegante para diferentes ocasiões.",
     "cores": [
       {
         "cor": "0005",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16705708075--unico--0.jpg",
+          "/produtos/16705708075--unico--1.jpg",
+          "/produtos/16705708075--unico--2.jpg",
+          "/produtos/16705708075--unico--3.jpg"
+        ],
         "tamanhos": [
           "36",
           "40"
@@ -38379,7 +38498,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16705708075--unico--0.jpg",
     "temEstoque": true,
     "gruposBlingPorCorTamanho": {
       "0005": {
@@ -39464,6 +39583,150 @@
     }
   },
   {
+    "id": "16752921913",
+    "nome": "BLUSA FRENTE UNICA",
+    "marca": "Farm",
+    "preco": 298,
+    "novo": false,
+    "descricao": "",
+    "cores": [
+      {
+        "cor": "Único",
+        "imagens": [],
+        "tamanhos": [
+          "M"
+        ],
+        "tamanhosDisponiveis": []
+      }
+    ],
+    "imagem": null,
+    "temEstoque": false
+  },
+  {
+    "id": "16752921365",
+    "nome": "VESTIDO CURTO JARDIM SERENO",
+    "marca": "Farm",
+    "preco": 398,
+    "novo": false,
+    "descricao": "",
+    "cores": [
+      {
+        "cor": "Único",
+        "imagens": [],
+        "tamanhos": [
+          "P"
+        ],
+        "tamanhosDisponiveis": []
+      }
+    ],
+    "imagem": null,
+    "temEstoque": false
+  },
+  {
+    "id": "16752271220",
+    "nome": "CALÇA SARJA PATCH",
+    "marca": "Farm",
+    "preco": 549,
+    "novo": false,
+    "descricao": "",
+    "cores": [
+      {
+        "cor": "Único",
+        "imagens": [],
+        "tamanhos": [
+          "38",
+          "40"
+        ],
+        "tamanhosDisponiveis": []
+      }
+    ],
+    "imagem": null,
+    "temEstoque": false,
+    "gruposBlingPorTamanho": {
+      "38": [
+        "16752678599"
+      ],
+      "40": [
+        "16752271220"
+      ]
+    }
+  },
+  {
+    "id": "16747113175",
+    "nome": "Calça Jeans Clarissa Jeans Vintage",
+    "marca": "NV",
+    "preco": 598,
+    "novo": true,
+    "descricao": "A Calça Jeans Clarissa é confeccionada em jeans com um design atemporal. Com modelagem reta e comprimento longo, ela tem cintura baixa e lavagem especial com detalhes puídos na barra que fazem da peça versátil.",
+    "cores": [
+      {
+        "cor": "Único",
+        "imagens": [
+          "/produtos/16747113175--unico--0.jpg",
+          "/produtos/16747113175--unico--1.jpg",
+          "/produtos/16747113175--unico--2.jpg"
+        ],
+        "tamanhos": [
+          "34",
+          "42"
+        ],
+        "tamanhosDisponiveis": [
+          "42"
+        ]
+      }
+    ],
+    "imagem": "/produtos/16747113175--unico--0.jpg",
+    "temEstoque": true,
+    "gruposBlingPorTamanho": {
+      "34": [
+        "16751955614"
+      ],
+      "42": [
+        "16747113175"
+      ]
+    }
+  },
+  {
+    "id": "16750819497",
+    "nome": "CALÇA JEANS COS DESFIADO",
+    "marca": "Animale",
+    "preco": 898,
+    "novo": true,
+    "descricao": "",
+    "cores": [
+      {
+        "cor": "Único",
+        "imagens": [],
+        "tamanhos": [
+          "36"
+        ],
+        "tamanhosDisponiveis": []
+      }
+    ],
+    "imagem": null,
+    "temEstoque": false
+  },
+  {
+    "id": "16750818255",
+    "nome": "CALÇA ANDY",
+    "marca": "NV",
+    "preco": 598,
+    "novo": true,
+    "descricao": "",
+    "cores": [
+      {
+        "cor": "Único",
+        "imagens": [],
+        "tamanhos": [
+          "34"
+        ],
+        "tamanhosDisponiveis": []
+      }
+    ],
+    "imagem": null,
+    "temEstoque": false
+  },
+  {
     "id": "16749997340",
     "nome": "T-shirt Tricot Basica Gola Alta Color - Branca",
     "marca": "Animale",
@@ -39817,32 +40080,6 @@
         "16747118626"
       ]
     }
-  },
-  {
-    "id": "16747113175",
-    "nome": "Calça Jeans Clarissa Jeans Vintage",
-    "marca": "NV",
-    "preco": 598,
-    "novo": true,
-    "descricao": "A Calça Jeans Clarissa é confeccionada em jeans com um design atemporal. Com modelagem reta e comprimento longo, ela tem cintura baixa e lavagem especial com detalhes puídos na barra que fazem da peça versátil.",
-    "cores": [
-      {
-        "cor": "Único",
-        "imagens": [
-          "/produtos/16747113175--unico--0.jpg",
-          "/produtos/16747113175--unico--1.jpg",
-          "/produtos/16747113175--unico--2.jpg"
-        ],
-        "tamanhos": [
-          "42"
-        ],
-        "tamanhosDisponiveis": [
-          "42"
-        ]
-      }
-    ],
-    "imagem": "/produtos/16747113175--unico--0.jpg",
-    "temEstoque": true
   },
   {
     "id": "16746718354",
@@ -40270,7 +40507,11 @@
     "cores": [
       {
         "cor": "Único",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16705412559--unico--0.jpg",
+          "/produtos/16705412559--unico--1.jpg",
+          "/produtos/16705412559--unico--2.jpg"
+        ],
         "tamanhos": [
           "P",
           "M"
@@ -40281,7 +40522,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16705412559--unico--0.jpg",
     "temEstoque": true,
     "gruposBlingPorTamanho": {
       "M": [
@@ -44261,31 +44502,6 @@
     ],
     "imagem": "/produtos/16433818660--unico--0.jpg",
     "temEstoque": false
-  },
-  {
-    "id": "16750120212",
-    "nome": "Vestido Pesponto Midi - 01071",
-    "marca": "Farm",
-    "preco": 398,
-    "novo": true,
-    "descricao": "Vestido pesponto midi. com decote coração e alças grossas, é uma peça que une charme e conforto. a cintura marcada e a saia fluida garantem um caimento leve, perfeito para encontros casuais ou jantares especiais. acabamento em pesponto que dá um toque de originalidade ao modelo.",
-    "cores": [
-      {
-        "cor": "Único",
-        "imagens": [
-          "/produtos/16750120212--unico--0.jpg",
-          "/produtos/16750120212--unico--1.jpg",
-          "/produtos/16750120212--unico--2.jpg"
-        ],
-        "tamanhos": [
-          "G"
-        ],
-        "tamanhosDisponiveis": []
-      }
-    ],
-    "imagem": "/produtos/16750120212--unico--0.jpg",
-    "temEstoque": false,
-    "_corCodigo": "01071"
   },
   {
     "id": "16750026934",
