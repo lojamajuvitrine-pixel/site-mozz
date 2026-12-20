@@ -33,9 +33,9 @@ export function avisoNatal(): string {
 }
 
 // Reveillon 2026 (aprovado pelo Brunno em 20/12/2026): banner "Branco para a virada", pagina
-// /reveillon (pecas brancas e de festa, Para ela e Para ele) e item no menu, de 21/12 ate' 30/12.
+// /reveillon (pecas brancas e de festa, Para ela e Para ele) e item no menu, de 20/12 ate' 30/12 (Brunno pediu para subir no mesmo dia).
 // Tudo sai sozinho depois do fim.
-export const REVEILLON_INICIO = "2026-12-21T00:00:00-03:00";
+export const REVEILLON_INICIO = "2026-12-20T00:00:00-03:00";
 export const REVEILLON_FIM = "2026-12-30T23:59:59-03:00";
 
 export function reveillonAtivo(agora: Date = new Date()): boolean {
