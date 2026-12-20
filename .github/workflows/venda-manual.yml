@@ -56,6 +56,8 @@ jobs:
           elif [ "$MODO" = "rastreio-email" ]; then
             # id = numero do pedido (MOZZ-... ou MANUAL-...) que ja' tem codigo de rastreio
             npx tsx scripts/enviar-email-rastreio.ts "$ID_VENDA"
+          elif [ "$MODO" = "nv-cores" ]; then
+            npx tsx scripts/nv-cores-sem-foto.ts
           elif [ "$MODO" = "fotos-conferir" ] || [ "$MODO" = "fotos-gravar" ]; then
             npx tsx scripts/fotos-oficiais.ts "${MODO#fotos-}" "$ID_VENDA"
           elif [ "$MODO" = "gtin-conferir" ]; then
