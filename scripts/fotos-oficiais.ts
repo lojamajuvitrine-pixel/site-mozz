@@ -13,7 +13,7 @@ carregarEnv({ path: ".env.local" });
 
 import { readFileSync } from "fs";
 import { createClient } from "@supabase/supabase-js";
-import { acrescentarFotosProdutoBling, buscarProdutoDetalheBling } from "../lib/bling";
+import { buscarProdutoDetalheBling, definirFotosProdutoBling } from "../lib/bling";
 import { UNIFICACOES } from "../lib/unificacoes";
 
 const USER_AGENT = "MozzPrecos/1.0 (+https://www.lojamozz.com.br; comparacao de precos 1x ao dia)";
@@ -141,9 +141,16 @@ async function main() {
         console.log(`- sem foto lida: ${rotulo}`);
         continue;
       }
+      // O Bling descarta foto com nome de arquivo repetido, e a Foxton publica a galeria inteira
+      // com um nome so'. Nas imagens da VTEX (".../arquivos/ids/<id>/<nome>.jpg") o nome e' livre:
+      // cada foto vai com um nome proprio.
+      const links = fotos.map((u, i) => {
+        const base = u.match(/^(https:\/\/[^/]+\/arquivos\/ids\/[\d-]+)\//)?.[1];
+        return base ? `${base}/foto-${alvo.idBling}-${i + 1}.jpg` : u;
+      });
       if (modo === "gravar") {
         await dormir(400);
-        await acrescentarFotosProdutoBling(alvo.idBling, fotos);
+        await definirFotosProdutoBling(alvo.idBling, links);
       }
       gravadas++;
       console.log(`${modo === "gravar" ? "gravada" : "gravaria"}: ${rotulo} | ${fotos.length} fotos`);

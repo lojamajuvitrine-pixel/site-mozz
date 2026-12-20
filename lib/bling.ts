@@ -310,11 +310,13 @@ export async function buscarProdutoDetalheBling(id: number) {
   return blingFetch<{ data: unknown }>(`/produtos/${id}`);
 }
 
-// PATCH /Api/v3/produtos/{id} - acrescenta fotos por link a um produto (19/12/2026, fotos
+// PATCH /Api/v3/produtos/{id} - define as fotos de um produto por link (19/12/2026, fotos
 // oficiais das marcas - ver scripts/fotos-oficiais.ts). So' o campo de midia vai no corpo: o
 // PATCH do Bling altera apenas o que e' informado, entao preco, nome e estoque nao mudam
-// (conferido num produto de teste antes de usar). O Bling baixa a foto e guarda como interna.
-export async function acrescentarFotosProdutoBling(id: number, links: string[]) {
+// (conferido num produto de teste). ATENCAO: a lista enviada SUBSTITUI as fotos que o produto
+// ja' tinha - usar so' em produto sem foto. O Bling baixa cada foto e guarda como interna, e
+// descarta as que chegam com o mesmo nome de arquivo.
+export async function definirFotosProdutoBling(id: number, links: string[]) {
   return blingFetch<{ data: unknown }>(`/produtos/${id}`, {
     method: "PATCH",
     body: JSON.stringify({ midia: { imagens: { imagensURL: links.map((link) => ({ link })) } } }),
