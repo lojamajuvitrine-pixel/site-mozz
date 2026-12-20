@@ -8,6 +8,10 @@ on:
       urls:
         description: "Paginas de produto do site da marca, separadas por espaco"
         required: true
+      so_imagens:
+        description: "sim = lista so' as fotos da pagina"
+        required: false
+        default: ""
 
 jobs:
   diagnostico:
@@ -23,4 +27,5 @@ jobs:
       - name: Ler as paginas
         env:
           URLS: ${{ github.event.inputs.urls }}
+          SO_IMAGENS: ${{ github.event.inputs.so_imagens }}
         run: node scripts/diagnostico-pagina-oficial.mjs

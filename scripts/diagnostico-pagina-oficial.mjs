@@ -41,6 +41,44 @@ function resolver(estado, valor, nivel = 0) {
   return valor;
 }
 
+// Fotos oficiais da pagina (19/12/2026): evento view_item (Farm, site em Deco) ou JSON-LD.
+function imagensDaPagina(html) {
+  const urls = [];
+  const juntar = (v) => {
+    if (!v) return;
+    if (typeof v === "string") urls.push(v);
+    else if (Array.isArray(v)) v.forEach(juntar);
+    else if (typeof v === "object") juntar(v.url ?? v.contentUrl);
+  };
+  const bruto = html.match(/data-dt-event="(%7B%22name%22%3A%22view_item%22[^"]*)"/)?.[1];
+  if (bruto) {
+    try {
+      juntar(JSON.parse(decodeURIComponent(bruto))?.params?.products?.[0]?.image);
+    } catch {
+      // segue para o JSON-LD
+    }
+  }
+  if (urls.length === 0) {
+    for (const m of html.matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/g)) {
+      try {
+        const dados = JSON.parse(m[1]);
+        for (const o of Array.isArray(dados) ? dados : [dados]) {
+          if (o && (o["@type"] === "Product" || o["@type"] === "ProductGroup")) juntar(o.image);
+        }
+      } catch {
+        // bloco que nao e' JSON
+      }
+    }
+  }
+  return [...new Set(urls)];
+}
+
+async function soImagens(url) {
+  const resposta = await fetch(url, { headers: { "User-Agent": USER_AGENT } });
+  const imagens = imagensDaPagina(await resposta.text());
+  console.log(`IMAGENS ${url} => ${imagens.length}: ${imagens.join(" ")}`);
+}
+
 async function diagnosticar(url) {
   console.log(`\n================ ${url}`);
   const resposta = await fetch(url, { headers: { "User-Agent": USER_AGENT } });
@@ -167,7 +205,8 @@ for (const url of urls) {
     continue;
   }
   try {
-    await diagnosticar(url);
+    if (process.env.SO_IMAGENS === "sim") await soImagens(url);
+    else await diagnosticar(url);
   } catch (erro) {
     console.log(`erro em ${url}: ${String(erro).slice(0, 200)}`);
   }
