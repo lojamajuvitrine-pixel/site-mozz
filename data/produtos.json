@@ -842,7 +842,12 @@
     "cores": [
       {
         "cor": "55857",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16629169582--55857--0.jpg",
+          "/produtos/16629169582--55857--1.jpg",
+          "/produtos/16629169582--55857--2.jpg",
+          "/produtos/16629169582--55857--3.jpg"
+        ],
         "tamanhos": [
           "36",
           "38"
@@ -853,7 +858,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16629169582--55857--0.jpg",
     "temEstoque": true
   },
   {
@@ -1277,7 +1282,12 @@
     "cores": [
       {
         "cor": "JEANS ESC",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16650315781--jeans-esc--0.jpg",
+          "/produtos/16650315781--jeans-esc--1.jpg",
+          "/produtos/16650315781--jeans-esc--2.jpg",
+          "/produtos/16650315781--jeans-esc--3.jpg"
+        ],
         "tamanhos": [
           "34",
           "36",
@@ -1295,7 +1305,12 @@
       },
       {
         "cor": "JEANS MED",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16650315781--jeans-med--0.jpg",
+          "/produtos/16650315781--jeans-med--1.jpg",
+          "/produtos/16650315781--jeans-med--2.jpg",
+          "/produtos/16650315781--jeans-med--3.jpg"
+        ],
         "tamanhos": [
           "34",
           "36",
@@ -1309,7 +1324,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16650315781--jeans-esc--0.jpg",
     "temEstoque": true
   },
   {
@@ -1536,7 +1551,13 @@
     "cores": [
       {
         "cor": "5689",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16638396665--5689--0.jpg",
+          "/produtos/16638396665--5689--1.jpg",
+          "/produtos/16638396665--5689--2.jpg",
+          "/produtos/16638396665--5689--3.jpg",
+          "/produtos/16638396665--5689--4.jpg"
+        ],
         "tamanhos": [
           "36",
           "38"
@@ -1546,7 +1567,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16638396665--5689--0.jpg",
     "temEstoque": true
   },
   {
@@ -1770,7 +1791,12 @@
     "cores": [
       {
         "cor": "PRETO/OFF",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16638378459--preto-off--0.jpg",
+          "/produtos/16638378459--preto-off--1.jpg",
+          "/produtos/16638378459--preto-off--2.jpg",
+          "/produtos/16638378459--preto-off--3.jpg"
+        ],
         "tamanhos": [
           "PP",
           "P",
@@ -1781,7 +1807,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16638378459--preto-off--0.jpg",
     "temEstoque": true
   },
   {
@@ -2176,7 +2202,13 @@
     "cores": [
       {
         "cor": "55893",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16638499701--55893--0.jpg",
+          "/produtos/16638499701--55893--1.jpg",
+          "/produtos/16638499701--55893--2.jpg",
+          "/produtos/16638499701--55893--3.jpg",
+          "/produtos/16638499701--55893--4.jpg"
+        ],
         "tamanhos": [
           "PP",
           "P",
@@ -2187,7 +2219,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16638499701--55893--0.jpg",
     "temEstoque": true
   },
   {
@@ -2456,7 +2488,12 @@
     "cores": [
       {
         "cor": "MARROM TAN",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16638749724--marrom-tan--0.jpg",
+          "/produtos/16638749724--marrom-tan--1.jpg",
+          "/produtos/16638749724--marrom-tan--2.jpg",
+          "/produtos/16638749724--marrom-tan--3.jpg"
+        ],
         "tamanhos": [
           "36",
           "38",
@@ -2468,7 +2505,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16638749724--marrom-tan--0.jpg",
     "temEstoque": true
   },
   {
@@ -2769,7 +2806,12 @@
     "cores": [
       {
         "cor": "BEGE PRET",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16638367157--bege-pret--0.jpg",
+          "/produtos/16638367157--bege-pret--1.jpg",
+          "/produtos/16638367157--bege-pret--2.jpg",
+          "/produtos/16638367157--bege-pret--3.jpg"
+        ],
         "tamanhos": [
           "38",
           "42"
@@ -2780,7 +2822,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16638367157--bege-pret--0.jpg",
     "temEstoque": true
   },
   {
@@ -3283,7 +3325,12 @@
     "cores": [
       {
         "cor": "PRETO",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16638514009--preto--0.jpg",
+          "/produtos/16638514009--preto--1.jpg",
+          "/produtos/16638514009--preto--2.jpg",
+          "/produtos/16638514009--preto--3.jpg"
+        ],
         "tamanhos": [
           "36",
           "38",
@@ -3294,7 +3341,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16638514009--preto--0.jpg",
     "temEstoque": true
   },
   {
@@ -3307,7 +3354,12 @@
     "cores": [
       {
         "cor": "MARROM DRIES",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16638375323--marrom-dries--0.jpg",
+          "/produtos/16638375323--marrom-dries--1.jpg",
+          "/produtos/16638375323--marrom-dries--2.jpg",
+          "/produtos/16638375323--marrom-dries--3.jpg"
+        ],
         "tamanhos": [
           "PP",
           "P",
@@ -3319,7 +3371,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16638375323--marrom-dries--0.jpg",
     "temEstoque": true
   },
   {
@@ -3547,7 +3599,12 @@
     "cores": [
       {
         "cor": "54228",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16638474948--54228--0.jpg",
+          "/produtos/16638474948--54228--1.jpg",
+          "/produtos/16638474948--54228--2.jpg",
+          "/produtos/16638474948--54228--3.jpg"
+        ],
         "tamanhos": [
           "36",
           "40",
@@ -3559,7 +3616,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16638474948--54228--0.jpg",
     "temEstoque": true
   },
   {
@@ -3704,7 +3761,12 @@
     "cores": [
       {
         "cor": "OFF WHITE",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16638369321--off-white--0.jpg",
+          "/produtos/16638369321--off-white--1.jpg",
+          "/produtos/16638369321--off-white--2.jpg",
+          "/produtos/16638369321--off-white--3.jpg"
+        ],
         "tamanhos": [
           "P",
           "M",
@@ -3715,7 +3777,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16638369321--off-white--0.jpg",
     "temEstoque": true
   },
   {
@@ -4297,7 +4359,12 @@
     "cores": [
       {
         "cor": "BEGE SISAL/ OFF WHITE",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16628427090--bege-sisal-off-white--0.jpg",
+          "/produtos/16628427090--bege-sisal-off-white--1.jpg",
+          "/produtos/16628427090--bege-sisal-off-white--2.jpg",
+          "/produtos/16628427090--bege-sisal-off-white--3.jpg"
+        ],
         "tamanhos": [
           "P",
           "M",
@@ -4309,7 +4376,12 @@
       },
       {
         "cor": "VERDE MARCHE/ MARROM DRIES",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16628427090--verde-marche-marrom-dries--0.jpg",
+          "/produtos/16628427090--verde-marche-marrom-dries--1.jpg",
+          "/produtos/16628427090--verde-marche-marrom-dries--2.jpg",
+          "/produtos/16628427090--verde-marche-marrom-dries--3.jpg"
+        ],
         "tamanhos": [
           "P",
           "M",
@@ -4321,7 +4393,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16628427090--bege-sisal-off-white--0.jpg",
     "temEstoque": true
   },
   {
@@ -4382,7 +4454,12 @@
     "cores": [
       {
         "cor": "55896",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16637562685--55896--0.jpg",
+          "/produtos/16637562685--55896--1.jpg",
+          "/produtos/16637562685--55896--2.jpg",
+          "/produtos/16637562685--55896--3.jpg"
+        ],
         "tamanhos": [
           "38",
           "40"
@@ -4392,7 +4469,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16637562685--55896--0.jpg",
     "temEstoque": true
   },
   {
@@ -5546,7 +5623,12 @@
     "cores": [
       {
         "cor": "55860",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16628454103--55860--0.jpg",
+          "/produtos/16628454103--55860--1.jpg",
+          "/produtos/16628454103--55860--2.jpg",
+          "/produtos/16628454103--55860--3.jpg"
+        ],
         "tamanhos": [
           "36",
           "38",
@@ -5557,7 +5639,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16628454103--55860--0.jpg",
     "temEstoque": true
   },
   {
@@ -5570,7 +5652,12 @@
     "cores": [
       {
         "cor": "55906",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16630948963--55906--0.jpg",
+          "/produtos/16630948963--55906--1.jpg",
+          "/produtos/16630948963--55906--2.jpg",
+          "/produtos/16630948963--55906--3.jpg"
+        ],
         "tamanhos": [
           "36",
           "38",
@@ -5582,7 +5669,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16630948963--55906--0.jpg",
     "temEstoque": true
   },
   {
@@ -5653,7 +5740,12 @@
     "cores": [
       {
         "cor": "PRETO VELVET",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16630963909--preto-velvet--0.jpg",
+          "/produtos/16630963909--preto-velvet--1.jpg",
+          "/produtos/16630963909--preto-velvet--2.jpg",
+          "/produtos/16630963909--preto-velvet--3.jpg"
+        ],
         "tamanhos": [
           "P",
           "M",
@@ -5664,7 +5756,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16630963909--preto-velvet--0.jpg",
     "temEstoque": true
   },
   {
@@ -6070,7 +6162,12 @@
     "cores": [
       {
         "cor": "preto",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16629052622--preto--0.jpg",
+          "/produtos/16629052622--preto--1.jpg",
+          "/produtos/16629052622--preto--2.jpg",
+          "/produtos/16629052622--preto--3.jpg"
+        ],
         "tamanhos": [
           "36",
           "38"
@@ -6089,7 +6186,7 @@
         "tamanhosDisponiveis": []
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16629052622--preto--0.jpg",
     "temEstoque": true
   },
   {
@@ -6147,7 +6244,12 @@
     "cores": [
       {
         "cor": "MARROM TASSEL",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16628428062--marrom-tassel--0.jpg",
+          "/produtos/16628428062--marrom-tassel--1.jpg",
+          "/produtos/16628428062--marrom-tassel--2.jpg",
+          "/produtos/16628428062--marrom-tassel--3.jpg"
+        ],
         "tamanhos": [
           "PP",
           "P",
@@ -6161,7 +6263,12 @@
       },
       {
         "cor": "LARANJA VELUDO",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16628428062--laranja-veludo--0.jpg",
+          "/produtos/16628428062--laranja-veludo--1.jpg",
+          "/produtos/16628428062--laranja-veludo--2.jpg",
+          "/produtos/16628428062--laranja-veludo--3.jpg"
+        ],
         "tamanhos": [
           "PP",
           "P",
@@ -6175,7 +6282,12 @@
       },
       {
         "cor": "VERDE MARCHE",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16628428062--verde-marche--0.jpg",
+          "/produtos/16628428062--verde-marche--1.jpg",
+          "/produtos/16628428062--verde-marche--2.jpg",
+          "/produtos/16628428062--verde-marche--3.jpg"
+        ],
         "tamanhos": [
           "PP",
           "P",
@@ -6188,7 +6300,12 @@
       },
       {
         "cor": "ROXO PAISLEY",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16628428062--roxo-paisley--0.jpg",
+          "/produtos/16628428062--roxo-paisley--1.jpg",
+          "/produtos/16628428062--roxo-paisley--2.jpg",
+          "/produtos/16628428062--roxo-paisley--3.jpg"
+        ],
         "tamanhos": [
           "PP",
           "P",
@@ -6200,7 +6317,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16628428062--marrom-tassel--0.jpg",
     "temEstoque": true
   },
   {
@@ -6235,7 +6352,12 @@
     "cores": [
       {
         "cor": "AMARELO CAMPO",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16629181251--amarelo-campo--0.jpg",
+          "/produtos/16629181251--amarelo-campo--1.jpg",
+          "/produtos/16629181251--amarelo-campo--2.jpg",
+          "/produtos/16629181251--amarelo-campo--3.jpg"
+        ],
         "tamanhos": [
           "38"
         ],
@@ -6244,7 +6366,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16629181251--amarelo-campo--0.jpg",
     "temEstoque": true
   },
   {
@@ -6257,7 +6379,12 @@
     "cores": [
       {
         "cor": "Jeans Escuro",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16627942430--jeans-escuro--0.jpg",
+          "/produtos/16627942430--jeans-escuro--1.jpg",
+          "/produtos/16627942430--jeans-escuro--2.jpg",
+          "/produtos/16627942430--jeans-escuro--3.jpg"
+        ],
         "tamanhos": [
           "34",
           "36",
@@ -6271,7 +6398,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16627942430--jeans-escuro--0.jpg",
     "temEstoque": true
   },
   {
@@ -6306,7 +6433,12 @@
     "cores": [
       {
         "cor": "PRETO",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16629177084--preto--0.jpg",
+          "/produtos/16629177084--preto--1.jpg",
+          "/produtos/16629177084--preto--2.jpg",
+          "/produtos/16629177084--preto--3.jpg"
+        ],
         "tamanhos": [
           "PP",
           "P",
@@ -6321,7 +6453,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16629177084--preto--0.jpg",
     "temEstoque": true
   },
   {
@@ -6333,19 +6465,13 @@
     "descricao": "",
     "cores": [
       {
-        "cor": "ROXO PAISLEY",
-        "imagens": [],
-        "tamanhos": [
-          "PP",
-          "P",
-          "M",
-          "G"
-        ],
-        "tamanhosDisponiveis": []
-      },
-      {
         "cor": "BEGE SISAL",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16629175112--bege-sisal--0.jpg",
+          "/produtos/16629175112--bege-sisal--1.jpg",
+          "/produtos/16629175112--bege-sisal--2.jpg",
+          "/produtos/16629175112--bege-sisal--3.jpg"
+        ],
         "tamanhos": [
           "PP",
           "P",
@@ -6359,7 +6485,12 @@
       },
       {
         "cor": "AZUL BERRY",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16629175112--azul-berry--0.jpg",
+          "/produtos/16629175112--azul-berry--1.jpg",
+          "/produtos/16629175112--azul-berry--2.jpg",
+          "/produtos/16629175112--azul-berry--3.jpg"
+        ],
         "tamanhos": [
           "PP",
           "P",
@@ -6369,6 +6500,17 @@
         "tamanhosDisponiveis": [
           "P"
         ]
+      },
+      {
+        "cor": "ROXO PAISLEY",
+        "imagens": [],
+        "tamanhos": [
+          "PP",
+          "P",
+          "M",
+          "G"
+        ],
+        "tamanhosDisponiveis": []
       },
       {
         "cor": "VERDE MARCHE",
@@ -6382,7 +6524,7 @@
         "tamanhosDisponiveis": []
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16629175112--bege-sisal--0.jpg",
     "temEstoque": true
   },
   {
@@ -6463,7 +6605,12 @@
     "cores": [
       {
         "cor": "JEANS ESCURO",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16629070276--jeans-escuro--0.jpg",
+          "/produtos/16629070276--jeans-escuro--1.jpg",
+          "/produtos/16629070276--jeans-escuro--2.jpg",
+          "/produtos/16629070276--jeans-escuro--3.jpg"
+        ],
         "tamanhos": [
           "38"
         ],
@@ -6472,7 +6619,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16629070276--jeans-escuro--0.jpg",
     "temEstoque": true
   },
   {
@@ -6588,7 +6735,12 @@
     "cores": [
       {
         "cor": "PRETO",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16629053687--preto--0.jpg",
+          "/produtos/16629053687--preto--1.jpg",
+          "/produtos/16629053687--preto--2.jpg",
+          "/produtos/16629053687--preto--3.jpg"
+        ],
         "tamanhos": [
           "P",
           "M"
@@ -6598,7 +6750,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16629053687--preto--0.jpg",
     "temEstoque": true
   },
   {
@@ -6632,7 +6784,12 @@
     "cores": [
       {
         "cor": "PRETO",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16628467065--preto--0.jpg",
+          "/produtos/16628467065--preto--1.jpg",
+          "/produtos/16628467065--preto--2.jpg",
+          "/produtos/16628467065--preto--3.jpg"
+        ],
         "tamanhos": [
           "P",
           "M",
@@ -6644,7 +6801,12 @@
       },
       {
         "cor": "VERDE MARCHE",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16628467065--verde-marche--0.jpg",
+          "/produtos/16628467065--verde-marche--1.jpg",
+          "/produtos/16628467065--verde-marche--2.jpg",
+          "/produtos/16628467065--verde-marche--3.jpg"
+        ],
         "tamanhos": [
           "P",
           "M",
@@ -6657,7 +6819,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16628467065--preto--0.jpg",
     "temEstoque": true
   },
   {
@@ -6699,7 +6861,12 @@
     "cores": [
       {
         "cor": "MARROM CARAMELO",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16628462502--marrom-caramelo--0.jpg",
+          "/produtos/16628462502--marrom-caramelo--1.jpg",
+          "/produtos/16628462502--marrom-caramelo--2.jpg",
+          "/produtos/16628462502--marrom-caramelo--3.jpg"
+        ],
         "tamanhos": [
           "36",
           "40"
@@ -6710,7 +6877,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16628462502--marrom-caramelo--0.jpg",
     "temEstoque": true
   },
   {
@@ -6959,7 +7126,12 @@
     "cores": [
       {
         "cor": "JEANS MEDIO",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16628435286--jeans-medio--0.jpg",
+          "/produtos/16628435286--jeans-medio--1.jpg",
+          "/produtos/16628435286--jeans-medio--2.jpg",
+          "/produtos/16628435286--jeans-medio--3.jpg"
+        ],
         "tamanhos": [
           "36",
           "38",
@@ -6970,7 +7142,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16628435286--jeans-medio--0.jpg",
     "temEstoque": true
   },
   {
@@ -7216,7 +7388,12 @@
     "cores": [
       {
         "cor": "Caqui",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16627940309--caqui--0.jpg",
+          "/produtos/16627940309--caqui--1.jpg",
+          "/produtos/16627940309--caqui--2.jpg",
+          "/produtos/16627940309--caqui--3.jpg"
+        ],
         "tamanhos": [
           "36",
           "38",
@@ -7228,7 +7405,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16627940309--caqui--0.jpg",
     "temEstoque": true
   },
   {
@@ -7241,7 +7418,12 @@
     "cores": [
       {
         "cor": "Marrom Dries",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16627939056--marrom-dries--0.jpg",
+          "/produtos/16627939056--marrom-dries--1.jpg",
+          "/produtos/16627939056--marrom-dries--2.jpg",
+          "/produtos/16627939056--marrom-dries--3.jpg"
+        ],
         "tamanhos": [
           "P",
           "M"
@@ -7251,7 +7433,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16627939056--marrom-dries--0.jpg",
     "temEstoque": true
   },
   {
@@ -7330,7 +7512,12 @@
     "cores": [
       {
         "cor": "Azul Atlantico",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16627921718--azul-atlantico--0.jpg",
+          "/produtos/16627921718--azul-atlantico--1.jpg",
+          "/produtos/16627921718--azul-atlantico--2.jpg",
+          "/produtos/16627921718--azul-atlantico--3.jpg"
+        ],
         "tamanhos": [
           "36",
           "40"
@@ -7340,7 +7527,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16627921718--azul-atlantico--0.jpg",
     "temEstoque": true
   },
   {
@@ -7433,6 +7620,47 @@
     "descricao": "",
     "cores": [
       {
+        "cor": "Preto",
+        "imagens": [
+          "/produtos/16623365599--preto--0.jpg",
+          "/produtos/16623365599--preto--1.jpg",
+          "/produtos/16623365599--preto--2.jpg",
+          "/produtos/16623365599--preto--3.jpg",
+          "/produtos/16623365599--preto--4.jpg"
+        ],
+        "tamanhos": [
+          "P",
+          "M",
+          "G",
+          "GG",
+          "XG"
+        ],
+        "tamanhosDisponiveis": [
+          "GG"
+        ]
+      },
+      {
+        "cor": "Azul Marmore",
+        "imagens": [
+          "/produtos/16623365599--azul-marmore--0.jpg",
+          "/produtos/16623365599--azul-marmore--1.jpg",
+          "/produtos/16623365599--azul-marmore--2.jpg",
+          "/produtos/16623365599--azul-marmore--3.jpg",
+          "/produtos/16623365599--azul-marmore--4.jpg"
+        ],
+        "tamanhos": [
+          "P",
+          "M",
+          "G",
+          "GG",
+          "XG"
+        ],
+        "tamanhosDisponiveis": [
+          "G",
+          "M"
+        ]
+      },
+      {
         "cor": "Verde Oliva",
         "imagens": [],
         "tamanhos": [
@@ -7457,38 +7685,9 @@
         "tamanhosDisponiveis": [
           "G"
         ]
-      },
-      {
-        "cor": "Preto",
-        "imagens": [],
-        "tamanhos": [
-          "P",
-          "M",
-          "G",
-          "GG",
-          "XG"
-        ],
-        "tamanhosDisponiveis": [
-          "GG"
-        ]
-      },
-      {
-        "cor": "Azul Marmore",
-        "imagens": [],
-        "tamanhos": [
-          "P",
-          "M",
-          "G",
-          "GG",
-          "XG"
-        ],
-        "tamanhosDisponiveis": [
-          "G",
-          "M"
-        ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16623365599--preto--0.jpg",
     "temEstoque": true
   },
   {
@@ -7499,6 +7698,26 @@
     "novo": false,
     "descricao": "",
     "cores": [
+      {
+        "cor": "Preto",
+        "imagens": [
+          "/produtos/16623414182--preto--0.jpg",
+          "/produtos/16623414182--preto--1.jpg",
+          "/produtos/16623414182--preto--2.jpg",
+          "/produtos/16623414182--preto--3.jpg",
+          "/produtos/16623414182--preto--4.jpg",
+          "/produtos/16623414182--preto--5.jpg"
+        ],
+        "tamanhos": [
+          "40",
+          "42",
+          "44",
+          "46"
+        ],
+        "tamanhosDisponiveis": [
+          "46"
+        ]
+      },
       {
         "cor": "Mogno",
         "imagens": [],
@@ -7533,22 +7752,9 @@
         "tamanhosDisponiveis": [
           "44"
         ]
-      },
-      {
-        "cor": "Preto",
-        "imagens": [],
-        "tamanhos": [
-          "40",
-          "42",
-          "44",
-          "46"
-        ],
-        "tamanhosDisponiveis": [
-          "46"
-        ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16623414182--preto--0.jpg",
     "temEstoque": true
   },
   {
@@ -7812,7 +8018,12 @@
     "cores": [
       {
         "cor": "Preto",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16623356777--preto--0.jpg",
+          "/produtos/16623356777--preto--1.jpg",
+          "/produtos/16623356777--preto--2.jpg",
+          "/produtos/16623356777--preto--3.jpg"
+        ],
         "tamanhos": [
           "P",
           "M",
@@ -7828,7 +8039,12 @@
       },
       {
         "cor": "Branco",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16623356777--branco--0.jpg",
+          "/produtos/16623356777--branco--1.jpg",
+          "/produtos/16623356777--branco--2.jpg",
+          "/produtos/16623356777--branco--3.jpg"
+        ],
         "tamanhos": [
           "P",
           "M",
@@ -7843,7 +8059,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16623356777--preto--0.jpg",
     "temEstoque": true
   },
   {
@@ -8005,7 +8221,14 @@
     "cores": [
       {
         "cor": "Verde Oliva",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16623371404--verde-oliva--0.jpg",
+          "/produtos/16623371404--verde-oliva--1.jpg",
+          "/produtos/16623371404--verde-oliva--2.jpg",
+          "/produtos/16623371404--verde-oliva--3.jpg",
+          "/produtos/16623371404--verde-oliva--4.jpg",
+          "/produtos/16623371404--verde-oliva--5.jpg"
+        ],
         "tamanhos": [
           "P",
           "M",
@@ -8020,7 +8243,13 @@
       },
       {
         "cor": "Preto",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16623371404--preto--0.jpg",
+          "/produtos/16623371404--preto--1.jpg",
+          "/produtos/16623371404--preto--2.jpg",
+          "/produtos/16623371404--preto--3.jpg",
+          "/produtos/16623371404--preto--4.jpg"
+        ],
         "tamanhos": [
           "P",
           "M",
@@ -8035,7 +8264,13 @@
       },
       {
         "cor": "Off White",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16623371404--off-white--0.jpg",
+          "/produtos/16623371404--off-white--1.jpg",
+          "/produtos/16623371404--off-white--2.jpg",
+          "/produtos/16623371404--off-white--3.jpg",
+          "/produtos/16623371404--off-white--4.jpg"
+        ],
         "tamanhos": [
           "P",
           "M",
@@ -8048,7 +8283,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16623371404--verde-oliva--0.jpg",
     "temEstoque": true
   },
   {
@@ -8300,18 +8535,14 @@
     "descricao": "",
     "cores": [
       {
-        "cor": "Azul Ink",
-        "imagens": [],
-        "tamanhos": [
-          "M",
-          "G",
-          "GG"
-        ],
-        "tamanhosDisponiveis": []
-      },
-      {
         "cor": "Preto",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16623361729--preto--0.jpg",
+          "/produtos/16623361729--preto--1.jpg",
+          "/produtos/16623361729--preto--2.jpg",
+          "/produtos/16623361729--preto--3.jpg",
+          "/produtos/16623361729--preto--4.jpg"
+        ],
         "tamanhos": [
           "M",
           "G",
@@ -8324,7 +8555,13 @@
       },
       {
         "cor": "Verde Oliva",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16623361729--verde-oliva--0.jpg",
+          "/produtos/16623361729--verde-oliva--1.jpg",
+          "/produtos/16623361729--verde-oliva--2.jpg",
+          "/produtos/16623361729--verde-oliva--3.jpg",
+          "/produtos/16623361729--verde-oliva--4.jpg"
+        ],
         "tamanhos": [
           "M",
           "G",
@@ -8333,9 +8570,19 @@
         "tamanhosDisponiveis": [
           "GG"
         ]
+      },
+      {
+        "cor": "Azul Ink",
+        "imagens": [],
+        "tamanhos": [
+          "M",
+          "G",
+          "GG"
+        ],
+        "tamanhosDisponiveis": []
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16623361729--preto--0.jpg",
     "temEstoque": true
   },
   {
@@ -8391,18 +8638,14 @@
     "descricao": "",
     "cores": [
       {
-        "cor": "Verde/Mogno",
-        "imagens": [],
-        "tamanhos": [
-          "M",
-          "G",
-          "GG"
-        ],
-        "tamanhosDisponiveis": []
-      },
-      {
         "cor": "Azul Ink/Preto",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16623403917--azul-ink-preto--0.jpg",
+          "/produtos/16623403917--azul-ink-preto--1.jpg",
+          "/produtos/16623403917--azul-ink-preto--2.jpg",
+          "/produtos/16623403917--azul-ink-preto--3.jpg",
+          "/produtos/16623403917--azul-ink-preto--4.jpg"
+        ],
         "tamanhos": [
           "M",
           "G",
@@ -8411,9 +8654,19 @@
         "tamanhosDisponiveis": [
           "G"
         ]
+      },
+      {
+        "cor": "Verde/Mogno",
+        "imagens": [],
+        "tamanhos": [
+          "M",
+          "G",
+          "GG"
+        ],
+        "tamanhosDisponiveis": []
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16623403917--azul-ink-preto--0.jpg",
     "temEstoque": true
   },
   {
@@ -8731,7 +8984,12 @@
     "cores": [
       {
         "cor": "Off White",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16580533590--off-white--0.jpg",
+          "/produtos/16580533590--off-white--1.jpg",
+          "/produtos/16580533590--off-white--2.jpg",
+          "/produtos/16580533590--off-white--3.jpg"
+        ],
         "tamanhos": [
           "34",
           "36",
@@ -8747,7 +9005,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16580533590--off-white--0.jpg",
     "temEstoque": true
   },
   {
@@ -10213,6 +10471,26 @@
     "descricao": "Camisa Nova Paraty Um clássico repensado, com alma brasileira e atitude leve. A Nova Paraty traduz o essencial com sofisticação: feita em 100% algodão, garante conforto térmico e liberdade de movimentos, enquanto sua modelagem regular veste bem do trabalho ao finde. O toque final vem no símbolo bordado no peito, o pica-pau Reserva, que carrega propósito, história e estilo. Detalhes da peça: • Modelagem regular • Mangas longas • Fechamento frontal e nos punhos por botões • Pica-pau Reserva bordado no peito Dica de uso: Use com calça chino para um visual alinhado ou com jeans escuro se quiser um look mais urbano, sem abrir mão da presença. Produzida eticamente no Brasil.\nTabela de Medidas\nTamanho\nTórax\nCintura\nQuadril\nP\n88 - 92\n80 - 84\n94 - 98\nM\n92 - 96\n84 - 88\n98 - 102\nG\n100 - 104\n92 - 96\n106 - 110\nGG\n104 - 108\n96 - 100\n110 - 114\n3G\n108 - 112\n100 - 104\n118",
     "cores": [
       {
+        "cor": "Azul Claro",
+        "imagens": [
+          "/produtos/16443988263--azul-claro--0.jpg",
+          "/produtos/16443988263--azul-claro--1.jpg",
+          "/produtos/16443988263--azul-claro--2.jpg",
+          "/produtos/16443988263--azul-claro--3.jpg",
+          "/produtos/16443988263--azul-claro--4.jpg",
+          "/produtos/16443988263--azul-claro--5.jpg"
+        ],
+        "tamanhos": [
+          "P",
+          "M",
+          "G",
+          "GG"
+        ],
+        "tamanhosDisponiveis": [
+          "GG"
+        ]
+      },
+      {
         "cor": "Militar",
         "imagens": [
           "/produtos/16443988263--militar--0.jpg",
@@ -10243,22 +10521,9 @@
           "GG"
         ],
         "tamanhosDisponiveis": []
-      },
-      {
-        "cor": "Azul Claro",
-        "imagens": [],
-        "tamanhos": [
-          "P",
-          "M",
-          "G",
-          "GG"
-        ],
-        "tamanhosDisponiveis": [
-          "GG"
-        ]
       }
     ],
-    "imagem": "/produtos/16443988263--militar--0.jpg",
+    "imagem": "/produtos/16443988263--azul-claro--0.jpg",
     "temEstoque": true
   },
   {
@@ -23039,7 +23304,13 @@
       },
       {
         "cor": "Branco",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16721687727--unico--0.jpg",
+          "/produtos/16721687727--unico--1.jpg",
+          "/produtos/16721687727--unico--2.jpg",
+          "/produtos/16721687727--unico--3.jpg",
+          "/produtos/16721687727--unico--4.jpg"
+        ],
         "tamanhos": [
           "P"
         ],
@@ -23058,7 +23329,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16721687727--unico--0.jpg",
     "temEstoque": true,
     "gruposBlingPorCorTamanho": {
       "Caqui": {
@@ -24757,7 +25028,9 @@
     "cores": [
       {
         "cor": "Preto",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16706323004--unico--0.jpg"
+        ],
         "tamanhos": [
           "P",
           "M"
@@ -24768,7 +25041,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16706323004--unico--0.jpg",
     "temEstoque": true,
     "gruposBlingPorCorTamanho": {
       "Preto": {
@@ -25265,7 +25538,14 @@
     "cores": [
       {
         "cor": "0580",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16747322360--unico--0.jpg",
+          "/produtos/16747322360--unico--1.jpg",
+          "/produtos/16747322360--unico--2.jpg",
+          "/produtos/16747322360--unico--3.jpg",
+          "/produtos/16747322360--unico--4.jpg",
+          "/produtos/16747322360--unico--5.jpg"
+        ],
         "tamanhos": [
           "GG"
         ],
@@ -25342,7 +25622,7 @@
         ]
       }
     ],
-    "imagem": "/produtos/16714545399--unico--0.jpg",
+    "imagem": "/produtos/16747322360--unico--0.jpg",
     "temEstoque": true,
     "gruposBlingPorCorTamanho": {
       "0580": {
@@ -27369,7 +27649,12 @@
     "cores": [
       {
         "cor": "0005",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16718907223--unico--0.jpg",
+          "/produtos/16718907223--unico--1.jpg",
+          "/produtos/16718907223--unico--2.jpg",
+          "/produtos/16718907223--unico--3.jpg"
+        ],
         "tamanhos": [
           "34",
           "38",
@@ -27381,7 +27666,12 @@
       },
       {
         "cor": "0001",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16718906593--unico--0.jpg",
+          "/produtos/16718906593--unico--1.jpg",
+          "/produtos/16718906593--unico--2.jpg",
+          "/produtos/16718906593--unico--3.jpg"
+        ],
         "tamanhos": [
           "34",
           "36",
@@ -27396,7 +27686,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16718907223--unico--0.jpg",
     "temEstoque": true,
     "gruposBlingPorCorTamanho": {
       "0005": {
@@ -27572,7 +27862,13 @@
     "cores": [
       {
         "cor": "0105",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16718874566--unico--0.jpg",
+          "/produtos/16718874566--unico--1.jpg",
+          "/produtos/16718874566--unico--2.jpg",
+          "/produtos/16718874566--unico--3.jpg",
+          "/produtos/16718874566--unico--4.jpg"
+        ],
         "tamanhos": [
           "34",
           "36",
@@ -27586,7 +27882,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16718874566--unico--0.jpg",
     "temEstoque": true,
     "gruposBlingPorCorTamanho": {
       "0105": {
@@ -27829,7 +28125,13 @@
       },
       {
         "cor": "Vermelho Outono",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16708219699--unico--0.jpg",
+          "/produtos/16708219699--unico--1.jpg",
+          "/produtos/16708219699--unico--2.jpg",
+          "/produtos/16708219699--unico--3.jpg",
+          "/produtos/16708219699--unico--4.jpg"
+        ],
         "tamanhos": [
           "P",
           "M",
@@ -27845,7 +28147,13 @@
       },
       {
         "cor": "Caqui",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16708969602--unico--0.jpg",
+          "/produtos/16708969602--unico--1.jpg",
+          "/produtos/16708969602--unico--2.jpg",
+          "/produtos/16708969602--unico--3.jpg",
+          "/produtos/16708969602--unico--4.jpg"
+        ],
         "tamanhos": [
           "P",
           "M",
@@ -27861,7 +28169,13 @@
       },
       {
         "cor": "32321",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16708219366--unico--0.jpg",
+          "/produtos/16708219366--unico--1.jpg",
+          "/produtos/16708219366--unico--2.jpg",
+          "/produtos/16708219366--unico--3.jpg",
+          "/produtos/16708219366--unico--4.jpg"
+        ],
         "tamanhos": [
           "P",
           "M",
@@ -30594,7 +30908,13 @@
     "cores": [
       {
         "cor": "Azul Marinho",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16710124967--unico--0.jpg",
+          "/produtos/16710124967--unico--1.jpg",
+          "/produtos/16710124967--unico--2.jpg",
+          "/produtos/16710124967--unico--3.jpg",
+          "/produtos/16710124967--unico--4.jpg"
+        ],
         "tamanhos": [
           "P",
           "M"
@@ -30605,7 +30925,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16710124967--unico--0.jpg",
     "temEstoque": true,
     "gruposBlingPorCorTamanho": {
       "Azul Marinho": {
@@ -30871,7 +31191,12 @@
     "cores": [
       {
         "cor": "27170",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16708926338--unico--0.jpg",
+          "/produtos/16708926338--unico--1.jpg",
+          "/produtos/16708926338--unico--2.jpg",
+          "/produtos/16708926338--unico--3.jpg"
+        ],
         "tamanhos": [
           "34",
           "38"
@@ -30881,7 +31206,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16708926338--unico--0.jpg",
     "temEstoque": true,
     "gruposBlingPorCorTamanho": {
       "27170": {
@@ -32813,7 +33138,13 @@
     "cores": [
       {
         "cor": "Caqui",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16708157911--unico--0.jpg",
+          "/produtos/16708157911--unico--1.jpg",
+          "/produtos/16708157911--unico--2.jpg",
+          "/produtos/16708157911--unico--3.jpg",
+          "/produtos/16708157911--unico--4.jpg"
+        ],
         "tamanhos": [
           "P",
           "M",
@@ -32871,7 +33202,7 @@
         ]
       }
     ],
-    "imagem": "/produtos/16708157520--unico--0.jpg",
+    "imagem": "/produtos/16708157911--unico--0.jpg",
     "temEstoque": true,
     "gruposBlingPorCorTamanho": {
       "Caqui": {
@@ -33334,7 +33665,12 @@
     "cores": [
       {
         "cor": "0003",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16708075019--unico--0.jpg",
+          "/produtos/16708075019--unico--1.jpg",
+          "/produtos/16708075019--unico--2.jpg",
+          "/produtos/16708075019--unico--3.jpg"
+        ],
         "tamanhos": [
           "P",
           "M",
@@ -33350,7 +33686,12 @@
       },
       {
         "cor": "0002",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16708074000--unico--0.jpg",
+          "/produtos/16708074000--unico--1.jpg",
+          "/produtos/16708074000--unico--2.jpg",
+          "/produtos/16708074000--unico--3.jpg"
+        ],
         "tamanhos": [
           "P",
           "M",
@@ -33365,7 +33706,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16708075019--unico--0.jpg",
     "temEstoque": true,
     "gruposBlingPorCorTamanho": {
       "0003": {
@@ -33537,7 +33878,12 @@
     "cores": [
       {
         "cor": "1530",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16708064225--unico--0.jpg",
+          "/produtos/16708064225--unico--1.jpg",
+          "/produtos/16708064225--unico--2.jpg",
+          "/produtos/16708064225--unico--3.jpg"
+        ],
         "tamanhos": [
           "34",
           "38"
@@ -33548,7 +33894,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16708064225--unico--0.jpg",
     "temEstoque": true,
     "gruposBlingPorCorTamanho": {
       "1530": {
@@ -33571,7 +33917,14 @@
     "cores": [
       {
         "cor": "0011",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16707861246--unico--0.jpg",
+          "/produtos/16707861246--unico--1.jpg",
+          "/produtos/16707861246--unico--2.jpg",
+          "/produtos/16707861246--unico--3.jpg",
+          "/produtos/16707861246--unico--4.jpg",
+          "/produtos/16707861246--unico--5.jpg"
+        ],
         "tamanhos": [
           "38",
           "40",
@@ -33586,7 +33939,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16707861246--unico--0.jpg",
     "temEstoque": true,
     "gruposBlingPorCorTamanho": {
       "0011": {
@@ -34098,7 +34451,14 @@
     "cores": [
       {
         "cor": "0580",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16707323110--unico--0.jpg",
+          "/produtos/16707323110--unico--1.jpg",
+          "/produtos/16707323110--unico--2.jpg",
+          "/produtos/16707323110--unico--3.jpg",
+          "/produtos/16707323110--unico--4.jpg",
+          "/produtos/16707323110--unico--5.jpg"
+        ],
         "tamanhos": [
           "38",
           "40",
@@ -34113,7 +34473,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16707323110--unico--0.jpg",
     "temEstoque": true,
     "gruposBlingPorCorTamanho": {
       "0580": {
@@ -34303,7 +34663,14 @@
     "cores": [
       {
         "cor": "0600",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16707234284--unico--0.jpg",
+          "/produtos/16707234284--unico--1.jpg",
+          "/produtos/16707234284--unico--2.jpg",
+          "/produtos/16707234284--unico--3.jpg",
+          "/produtos/16707234284--unico--4.jpg",
+          "/produtos/16707234284--unico--5.jpg"
+        ],
         "tamanhos": [
           "PP",
           "P",
@@ -34314,7 +34681,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16707234284--unico--0.jpg",
     "temEstoque": true,
     "gruposBlingPorCorTamanho": {
       "0600": {
@@ -34340,7 +34707,12 @@
     "cores": [
       {
         "cor": "02542",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16705690524--unico--0.jpg",
+          "/produtos/16705690524--unico--1.jpg",
+          "/produtos/16705690524--unico--2.jpg",
+          "/produtos/16705690524--unico--3.jpg"
+        ],
         "tamanhos": [
           "PP",
           "P",
@@ -34352,7 +34724,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16705690524--unico--0.jpg",
     "temEstoque": true,
     "gruposBlingPorCorTamanho": {
       "02542": {
@@ -37010,7 +37382,12 @@
     "cores": [
       {
         "cor": "57839",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16706205334--unico--0.jpg",
+          "/produtos/16706205334--unico--1.jpg",
+          "/produtos/16706205334--unico--2.jpg",
+          "/produtos/16706205334--unico--3.jpg"
+        ],
         "tamanhos": [
           "P",
           "M"
@@ -37021,7 +37398,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16706205334--unico--0.jpg",
     "temEstoque": true,
     "gruposBlingPorCorTamanho": {
       "57839": {
@@ -38008,7 +38385,12 @@
     "cores": [
       {
         "cor": "57558",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16705929636--unico--0.jpg",
+          "/produtos/16705929636--unico--1.jpg",
+          "/produtos/16705929636--unico--2.jpg",
+          "/produtos/16705929636--unico--3.jpg"
+        ],
         "tamanhos": [
           "36",
           "38",
@@ -38020,7 +38402,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16705929636--unico--0.jpg",
     "temEstoque": true,
     "gruposBlingPorCorTamanho": {
       "57558": {
@@ -38706,7 +39088,11 @@
     "cores": [
       {
         "cor": "60341",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16705677876--unico--0.jpg",
+          "/produtos/16705677876--unico--1.jpg",
+          "/produtos/16705677876--unico--2.jpg"
+        ],
         "tamanhos": [
           "PP",
           "P",
@@ -38718,7 +39104,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16705677876--unico--0.jpg",
     "temEstoque": true,
     "gruposBlingPorCorTamanho": {
       "60341": {
@@ -44809,7 +45195,12 @@
     "cores": [
       {
         "cor": "Único",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16714560549--unico--0.jpg",
+          "/produtos/16714560549--unico--1.jpg",
+          "/produtos/16714560549--unico--2.jpg",
+          "/produtos/16714560549--unico--3.jpg"
+        ],
         "tamanhos": [
           "M"
         ],
@@ -44818,7 +45209,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16714560549--unico--0.jpg",
     "temEstoque": true,
     "_corCodigo": "57807"
   },
