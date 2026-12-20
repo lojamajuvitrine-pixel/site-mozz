@@ -74,39 +74,83 @@ async function diagnosticar(url) {
     }
   }
 
-  // tentativa: estado da loja (VTEX IO) embutido na pagina
-  const bruto =
-    html.match(/data-varname="__STATE__"[^>]*>\s*<script[^>]*>([\s\S]*?)<\/script>/)?.[1] ??
-    html.match(/__STATE__\s*=\s*(\{[\s\S]*?\})\s*;?\s*<\/script>/)?.[1];
-  if (!bruto) {
-    console.log("-- __STATE__ nao encontrado no formato esperado");
-    return;
+  // 2a rodada (19/12): o site da Farm e' Deco (schema.org embutido), nao VTEX IO.
+  for (const marcador of ['"listPrice"', "hasVariant", "OutOfStock", "InStock", "data-qa-variant-option", "priceSpecification", "ProductDetailsPage"]) {
+    let de = 0;
+    for (let n = 0; n < 2; n++) {
+      const i = texto.indexOf(marcador, de);
+      if (i < 0) break;
+      console.log(`-- ${marcador} #${n + 1} (posicao ${i}): ${contexto(texto, i, 260, 420)}`);
+      de = i + 3000;
+    }
   }
-  let estado;
-  try {
-    estado = JSON.parse(bruto);
-  } catch (erro) {
-    console.log(`-- __STATE__ achado (${bruto.length} caracteres) mas nao e' JSON: ${String(erro).slice(0, 120)} | inicio: ${limpar(bruto).slice(0, 300)}`);
-    return;
+  let de = 0;
+  for (let n = 0; n < 3; n++) {
+    const i = texto.indexOf("inventoryLevel", de);
+    if (i < 0) break;
+    if (n > 0) console.log(`-- inventoryLevel #${n + 1} (posicao ${i}): ${contexto(texto, i, 420, 300)}`);
+    de = i + 200;
   }
-  const chaves = Object.keys(estado);
-  console.log(`-- __STATE__ lido: ${chaves.length} chaves | primeiras: ${chaves.slice(0, 12).join(" ; ").slice(0, 900)}`);
-  const doProduto = chaves.filter((k) => idProduto && k.includes(idProduto));
-  console.log(`-- chaves com o id do produto: ${doProduto.length} | ${doProduto.slice(0, 14).join(" ; ").slice(0, 1400)}`);
-  const produtos = chaves.filter((k) => estado[k] && typeof estado[k] === "object" && (String(estado[k].productId) === idProduto || (estado[k].linkText && url.includes(`/${estado[k].linkText}/p`))));
-  console.log(`-- objetos de produto desta pagina: ${produtos.join(" ; ").slice(0, 600)}`);
-  for (const chave of produtos.slice(0, 2)) {
-    const p = estado[chave];
-    console.log(`  campos de ${chave}: ${Object.keys(p).join(", ").slice(0, 700)}`);
-    console.log(`  nome=${p.productName} | linkText=${p.linkText} | items bruto: ${limpar(JSON.stringify(p.items ?? null)).slice(0, 400)}`);
-    const itens = resolver(estado, p.items ?? []);
-    for (const item of (Array.isArray(itens) ? itens : []).slice(0, 12)) {
-      const vendedores = Array.isArray(item?.sellers) ? item.sellers : [];
-      const oferta = vendedores[0]?.commertialOffer ?? null;
+
+  // evento view_item (JSON codificado como URL num atributo)
+  const eventos = Array.from(html.matchAll(/data-dt-event="(%7B%22name%22%3A%22view_item%22[^"]*)"/g), (m) => m[1]);
+  console.log(`-- eventos view_item: ${eventos.length}`);
+  if (eventos[0]) {
+    try {
+      const evento = JSON.parse(decodeURIComponent(eventos[0]));
+      const produto = evento?.params?.products?.[0] ?? evento?.params?.items?.[0];
+      console.log(`  campos do evento.params: ${Object.keys(evento?.params ?? {}).join(",")} | campos do produto: ${Object.keys(produto ?? {}).join(",")}`);
+      console.log(`  produto (inicio): ${limpar(JSON.stringify(produto)).slice(0, 1800)}`);
+      const variantes = produto?.isVariantOf?.hasVariant ?? [];
+      console.log(`  variantes no evento: ${variantes.length}`);
+      for (const v of variantes.slice(0, 10)) console.log(`    ${limpar(JSON.stringify(v)).slice(0, 700)}`);
+    } catch (erro) {
+      console.log(`  evento nao e' JSON: ${String(erro).slice(0, 120)}`);
+    }
+  }
+
+  // objeto JSON completo a partir de uma posicao (casando chaves/colchetes, respeitando textos)
+  const extrair = (origem, inicio) => {
+    const abre = origem[inicio];
+    const fecha = abre === "[" ? "]" : "}";
+    let nivel = 0;
+    let emTexto = false;
+    for (let i = inicio; i < origem.length && i < inicio + 400000; i++) {
+      const c = origem[i];
+      if (emTexto) {
+        if (c === "\\") i++;
+        else if (c === '"') emTexto = false;
+        continue;
+      }
+      if (c === '"') emTexto = true;
+      else if (c === abre) nivel++;
+      else if (c === fecha && --nivel === 0) return origem.slice(inicio, i + 1);
+    }
+    return null;
+  };
+  // tenta nas duas formas do texto: com &quot; trocado, e o HTML cru
+  for (const [rotulo, origem] of [["sem &quot;", html.replace(/&quot;/g, '"').replace(/&amp;/g, "&")], ["cru", html]]) {
+    const i = origem.indexOf('"hasVariant":[');
+    if (i < 0) {
+      console.log(`-- hasVariant (${rotulo}): nao ha'`);
+      continue;
+    }
+    const bruto = extrair(origem, i + '"hasVariant":'.length);
+    let lista = null;
+    try {
+      lista = bruto ? JSON.parse(bruto) : null;
+    } catch (erro) {
+      console.log(`-- hasVariant (${rotulo}): achado, ${bruto?.length} caracteres, nao e' JSON (${String(erro).slice(0, 80)}) | inicio: ${limpar(bruto ?? "").slice(0, 500)}`);
+      continue;
+    }
+    console.log(`-- hasVariant (${rotulo}): ${lista?.length} variantes`);
+    for (const v of (lista ?? []).slice(0, 10)) {
+      const ofertas = v?.offers?.offers ?? [];
       console.log(
-        `    item nome=${item?.name} | completo=${item?.nameComplete} | Price=${oferta?.Price} ListPrice=${oferta?.ListPrice} spot=${oferta?.spotPrice} AvailableQuantity=${oferta?.AvailableQuantity} | campos da oferta: ${oferta ? Object.keys(oferta).join(",").slice(0, 300) : "sem oferta"}`
+        `    nome=${v?.name} | sku=${v?.sku ?? v?.productID} | props=${(v?.additionalProperty ?? []).map((a) => `${a.name}:${a.value}`).join(";").slice(0, 160)} | low=${v?.offers?.lowPrice} high=${v?.offers?.highPrice} | ofertas=${limpar(JSON.stringify(ofertas)).slice(0, 700)}`
       );
     }
+    break;
   }
 }
 
