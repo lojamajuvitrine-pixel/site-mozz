@@ -235,14 +235,15 @@ export default async function Home() {
   }).filter((c): c is { rotulo: string; tipo: string; busca: string; genero: string; foto: string } => !!c);
   const natal = natalAtivo();
   const reveillon = reveillonAtivo();
-  const heroi = natal
-    ? { sobre: "Natal Mozz", titulo: "Presentes para quem você ama", botao: "Ver presentes", href: "/presentes" }
-    : reveillon
-      ? { sobre: "Réveillon Mozz", titulo: "Branco para a virada", botao: "Ver looks", href: "/reveillon" }
-      : { sobre: "Novidades", titulo: "O melhor de cinco marcas em um só lugar", botao: "Ver novidades", href: "/novidades" };
+  // 20/12/2026 (Brunno): o Reveillon assume o banner principal ja', no lugar do Natal.
+  const heroi = reveillon && fotoReveillon
+    ? { sobre: "Réveillon Mozz", titulo: "Branco para a virada", botao: "Ver looks", href: "/reveillon", foto: fotoReveillon, alt: "Peça branca para o Réveillon na Mozz" }
+    : natal
+      ? { sobre: "Natal Mozz", titulo: "Presentes para quem você ama", botao: "Ver presentes", href: "/presentes", foto: "/capa-nv.jpg", alt: "Campanha NV na Mozz" }
+      : { sobre: "Novidades", titulo: "O melhor de cinco marcas em um só lugar", botao: "Ver novidades", href: "/novidades", foto: "/capa-nv.jpg", alt: "Campanha NV na Mozz" };
   const ATALHOS = [
     ...(natal ? [{ rotulo: "Natal", href: "/presentes", destaque: true }] : []),
-    ...(reveillon ? [{ rotulo: "Réveillon", href: "/reveillon", destaque: !natal }] : []),
+    ...(reveillon ? [{ rotulo: "Réveillon", href: "/reveillon", destaque: true }] : []),
     { rotulo: "Novidades", href: "/novidades", destaque: false },
     { rotulo: "Feminino", href: "/feminino", destaque: false },
     { rotulo: "Masculino", href: "/masculino", destaque: false },
@@ -283,7 +284,7 @@ export default async function Home() {
       {/* banner principal: uma foto, um titulo, um botao */}
       <section className="-mx-6 md:mx-0 md:mt-6 grid md:grid-cols-2 bg-mozz-black text-white">
         <div className="relative h-[540px] md:h-[620px]">
-          <Image src="/capa-nv.jpg" alt="Campanha NV na Mozz" fill priority sizes="(min-width: 768px) 50vw, 100vw" className="object-cover object-top" />
+          <Image src={heroi.foto} alt={heroi.alt} fill priority sizes="(min-width: 768px) 50vw, 100vw" className="object-cover object-top" />
           <div className="md:hidden absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/75" />
           <div className="md:hidden absolute left-5 right-5 bottom-7 flex flex-col items-start gap-2.5">
             <p className="text-[12px] tracking-[0.3em] uppercase text-[#E3C98C]">{heroi.sobre}</p>
