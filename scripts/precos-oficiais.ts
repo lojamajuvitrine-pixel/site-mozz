@@ -122,7 +122,61 @@ function tokensDaUrl(url: string): Set<string> {
   return new Set(tokens(caminho.replace(/[-_]+/g, " ")));
 }
 
-type PrecoPagina = { nome: string; por: number; de: number; disponivel: boolean };
+type PrecoPagina = { nome: string; por: number; de: number; disponivel: boolean; tamanhos?: string[] };
+
+type OfertaSchema = { price?: number; availability?: string; inventoryLevel?: { value?: number }; priceSpecification?: { priceType?: string; price?: number }[] };
+type ProdutoSchema = {
+  name?: string;
+  alternateName?: string;
+  additionalProperty?: { name?: string; value?: string }[];
+  offers?: { offers?: OfertaSchema[] };
+  isVariantOf?: { name?: string; hasVariant?: ProdutoSchema[] };
+};
+
+// Farm (19/12/2026): o site e' feito em Deco e nao traz JSON-LD. O produto vem inteiro - cada
+// tamanho com o preco e o estoque dele - no evento "view_item", guardado num atributo da pagina
+// como JSON codificado em URL. Devolve o menor preco entre os tamanhos COM estoque, o preco cheio
+// e a lista desses tamanhos; pagina sem nenhum tamanho em estoque volta com disponivel = false.
+function lerPaginaDeco(html: string): PrecoPagina | null {
+  const bruto = html.match(/data-dt-event="(%7B%22name%22%3A%22view_item%22[^"]*)"/)?.[1];
+  if (!bruto) return null;
+  let produto: ProdutoSchema | undefined;
+  try {
+    produto = (JSON.parse(decodeURIComponent(bruto)) as { params?: { products?: ProdutoSchema[] } })?.params?.products?.[0];
+  } catch {
+    return null;
+  }
+  if (!produto) return null;
+  const variantes = produto.isVariantOf?.hasVariant?.length ? produto.isVariantOf.hasVariant : [produto];
+  let por = Infinity;
+  let de = 0;
+  const tamanhos = new Set<string>();
+  const cheioDaOferta = (o: OfertaSchema) => {
+    for (const e of o.priceSpecification ?? []) {
+      if (/ListPrice/.test(String(e.priceType ?? "")) && Number(e.price) > de) de = Number(e.price);
+    }
+  };
+  for (const v of variantes) {
+    const tamanho = String(v.additionalProperty?.find((a) => a.name === "Tamanho")?.value ?? String(v.name ?? "").split(" - ").pop() ?? "")
+      .trim()
+      .toUpperCase();
+    let menor = Infinity;
+    for (const o of v.offers?.offers ?? []) {
+      const preco = Number(o.price);
+      cheioDaOferta(o);
+      if (preco > de) de = preco; // o tamanho esgotado aparece com o preco cheio
+      const temEstoque = String(o.availability ?? "").includes("InStock") && Number(o.inventoryLevel?.value ?? 1) > 0;
+      if (temEstoque && preco > 0 && preco < menor) menor = preco;
+    }
+    if (!Number.isFinite(menor)) continue;
+    if (tamanho) tamanhos.add(tamanho);
+    if (menor < por) por = menor;
+  }
+  for (const o of produto.offers?.offers ?? []) cheioDaOferta(o);
+  const nome = String(produto.alternateName ?? produto.isVariantOf?.name ?? "").trim();
+  if (!Number.isFinite(por)) return { nome, por: 0, de, disponivel: false, tamanhos: [] };
+  return { nome, por, de: Math.max(de, por), disponivel: true, tamanhos: [...tamanhos] };
+}
 
 // Preco da pagina do produto: JSON-LD (Animale, Foxton) ou, sem ele, os primeiros "price"/"listPrice"
 // do HTML (Farm).
@@ -156,6 +210,8 @@ function lerPrecoDaPagina(html: string): PrecoPagina | null {
       if (Number.isFinite(por)) return { nome: String(o.name ?? ""), por, de: Math.max(de, por), disponivel };
     }
   }
+  const deco = lerPaginaDeco(html);
+  if (deco) return deco;
   const texto = html.replace(/\\"/g, '"');
   const por = Number(texto.match(/"(?:price|sellingPrice|spotPrice)":\s*"?([\d.]+)/)?.[1]);
   const de = Number(texto.match(/"listPrice":\s*"?([\d.]+)/)?.[1]);
@@ -166,8 +222,33 @@ function lerPrecoDaPagina(html: string): PrecoPagina | null {
 }
 
 function corBateUrl(cor: string, url: string): boolean {
-  if (/^\d{4,6}$/.test(cor.trim())) return url.includes(cor.trim()); // Farm: codigo da cor na URL
+  if (/^\d{4,6}$/.test(cor.trim())) {
+    // Farm: o codigo da cor FECHA o endereco (".../vestido-...-366459-57837/p"). Compara sem os
+    // zeros da frente ("7806" = "07806") e aceita o cadastro com o ultimo digito cortado
+    // ("5784" = "57842"). Antes bastava o codigo aparecer em qualquer lugar do endereco.
+    const deles = (url.match(/-([0-9a-zA-Z]+)\/p(\?|$)/)?.[1] ?? "").replace(/^0+/, "");
+    const nosso = cor.trim().replace(/^0+/, "");
+    if (!deles || !nosso) return false;
+    return deles === nosso || (nosso.length >= 4 && deles.length === nosso.length + 1 && deles.startsWith(nosso));
+  }
   return corBate(cor, url.replace(/[-_/]+/g, " "));
+}
+
+// Cores da peca para casar com o endereco. Na Farm, o cadastro sem cor ("Unico") traz a cor no
+// fim do nome ("Vestido Longo Lenco Paraty - 57813", "Calca Pregas - Caramelo Salgado"): usa isso
+// para casar, mas devolve a cor com o nome do NOSSO cadastro, que e' a chave do preco por cor.
+function coresParaCasar(peca: ProdutoCatalogo): { cor: string; chave: string }[] {
+  const saida: { cor: string; chave: string }[] = [];
+  for (const { cor } of peca.cores ?? []) {
+    if (!cor) continue;
+    if (semAcento(cor) !== "unico") {
+      saida.push({ cor, chave: cor });
+      continue;
+    }
+    const sufixo = peca.marca === "Farm" ? peca.nome.match(/\s-\s*([^-]+)$/)?.[1]?.trim() : undefined;
+    if (sufixo) saida.push({ cor, chave: sufixo });
+  }
+  return saida;
 }
 
 async function precoPeloMapa(peca: ProdutoCatalogo, urls: string[]): Promise<Record<string, unknown> | null> {
@@ -189,14 +270,30 @@ async function precoPeloMapa(peca: ProdutoCatalogo, urls: string[]): Promise<Rec
   if (candidatos.length === 0) return null;
   const melhorNota = candidatos[0].nota;
   const melhores = candidatos.filter((c) => c.nota === melhorNota).map((c) => c.url);
-  // ate' 6 paginas: primeiro as das nossas cores, depois as outras
-  const cores = (peca.cores ?? []).map((c) => c.cor).filter((c) => c && semAcento(c) !== "unico");
-  const daCor = melhores.filter((u) => cores.some((c) => corBateUrl(c, u)));
-  const paginas = Array.from(new Set([...daCor, ...melhores])).slice(0, 6);
+  const cores = coresParaCasar(peca);
+  let paginas: string[];
+  if (peca.marca === "Farm") {
+    // Farm: cada cor e' uma pagina propria e o codigo da cor fecha o endereco. Le a pagina de cada
+    // cor NOSSA (a de melhor nota entre as que passaram no nome); so' quando nenhuma cor nossa tem
+    // pagina le ate' 2 de outra cor, como referencia. Menos visitas ao site deles do que antes.
+    const dasNossas: string[] = [];
+    for (const cor of cores) {
+      const daCor = candidatos.filter((c) => corBateUrl(cor.chave, c.url));
+      if (daCor.length > 0) dasNossas.push(...daCor.filter((c) => c.nota === daCor[0].nota).slice(0, 2).map((c) => c.url));
+    }
+    paginas = Array.from(new Set(dasNossas.length > 0 ? dasNossas : melhores.slice(0, 2))).slice(0, 6);
+  } else {
+    // ate' 6 paginas: primeiro as das nossas cores, depois as outras
+    const daCor = melhores.filter((u) => cores.some((c) => corBateUrl(c.chave, u)));
+    paginas = Array.from(new Set([...daCor, ...melhores])).slice(0, 6);
+  }
 
-  let melhor: (PrecoPagina & { url: string }) | null = null;
+  let melhor: (PrecoPagina & { url: string }) | null = null; // menor preco entre as paginas lidas
+  let melhorDaCor: (PrecoPagina & { url: string }) | null = null; // idem, so' paginas de cor nossa
   let esgotadaEm: string | null = null; // pagina achada, mas sem estoque no site oficial
-  const porCor: { cor: string; por: number; de: number; url: string | null }[] = [];
+  // 19/12/2026: por cor guarda tambem os TAMANHOS que o site deles tem em estoque e, quando a
+  // pagina da cor existe mas esta' toda esgotada, "esgotado: true" (preco 0, tamanhos vazios).
+  const porCor: { cor: string; por: number; de: number; url: string | null; tamanhos?: string[]; esgotado?: boolean }[] = [];
   for (const url of paginas) {
     await dormir(PAUSA_MS);
     let preco: PrecoPagina | null = null;
@@ -208,23 +305,35 @@ async function precoPeloMapa(peca: ProdutoCatalogo, urls: string[]): Promise<Rec
       if (process.env.DEBUG_PRECOS) console.log(`    ${url} -> erro ${erro instanceof Error ? erro.message : erro}`);
       continue;
     }
-    if (process.env.DEBUG_PRECOS) console.log(`    ${url} -> ${preco ? `${preco.por} de ${preco.de} disp=${preco.disponivel}` : "sem preco"}`);
-    if (preco && !preco.disponivel) esgotadaEm ??= url;
-    if (!preco || !preco.disponivel) continue;
+    if (process.env.DEBUG_PRECOS) console.log(`    ${url} -> ${preco ? `${preco.por} de ${preco.de} disp=${preco.disponivel} tam=${(preco.tamanhos ?? []).join("/")}` : "sem preco"}`);
+    if (!preco) continue;
+    const coresDaPagina = cores.filter((c) => corBateUrl(c.chave, url));
+    if (!preco.disponivel) {
+      esgotadaEm ??= url;
+      for (const { cor } of coresDaPagina) {
+        if (!porCor.some((c) => c.cor === cor)) porCor.push({ cor, por: 0, de: preco.de, url, tamanhos: [], esgotado: true });
+      }
+      continue;
+    }
     if (!melhor || preco.por < melhor.por) melhor = { ...preco, url };
-    for (const cor of cores) {
-      if (!corBateUrl(cor, url)) continue;
+    if (coresDaPagina.length > 0 && (!melhorDaCor || preco.por < melhorDaCor.por)) melhorDaCor = { ...preco, url };
+    for (const { cor } of coresDaPagina) {
+      const entrada = { cor, por: preco.por, de: preco.de, url, ...(preco.tamanhos ? { tamanhos: preco.tamanhos } : {}) };
       const atual = porCor.find((c) => c.cor === cor);
-      if (!atual) porCor.push({ cor, por: preco.por, de: preco.de, url });
-      else if (preco.por < atual.por) Object.assign(atual, { por: preco.por, de: preco.de, url });
+      if (!atual) porCor.push(entrada);
+      else if (atual.esgotado || preco.por < atual.por) Object.assign(atual, { esgotado: undefined, ...entrada });
     }
   }
+  // Farm: o preco da linha e' o da NOSSA cor quando ela tem pagina com estoque (cada cor tem preco
+  // proprio la'); nas outras marcas segue o menor preco entre as paginas lidas, como sempre foi.
+  if (peca.marca === "Farm" && melhorDaCor) melhor = melhorDaCor;
   if (!melhor && esgotadaEm) {
     return {
       encontrado: true,
       esgotado: true,
       nome_encontrado: esgotadaEm.replace(/^https?:\/\/[^/]+\//, "").slice(0, 200),
-      url: esgotadaEm
+      url: esgotadaEm,
+      por_cor: porCor.length > 0 ? porCor : null
     };
   }
   if (!melhor) return null;

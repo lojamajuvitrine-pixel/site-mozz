@@ -43,7 +43,8 @@ async function buscarColecoesEPrecosOficiais() {
       nome: String(p.nome_encontrado ?? ""),
       url: p.url ?? null,
       atualizadoEm: String(p.atualizado_em),
-      porCor: Array.isArray(p.por_cor) ? p.por_cor : []
+      // 19/12/2026: cor esgotada no site oficial vem com preco 0 (so' interessa a regra de preco)
+      porCor: Array.isArray(p.por_cor) ? p.por_cor.filter((c: { por?: number }) => Number(c.por) > 0) : []
     });
   }
   return { colecoes, oficiais };
