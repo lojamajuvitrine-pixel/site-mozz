@@ -24411,7 +24411,7 @@
     "id": "16705470740",
     "nome": "Vestido Longo Manga Floral Leni",
     "marca": "Farm",
-    "preco": 698,
+    "preco": 599,
     "novo": true,
     "descricao": "Vestido longo manga estampado floral leni. possui decote em v profundo que valoriza a região do colo e costas, mangas bufantes que trazem movimento e um toque especial, além de amarração na cintura que define a peça com charme. ideal para eventos casuais e saídas especiais.",
     "cores": [
@@ -24426,13 +24426,11 @@
           "M",
           "G"
         ],
-        "tamanhosDisponiveis": [
-          "G"
-        ]
+        "tamanhosDisponiveis": []
       }
     ],
     "imagem": "/produtos/16749944893--unico--0.jpg",
-    "temEstoque": true,
+    "temEstoque": false,
     "gruposBlingPorCorTamanho": {
       "57826": {
         "G": [
@@ -30754,7 +30752,7 @@
     "id": "16710501215",
     "nome": "Vestido Emily",
     "marca": "NV",
-    "preco": 789,
+    "preco": 0,
     "novo": true,
     "descricao": "",
     "cores": [
@@ -39325,7 +39323,6 @@
           "G"
         ],
         "tamanhosDisponiveis": [
-          "M",
           "G"
         ]
       }
