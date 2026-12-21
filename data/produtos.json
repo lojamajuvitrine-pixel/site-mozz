@@ -23549,8 +23549,7 @@
           "40"
         ],
         "tamanhosDisponiveis": [
-          "34",
-          "40"
+          "34"
         ]
       }
     ],
@@ -24514,7 +24513,6 @@
           "G"
         ],
         "tamanhosDisponiveis": [
-          "P",
           "M",
           "G"
         ]
@@ -24586,8 +24584,7 @@
         ],
         "tamanhosDisponiveis": [
           "P",
-          "M",
-          "G"
+          "M"
         ]
       }
     ],
@@ -25692,13 +25689,11 @@
           "P",
           "M"
         ],
-        "tamanhosDisponiveis": [
-          "P"
-        ]
+        "tamanhosDisponiveis": []
       }
     ],
     "imagem": "/produtos/16747099595--unico--0.jpg",
-    "temEstoque": true,
+    "temEstoque": false,
     "gruposBlingPorCorTamanho": {
       "57880": {
         "M": [
@@ -30688,8 +30683,7 @@
           "42"
         ],
         "tamanhosDisponiveis": [
-          "40",
-          "42"
+          "40"
         ]
       }
     ],
@@ -30757,7 +30751,7 @@
     "id": "16710501215",
     "nome": "Vestido Emily",
     "marca": "NV",
-    "preco": 789,
+    "preco": 0,
     "novo": true,
     "descricao": "",
     "cores": [
@@ -39580,9 +39574,8 @@
           "G"
         ],
         "tamanhosDisponiveis": [
-          "P",
-          "M",
-          "G"
+          "G",
+          "M"
         ]
       }
     ],
