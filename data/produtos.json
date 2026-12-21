@@ -23278,8 +23278,7 @@
           "G"
         ],
         "tamanhosDisponiveis": [
-          "P",
-          "M"
+          "P"
         ]
       }
     ],
@@ -23755,8 +23754,7 @@
         "tamanhosDisponiveis": [
           "38",
           "40",
-          "42",
-          "44"
+          "42"
         ]
       },
       {
@@ -38992,8 +38990,7 @@
           "G"
         ],
         "tamanhosDisponiveis": [
-          "PP",
-          "M"
+          "PP"
         ]
       },
       {
@@ -39979,13 +39976,11 @@
         "tamanhos": [
           "M"
         ],
-        "tamanhosDisponiveis": [
-          "M"
-        ]
+        "tamanhosDisponiveis": []
       }
     ],
     "imagem": null,
-    "temEstoque": true
+    "temEstoque": false
   },
   {
     "id": "16752921913",
