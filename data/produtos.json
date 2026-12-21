@@ -3649,7 +3649,12 @@
     "cores": [
       {
         "cor": "LARANJA VELUDO",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16638402736--laranja-veludo--0.jpg",
+          "/produtos/16638402736--laranja-veludo--1.jpg",
+          "/produtos/16638402736--laranja-veludo--2.jpg",
+          "/produtos/16638402736--laranja-veludo--3.jpg"
+        ],
         "tamanhos": [
           "36",
           "38"
@@ -3660,7 +3665,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16638402736--laranja-veludo--0.jpg",
     "temEstoque": true
   },
   {
@@ -30752,7 +30757,7 @@
     "id": "16710501215",
     "nome": "Vestido Emily",
     "marca": "NV",
-    "preco": 0,
+    "preco": 789,
     "novo": true,
     "descricao": "",
     "cores": [
@@ -34097,8 +34102,8 @@
           "G"
         ],
         "tamanhosDisponiveis": [
-          "M",
-          "P"
+          "P",
+          "M"
         ]
       }
     ],
