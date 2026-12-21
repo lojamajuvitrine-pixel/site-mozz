@@ -23258,6 +23258,48 @@
     "temEstoque": false
   },
   {
+    "id": "16708380306",
+    "nome": "Vestido Longo Boho do Amor",
+    "marca": "Farm",
+    "preco": 479,
+    "novo": true,
+    "descricao": "",
+    "cores": [
+      {
+        "cor": "57867",
+        "imagens": [
+          "/produtos/16753518559--unico--0.jpg",
+          "/produtos/16753518559--unico--1.jpg",
+          "/produtos/16753518559--unico--2.jpg"
+        ],
+        "tamanhos": [
+          "P",
+          "M",
+          "G"
+        ],
+        "tamanhosDisponiveis": [
+          "P",
+          "M"
+        ]
+      }
+    ],
+    "imagem": "/produtos/16753518559--unico--0.jpg",
+    "temEstoque": true,
+    "gruposBlingPorCorTamanho": {
+      "57867": {
+        "P": [
+          "16753518559"
+        ],
+        "M": [
+          "16750024214"
+        ],
+        "G": [
+          "16708380306"
+        ]
+      }
+    }
+  },
+  {
     "id": "16750120212",
     "nome": "Vestido Pesponto Midi",
     "marca": "Farm",
@@ -24169,43 +24211,6 @@
         ],
         "P": [
           "16708390248"
-        ]
-      }
-    }
-  },
-  {
-    "id": "16708380306",
-    "nome": "Vestido Longo Boho do Amor",
-    "marca": "Farm",
-    "preco": 479,
-    "novo": true,
-    "descricao": "",
-    "cores": [
-      {
-        "cor": "57867",
-        "imagens": [
-          "/produtos/16750024214--unico--0.jpg",
-          "/produtos/16750024214--unico--1.jpg",
-          "/produtos/16750024214--unico--2.jpg"
-        ],
-        "tamanhos": [
-          "M",
-          "G"
-        ],
-        "tamanhosDisponiveis": [
-          "M"
-        ]
-      }
-    ],
-    "imagem": "/produtos/16750024214--unico--0.jpg",
-    "temEstoque": true,
-    "gruposBlingPorCorTamanho": {
-      "57867": {
-        "M": [
-          "16750024214"
-        ],
-        "G": [
-          "16708380306"
         ]
       }
     }
@@ -30751,7 +30756,7 @@
     "id": "16710501215",
     "nome": "Vestido Emily",
     "marca": "NV",
-    "preco": 0,
+    "preco": 789,
     "novo": true,
     "descricao": "",
     "cores": [
@@ -35075,7 +35080,6 @@
         ],
         "tamanhosDisponiveis": [
           "32",
-          "34",
           "42"
         ]
       },
@@ -39574,8 +39578,8 @@
           "G"
         ],
         "tamanhosDisponiveis": [
-          "G",
-          "M"
+          "M",
+          "G"
         ]
       }
     ],
@@ -39961,6 +39965,28 @@
         ]
       }
     }
+  },
+  {
+    "id": "16753517078",
+    "nome": "Bata Tapete de Flor",
+    "marca": "Farm",
+    "preco": 379,
+    "novo": true,
+    "descricao": "",
+    "cores": [
+      {
+        "cor": "Único",
+        "imagens": [],
+        "tamanhos": [
+          "M"
+        ],
+        "tamanhosDisponiveis": [
+          "M"
+        ]
+      }
+    ],
+    "imagem": null,
+    "temEstoque": true
   },
   {
     "id": "16752921913",
