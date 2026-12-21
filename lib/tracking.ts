@@ -52,7 +52,9 @@ export function rastrearVisualizarProduto(item: ItemRastreado) {
   window.fbq?.("track", "ViewContent", {
     content_ids: [item.id],
     content_name: item.nome,
-    content_type: "product",
+    // 20/12/2026 (Brunno aprovou): o id aqui e' o do produto, que no catalogo da Meta e' o
+    // item_group_id - "product_group" faz o remarketing de catalogo achar a peca certa.
+    content_type: "product_group",
     value: item.preco,
     currency: "BRL"
   });
