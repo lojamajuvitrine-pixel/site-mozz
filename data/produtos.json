@@ -24468,8 +24468,8 @@
           "G"
         ],
         "tamanhosDisponiveis": [
-          "G",
-          "PP"
+          "PP",
+          "G"
         ]
       }
     ],
@@ -26077,8 +26077,6 @@
           "G"
         ],
         "tamanhosDisponiveis": [
-          "P",
-          "M",
           "G"
         ]
       }
@@ -30738,7 +30736,7 @@
     "id": "16710501215",
     "nome": "Vestido Emily",
     "marca": "NV",
-    "preco": 0,
+    "preco": 789,
     "novo": true,
     "descricao": "",
     "cores": [
@@ -32517,9 +32515,9 @@
           "XG"
         ],
         "tamanhosDisponiveis": [
+          "M",
           "G",
-          "GG",
-          "M"
+          "GG"
         ]
       },
       {
@@ -34081,7 +34079,6 @@
           "G"
         ],
         "tamanhosDisponiveis": [
-          "P",
           "M"
         ]
       }
@@ -39945,6 +39942,26 @@
     }
   },
   {
+    "id": "16754067908",
+    "nome": "VESTIDO RECANTO",
+    "marca": "Farm",
+    "preco": 579,
+    "novo": false,
+    "descricao": "",
+    "cores": [
+      {
+        "cor": "Único",
+        "imagens": [],
+        "tamanhos": [
+          "M"
+        ],
+        "tamanhosDisponiveis": []
+      }
+    ],
+    "imagem": null,
+    "temEstoque": false
+  },
+  {
     "id": "16753517078",
     "nome": "Bata Tapete de Flor",
     "marca": "Farm",
@@ -40410,8 +40427,7 @@
           "P"
         ],
         "tamanhosDisponiveis": [
-          "PP",
-          "P"
+          "PP"
         ]
       }
     ],
