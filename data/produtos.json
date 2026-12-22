@@ -6846,13 +6846,11 @@
           "38",
           "42"
         ],
-        "tamanhosDisponiveis": [
-          "42"
-        ]
+        "tamanhosDisponiveis": []
       }
     ],
     "imagem": "/produtos/16628465490--demerara--0.jpg",
-    "temEstoque": true
+    "temEstoque": false
   },
   {
     "id": "16628462502",
