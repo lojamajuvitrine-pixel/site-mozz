@@ -267,15 +267,23 @@ async function obterAccessToken(): Promise<string> {
 
 async function blingFetch<T>(caminho: string, init?: RequestInit): Promise<T> {
   const token = await obterAccessToken();
-  const resposta = await fetch(`${BLING_HOST}${caminho}`, {
-    ...init,
-    headers: {
-      Authorization: `Bearer ${token}`,
-      "Content-Type": "application/json",
-      "enable-jwt": "1",
-      ...(init?.headers ?? {}),
-    },
-  });
+  // 23/12/2026: o Bling aceita so' 3 chamadas por segundo e respondia 429 ("limite de requisicoes")
+  // na baixa de estoque feita logo depois de criar o pedido - o estoque da venda do site ficava sem
+  // lancar e a peca voltava a aparecer a' venda no sync seguinte. Agora espera e tenta de novo.
+  let resposta: Response;
+  for (let tentativa = 1; ; tentativa++) {
+    resposta = await fetch(`${BLING_HOST}${caminho}`, {
+      ...init,
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+        "enable-jwt": "1",
+        ...(init?.headers ?? {}),
+      },
+    });
+    if (resposta.status !== 429 || tentativa >= 4) break;
+    await new Promise((r) => setTimeout(r, 1200 * tentativa));
+  }
 
   if (!resposta.ok) {
     const texto = await resposta.text();
