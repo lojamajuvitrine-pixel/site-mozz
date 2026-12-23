@@ -236,8 +236,9 @@ export default async function Home() {
   const natal = natalAtivo();
   const reveillon = reveillonAtivo();
   // 20/12/2026 (Brunno): o Reveillon assume o banner principal ja', no lugar do Natal.
+  // 23/12/2026 (Brunno aprovou): o prazo nao alcanca mais a virada - o banner vira Verao/ferias.
   const heroi = reveillon && fotoReveillon
-    ? { sobre: "Réveillon Mozz", titulo: "Branco para a virada", botao: "Ver looks", href: "/reveillon", foto: fotoReveillon, alt: "Peça branca para o Réveillon na Mozz" }
+    ? { sobre: "Verão Mozz", titulo: "Farm, NV e Animale para as férias", botao: "Ver novidades", href: "/novidades", foto: fotoReveillon, alt: "Peça de verão na Mozz" }
     : natal
       ? { sobre: "Natal Mozz", titulo: "Presentes para quem você ama", botao: "Ver presentes", href: "/presentes", foto: "/capa-nv.jpg", alt: "Campanha NV na Mozz" }
       : { sobre: "Novidades", titulo: "O melhor de cinco marcas em um só lugar", botao: "Ver novidades", href: "/novidades", foto: "/capa-nv.jpg", alt: "Campanha NV na Mozz" };

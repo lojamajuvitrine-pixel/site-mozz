@@ -23,7 +23,7 @@ export default async function PaginaReveillon({ searchParams }: { searchParams?:
   return (
     <section className="py-8">
       <h1 className="font-serif text-3xl mb-1">Branco para a virada</h1>
-      <p className="text-[14.5px] text-mozz-gray mb-4">Peças brancas e de festa para o Réveillon.</p>
+      <p className="text-[14.5px] text-mozz-gray mb-4">Peças brancas para o Réveillon. Retire na loja em Reserva até 30/12.</p>
       <ChipsFiltro
         ativo={para ?? "todos"}
         opcoes={[

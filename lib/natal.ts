@@ -24,9 +24,9 @@ export function mensagemNatal(agora = new Date()): string | null {
   if (hoje <= "2026-12-15") return "Natal: compre até 15/12 com SEDEX e receba antes do dia 24";
   if (hoje <= "2026-12-17") return "Sul, Sudeste e Centro-Oeste: ainda dá tempo com SEDEX até 17/12";
   // 12/12/2026 (Brunno aprovou): depois do ultimo prazo do SEDEX, so' retirada na loja ate' 24/12.
-  if (hoje <= "2026-12-24") return "Presente de última hora? Retire na loja em Reserva até 24/12";
-  // Reveillon (20/12/2026, Brunno aprovou): depois do Natal, retirada na loja ate' 30/12.
-  if (hoje <= "2026-12-30") return "Look da virada: retire na loja em Reserva até 30/12";
+  // 23/12/2026 (Brunno aprovou): o prazo dos Correios ja' nao alcanca a virada e a faixa de
+  // "retire na loja" afastava quem vem de outros estados - vira a faixa de verao/ferias.
+  if (hoje <= "2026-12-30") return "Verão Mozz: peças para as suas férias de janeiro · Troca em 30 dias";
   return null;
 }
 
@@ -50,4 +50,13 @@ const CHEGADA_LIMITE_REVEILLON = "2026-12-30";
 export function chegaAntesDoReveillon(prazoDias: number, agora = new Date()): boolean {
   if (!prazoDias || prazoDias <= 0) return false;
   return dataDeChegada(prazoDias, agora) <= CHEGADA_LIMITE_REVEILLON;
+}
+
+// 23/12/2026 (Brunno aprovou): quando o prazo nao alcanca a virada, o frete mostra que a peca
+// chega em janeiro. So' ate' 30/12 - depois disso o selo some sozinho.
+export function chegaEmJaneiro(prazoDias: number, agora = new Date()): boolean {
+  if (!prazoDias || prazoDias <= 0) return false;
+  if (hojeEmBrasilia(agora) > CHEGADA_LIMITE_REVEILLON) return false;
+  const chegada = dataDeChegada(prazoDias, agora);
+  return chegada > CHEGADA_LIMITE_REVEILLON && chegada <= "2027-01-31";
 }
