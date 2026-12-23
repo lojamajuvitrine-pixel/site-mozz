@@ -16606,7 +16606,6 @@
           "48"
         ],
         "tamanhosDisponiveis": [
-          "44",
           "38"
         ]
       }
@@ -23447,14 +23446,11 @@
           "M",
           "G"
         ],
-        "tamanhosDisponiveis": [
-          "P",
-          "G"
-        ]
+        "tamanhosDisponiveis": []
       }
     ],
     "imagem": "/produtos/16750499950--unico--0.jpg",
-    "temEstoque": true,
+    "temEstoque": false,
     "gruposBlingPorCorTamanho": {
       "070806": {
         "P": [
@@ -23534,7 +23530,6 @@
           "42"
         ],
         "tamanhosDisponiveis": [
-          "34",
           "38",
           "40",
           "42"
@@ -25835,7 +25830,8 @@
           "G"
         ],
         "tamanhosDisponiveis": [
-          "G"
+          "G",
+          "P"
         ]
       }
     ],
@@ -27012,10 +27008,9 @@
           "GG"
         ],
         "tamanhosDisponiveis": [
-          "P",
-          "M",
+          "GG",
           "G",
-          "GG"
+          "P"
         ]
       },
       {
@@ -29263,11 +29258,13 @@
           "34",
           "38"
         ],
-        "tamanhosDisponiveis": []
+        "tamanhosDisponiveis": [
+          "34"
+        ]
       }
     ],
     "imagem": "/produtos/16713889677--unico--0.jpg",
-    "temEstoque": false,
+    "temEstoque": true,
     "gruposBlingPorCorTamanho": {
       "07710": {
         "34": [
@@ -29948,11 +29945,13 @@
           "P",
           "M"
         ],
-        "tamanhosDisponiveis": []
+        "tamanhosDisponiveis": [
+          "P"
+        ]
       }
     ],
     "imagem": "/produtos/16712909001--unico--0.jpg",
-    "temEstoque": false,
+    "temEstoque": true,
     "gruposBlingPorCorTamanho": {
       "1194": {
         "P": [
@@ -30477,6 +30476,7 @@
           "38"
         ],
         "tamanhosDisponiveis": [
+          "36",
           "38"
         ]
       }
@@ -33728,7 +33728,8 @@
         ],
         "tamanhosDisponiveis": [
           "34",
-          "38"
+          "38",
+          "42"
         ]
       }
     ],
@@ -37093,7 +37094,6 @@
           "M"
         ],
         "tamanhosDisponiveis": [
-          "P",
           "M"
         ]
       }
@@ -44978,11 +44978,13 @@
         "tamanhos": [
           "36"
         ],
-        "tamanhosDisponiveis": []
+        "tamanhosDisponiveis": [
+          "36"
+        ]
       }
     ],
     "imagem": null,
-    "temEstoque": false,
+    "temEstoque": true,
     "_corCodigo": "75579"
   },
   {
