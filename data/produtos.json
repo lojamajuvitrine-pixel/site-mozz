@@ -1,5 +1,71 @@
 [
   {
+    "id": "16754706837",
+    "nome": "VESTIDO LONGO COQUEIRO",
+    "marca": "Farm",
+    "preco": 498,
+    "novo": false,
+    "descricao": "",
+    "cores": [
+      {
+        "cor": "Único",
+        "imagens": [],
+        "tamanhos": [
+          "Único"
+        ],
+        "tamanhosDisponiveis": []
+      }
+    ],
+    "imagem": null,
+    "temEstoque": false
+  },
+  {
+    "id": "16754697575",
+    "nome": "BONÉ FOXTON",
+    "marca": "Foxton",
+    "preco": 99,
+    "novo": false,
+    "descricao": "",
+    "cores": [
+      {
+        "cor": "Único",
+        "imagens": [],
+        "tamanhos": [
+          "Único"
+        ],
+        "tamanhosDisponiveis": []
+      }
+    ],
+    "imagem": null,
+    "temEstoque": false
+  },
+  {
+    "id": "16754658635",
+    "nome": "Vestido Cropped Chita Pintada - G - 58920",
+    "marca": "Farm",
+    "preco": 429,
+    "novo": true,
+    "descricao": "Vestido cropped estampado chita pintada. apresenta decote redondo e mangas curtas que adicionam leveza à peça. o corte fluido proporciona movimento e conforto, ideal para momentos casuais e encontros descontraídos. confeccionado com cuidado, eleva qualquer look do dia a dia com originalidade e estilo.",
+    "cores": [
+      {
+        "cor": "Único",
+        "imagens": [
+          "/produtos/16754658635--unico--0.jpg",
+          "/produtos/16754658635--unico--1.jpg",
+          "/produtos/16754658635--unico--2.jpg"
+        ],
+        "tamanhos": [
+          "Único"
+        ],
+        "tamanhosDisponiveis": [
+          "Único"
+        ]
+      }
+    ],
+    "imagem": "/produtos/16754658635--unico--0.jpg",
+    "temEstoque": true
+  },
+  {
     "id": "16752911527",
     "nome": "POLO PIQUET BASICA RIO 26",
     "marca": "Foxton",
@@ -142,6 +208,102 @@
     ],
     "imagem": null,
     "temEstoque": false
+  },
+  {
+    "id": "16737039490",
+    "nome": "Huawei Watch Gt Runner 2",
+    "marca": "Huawei",
+    "preco": 1740,
+    "novo": false,
+    "descricao": "",
+    "cores": [
+      {
+        "cor": "Único",
+        "imagens": [
+          "/produtos/16737039490--unico--0.jpg"
+        ],
+        "tamanhos": [
+          "Único"
+        ],
+        "tamanhosDisponiveis": [
+          "Único"
+        ]
+      }
+    ],
+    "imagem": "/produtos/16737039490--unico--0.jpg",
+    "temEstoque": true
+  },
+  {
+    "id": "16737037501",
+    "nome": "Huawei Watch Fit 5 Pro",
+    "marca": "Huawei",
+    "preco": 1340,
+    "novo": false,
+    "descricao": "",
+    "cores": [
+      {
+        "cor": "Branco",
+        "imagens": [
+          "/produtos/16737037501--branco--0.jpg"
+        ],
+        "tamanhos": [
+          "Único"
+        ],
+        "tamanhosDisponiveis": [
+          "Único"
+        ]
+      },
+      {
+        "cor": "Preto",
+        "imagens": [
+          "/produtos/16737037501--preto--0.jpg"
+        ],
+        "tamanhos": [
+          "Único"
+        ],
+        "tamanhosDisponiveis": [
+          "Único"
+        ]
+      }
+    ],
+    "imagem": "/produtos/16737037501--branco--0.jpg",
+    "temEstoque": true
+  },
+  {
+    "id": "16736944562",
+    "nome": "Huawei Watch Fit 5",
+    "marca": "Huawei",
+    "preco": 940,
+    "novo": false,
+    "descricao": "",
+    "cores": [
+      {
+        "cor": "Branca",
+        "imagens": [
+          "/produtos/16736944562--branca--0.jpg"
+        ],
+        "tamanhos": [
+          "Único"
+        ],
+        "tamanhosDisponiveis": [
+          "Único"
+        ]
+      },
+      {
+        "cor": "Preta",
+        "imagens": [
+          "/produtos/16736944562--preta--0.jpg"
+        ],
+        "tamanhos": [
+          "Único"
+        ],
+        "tamanhosDisponiveis": [
+          "Único"
+        ]
+      }
+    ],
+    "imagem": "/produtos/16736944562--branca--0.jpg",
+    "temEstoque": true
   },
   {
     "id": "16725437326",
@@ -8109,8 +8271,8 @@
           "GG"
         ],
         "tamanhosDisponiveis": [
-          "G",
-          "GG"
+          "GG",
+          "G"
         ]
       },
       {
@@ -23252,6 +23414,366 @@
     "temEstoque": false
   },
   {
+    "id": "16706216612",
+    "nome": "Vestido Longo Coqueiro Sereno",
+    "marca": "Farm",
+    "preco": 429,
+    "novo": true,
+    "descricao": "Vestido longo estampado coqueiro sereno. com modelagem sem alças e detalhe de amarração no pescoço, traz um toque casual ao visual. seu comprimento longo e corte fluido são perfeitos para um passeio à beira-mar ou um dia ensolarado. acabamento impecável é ideal para aproveitar o verão com estilo.",
+    "cores": [
+      {
+        "cor": "57808",
+        "imagens": [
+          "/produtos/16754662430--unico--0.jpg",
+          "/produtos/16754662430--unico--1.jpg"
+        ],
+        "tamanhos": [
+          "PP",
+          "P",
+          "M"
+        ],
+        "tamanhosDisponiveis": [
+          "PP",
+          "P",
+          "M"
+        ]
+      }
+    ],
+    "imagem": "/produtos/16754662430--unico--0.jpg",
+    "temEstoque": true,
+    "gruposBlingPorCorTamanho": {
+      "57808": {
+        "PP": [
+          "16754662430"
+        ],
+        "M": [
+          "16706217742"
+        ],
+        "P": [
+          "16706216612"
+        ]
+      }
+    }
+  },
+  {
+    "id": "16705697402",
+    "nome": "Vestido Tshirt Big Patch Tropical",
+    "marca": "Farm",
+    "preco": 298,
+    "novo": true,
+    "descricao": "Vestido T-Shirt Big Estampado Patch Tropical. com design leve e moderno, este vestido apresenta corte solto com mangas amplas e decote redondo, ideal para um visual casual e sofisticado. os acabamentos refinados e a estampa exclusiva elevam a peça, perfeita para encontros descontraídos ou passeios no fim de semana.",
+    "cores": [
+      {
+        "cor": "57810",
+        "imagens": [
+          "/produtos/16754661653--unico--0.jpg",
+          "/produtos/16754661653--unico--1.jpg"
+        ],
+        "tamanhos": [
+          "P",
+          "M"
+        ],
+        "tamanhosDisponiveis": [
+          "M"
+        ]
+      }
+    ],
+    "imagem": "/produtos/16754661653--unico--0.jpg",
+    "temEstoque": true,
+    "gruposBlingPorCorTamanho": {
+      "57810": {
+        "M": [
+          "16754661653"
+        ],
+        "P": [
+          "16705697402"
+        ]
+      }
+    }
+  },
+  {
+    "id": "16747081707",
+    "nome": "Vestido Curto Manga Jardim de Azaleia",
+    "marca": "Farm",
+    "preco": 479,
+    "novo": true,
+    "descricao": "Vestido Curto Farm Jardim de Azaleias: charme e frescor em uma peça única para seu guarda-roupa. Com estampa exclusiva de azaleias em fundo azul vibrante, este vestido curto é perfeito para ocasiões casuais e eventos de verão. Seu design traz recortes laterais que valorizam a silhueta, além de alças largas que proporcionam conforto e sustentação. A saia fluida garante liberdade de movimento, enquanto o tecido leve e respirável mantém a sensação de frescor durante todo o dia. Ideal para quem busca estilo aliado à praticidade, o Vestido Farm Jardim de Azaleias destaca-se por seu toque delicado e sofisticado, perfeito para looks que inspiram leveza e elegância natural.",
+    "cores": [
+      {
+        "cor": "59025",
+        "imagens": [],
+        "tamanhos": [
+          "M",
+          "G"
+        ],
+        "tamanhosDisponiveis": [
+          "M",
+          "G"
+        ]
+      }
+    ],
+    "imagem": null,
+    "temEstoque": true,
+    "gruposBlingPorCorTamanho": {
+      "59025": {
+        "G": [
+          "16754654877"
+        ],
+        "M": [
+          "16747081707"
+        ]
+      }
+    }
+  },
+  {
+    "id": "16705788100",
+    "nome": "Vestido Longo Ombro So",
+    "marca": "Farm",
+    "preco": 449,
+    "novo": true,
+    "descricao": "vestido longo ombro só. com design assimétrico e alças delicadas, este vestido destaca os ombros e oferece um toque moderno. confeccionado em tecido leve, proporciona movimento e conforto. sua modelagem fluida é perfeita para ocasiões casuais e passeios ao ar livre, tornando-se um essencial no guarda-roupa de verão.",
+    "cores": [
+      {
+        "cor": "07742",
+        "imagens": [
+          "/produtos/16754649023--unico--0.jpg",
+          "/produtos/16754649023--unico--1.jpg",
+          "/produtos/16754649023--unico--2.jpg"
+        ],
+        "tamanhos": [
+          "P",
+          "M"
+        ],
+        "tamanhosDisponiveis": []
+      },
+      {
+        "cor": "07708",
+        "imagens": [
+          "/produtos/16705788100--unico--0.jpg",
+          "/produtos/16705788100--unico--1.jpg",
+          "/produtos/16705788100--unico--2.jpg"
+        ],
+        "tamanhos": [
+          "P"
+        ],
+        "tamanhosDisponiveis": [
+          "P"
+        ]
+      }
+    ],
+    "imagem": "/produtos/16754649023--unico--0.jpg",
+    "temEstoque": true,
+    "gruposBlingPorCorTamanho": {
+      "07742": {
+        "M": [
+          "16754649023"
+        ],
+        "P": [
+          "16707607896"
+        ]
+      },
+      "07708": {
+        "P": [
+          "16705788100"
+        ]
+      }
+    }
+  },
+  {
+    "id": "16705474430",
+    "nome": "Vestido Longo Manga Jardim De Azaleias",
+    "marca": "Farm",
+    "preco": 598,
+    "novo": true,
+    "descricao": "",
+    "cores": [
+      {
+        "cor": "59025",
+        "imagens": [],
+        "tamanhos": [
+          "P",
+          "M"
+        ],
+        "tamanhosDisponiveis": [
+          "M"
+        ]
+      }
+    ],
+    "imagem": null,
+    "temEstoque": true,
+    "gruposBlingPorCorTamanho": {
+      "59025": {
+        "M": [
+          "16754647180"
+        ],
+        "P": [
+          "16705474430"
+        ]
+      }
+    }
+  },
+  {
+    "id": "16705794330",
+    "nome": "Calça Pregas",
+    "marca": "Farm",
+    "preco": 398,
+    "novo": true,
+    "descricao": "calça pregas. com modelagem ampla e leve, esta calça combina conforto e estilo em um corte contemporâneo. as pregas frontais trazem um toque moderno e fluido, ideal para ocasiões casuais ou encontros que pedem um visual despojado e ao mesmo tempo refinado. a cintura é ajustada, garantindo um caimento perfeito.",
+    "cores": [
+      {
+        "cor": "01071",
+        "imagens": [
+          "/produtos/16754642493--unico--0.jpg",
+          "/produtos/16754642493--unico--1.jpg"
+        ],
+        "tamanhos": [
+          "P",
+          "M",
+          "G",
+          "GG"
+        ],
+        "tamanhosDisponiveis": [
+          "P",
+          "M",
+          "G"
+        ]
+      },
+      {
+        "cor": "0013",
+        "imagens": [
+          "/produtos/16706208735--unico--0.jpg",
+          "/produtos/16706208735--unico--1.jpg",
+          "/produtos/16706208735--unico--2.jpg"
+        ],
+        "tamanhos": [
+          "P",
+          "M",
+          "G",
+          "GG"
+        ],
+        "tamanhosDisponiveis": [
+          "G",
+          "GG"
+        ]
+      }
+    ],
+    "imagem": "/produtos/16754642493--unico--0.jpg",
+    "temEstoque": true,
+    "gruposBlingPorCorTamanho": {
+      "01071": {
+        "M": [
+          "16754642493"
+        ],
+        "GG": [
+          "16706229397"
+        ],
+        "G": [
+          "16705794707"
+        ],
+        "P": [
+          "16705794330"
+        ]
+      },
+      "0013": {
+        "GG": [
+          "16706208735"
+        ],
+        "G": [
+          "16706208663"
+        ],
+        "M": [
+          "16706208611"
+        ],
+        "P": [
+          "16706208527"
+        ]
+      }
+    }
+  },
+  {
+    "id": "16708383191",
+    "nome": "Vestido Midi Flor Nana",
+    "marca": "Farm",
+    "preco": 579,
+    "novo": true,
+    "descricao": "vestido midi estampado flor nana. esse modelo deslumbrante possui decote em v profundo com delicada cordinha para ajuste, valorizando o busto. as mangas curtas elevam o design casual, e a cintura levemente destacada confere fluidez à saia. uma escolha versátil para almoços ao ar livre ou passeios pela cidade.",
+    "cores": [
+      {
+        "cor": "57787",
+        "imagens": [
+          "/produtos/16754641228--unico--0.jpg",
+          "/produtos/16754641228--unico--1.jpg",
+          "/produtos/16754641228--unico--2.jpg",
+          "/produtos/16754641228--unico--3.jpg",
+          "/produtos/16754641228--unico--4.jpg"
+        ],
+        "tamanhos": [
+          "P",
+          "M",
+          "G"
+        ],
+        "tamanhosDisponiveis": [
+          "M",
+          "G"
+        ]
+      }
+    ],
+    "imagem": "/produtos/16754641228--unico--0.jpg",
+    "temEstoque": true,
+    "gruposBlingPorCorTamanho": {
+      "57787": {
+        "G": [
+          "16754641228"
+        ],
+        "M": [
+          "16754641158"
+        ],
+        "P": [
+          "16708383191"
+        ]
+      }
+    }
+  },
+  {
+    "id": "16754624045",
+    "nome": "Vestido Feira de Legumes",
+    "marca": "Farm",
+    "preco": 449,
+    "novo": true,
+    "descricao": "",
+    "cores": [
+      {
+        "cor": "57880",
+        "imagens": [],
+        "tamanhos": [
+          "PP",
+          "P",
+          "M"
+        ],
+        "tamanhosDisponiveis": [
+          "PP",
+          "P",
+          "M"
+        ]
+      }
+    ],
+    "imagem": null,
+    "temEstoque": true,
+    "gruposBlingPorCorTamanho": {
+      "57880": {
+        "PP": [
+          "16754625378"
+        ],
+        "P": [
+          "16754625186"
+        ],
+        "M": [
+          "16754624045"
+        ]
+      }
+    }
+  },
+  {
     "id": "16708380306",
     "nome": "Vestido Longo Boho do Amor",
     "marca": "Farm",
@@ -25062,9 +25584,9 @@
           "G"
         ],
         "tamanhosDisponiveis": [
-          "G",
+          "PP",
           "P",
-          "PP"
+          "G"
         ]
       }
     ],
@@ -25829,8 +26351,8 @@
           "G"
         ],
         "tamanhosDisponiveis": [
-          "G",
-          "P"
+          "P",
+          "G"
         ]
       }
     ],
@@ -27007,9 +27529,9 @@
           "GG"
         ],
         "tamanhosDisponiveis": [
-          "GG",
+          "P",
           "G",
-          "P"
+          "GG"
         ]
       },
       {
@@ -30728,7 +31250,7 @@
     "id": "16710501215",
     "nome": "Vestido Emily",
     "marca": "NV",
-    "preco": 0,
+    "preco": 789,
     "novo": true,
     "descricao": "",
     "cores": [
@@ -34122,56 +34644,6 @@
     }
   },
   {
-    "id": "16705788100",
-    "nome": "Vestido Longo Ombro So",
-    "marca": "Farm",
-    "preco": 449,
-    "novo": true,
-    "descricao": "vestido longo ombro só. com design assimétrico e alças delicadas, este vestido destaca os ombros e oferece um toque moderno. confeccionado em tecido leve, proporciona movimento e conforto. sua modelagem fluida é perfeita para ocasiões casuais e passeios ao ar livre, tornando-se um essencial no guarda-roupa de verão.",
-    "cores": [
-      {
-        "cor": "07742",
-        "imagens": [
-          "/produtos/16707607896--unico--0.jpg",
-          "/produtos/16707607896--unico--1.jpg",
-          "/produtos/16707607896--unico--2.jpg"
-        ],
-        "tamanhos": [
-          "P"
-        ],
-        "tamanhosDisponiveis": []
-      },
-      {
-        "cor": "07708",
-        "imagens": [
-          "/produtos/16705788100--unico--0.jpg",
-          "/produtos/16705788100--unico--1.jpg",
-          "/produtos/16705788100--unico--2.jpg"
-        ],
-        "tamanhos": [
-          "P"
-        ],
-        "tamanhosDisponiveis": [
-          "P"
-        ]
-      }
-    ],
-    "imagem": "/produtos/16707607896--unico--0.jpg",
-    "temEstoque": true,
-    "gruposBlingPorCorTamanho": {
-      "07742": {
-        "P": [
-          "16707607896"
-        ]
-      },
-      "07708": {
-        "P": [
-          "16705788100"
-        ]
-      }
-    }
-  },
-  {
     "id": "16707607175",
     "nome": "Vestido Midi Tapete de Flor",
     "marca": "Farm",
@@ -37153,79 +37625,6 @@
     }
   },
   {
-    "id": "16705794330",
-    "nome": "Calça Pregas",
-    "marca": "Farm",
-    "preco": 398,
-    "novo": true,
-    "descricao": "calça pregas. com modelagem ampla e leve, esta calça combina conforto e estilo em um corte contemporâneo. as pregas frontais trazem um toque moderno e fluido, ideal para ocasiões casuais ou encontros que pedem um visual despojado e ao mesmo tempo refinado. a cintura é ajustada, garantindo um caimento perfeito.",
-    "cores": [
-      {
-        "cor": "01071",
-        "imagens": [
-          "/produtos/16706229397--unico--0.jpg",
-          "/produtos/16706229397--unico--1.jpg"
-        ],
-        "tamanhos": [
-          "P",
-          "G",
-          "GG"
-        ],
-        "tamanhosDisponiveis": [
-          "P",
-          "G"
-        ]
-      },
-      {
-        "cor": "0013",
-        "imagens": [
-          "/produtos/16706208735--unico--0.jpg",
-          "/produtos/16706208735--unico--1.jpg",
-          "/produtos/16706208735--unico--2.jpg"
-        ],
-        "tamanhos": [
-          "P",
-          "M",
-          "G",
-          "GG"
-        ],
-        "tamanhosDisponiveis": [
-          "G",
-          "GG"
-        ]
-      }
-    ],
-    "imagem": "/produtos/16706229397--unico--0.jpg",
-    "temEstoque": true,
-    "gruposBlingPorCorTamanho": {
-      "01071": {
-        "GG": [
-          "16706229397"
-        ],
-        "G": [
-          "16705794707"
-        ],
-        "P": [
-          "16705794330"
-        ]
-      },
-      "0013": {
-        "GG": [
-          "16706208735"
-        ],
-        "G": [
-          "16706208663"
-        ],
-        "M": [
-          "16706208611"
-        ],
-        "P": [
-          "16706208527"
-        ]
-      }
-    }
-  },
-  {
     "id": "16706219918",
     "nome": "Vestido Cropped Alça Bicolor",
     "marca": "Farm",
@@ -37262,43 +37661,6 @@
         ],
         "PP": [
           "16706219918"
-        ]
-      }
-    }
-  },
-  {
-    "id": "16706216612",
-    "nome": "Vestido Longo Coqueiro Sereno",
-    "marca": "Farm",
-    "preco": 429,
-    "novo": true,
-    "descricao": "Vestido longo estampado coqueiro sereno. com modelagem sem alças e detalhe de amarração no pescoço, traz um toque casual ao visual. seu comprimento longo e corte fluido são perfeitos para um passeio à beira-mar ou um dia ensolarado. acabamento impecável é ideal para aproveitar o verão com estilo.",
-    "cores": [
-      {
-        "cor": "57808",
-        "imagens": [
-          "/produtos/16706217742--unico--0.jpg",
-          "/produtos/16706217742--unico--1.jpg"
-        ],
-        "tamanhos": [
-          "P",
-          "M"
-        ],
-        "tamanhosDisponiveis": [
-          "P",
-          "M"
-        ]
-      }
-    ],
-    "imagem": "/produtos/16706217742--unico--0.jpg",
-    "temEstoque": true,
-    "gruposBlingPorCorTamanho": {
-      "57808": {
-        "M": [
-          "16706217742"
-        ],
-        "P": [
-          "16706216612"
         ]
       }
     }
@@ -39929,18 +40291,18 @@
     }
   },
   {
-    "id": "16754067908",
-    "nome": "VESTIDO RECANTO",
+    "id": "16754830802",
+    "nome": "Blusa Frente Unica",
     "marca": "Farm",
-    "preco": 579,
-    "novo": false,
+    "preco": 269,
+    "novo": true,
     "descricao": "",
     "cores": [
       {
         "cor": "Único",
         "imagens": [],
         "tamanhos": [
-          "M"
+          "P"
         ],
         "tamanhosDisponiveis": []
       }
@@ -39953,6 +40315,74 @@
     "nome": "Bata Tapete de Flor",
     "marca": "Farm",
     "preco": 379,
+    "novo": true,
+    "descricao": "",
+    "cores": [
+      {
+        "cor": "Único",
+        "imagens": [],
+        "tamanhos": [
+          "P",
+          "M"
+        ],
+        "tamanhosDisponiveis": [
+          "P"
+        ]
+      }
+    ],
+    "imagem": null,
+    "temEstoque": true,
+    "gruposBlingPorTamanho": {
+      "P": [
+        "16754620719"
+      ],
+      "M": [
+        "16753517078"
+      ]
+    }
+  },
+  {
+    "id": "16754587883",
+    "nome": "Vestido Renda Crinckle",
+    "marca": "Farm",
+    "preco": 598,
+    "novo": true,
+    "descricao": "",
+    "cores": [
+      {
+        "cor": "Único",
+        "imagens": [],
+        "tamanhos": [
+          "PP",
+          "P",
+          "M"
+        ],
+        "tamanhosDisponiveis": [
+          "PP",
+          "P",
+          "M"
+        ]
+      }
+    ],
+    "imagem": null,
+    "temEstoque": true,
+    "gruposBlingPorTamanho": {
+      "PP": [
+        "16754620012"
+      ],
+      "P": [
+        "16754619935"
+      ],
+      "M": [
+        "16754587883"
+      ]
+    }
+  },
+  {
+    "id": "16754067908",
+    "nome": "VESTIDO RECANTO",
+    "marca": "Farm",
+    "preco": 579,
     "novo": true,
     "descricao": "",
     "cores": [
@@ -39973,7 +40403,7 @@
     "nome": "BLUSA FRENTE UNICA",
     "marca": "Farm",
     "preco": 298,
-    "novo": false,
+    "novo": true,
     "descricao": "",
     "cores": [
       {
@@ -44888,6 +45318,80 @@
     "temEstoque": false
   },
   {
+    "id": "16754636899",
+    "nome": "Vestido Longo Ombro So Listras Nana - 57786",
+    "marca": "Farm",
+    "preco": 479,
+    "novo": true,
+    "descricao": "",
+    "cores": [
+      {
+        "cor": "Único",
+        "imagens": [
+          "/produtos/16754636899--unico--0.jpg",
+          "/produtos/16754636899--unico--1.jpg",
+          "/produtos/16754636899--unico--2.jpg",
+          "/produtos/16754636899--unico--3.jpg"
+        ],
+        "tamanhos": [
+          "M"
+        ],
+        "tamanhosDisponiveis": [
+          "M"
+        ]
+      }
+    ],
+    "imagem": "/produtos/16754636899--unico--0.jpg",
+    "temEstoque": true,
+    "_corCodigo": "57786"
+  },
+  {
+    "id": "16754628228",
+    "nome": "Vestido Curto Rio a Dentro - 57852",
+    "marca": "Farm",
+    "preco": 379,
+    "novo": true,
+    "descricao": "",
+    "cores": [
+      {
+        "cor": "Único",
+        "imagens": [],
+        "tamanhos": [
+          "M"
+        ],
+        "tamanhosDisponiveis": [
+          "M"
+        ]
+      }
+    ],
+    "imagem": null,
+    "temEstoque": true,
+    "_corCodigo": "57852"
+  },
+  {
+    "id": "16754622526",
+    "nome": "Cropped Babados Flor Leni - 57805",
+    "marca": "Farm",
+    "preco": 469,
+    "novo": true,
+    "descricao": "",
+    "cores": [
+      {
+        "cor": "Único",
+        "imagens": [],
+        "tamanhos": [
+          "P"
+        ],
+        "tamanhosDisponiveis": [
+          "P"
+        ]
+      }
+    ],
+    "imagem": null,
+    "temEstoque": true,
+    "_corCodigo": "57805"
+  },
+  {
     "id": "16750026934",
     "nome": "Vestido Longo Lenço Paraty - 57813",
     "marca": "Farm",
@@ -45032,29 +45536,6 @@
     "imagem": "/produtos/16747090175--unico--0.jpg",
     "temEstoque": true,
     "_corCodigo": "57792"
-  },
-  {
-    "id": "16747081707",
-    "nome": "Vestido Curto Manga Jardim de Azaleia - 59025",
-    "marca": "Farm",
-    "preco": 479,
-    "novo": true,
-    "descricao": "Vestido Curto Farm Jardim de Azaleias: charme e frescor em uma peça única para seu guarda-roupa. Com estampa exclusiva de azaleias em fundo azul vibrante, este vestido curto é perfeito para ocasiões casuais e eventos de verão. Seu design traz recortes laterais que valorizam a silhueta, além de alças largas que proporcionam conforto e sustentação. A saia fluida garante liberdade de movimento, enquanto o tecido leve e respirável mantém a sensação de frescor durante todo o dia. Ideal para quem busca estilo aliado à praticidade, o Vestido Farm Jardim de Azaleias destaca-se por seu toque delicado e sofisticado, perfeito para looks que inspiram leveza e elegância natural.",
-    "cores": [
-      {
-        "cor": "Único",
-        "imagens": [],
-        "tamanhos": [
-          "M"
-        ],
-        "tamanhosDisponiveis": [
-          "M"
-        ]
-      }
-    ],
-    "imagem": null,
-    "temEstoque": true,
-    "_corCodigo": "59025"
   },
   {
     "id": "16739168424",
@@ -45889,33 +46370,6 @@
     "_corCodigo": "58928"
   },
   {
-    "id": "16708383191",
-    "nome": "Vestido Midi Flor Nana - 57787",
-    "marca": "Farm",
-    "preco": 579,
-    "novo": true,
-    "descricao": "vestido midi estampado flor nana. esse modelo deslumbrante possui decote em v profundo com delicada cordinha para ajuste, valorizando o busto. as mangas curtas elevam o design casual, e a cintura levemente destacada confere fluidez à saia. uma escolha versátil para almoços ao ar livre ou passeios pela cidade.",
-    "cores": [
-      {
-        "cor": "Único",
-        "imagens": [
-          "/produtos/16708383191--unico--0.jpg",
-          "/produtos/16708383191--unico--1.jpg",
-          "/produtos/16708383191--unico--2.jpg",
-          "/produtos/16708383191--unico--3.jpg",
-          "/produtos/16708383191--unico--4.jpg"
-        ],
-        "tamanhos": [
-          "P"
-        ],
-        "tamanhosDisponiveis": []
-      }
-    ],
-    "imagem": "/produtos/16708383191--unico--0.jpg",
-    "temEstoque": false,
-    "_corCodigo": "57787"
-  },
-  {
     "id": "16708060496",
     "nome": "Macacão com Bolsos - 03362",
     "marca": "Animale",
@@ -46361,30 +46815,6 @@
     "_corCodigo": "NV1305"
   },
   {
-    "id": "16705697402",
-    "nome": "Vestido Tshirt Big Patch Tropical - 57810",
-    "marca": "Farm",
-    "preco": 298,
-    "novo": true,
-    "descricao": "Vestido T-Shirt Big Estampado Patch Tropical. com design leve e moderno, este vestido apresenta corte solto com mangas amplas e decote redondo, ideal para um visual casual e sofisticado. os acabamentos refinados e a estampa exclusiva elevam a peça, perfeita para encontros descontraídos ou passeios no fim de semana.",
-    "cores": [
-      {
-        "cor": "Único",
-        "imagens": [
-          "/produtos/16705697402--unico--0.jpg",
-          "/produtos/16705697402--unico--1.jpg"
-        ],
-        "tamanhos": [
-          "P"
-        ],
-        "tamanhosDisponiveis": []
-      }
-    ],
-    "imagem": "/produtos/16705697402--unico--0.jpg",
-    "temEstoque": false,
-    "_corCodigo": "57810"
-  },
-  {
     "id": "16705643931",
     "nome": "Blusa Tricot Decote X Costas Vazado - 07708",
     "marca": "Animale",
@@ -46600,27 +47030,6 @@
     "imagem": "/produtos/16705489556--unico--0.jpg",
     "temEstoque": false,
     "_corCodigo": "04346"
-  },
-  {
-    "id": "16705474430",
-    "nome": "Vestido Longo Manga Jardim De Azaleias - 59025",
-    "marca": "Farm",
-    "preco": 598,
-    "novo": true,
-    "descricao": "",
-    "cores": [
-      {
-        "cor": "Único",
-        "imagens": [],
-        "tamanhos": [
-          "P"
-        ],
-        "tamanhosDisponiveis": []
-      }
-    ],
-    "imagem": null,
-    "temEstoque": false,
-    "_corCodigo": "59025"
   },
   {
     "id": "16705437508",
