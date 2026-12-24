@@ -108,6 +108,8 @@ async function baixarImagem(url: string, idArquivo: string): Promise<string | nu
     const bytesOriginais = Buffer.from(await resposta.arrayBuffer());
     const bytesOtimizados = await sharp(bytesOriginais)
       .resize({ width: 1600, withoutEnlargement: true })
+      // PNG com fundo transparente virava fundo PRETO no JPG (24/12/2026) - agora fica branco
+      .flatten({ background: "#ffffff" })
       .jpeg({ quality: 85 })
       .toBuffer();
     const nomeArquivo = `${idArquivo}.jpg`;

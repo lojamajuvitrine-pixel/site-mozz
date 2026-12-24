@@ -219,9 +219,7 @@
     "cores": [
       {
         "cor": "Único",
-        "imagens": [
-          "/produtos/16737039490--unico--0.jpg"
-        ],
+        "imagens": [],
         "tamanhos": [
           "Único"
         ],
@@ -230,7 +228,7 @@
         ]
       }
     ],
-    "imagem": "/produtos/16737039490--unico--0.jpg",
+    "imagem": null,
     "temEstoque": true
   },
   {
@@ -243,9 +241,7 @@
     "cores": [
       {
         "cor": "Branco",
-        "imagens": [
-          "/produtos/16737037501--branco--0.jpg"
-        ],
+        "imagens": [],
         "tamanhos": [
           "Único"
         ],
@@ -255,9 +251,7 @@
       },
       {
         "cor": "Preto",
-        "imagens": [
-          "/produtos/16737037501--preto--0.jpg"
-        ],
+        "imagens": [],
         "tamanhos": [
           "Único"
         ],
@@ -266,7 +260,7 @@
         ]
       }
     ],
-    "imagem": "/produtos/16737037501--branco--0.jpg",
+    "imagem": null,
     "temEstoque": true
   },
   {
@@ -279,9 +273,7 @@
     "cores": [
       {
         "cor": "Branca",
-        "imagens": [
-          "/produtos/16736944562--branca--0.jpg"
-        ],
+        "imagens": [],
         "tamanhos": [
           "Único"
         ],
@@ -291,9 +283,7 @@
       },
       {
         "cor": "Preta",
-        "imagens": [
-          "/produtos/16736944562--preta--0.jpg"
-        ],
+        "imagens": [],
         "tamanhos": [
           "Único"
         ],
@@ -302,7 +292,7 @@
         ]
       }
     ],
-    "imagem": "/produtos/16736944562--branca--0.jpg",
+    "imagem": null,
     "temEstoque": true
   },
   {
