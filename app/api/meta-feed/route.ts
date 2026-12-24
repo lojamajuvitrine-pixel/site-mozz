@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { listarProdutos, coresDoProduto, idVarianteProduto, produtoNaCor, type Produto } from "@/lib/produtos";
+import { MARCA_RELOGIOS, listarProdutos, coresDoProduto, idVarianteProduto, produtoNaCor, type Produto } from "@/lib/produtos";
 import { textoDescricao } from "@/lib/detalhesProduto";
 import { SITE_URL as siteUrl } from "@/lib/site";
 
@@ -190,7 +190,7 @@ function linhasDoProduto(produto: Produto): Array<Record<Coluna, string>> {
 
 export async function GET() {
   const produtos = await listarProdutos();
-  const linhas = produtos.filter((produto) => !!produto.imagem).flatMap(linhasDoProduto);
+  const linhas = produtos.filter((produto) => !!produto.imagem && produto.marca !== MARCA_RELOGIOS).flatMap(linhasDoProduto);
 
   const csv =
     [COLUNAS.join(","), ...linhas.map((linha) => COLUNAS.map((coluna) => csvEscape(linha[coluna])).join(","))].join(

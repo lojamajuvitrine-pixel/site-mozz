@@ -42,6 +42,7 @@ export const DEPARTAMENTOS_MASCULINO: Departamento[] = [
 // cuecas entram aqui).
 export const DEPARTAMENTOS_ACESSORIOS: Departamento[] = [
   { nome: "Bolsas e necessaires", categorias: ["Bolsas", "Carteiras", "Necessaires"] },
+  { nome: "Relógios", categorias: ["Relógios"] },
   { nome: "Cintos", categorias: ["Cintos"] },
   { nome: "Garrafas", categorias: ["Garrafas"] },
   { nome: "Meias", categorias: ["Meias"] },

@@ -236,7 +236,7 @@ export type Produto = {
 // cadastradas no Bling, ver claude/controle-pedidos-verao.md). "Farm Beachwear" nao entra
 // aqui: e' a mesma marca pro site, so' tem cadastro separado no Bling - o sync ja funde as
 // duas em "Farm" antes de gravar em produtos.json (ver MARCAS_APELIDOS em scripts/sync-bling.ts).
-const MARCAS_ATIVAS = new Set(["Animale", "NV", "Foxton", "Reserva", "Farm"]);
+const MARCAS_ATIVAS = new Set(["Animale", "NV", "Foxton", "Reserva", "Farm", "Huawei"]);
 
 // Genero por marca - Reserva e Foxton sao 100% masculinas, Animale e NV sao focadas em moda
 // feminina (pesquisa confirmada com o Brunno em 23/08/2026, mesma regra ja usada nos labels
@@ -246,6 +246,10 @@ const MARCAS_ATIVAS = new Set(["Animale", "NV", "Foxton", "Reserva", "Farm"]);
 // marcas"). Se um dia entrar uma marca nova que vende os dois generos, essa regra simples
 // (por marca inteira) precisa virar por PRODUTO em vez de por marca.
 const MARCAS_MASCULINAS = new Set(["Reserva", "Foxton"]);
+
+// Relogios Huawei (24/12/2026, Brunno): vendidos so' online, pelo Google Shopping. Nao aparecem na
+// home, em Feminino/Masculino nem no catalogo da Meta - so' em Acessorios > Relogios e na busca.
+export const MARCA_RELOGIOS = "Huawei";
 
 export function generoDaMarca(marca: string): "Masculino" | "Feminino" {
   return MARCAS_MASCULINAS.has(marca) ? "Masculino" : "Feminino";
@@ -515,7 +519,7 @@ export async function listarPorMarca(marca: string): Promise<Produto[]> {
 // /masculino (pedido do Brunno em 27/09/2026).
 export async function listarPorGenero(genero: "Masculino" | "Feminino"): Promise<Produto[]> {
   const produtos = await listarProdutos();
-  return produtos.filter((p) => generoDaMarca(p.marca) === genero);
+  return produtos.filter((p) => p.marca !== MARCA_RELOGIOS && generoDaMarca(p.marca) === genero);
 }
 
 export async function buscarProduto(
@@ -539,7 +543,7 @@ export async function marcasDisponiveis(): Promise<string[]> {
 // continua mostrando todo mundo, com ou sem foto.
 export async function produtosComFoto(): Promise<Produto[]> {
   const produtos = await listarProdutos();
-  return produtos.filter((p) => !!p.imagem);
+  return produtos.filter((p) => !!p.imagem && p.marca !== MARCA_RELOGIOS);
 }
 
 // Pecas marcadas como "outlet" no painel /admin/produtos - aparecem na aba /outlet, ALEM de
@@ -609,7 +613,7 @@ export async function produtosRelacionados(produto: Produto, quantidade = 8): Pr
   const generoAtual = generoDaMarca(produto.marca);
   const todos = await listarProdutos();
   const candidatos = todos.filter(
-    (p) => p.id !== produto.id && !!p.imagem && generoDaMarca(p.marca) === generoAtual
+    (p) => p.id !== produto.id && !!p.imagem && (p.marca === MARCA_RELOGIOS) === (produto.marca === MARCA_RELOGIOS) && generoDaMarca(p.marca) === generoAtual
   );
 
   const mesmaCategoria = candidatos.filter((p) => categoriaDoProduto(p.nome) === categoriaAtual);
@@ -637,7 +641,7 @@ export async function pecasParecidasPorTamanho(produto: Produto, limite = 60): P
   const generoAtual = generoDaMarca(produto.marca);
   const todos = await listarProdutos();
   const candidatos = todos
-    .filter((p) => p.id !== produto.id && !!p.imagem && generoDaMarca(p.marca) === generoAtual)
+    .filter((p) => p.id !== produto.id && !!p.imagem && (p.marca === MARCA_RELOGIOS) === (produto.marca === MARCA_RELOGIOS) && generoDaMarca(p.marca) === generoAtual)
     .map((p) => ({
       peca: {
         id: p.id,

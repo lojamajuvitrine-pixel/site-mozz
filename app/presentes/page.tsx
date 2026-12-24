@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import GradeProdutos from "@/components/GradeProdutos";
 import ChipsFiltro from "@/components/ChipsFiltro";
-import { generoDaMarca, listarProdutos } from "@/lib/produtos";
+import { MARCA_RELOGIOS, generoDaMarca, listarProdutos } from "@/lib/produtos";
 import { SITE_URL as siteUrl } from "@/lib/site";
 import { avisoNatal, natalAtivo } from "@/lib/campanha";
 
@@ -25,7 +25,7 @@ export default async function PaginaPresentes({ searchParams }: { searchParams?:
   const faixa = searchParams?.faixa && FAIXAS[searchParams.faixa] ? searchParams.faixa : null;
   const para = searchParams?.para === "ela" ? "Feminino" : searchParams?.para === "ele" ? "Masculino" : null;
   const produtos = (await listarProdutos()).filter(
-    (p) => (!faixa || FAIXAS[faixa].cabe(p.preco)) && (!para || generoDaMarca(p.marca) === para)
+    (p) => p.marca !== MARCA_RELOGIOS && (!faixa || FAIXAS[faixa].cabe(p.preco)) && (!para || generoDaMarca(p.marca) === para)
   );
   const chaveAtiva = faixa ?? (para === "Feminino" ? "ela" : para === "Masculino" ? "ele" : "todos");
 

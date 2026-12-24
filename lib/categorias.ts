@@ -49,6 +49,7 @@ const PLURAL_POR_TIPO: Record<string, string> = {
   Kimono: "Kimonos",
   Necessaire: "Necessaires",
   Pulseira: "Pulseiras",
+  Relógio: "Relógios",
   Esteira: "Esteiras",
   Tricô: "Tricôs"
 };

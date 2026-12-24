@@ -21,7 +21,8 @@ export function extrairTamanho(nome: string): string | null {
 }
 
 export function extrairCor(nome: string): string | null {
-  const m = nome.match(/Cor:\s*([^;]+)/i);
+  // "Pulseira:" (24/12/2026): os relogios Huawei usam a cor da pulseira como variacao no Bling.
+  const m = nome.match(/(?:Cor|Pulseira):\s*([^;]+)/i);
   return m ? m[1].trim() : null;
 }
 
@@ -34,7 +35,7 @@ const CODIGO_COLECAO = /\s*\b(INV|VER|PRIM|OUT)\d{2}\b\s*/i;
 
 export function limparNomeBase(nome: string): string {
   return nome
-    .replace(/\s*Cor:[^;]+;?/i, "")
+    .replace(/\s*(?:Cor|Pulseira):[^;]+;?/i, "")
     .replace(/\s*Tamanho:[^;]+;?/i, "")
     .replace(CODIGO_COLECAO, " ")
     .replace(/\s{2,}/g, " ")

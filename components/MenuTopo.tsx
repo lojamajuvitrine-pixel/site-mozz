@@ -1,5 +1,5 @@
 import Nav from "@/components/Nav";
-import { listarProdutos, generoDaMarca } from "@/lib/produtos";
+import { listarProdutos, generoDaMarca, MARCA_RELOGIOS } from "@/lib/produtos";
 import {
   DEPARTAMENTOS_ACESSORIOS,
   DEPARTAMENTOS_FEMININO,
@@ -18,8 +18,8 @@ export default async function MenuTopo() {
   let temModaPraia = false;
   try {
     const produtos = await listarProdutos();
-    const feminino = produtos.filter((p) => generoDaMarca(p.marca) === "Feminino");
-    const masculino = produtos.filter((p) => generoDaMarca(p.marca) === "Masculino");
+    const feminino = produtos.filter((p) => p.marca !== MARCA_RELOGIOS && generoDaMarca(p.marca) === "Feminino");
+    const masculino = produtos.filter((p) => p.marca !== MARCA_RELOGIOS && generoDaMarca(p.marca) === "Masculino");
     departamentosFeminino = departamentosComEstoque(feminino, DEPARTAMENTOS_FEMININO);
     departamentosMasculino = departamentosComEstoque(masculino, DEPARTAMENTOS_MASCULINO);
     departamentosAcessorios = departamentosComEstoque(produtos, DEPARTAMENTOS_ACESSORIOS);

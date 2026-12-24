@@ -298,6 +298,7 @@ const MARCAS_APELIDOS: Record<string, string> = {
   sly: "Slywear",
   // erros de digitacao encontrados no sync de 22/08/2026 (catalogo com 1.966 produtos)
   iodioce: "Iodice",
+  huwaei: "Huawei", // relogios (24/12/2026), marca digitada assim no Bling
   animalet: "Animale",
   animaleq: "Animale",
   // Farm Beachwear e' a mesma marca que Farm no SITE - so' tem cadastro separado no Bling
@@ -324,7 +325,7 @@ function normalizarMarca(marca: string): string {
 // Farm adicionada em 28/09/2026 (pedido do Brunno) - "Farm Beachwear" NAO entra aqui de
 // proposito: e' fundida em "Farm" pelo MARCAS_APELIDOS acima antes de chegar nesse filtro
 // (mesma marca pro site, cadastro separado so' no Bling).
-const MARCAS_ATIVAS = new Set(["Animale", "NV", "Foxton", "Reserva", "Farm"]);
+const MARCAS_ATIVAS = new Set(["Animale", "NV", "Foxton", "Reserva", "Farm", "Huawei"]);
 
 type VarianteCorSaida = { cor: string; imagens: string[]; tamanhos: string[]; tamanhosDisponiveis: string[] };
 

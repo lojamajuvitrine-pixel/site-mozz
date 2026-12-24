@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { Produto } from "@/lib/produtos";
+import { FICHA_RELOGIO } from "@/lib/relogios";
 import {
   categoriaDoProduto,
   composicaoReal,
@@ -37,6 +38,23 @@ export default function DetalhesProduto({ produto }: { produto: Produto }) {
   const composicao = composicaoReal(produto);
   const cuidados = instrucoesDeCuidado(composicao ?? undefined);
   const linkDuvida = `https://wa.me/5542988351888?text=${encodeURIComponent(`Oi! Quero confirmar o tecido e as medidas da peça ${produto.nome} (${produto.marca}).`)}`;
+
+  const relogio = FICHA_RELOGIO[produto.id];
+  const secoesDoRelogio: Secao[] | null = relogio
+    ? [
+        { titulo: "Descrição", conteudo: <p>{relogio.descricao}</p> },
+        {
+          titulo: "Ficha técnica",
+          conteudo: (
+            <ul className="list-disc pl-4 space-y-1">
+              {relogio.ficha.map((linha) => (
+                <li key={linha}>{linha}</li>
+              ))}
+            </ul>
+          )
+        }
+      ]
+    : null;
 
   const secoes: Secao[] = [
     {
@@ -113,7 +131,7 @@ export default function DetalhesProduto({ produto }: { produto: Produto }) {
 
   return (
     <section className="mt-10 border-t border-black/10 max-w-2xl">
-      {secoes.map((secao) => (
+      {(secoesDoRelogio ?? secoes).map((secao) => (
         <ItemAcordeao key={secao.titulo} titulo={secao.titulo} id={secao.titulo === "Tabela de medidas" ? "tabela-de-medidas" : undefined}>
           {secao.conteudo}
         </ItemAcordeao>

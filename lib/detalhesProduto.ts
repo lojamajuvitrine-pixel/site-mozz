@@ -12,6 +12,7 @@
 // moda BR) - nao sao a medida exata daquela peca especifica, porque o Bling nao guarda isso.
 // Se no futuro o time passar a preencher medida/composicao real por produto (ex: num campo
 // dedicado no Bling), e' so' trocar aqui pra ler o campo real em vez do padrao.
+import { FICHA_RELOGIO } from "@/lib/relogios";
 import type { Produto } from "@/lib/produtos";
 
 function normalizarTexto(texto: string): string {
@@ -60,7 +61,8 @@ const CATEGORIAS_POR_PALAVRA: Array<[string, string]> = [
   ["lenco", "acessorio"],
   ["chapeu", "acessorio"],
   ["boina", "acessorio"],
-  ["carteira", "acessorio"]
+  ["carteira", "acessorio"],
+  ["huawei watch", "acessorio"]
 ];
 
 export type CategoriaPeca = "top" | "bottom" | "vestido" | "macacao" | "macaquinho" | "calcado" | "acessorio" | "outro";
@@ -84,6 +86,7 @@ export function categoriaDoProduto(nomeProduto: string): CategoriaPeca {
 // tipo de peca (ex: "Blusa de Tricot", "Camisa Cropped" continuam classificados como Blusa/
 // Camisa, nao como um tipo "Tricô"/"Cropped" que nao existiria como peca por si so).
 const TIPOS_POR_PALAVRA: Array<[string, string]> = [
+  ["huawei watch", "Relógio"],
   ["macaquinho", "Macaquinho"],
   ["macacao", "Macacão"],
   ["vestido", "Vestido"],
@@ -591,6 +594,8 @@ export function limparDescricao(descricao: string | undefined, nome: string): st
 }
 
 export function textoDescricao(produto: Produto): string {
+  const relogio = FICHA_RELOGIO[produto.id];
+  if (relogio) return relogio.descricao;
   const real = limparDescricao(produto.descricao, produto.nome);
   // so' o nome da peca em caixa alta (sem nenhuma frase) nao conta como descricao
   const soTitulo = real.length < 60 && !/[.!?]/.test(real) && real === real.toUpperCase();

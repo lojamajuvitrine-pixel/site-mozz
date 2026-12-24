@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { carregarPrecosOficiais, ganhaNoPreco, type PrecoOficialFeed } from "@/lib/precosOficiaisFeed";
 import { tituloFoxton } from "@/lib/tituloFoxton";
-import { anuncioLiberadoNaCor, listarProdutos, coresDoProduto, idVarianteProduto, produtoNaCor, type Produto } from "@/lib/produtos";
+import { MARCA_RELOGIOS, anuncioLiberadoNaCor, listarProdutos, coresDoProduto, idVarianteProduto, produtoNaCor, type Produto } from "@/lib/produtos";
 import { textoDescricao, tipoDoProduto } from "@/lib/detalhesProduto";
 import { SITE_URL as siteUrl } from "@/lib/site";
 import { regraFretePromocionalAtiva } from "@/lib/campanha";
@@ -206,6 +206,7 @@ function montarTitulo(produto: Produto, corDaVariacao: string): string {
   // NV (29/11/2026, aprovado pelo Brunno): "NV Nati Vozza" logo depois do tipo da peca, na ordem
   // em que a cliente busca ("calca nv", "blazer nati vozza", "nv nati vozza"). So' no feed do
   // Google - o nome da peca no site nao muda. Tipos de duas palavras ficam juntos.
+  if (produto.marca === MARCA_RELOGIOS) return limparTexto(["Smartwatch", nome, cor].filter(Boolean).join(" "), 150);
   if (produto.marca === "Foxton") return limparTexto(tituloFoxton(nome, cor), 150);
 
   if (produto.marca === "NV") {
@@ -224,6 +225,7 @@ function montarTitulo(produto: Produto, corDaVariacao: string): string {
 // filtro do catalogo (tipoDoProduto em lib/detalhesProduto.ts). Ids conferidos na taxonomia do
 // Google em 20/10/2026. Tipo desconhecido cai em "Roupas" (1604) em vez de ficar sem categoria.
 const CATEGORIA_GOOGLE_POR_TIPO: Record<string, string> = {
+  Relógio: "201",
   Vestido: "2271",
   Chemise: "2271",
   Macacão: "5250",
@@ -425,7 +427,8 @@ function linhasDoProduto(
               ? "ganha-preco"
               : "nao-ganha",
         excluded_destination:
-          semGradeNoCadastro(tamanho) ||
+          // relogio nao tem tamanho mesmo - a regra do "Unico" e' so' das roupas (24/12/2026)
+          (produto.marca !== MARCA_RELOGIOS && semGradeNoCadastro(tamanho)) ||
           !anuncioLiberadoNaCor(produto, cor.cor) ||
           semAnuncioPorUmTamanho(produto.id, cor.cor, tamanhosEmEstoque) ||
           pausadas.has(String(produto.id))

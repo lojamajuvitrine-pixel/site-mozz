@@ -7,7 +7,7 @@ import SecaoMarcas from "@/components/SecaoMarcas";
 import VitrineDeMarca from "@/components/VitrineDeMarca";
 import Image from "next/image";
 import Link from "next/link";
-import { generoDaMarca, listarOutlet, listarPorMarca, listarProdutos, listarReveillon, produtosComFoto } from "@/lib/produtos";
+import { MARCA_RELOGIOS, generoDaMarca, listarOutlet, listarPorMarca, listarProdutos, listarReveillon, produtosComFoto } from "@/lib/produtos";
 import { tipoDoProduto } from "@/lib/detalhesProduto";
 import ProductCard from "@/components/ProductCard";
 import CadastroCupom from "@/components/CadastroCupom";
@@ -210,7 +210,7 @@ export default async function Home() {
 
   // ---- Home nova (17/12/2026, desenho aprovado pelo Brunno): um banner de foto, Para elas /
   // Para eles, categorias com foto, UMA vitrine de novidades, outlet, marcas, loja e cadastro.
-  const todos = await listarProdutos();
+  const todos = (await listarProdutos()).filter((p) => p.marca !== MARCA_RELOGIOS);
   const novos = todos.filter((p) => p.novo && p.imagem);
   // mistura as marcas (uma de cada por vez) para a vitrine nao sair so' com uma marca
   const baseNovidades = novos.length >= 4 ? novos : comFoto;
