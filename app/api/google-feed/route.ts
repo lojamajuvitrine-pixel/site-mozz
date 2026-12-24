@@ -1,3 +1,4 @@
+import { relampagoAtivo } from "@/lib/relampago";
 import { NextResponse } from "next/server";
 import { carregarPrecosOficiais, ganhaNoPreco, type PrecoOficialFeed } from "@/lib/precosOficiaisFeed";
 import { tituloFoxton } from "@/lib/tituloFoxton";
@@ -469,7 +470,8 @@ export async function GET() {
     status: 200,
     headers: {
       "Content-Type": "text/csv; charset=utf-8",
-      "Cache-Control": "public, max-age=300, s-maxage=300, stale-while-revalidate=60"
+      // na relampago o feed nao fica guardado: a leitura da meia-noite tem que sair com o preco normal
+      "Cache-Control": relampagoAtivo() ? "no-store" : "public, max-age=300, s-maxage=300, stale-while-revalidate=60"
     }
   });
 }

@@ -7,7 +7,7 @@ import SecaoMarcas from "@/components/SecaoMarcas";
 import VitrineDeMarca from "@/components/VitrineDeMarca";
 import Image from "next/image";
 import Link from "next/link";
-import { MARCA_RELOGIOS, generoDaMarca, listarOutlet, listarPorMarca, listarProdutos, listarReveillon, produtosComFoto } from "@/lib/produtos";
+import { MARCA_RELOGIOS, generoDaMarca, listarOutlet, listarPorMarca, listarProdutos, listarRelampago, listarReveillon, produtosComFoto } from "@/lib/produtos";
 import { tipoDoProduto } from "@/lib/detalhesProduto";
 import ProductCard from "@/components/ProductCard";
 import CadastroCupom from "@/components/CadastroCupom";
@@ -237,12 +237,18 @@ export default async function Home() {
   const reveillon = reveillonAtivo();
   // 20/12/2026 (Brunno): o Reveillon assume o banner principal ja', no lugar do Natal.
   // 23/12/2026 (Brunno aprovou): o prazo nao alcanca mais a virada - o banner vira Verao/ferias.
-  const heroi = reveillon && fotoReveillon
+  // 24/12/2026 (Brunno aprovou): relampago de 60% assume o banner ate' 25/12 23h59 e sai sozinha.
+  const pecasRelampago = await listarRelampago();
+  const fotoRelampago = (pecasRelampago.find((p) => p.id === "16627921718") ?? pecasRelampago.find((p) => p.imagem))?.imagem;
+  const heroi: { sobre: string; titulo: string; apoio?: string; botao: string; href: string; foto: string; alt: string } = fotoRelampago
+    ? { sobre: "Frete grátis para todo o Brasil", titulo: "60% off relâmpago", apoio: "Últimas peças de coleções anteriores. Só até 25/12, 23h59.", botao: "Ver peças", href: "/relampago", foto: fotoRelampago, alt: "Peça da relâmpago de 60% na Mozz" }
+    : reveillon && fotoReveillon
     ? { sobre: "Frete grátis para todo o Brasil", titulo: "Farm, NV e Animale para as férias", botao: "Ver novidades", href: "/novidades", foto: fotoReveillon, alt: "Peça de verão na Mozz" }
     : natal
       ? { sobre: "Natal Mozz", titulo: "Presentes para quem você ama", botao: "Ver presentes", href: "/presentes", foto: "/capa-nv.jpg", alt: "Campanha NV na Mozz" }
       : { sobre: "Novidades", titulo: "O melhor de cinco marcas em um só lugar", botao: "Ver novidades", href: "/novidades", foto: "/capa-nv.jpg", alt: "Campanha NV na Mozz" };
   const ATALHOS = [
+    ...(fotoRelampago ? [{ rotulo: "60% off", href: "/relampago", destaque: true }] : []),
     ...(natal ? [{ rotulo: "Natal", href: "/presentes", destaque: true }] : []),
     ...(reveillon ? [{ rotulo: "Réveillon", href: "/reveillon", destaque: true }] : []),
     { rotulo: "Novidades", href: "/novidades", destaque: false },
@@ -290,7 +296,7 @@ export default async function Home() {
           <div className="md:hidden absolute left-5 right-5 bottom-7 flex flex-col items-start gap-2.5">
             <p className="text-[12px] tracking-[0.3em] uppercase text-[#E3C98C]">{heroi.sobre}</p>
             <h1 className="font-serif text-[36px] leading-[1.1]">{heroi.titulo}</h1>
-            <p className="text-[14px] text-white/90">Animale, NV, Farm, Reserva e Foxton em um só lugar</p>
+            <p className="text-[14px] text-white/90">{heroi.apoio ?? "Animale, NV, Farm, Reserva e Foxton em um só lugar"}</p>
             <Link href={heroi.href} className="mt-1.5 bg-white text-mozz-black text-[14px] font-semibold px-6 py-3.5">
               {heroi.botao}
             </Link>
@@ -299,7 +305,7 @@ export default async function Home() {
         <div className="hidden md:flex flex-col items-start justify-center gap-4 px-14">
           <p className="text-[13px] tracking-[0.3em] uppercase text-[#E3C98C]">{heroi.sobre}</p>
           <p className="font-serif text-[52px] leading-[1.08]">{heroi.titulo}</p>
-          <p className="text-[16px] text-white/85">Animale, NV, Farm, Reserva e Foxton em um só lugar</p>
+          <p className="text-[16px] text-white/85">{heroi.apoio ?? "Animale, NV, Farm, Reserva e Foxton em um só lugar"}</p>
           <Link href={heroi.href} className="mt-2 bg-white text-mozz-black text-[15px] font-semibold px-8 py-4">
             {heroi.botao}
           </Link>

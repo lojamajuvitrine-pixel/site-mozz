@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { formatarPreco, PERCENTUAL_DESCONTO_PIX } from "@/lib/formato";
 import { freteGratisSuspensoNaBlack } from "@/lib/blackFridayDatas";
 import { mensagemNatal } from "@/lib/natal";
+import { relampagoAtivo, RELAMPAGO_FAIXA } from "@/lib/relampago";
 
 // Faixa fina no topo de todas as paginas da loja. 22/11/2026 (Brunno): sem cupom. Mostra o frete
 // gratis (valor do painel) ate' a Black; durante a Black (frete pago) mostra "Enviamos para todo o
@@ -31,6 +33,15 @@ export default function FaixaCupom() {
       : freteGratis
       ? `Frete grátis acima de ${formatarPreco(freteGratis)}`
       : "Enviamos para todo o Brasil";
+
+  // Relampago (24 e 25/12/2026): a faixa vira o link da pagina, e sai sozinha no fim.
+  if (relampagoAtivo()) {
+    return (
+      <Link href="/relampago" className="block bg-mozz-black text-white text-center px-2 py-2 leading-snug whitespace-nowrap overflow-hidden text-[11px] sm:text-[12.5px]">
+        {RELAMPAGO_FAIXA}
+      </Link>
+    );
+  }
 
   // Natal 2026 (09/12/2026): ate' 17/12 a faixa avisa o prazo do SEDEX; depois volta ao normal.
   const natal = mensagemNatal();

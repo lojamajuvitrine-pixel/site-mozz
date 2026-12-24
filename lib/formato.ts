@@ -17,6 +17,7 @@ type ProdutoParaRegras = {
   precoOriginal?: number | null;
   outlet?: boolean | null;
   blackFriday?: boolean | null;
+  relampago?: boolean | null;
   precoRegra?: boolean | null;
 };
 
@@ -40,7 +41,7 @@ export const PIX_VALE_EM_PROMOCAO = true;
 export const PARCELAS_BLACK_FRIDAY = 3; // 27/11 12h: Brunno liberou 3x sem juros na Black
 
 export function entraNoDescontoPix(produto: ProdutoParaRegras): boolean {
-  if (produto.blackFriday) return false;
+  if (produto.blackFriday || produto.relampago) return false;
   return PIX_VALE_EM_PROMOCAO || !emPromocao(produto);
 }
 

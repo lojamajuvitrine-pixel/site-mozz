@@ -1,0 +1,43 @@
+import type { Metadata } from "next";
+import { redirect } from "next/navigation";
+import GradeProdutos from "@/components/GradeProdutos";
+import ChipsFiltro from "@/components/ChipsFiltro";
+import ContagemRegressiva from "@/components/black-friday/ContagemRegressiva";
+import { generoDaMarca, listarRelampago } from "@/lib/produtos";
+import { relampagoAtivo, RELAMPAGO_FIM } from "@/lib/relampago";
+
+// Relampago de 60% (24 e 25/12/2026, aprovada pelo Brunno). Depois do fim manda para o /outlet.
+export const metadata: Metadata = {
+  title: "60% off relâmpago",
+  description: "Últimas peças de coleções anteriores com 60% off na MOZZ. Só até 25/12, 23h59.",
+  robots: { index: false }
+};
+
+export const dynamic = "force-dynamic";
+
+export default async function PaginaRelampago({ searchParams }: { searchParams?: { para?: string } }) {
+  if (!relampagoAtivo()) redirect("/outlet");
+  const para = searchParams?.para === "ela" ? "ela" : searchParams?.para === "ele" ? "ele" : null;
+  const pecas = await listarRelampago();
+  const mostrar = pecas.filter((p) => !para || generoDaMarca(p.marca) === (para === "ela" ? "Feminino" : "Masculino"));
+
+  return (
+    <section className="py-8">
+      <h1 className="font-serif text-3xl mb-1">60% off relâmpago</h1>
+      <p className="text-[14.5px] text-mozz-gray mb-1">Últimas peças de coleções anteriores. Só até 25/12, 23h59.</p>
+      <p className="text-[14.5px] text-mozz-gray mb-3">Preço final, sem desconto extra no Pix. Até 5x sem juros.</p>
+      <p className="inline-block bg-mozz-black text-white text-[14px] px-3 py-2 mb-4">
+        Termina em <ContagemRegressiva alvo={RELAMPAGO_FIM} compacta />
+      </p>
+      <ChipsFiltro
+        ativo={para ?? "todos"}
+        opcoes={[
+          { chave: "todos", rotulo: "Todos", href: "/relampago" },
+          { chave: "ela", rotulo: "Para ela", href: "/relampago?para=ela" },
+          { chave: "ele", rotulo: "Para ele", href: "/relampago?para=ele" }
+        ]}
+      />
+      <GradeProdutos produtos={mostrar} />
+    </section>
+  );
+}

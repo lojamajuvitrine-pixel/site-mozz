@@ -9,6 +9,7 @@ import { UNIFICACOES, idPrincipalUnificado } from "@/lib/unificacoes";
 import { nomeDaCorParaExibir } from "@/lib/coresFiltro";
 import { aplicarEstoqueAoVivo, carregarEstoqueAoVivo, type EstoqueAoVivo } from "@/lib/estoqueAoVivo";
 import { buscarPrecosBlackFridayCache } from "@/lib/blackFriday";
+import { precoRelampago, relampagoAtivo, RELAMPAGO_IDS } from "@/lib/relampago";
 import { precosBlackFridayLiberados } from "@/lib/blackFridayDatas";
 import { entraNaPromoFoxton, percentualPromoFoxton, precoPromoFoxton, promoFoxtonAtiva } from "@/lib/campanha";
 
@@ -202,6 +203,8 @@ export type Produto = {
   precoAPartirDe?: boolean;
   // 26/11/2026: true quando o preco atual veio da Black Friday (so' Pix sem desconto ou cartao 1x)
   blackFriday?: boolean;
+  // 24/12/2026: preco da relampago de 60% (ver lib/relampago.ts) - sem o desconto extra do Pix
+  relampago?: boolean;
   // Configs "so' do site" (painel /admin/produtos), sem nada equivalente no Bling.
   destaque?: boolean;
   outlet?: boolean;
@@ -301,6 +304,15 @@ function aplicarPromoFoxton(produto: Produto, ativa: boolean): Produto {
   const precoPromo = precoPromoFoxton(precoCheio, percentualPromoFoxton(produto.id));
   if (!(precoPromo > 0) || precoPromo >= produto.preco) return produto;
   return { ...produto, preco: precoPromo, precoOriginal: precoCheio };
+}
+
+// Relampago de 60% (ver lib/relampago.ts): vale por cima de tudo, so' se for menor que o preco atual.
+function aplicarRelampago(produto: Produto, ativa: boolean): Produto {
+  if (!ativa || !RELAMPAGO_IDS.has(produto.id)) return produto;
+  const precoCheio = produto.precoOriginal ?? produto.preco;
+  const preco = precoRelampago(precoCheio);
+  if (!(preco > 0) || preco >= produto.preco) return produto;
+  return { ...produto, preco, precoOriginal: precoCheio, relampago: true, precoPorCor: undefined, precoRegra: false, precoAPartirDe: false };
 }
 
 // Aplica a escolha manual de "1a foto" por cor (painel /admin/produtos, campo capaPorCor,
@@ -489,6 +501,7 @@ export async function listarProdutos(opcoes?: {
     precosBlackFridayLiberados(!!opcoes?.acessoVip) ? buscarPrecosBlackFridayCache() : Promise.resolve(new Map<string, number>())
   ]);
   const promoFoxton = promoFoxtonAtiva();
+  const relampago = relampagoAtivo();
   const produtos = catalogoComEstoque(estoque)
     .filter((p) => p.temEstoque !== false && MARCAS_ATIVAS.has(p.marca))
     .filter((p) => opcoes?.incluirRelogios || p.marca !== MARCA_RELOGIOS)
@@ -496,6 +509,7 @@ export async function listarProdutos(opcoes?: {
     .map((p) => aplicarConfigEspecial(p, config.get(p.id)))
     .map((p) => aplicarPrecoBlackFriday(p, precosBlack))
     .map((p) => aplicarPromoFoxton(p, promoFoxton))
+    .map((p) => aplicarRelampago(p, relampago))
     .map(aplicarCapaPorCor)
     .map(ordenarCoresDisponiveisPrimeiro)
     .filter((p) => opcoes?.incluirInativos || p.ativo !== false)
@@ -580,6 +594,11 @@ export async function listarReveillon(): Promise<Produto[]> {
     });
   }
   return saida;
+}
+
+export async function listarRelampago(): Promise<Produto[]> {
+  const produtos = await listarProdutos();
+  return produtos.filter((p) => p.relampago);
 }
 
 export async function listarOutlet(): Promise<Produto[]> {
