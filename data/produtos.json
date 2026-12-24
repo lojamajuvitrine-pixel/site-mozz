@@ -26425,8 +26425,7 @@
           "M"
         ],
         "tamanhosDisponiveis": [
-          "P",
-          "M"
+          "P"
         ]
       }
     ],
@@ -29652,9 +29651,8 @@
           "M"
         ],
         "tamanhosDisponiveis": [
-          "PP",
-          "P",
-          "M"
+          "M",
+          "P"
         ]
       }
     ],
@@ -30458,7 +30456,8 @@
           "M"
         ],
         "tamanhosDisponiveis": [
-          "P"
+          "P",
+          "M"
         ]
       }
     ],
@@ -32590,9 +32589,8 @@
           "M"
         ],
         "tamanhosDisponiveis": [
-          "PP",
-          "P",
-          "M"
+          "M",
+          "P"
         ]
       }
     ],
