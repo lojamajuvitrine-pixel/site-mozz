@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { carregarPrecosOficiais, ganhaNoPreco, type PrecoOficialFeed } from "@/lib/precosOficiaisFeed";
 import { tituloFoxton } from "@/lib/tituloFoxton";
+import { eanDoRelogio } from "@/lib/relogios";
 import { MARCA_RELOGIOS, anuncioLiberadoNaCor, listarProdutos, coresDoProduto, idVarianteProduto, produtoNaCor, type Produto } from "@/lib/produtos";
 import { textoDescricao, tipoDoProduto } from "@/lib/detalhesProduto";
 import { SITE_URL as siteUrl } from "@/lib/site";
@@ -398,9 +399,9 @@ function linhasDoProduto(
         link: linkProduto,
         image_link: imagemCor ? `${siteUrl}${imagemCor}` : "",
         brand: produto.marca,
-        gtin: "",
+        gtin: eanDoRelogio(produto.id, cor.cor),
         mpn: "",
-        identifier_exists: "no",
+        identifier_exists: eanDoRelogio(produto.id, cor.cor) ? "yes" : "no",
         gender: genero,
         age_group: "adult",
         color: corParaFeed,
@@ -429,10 +430,13 @@ function linhasDoProduto(
         excluded_destination:
           // relogio nao tem tamanho mesmo - a regra do "Unico" e' so' das roupas (24/12/2026)
           (produto.marca !== MARCA_RELOGIOS && semGradeNoCadastro(tamanho)) ||
+          (produto.marca === MARCA_RELOGIOS && !eanDoRelogio(produto.id, cor.cor)) ||
           !anuncioLiberadoNaCor(produto, cor.cor) ||
           semAnuncioPorUmTamanho(produto.id, cor.cor, tamanhosEmEstoque) ||
           pausadas.has(String(produto.id))
-            ? "Shopping_ads"
+            ? produto.marca === MARCA_RELOGIOS
+              ? "Shopping_ads,Free_listings"
+              : "Shopping_ads"
             : // relogio so' no anuncio pago: a listagem gratuita nao deixa bloquear Reserva-PR
               produto.marca === MARCA_RELOGIOS
               ? "Free_listings"

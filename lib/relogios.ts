@@ -45,3 +45,15 @@ export const FICHA_RELOGIO: Record<string, { descricao: string; ficha: string[] 
     ]
   }
 };
+
+// EAN de cada relogio por cor (lido nas caixas em 24/12/2026 e gravado tambem no Bling). Sem EAN o
+// relogio nao entra no anuncio: o Google recusa eletronico de marca sem codigo de barras.
+const EAN_RELOGIO: Record<string, string> = {
+  "16736944562|preta": "6942103190858",
+  "16736944562|branca": "6942103190865",
+  "16737037501|preto": "6942103190902",
+  "16737037501|branco": "6942103190919"
+};
+export function eanDoRelogio(produtoId: string, cor: string): string {
+  return EAN_RELOGIO[`${produtoId}|${cor.trim().toLowerCase()}`] ?? "";
+}
