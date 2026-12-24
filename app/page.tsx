@@ -189,7 +189,7 @@ export default async function Home() {
           label: "Outlet Mozz",
           href: "/outlet",
           titulo: tituloOutlet,
-          subtitulo: "Últimas peças das coleções anteriores",
+          subtitulo: "Peças selecionadas com desconto",
           botao: "Ver outlet"
         }
       : null
@@ -241,7 +241,7 @@ export default async function Home() {
   const pecasRelampago = await listarRelampago();
   const fotoRelampago = (pecasRelampago.find((p) => p.id === "16627921718") ?? pecasRelampago.find((p) => p.imagem))?.imagem;
   const heroi: { sobre: string; titulo: string; apoio?: string; botao: string; href: string; foto: string; alt: string } = fotoRelampago
-    ? { sobre: "Frete grátis para todo o Brasil", titulo: "60% off relâmpago", apoio: "Últimas peças de coleções anteriores. Só até 25/12, 23h59.", botao: "Ver peças", href: "/relampago", foto: fotoRelampago, alt: "Peça da relâmpago de 60% na Mozz" }
+    ? { sobre: "Frete grátis para todo o Brasil", titulo: "60% off relâmpago", apoio: "Peças selecionadas de Animale, Reserva e Foxton. Só até 25/12, 23h59.", botao: "Ver peças", href: "/relampago", foto: fotoRelampago, alt: "Peça da relâmpago de 60% na Mozz" }
     : reveillon && fotoReveillon
     ? { sobre: "Frete grátis para todo o Brasil", titulo: "Farm, NV e Animale para as férias", botao: "Ver novidades", href: "/novidades", foto: fotoReveillon, alt: "Peça de verão na Mozz" }
     : natal
@@ -367,7 +367,7 @@ export default async function Home() {
       {pecasOutlet.length > 0 && (
         <section className="-mx-4 md:mx-0 mt-10 md:mt-16 bg-mozz-black text-white px-6 md:px-14 py-10 md:py-14 flex flex-col items-start gap-2.5">
           <p className="text-[12px] tracking-[0.3em] uppercase text-[#E3C98C]">Outlet Mozz · {tituloOutlet}</p>
-          <h2 className="font-serif text-[28px] md:text-[40px] leading-[1.15]">Últimas peças das coleções anteriores</h2>
+          <h2 className="font-serif text-[28px] md:text-[40px] leading-[1.15]">Peças selecionadas com desconto</h2>
           <Link href="/outlet" className="mt-2 border border-white text-[14px] font-semibold px-6 py-3.5">
             Ver outlet
           </Link>

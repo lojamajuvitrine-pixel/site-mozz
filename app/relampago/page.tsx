@@ -9,7 +9,7 @@ import { relampagoAtivo, RELAMPAGO_FIM } from "@/lib/relampago";
 // Relampago de 60% (24 e 25/12/2026, aprovada pelo Brunno). Depois do fim manda para o /outlet.
 export const metadata: Metadata = {
   title: "60% off relâmpago",
-  description: "Últimas peças de coleções anteriores com 60% off na MOZZ. Só até 25/12, 23h59.",
+  description: "Peças selecionadas com 60% off na MOZZ. Só até 25/12, 23h59.",
   robots: { index: false }
 };
 
@@ -24,7 +24,7 @@ export default async function PaginaRelampago({ searchParams }: { searchParams?:
   return (
     <section className="py-8">
       <h1 className="font-serif text-3xl mb-1">60% off relâmpago</h1>
-      <p className="text-[14.5px] text-mozz-gray mb-1">Últimas peças de coleções anteriores. Só até 25/12, 23h59.</p>
+      <p className="text-[14.5px] text-mozz-gray mb-1">Peças selecionadas de Animale, Reserva e Foxton. Só até 25/12, 23h59.</p>
       <p className="text-[14.5px] text-mozz-gray mb-3">Preço final, sem desconto extra no Pix. Até 5x sem juros.</p>
       <p className="inline-block bg-mozz-black text-white text-[14px] px-3 py-2 mb-4">
         Termina em <ContagemRegressiva alvo={RELAMPAGO_FIM} compacta />
