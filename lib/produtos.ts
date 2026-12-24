@@ -248,7 +248,7 @@ const MARCAS_ATIVAS = new Set(["Animale", "NV", "Foxton", "Reserva", "Farm", "Hu
 const MARCAS_MASCULINAS = new Set(["Reserva", "Foxton"]);
 
 // Relogios Huawei (24/12/2026, Brunno): vendidos so' online, pelo Google Shopping. Nao aparecem na
-// home, em Feminino/Masculino nem no catalogo da Meta - so' em Acessorios > Relogios e na busca.
+// menu, listas, busca, sitemap nem no catalogo da Meta - so' pelo link direto (ver incluirRelogios).
 export const MARCA_RELOGIOS = "Huawei";
 
 export function generoDaMarca(marca: string): "Masculino" | "Feminino" {
@@ -479,6 +479,9 @@ export async function listarProdutos(opcoes?: {
   estoqueFresco?: boolean;
   // true quando o visitante abriu o link de acesso antecipado (ver lib/blackFridayVip.ts)
   acessoVip?: boolean;
+  // Relogios Huawei em modo discreto (24/12/2026, Brunno): fora de TODAS as listas, menu, busca e
+  // sitemap. So' a pagina do produto, o carrinho/pagamento, o painel e o feed do Google os veem.
+  incluirRelogios?: boolean;
 }): Promise<Produto[]> {
   const [config, estoque, precosBlack] = await Promise.all([
     buscarConfigProdutosCache(),
@@ -488,6 +491,7 @@ export async function listarProdutos(opcoes?: {
   const promoFoxton = promoFoxtonAtiva();
   const produtos = catalogoComEstoque(estoque)
     .filter((p) => p.temEstoque !== false && MARCAS_ATIVAS.has(p.marca))
+    .filter((p) => opcoes?.incluirRelogios || p.marca !== MARCA_RELOGIOS)
     .filter((p) => opcoes?.incluirSemFoto || !!p.imagem)
     .map((p) => aplicarConfigEspecial(p, config.get(p.id)))
     .map((p) => aplicarPrecoBlackFriday(p, precosBlack))
@@ -526,7 +530,7 @@ export async function buscarProduto(
   id: string,
   opcoes?: { estoqueFresco?: boolean; acessoVip?: boolean }
 ): Promise<Produto | undefined> {
-  const produtos = await listarProdutos({ estoqueFresco: opcoes?.estoqueFresco, acessoVip: opcoes?.acessoVip });
+  const produtos = await listarProdutos({ estoqueFresco: opcoes?.estoqueFresco, acessoVip: opcoes?.acessoVip, incluirRelogios: true });
   // id de um cadastro que foi unificado em outro anuncio (lib/unificacoes.ts) -> abre o
   // anuncio principal, pra link/carrinho/anuncio antigo nao dar "produto nao encontrado".
   const idFinal = idPrincipalUnificado(id) ?? id;
@@ -611,7 +615,7 @@ export async function listarDestaques(): Promise<Produto[]> {
 export async function produtosRelacionados(produto: Produto, quantidade = 8): Promise<Produto[]> {
   const categoriaAtual = categoriaDoProduto(produto.nome);
   const generoAtual = generoDaMarca(produto.marca);
-  const todos = await listarProdutos();
+  const todos = await listarProdutos({ incluirRelogios: produto.marca === MARCA_RELOGIOS });
   const candidatos = todos.filter(
     (p) => p.id !== produto.id && !!p.imagem && (p.marca === MARCA_RELOGIOS) === (produto.marca === MARCA_RELOGIOS) && generoDaMarca(p.marca) === generoAtual
   );
@@ -639,7 +643,7 @@ export type PecaParecida = { id: string; nome: string; marca: string; preco: num
 export async function pecasParecidasPorTamanho(produto: Produto, limite = 60): Promise<PecaParecida[]> {
   const categoriaAtual = categoriaDoProduto(produto.nome);
   const generoAtual = generoDaMarca(produto.marca);
-  const todos = await listarProdutos();
+  const todos = await listarProdutos({ incluirRelogios: produto.marca === MARCA_RELOGIOS });
   const candidatos = todos
     .filter((p) => p.id !== produto.id && !!p.imagem && (p.marca === MARCA_RELOGIOS) === (produto.marca === MARCA_RELOGIOS) && generoDaMarca(p.marca) === generoAtual)
     .map((p) => ({

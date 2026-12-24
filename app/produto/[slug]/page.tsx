@@ -1,6 +1,6 @@
 import { temAcessoVipBlackFriday } from "@/lib/blackFridayVip";
 import type { Metadata } from "next";
-import { buscarProduto, coresDoProduto, pecasParecidasPorTamanho } from "@/lib/produtos";
+import { MARCA_RELOGIOS, buscarProduto, coresDoProduto, pecasParecidasPorTamanho } from "@/lib/produtos";
 import { notFound } from "next/navigation";
 import SeletorProduto from "@/components/SeletorProduto";
 import DetalhesProduto from "@/components/DetalhesProduto";
@@ -26,6 +26,8 @@ export async function generateMetadata({ params }: { params: { slug: string } })
     title: `${produto.nome} — ${produto.marca}`,
     description: descricao,
     alternates: { canonical: url },
+    // relogios em modo discreto: fora da busca comum do Google (24/12/2026)
+    ...(produto.marca === MARCA_RELOGIOS ? { robots: { index: false, follow: false } } : {}),
     openGraph: {
       title: `${produto.nome} — ${produto.marca}`,
       description: descricao,

@@ -433,7 +433,10 @@ function linhasDoProduto(
           semAnuncioPorUmTamanho(produto.id, cor.cor, tamanhosEmEstoque) ||
           pausadas.has(String(produto.id))
             ? "Shopping_ads"
-            : ""
+            : // relogio so' no anuncio pago: a listagem gratuita nao deixa bloquear Reserva-PR
+              produto.marca === MARCA_RELOGIOS
+              ? "Free_listings"
+              : ""
       });
     }
   }
@@ -443,7 +446,7 @@ function linhasDoProduto(
 
 export async function GET() {
   const [produtos, oficiais, dadosGiro, pausadas] = await Promise.all([
-    listarProdutos(),
+    listarProdutos({ incluirRelogios: true }),
     carregarPrecosOficiais(),
     carregarDadosGiro(),
     carregarPausasAnuncio()
