@@ -9,6 +9,7 @@ import { UNIFICACOES, idPrincipalUnificado } from "@/lib/unificacoes";
 import { nomeDaCorParaExibir } from "@/lib/coresFiltro";
 import { aplicarEstoqueAoVivo, carregarEstoqueAoVivo, type EstoqueAoVivo } from "@/lib/estoqueAoVivo";
 import { buscarPrecosBlackFridayCache } from "@/lib/blackFriday";
+import { VIRADA_PRECOS, viradaAtiva } from "@/lib/virada";
 import { precoRelampago, relampagoAtivo, RELAMPAGO_IDS } from "@/lib/relampago";
 import { precosBlackFridayLiberados } from "@/lib/blackFridayDatas";
 import { entraNaPromoFoxton, percentualPromoFoxton, precoPromoFoxton, promoFoxtonAtiva } from "@/lib/campanha";
@@ -315,6 +316,33 @@ function aplicarRelampago(produto: Produto, ativa: boolean): Produto {
   return { ...produto, preco, precoOriginal: precoCheio, relampago: true, precoPorCor: undefined, precoRegra: false, precoAPartirDe: false };
 }
 
+// Branco para a virada (ver lib/virada.ts): troca o preco so' da cor branca; as outras cores ficam
+// com o preco que ja' tinham (da regra da marca, da promocao Foxton ou do Bling).
+function aplicarVirada(produto: Produto, ativa: boolean): Produto {
+  const alvo = ativa ? VIRADA_PRECOS[produto.id] : undefined;
+  const cores = produto.cores ?? [];
+  if (!alvo || !cores.some((c) => c.cor === alvo.cor)) return produto;
+  const precoCheio = produto.precoOriginal ?? produto.preco;
+  const precoPorCor: Record<string, PrecoDaCor> = {};
+  for (const c of cores) {
+    const atual: PrecoDaCor = produto.precoPorCor?.[c.cor] ?? { preco: produto.preco, precoOriginal: produto.precoOriginal };
+    precoPorCor[c.cor] =
+      c.cor === alvo.cor && alvo.preco < atual.preco
+        ? { ...atual, preco: alvo.preco, precoOriginal: atual.precoOriginal ?? precoCheio, regra: "virada" }
+        : atual;
+  }
+  const comEstoque = cores.filter((c) => (c.tamanhosDisponiveis ?? c.tamanhos ?? []).length > 0);
+  const lista = (comEstoque.length > 0 ? comEstoque : cores).map((c) => precoPorCor[c.cor]);
+  const menor = lista.reduce((a, b) => (b.preco < a.preco ? b : a));
+  return {
+    ...produto,
+    preco: menor.preco,
+    precoOriginal: menor.precoOriginal,
+    precoAPartirDe: new Set(lista.map((l) => l.preco)).size > 1,
+    precoPorCor
+  };
+}
+
 // Aplica a escolha manual de "1a foto" por cor (painel /admin/produtos, campo capaPorCor,
 // ver aplicarConfigEspecial acima) - so' REORDENA, nunca apaga nenhuma foto: a escolhida vai
 // pro inicio do array de imagens daquela cor, o resto continua atras dela na mesma ordem que
@@ -502,6 +530,7 @@ export async function listarProdutos(opcoes?: {
   ]);
   const promoFoxton = promoFoxtonAtiva();
   const relampago = relampagoAtivo();
+  const virada = viradaAtiva();
   const produtos = catalogoComEstoque(estoque)
     .filter((p) => p.temEstoque !== false && MARCAS_ATIVAS.has(p.marca))
     .filter((p) => opcoes?.incluirRelogios || p.marca !== MARCA_RELOGIOS)
@@ -510,6 +539,7 @@ export async function listarProdutos(opcoes?: {
     .map((p) => aplicarPrecoBlackFriday(p, precosBlack))
     .map((p) => aplicarPromoFoxton(p, promoFoxton))
     .map((p) => aplicarRelampago(p, relampago))
+    .map((p) => aplicarVirada(p, virada))
     .map(aplicarCapaPorCor)
     .map(ordenarCoresDisponiveisPrimeiro)
     .filter((p) => opcoes?.incluirInativos || p.ativo !== false)
