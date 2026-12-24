@@ -17,9 +17,9 @@ export const dynamic = "force-dynamic";
 
 export default async function PaginaRelampago({ searchParams }: { searchParams?: { para?: string } }) {
   if (!relampagoAtivo()) redirect("/outlet");
-  const para = searchParams?.para === "ela" ? "ela" : searchParams?.para === "ele" ? "ele" : null;
+  const para = searchParams?.para === "feminino" ? "feminino" : searchParams?.para === "masculino" ? "masculino" : null;
   const pecas = await listarRelampago();
-  const mostrar = pecas.filter((p) => !para || generoDaMarca(p.marca) === (para === "ela" ? "Feminino" : "Masculino"));
+  const mostrar = pecas.filter((p) => !para || generoDaMarca(p.marca) === (para === "feminino" ? "Feminino" : "Masculino"));
 
   return (
     <section className="py-8">
@@ -33,11 +33,11 @@ export default async function PaginaRelampago({ searchParams }: { searchParams?:
         ativo={para ?? "todos"}
         opcoes={[
           { chave: "todos", rotulo: "Todos", href: "/relampago" },
-          { chave: "ela", rotulo: "Para ela", href: "/relampago?para=ela" },
-          { chave: "ele", rotulo: "Para ele", href: "/relampago?para=ele" }
+          { chave: "feminino", rotulo: "Feminino", href: "/relampago?para=feminino" },
+          { chave: "masculino", rotulo: "Masculino", href: "/relampago?para=masculino" }
         ]}
       />
-      <GradeProdutos produtos={mostrar} />
+      <GradeProdutos key={para ?? "todos"} produtos={mostrar} />
     </section>
   );
 }

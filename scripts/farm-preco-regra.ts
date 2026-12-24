@@ -4,6 +4,7 @@
 // precos-oficiais.yml). Grava so' em produtos_site.preco_por_cor (e tira o preco especial das
 // pecas que a regra passa a governar; o Outlet fica so' nas pecas com cor bem abaixo do cheio).
 // Nunca mexe no preco do Bling. Uso: npx tsx scripts/farm-preco-regra.ts [conferir]
+import { PRECO_MANUAL_IDS } from "../lib/precoManual";
 import { config as carregarEnv } from "dotenv";
 carregarEnv({ path: ".env.local" });
 
@@ -52,6 +53,7 @@ async function main() {
   const gravar: { produto_id: string; preco_por_cor: Record<string, PrecoDaRegra>; preco_especial: null; outlet: boolean; atualizado_em: string }[] = [];
   for (const p of produtos) {
     const id = String(p.id);
+    if (PRECO_MANUAL_IDS.has(id)) continue; // preco definido a mao pelo Brunno
     if (!oficialPorId.has(id)) continue;
     const config = configPorId.get(id);
     const cheio = Number(p.preco);

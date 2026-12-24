@@ -4,6 +4,7 @@
 // governar). Nunca mexe no preco do Bling. Uso: npx tsx scripts/nv-preco-regra.ts [conferir]
 // Outlet (19/12/2026, Brunno): a peca com cor no "piso" que segue abaixo do preco cheio (preco
 // antigo de promocao) CONTINUA na pagina Outlet - sem isso ela ficava sem Outlet e sem anuncio.
+import { PRECO_MANUAL_IDS } from "../lib/precoManual";
 import { config as carregarEnv } from "dotenv";
 carregarEnv({ path: ".env.local" });
 
@@ -52,6 +53,7 @@ async function main() {
   for (const p of produtos) {
     const id = String(p.id);
     // peca que o robo ainda nao leu fica como esta' (so' entra na regra depois de lida)
+    if (PRECO_MANUAL_IDS.has(id)) continue; // preco definido a mao pelo Brunno
     if (!oficialPorId.has(id)) continue;
     const config = configPorId.get(id);
     const cheio = Number(p.preco);
