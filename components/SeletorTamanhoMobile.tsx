@@ -27,7 +27,9 @@ export default function SeletorTamanhoMobile({
   precoPix = null,
   linkWhatsapp,
   onVerMedidas,
-  onAdicionado
+  onAdicionado,
+  tamanhoJaAdicionado = null,
+  freteGratis = false
 }: {
   produto: Produto;
   cores: VarianteCor[];
@@ -42,13 +44,18 @@ export default function SeletorTamanhoMobile({
   linkWhatsapp?: (tamanho: string | null) => string;
   onVerMedidas?: () => void;
   onAdicionado?: (tamanho: string) => void;
+  // 26/12/2026 (Brunno): de 138 pessoas que puseram peca na sacola em 12-26/12, 51 nem abriram a
+  // sacola. A folha passa a abrir ja' na confirmacao tambem quando a peca foi adicionada pela barra
+  // fixa da pagina da peca (tamanho ja' escolhido), com "Finalizar compra" em destaque.
+  tamanhoJaAdicionado?: string | null;
+  freteGratis?: boolean;
 }) {
   const router = useRouter();
   const { adicionar } = useCart();
   const [montado, setMontado] = useState(false);
   const [visivel, setVisivel] = useState(false);
   const [tamanho, setTamanho] = useState<string | null>(null);
-  const [adicionado, setAdicionado] = useState<string | null>(null);
+  const [adicionado, setAdicionado] = useState<string | null>(tamanhoJaAdicionado);
   const [arrasto, setArrasto] = useState(0);
   const inicioToque = useRef<number | null>(null);
 
@@ -172,17 +179,16 @@ export default function SeletorTamanhoMobile({
 
         {adicionado ? (
           <div className="mt-5">
-            <p className="text-[14.5px] flex items-center gap-2">
-              <span aria-hidden>✓</span> Adicionado à sacola · Tam. {adicionado}
+            <p className="text-[14.5px] flex items-center gap-2 text-[#17663a]">
+              <span aria-hidden>✓</span> Peça na sua sacola · Tam. {adicionado}
             </p>
-            <div className="grid grid-cols-2 gap-2 mt-4">
-              <button onClick={() => router.push("/carrinho")} className="bg-mozz-black text-white py-3 text-[14px]">
-                Ver sacola
-              </button>
-              <button onClick={fechar} className="border border-mozz-black py-3 text-[14px]">
-                Continuar comprando
-              </button>
-            </div>
+            {freteGratis && <p className="text-[12.5px] text-mozz-gray mt-1">Frete grátis para todo o Brasil</p>}
+            <button onClick={() => router.push("/carrinho")} className="w-full mt-4 bg-mozz-black text-white py-3.5 text-[14.5px]">
+              Finalizar compra
+            </button>
+            <button onClick={fechar} className="w-full mt-2 border border-mozz-black py-3 text-[14px]">
+              Continuar olhando
+            </button>
           </div>
         ) : (
           <>

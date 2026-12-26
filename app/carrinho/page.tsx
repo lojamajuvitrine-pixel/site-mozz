@@ -176,6 +176,7 @@ export default function PaginaCarrinho() {
   // com "Alterar"). Os campos de todas as etapas continuam montados (so' escondidos), pra nao
   // perder o que a cliente digitou nem o frete calculado quando ela volta pra corrigir algo.
   const [etapaAberta, setEtapaAberta] = useState<Etapa>("dados");
+  const etapasRef = useRef<HTMLDivElement>(null);
   const [dadosConcluidos, setDadosConcluidos] = useState(false);
   const [entregaConcluida, setEntregaConcluida] = useState(false);
   const checkoutRastreado = useRef(false);
@@ -802,8 +803,32 @@ export default function PaginaCarrinho() {
         )}
       </div>
 
+      {/* 26/12/2026 (Brunno): os dois caminhos logo abaixo do resumo - 35 pessoas abriram a sacola em
+          12-26/12 e sairam sem preencher nada; o WhatsApp so' aparecia depois das tres etapas. */}
+      <button
+        type="button"
+        onClick={() => {
+          etapasRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+          if (etapaAberta === "dados") document.getElementById("checkout-nome")?.focus({ preventScroll: true });
+        }}
+        className="mt-5 block w-full text-center text-[15px] py-3.5 bg-mozz-black text-white"
+      >
+        Finalizar compra
+      </button>
+      <a
+        href={linkWhatsappSacola}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="mt-2 block w-full text-center text-[14.5px] py-3 border border-[#128C4B] text-[#128C4B]"
+      >
+        Finalizar pelo WhatsApp
+      </a>
+      <p className="text-[12.5px] text-mozz-gray mt-1 text-center">
+        Pelo WhatsApp uma vendedora fecha com você, sem cadastro.
+      </p>
+
       {/* ---------------- Etapa 1: Seus dados ---------------- */}
-      <div className="mt-6 border border-black/15 p-4">
+      <div ref={etapasRef} className="mt-6 border border-black/15 p-4 scroll-mt-4">
         <CabecalhoEtapa
           numero={1}
           titulo="Seus dados"

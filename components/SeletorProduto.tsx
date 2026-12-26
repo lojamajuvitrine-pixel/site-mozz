@@ -99,6 +99,7 @@ export default function SeletorProduto({ produto, parecidas = [] }: { produto: P
   // sumiam em 1,5s e a cliente ficava sem saber como chegar no carrinho - 17/10/2026, pedido do
   // Brunno depois de 189 "adicionar ao carrinho" no Meta e quase nenhum carrinho aberto).
   const [ultimoAdicionado, setUltimoAdicionado] = useState<string | null>(null);
+  const [confirmacaoTamanho, setConfirmacaoTamanho] = useState<string | null>(null);
   const { adicionar, itens } = useCart();
   const tamanhosRef = useRef<HTMLParagraphElement>(null);
   const tamanhoEstaDisponivel = disponiveisAtual.includes(tamanho);
@@ -229,6 +230,11 @@ export default function SeletorProduto({ produto, parecidas = [] }: { produto: P
     }
     setLimiteAtingido(null);
     setUltimoAdicionado(chaveAtual);
+    // no celular, abre a folha ja' na confirmacao ("Peça na sua sacola" + "Finalizar compra")
+    if (typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches) {
+      setConfirmacaoTamanho(tamanho);
+      setFolhaAberta(true);
+    }
   }
 
   function irParaTamanhos() {
@@ -561,9 +567,9 @@ export default function SeletorProduto({ produto, parecidas = [] }: { produto: P
 
           {adicionado && (
             <p className="text-[13.5px] mt-3 text-mozz-black">
-              Peça adicionada à sacola.{" "}
+              Peça na sua sacola.{" "}
               <Link href="/carrinho" className="underline underline-offset-2">
-                Ver sacola e finalizar
+                Finalizar compra
               </Link>
             </p>
           )}
@@ -599,13 +605,13 @@ export default function SeletorProduto({ produto, parecidas = [] }: { produto: P
                 onClick={() => setUltimoAdicionado(null)}
                 className="flex-1 text-[13.5px] py-3 border border-black/30 text-mozz-black"
               >
-                Continuar vendo
+                Continuar olhando
               </button>
               <Link
                 href="/carrinho"
                 className="flex-[1.4] text-[13.5px] py-3 bg-mozz-black text-white text-center"
               >
-                Ver sacola e finalizar
+                Finalizar compra
               </Link>
             </div>
           </div>
@@ -649,7 +655,12 @@ export default function SeletorProduto({ produto, parecidas = [] }: { produto: P
           corIndex={corIndex}
           onTrocarCor={selecionarCor}
           parcelamento={formatarParcelamento(naCor.preco, parcelasMaximasProduto(naCor))}
-          onFechar={() => setFolhaAberta(false)}
+          onFechar={() => {
+            setFolhaAberta(false);
+            setConfirmacaoTamanho(null);
+          }}
+          tamanhoJaAdicionado={confirmacaoTamanho}
+          freteGratis={limiarSelo !== null && naCor.preco >= limiarSelo}
           naPaginaDaPeca
           precoPix={precoPix}
           linkWhatsapp={linkWhatsapp}
