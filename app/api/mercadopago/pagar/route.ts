@@ -10,12 +10,17 @@ import {
   type ItemCarrinho
 } from "@/lib/mercadopago";
 import { alertarPagamentoRecusado } from "@/lib/alertasLoja";
+import { registrarTentativaPagamento } from "@/lib/tentativasPagamento";
 
 // Pagamento DENTRO do site (16/10/2026) - Pix (devolve o QR Code pra mostrar na pagina) ou
 // cartao (o token do cartao vem do Card Payment Brick do Mercado Pago; o numero do cartao
 // nunca passa por aqui). Mesmas validacoes do criar-preferencia (ver lib/mercadopago.ts ->
 // prepararPedido) e o mesmo webhook confirma o pedido depois (Bling, e-mail, etiqueta...).
 export async function POST(request: NextRequest) {
+  // guardados fora do try pra o registro da tentativa tambem sair quando der erro (26/12/2026)
+  let metodoTentativa: "pix" | "cartao" | null = null;
+  let numeroTentativa: string | null = null;
+  let valorTentativa: number | null = null;
   try {
     const body = (await request.json()) as {
       metodo: "pix" | "cartao";
@@ -40,6 +45,12 @@ export async function POST(request: NextRequest) {
     }
 
     const numeroPedido = `MOZZ-${Date.now()}`;
+    metodoTentativa = body.metodo;
+    numeroTentativa = numeroPedido;
+    valorTentativa =
+      typeof body.valorEsperado === "number"
+        ? body.valorEsperado
+        : body.itens.reduce((soma, item) => soma + item.produto.preco * item.quantidade, 0);
 
     if (body.metodo === "pix") {
       const pix = await criarPagamentoPix(
@@ -51,6 +62,7 @@ export async function POST(request: NextRequest) {
         body.creditoSolicitado,
         body.valorEsperado
       );
+      await registrarTentativaPagamento({ numeroPedido, metodo: "pix", resultado: "pix_gerado", valor: valorTentativa });
       return NextResponse.json({ numeroPedido, ...pix });
     }
 
@@ -67,6 +79,15 @@ export async function POST(request: NextRequest) {
     );
     // Acompanhamento da aprovacao (sem dado pessoal): motivo da recusa e se o Device ID chegou.
     console.log("[pagamento-cartao]", JSON.stringify({ status: cartao.status, detalhe: cartao.statusDetalhe, deviceId: typeof body.sessaoDispositivo === "string" && body.sessaoDispositivo.length > 0 }));
+    await registrarTentativaPagamento({
+      numeroPedido,
+      metodo: "cartao",
+      resultado: cartao.desafio3ds ? "banco_pediu_confirmacao" : String(cartao.status ?? "sem_status"),
+      motivo: cartao.statusDetalhe ?? null,
+      valor: valorTentativa,
+      parcelas: (body.cartao as DadosCartao | undefined)?.parcelas ?? null,
+      temDeviceId: typeof body.sessaoDispositivo === "string" && body.sessaoDispositivo.length > 0
+    });
     // Cartao recusado: alerta na hora para o Brunno chamar a cliente no WhatsApp (06/12/2026).
     if (cartao.status === "rejected") {
       await alertarPagamentoRecusado({
@@ -90,6 +111,15 @@ export async function POST(request: NextRequest) {
       desafio3ds: cartao.desafio3ds
     });
   } catch (erro) {
+    if (metodoTentativa) {
+      await registrarTentativaPagamento({
+        numeroPedido: numeroTentativa,
+        metodo: metodoTentativa,
+        resultado: erro instanceof ErroValidacaoPedido ? "erro_validacao" : "erro_no_servidor",
+        motivo: erro instanceof Error ? erro.message : "erro desconhecido",
+        valor: valorTentativa
+      });
+    }
     if (erro instanceof ErroValidacaoPedido) {
       return NextResponse.json({ erro: erro.message }, { status: 400 });
     }
