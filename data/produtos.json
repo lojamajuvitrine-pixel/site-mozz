@@ -15015,13 +15015,11 @@
           "G",
           "GG"
         ],
-        "tamanhosDisponiveis": [
-          "P"
-        ]
+        "tamanhosDisponiveis": []
       }
     ],
     "imagem": "/produtos/16532358672--magenta--0.jpg",
-    "temEstoque": true
+    "temEstoque": false
   },
   {
     "id": "16532360995",
