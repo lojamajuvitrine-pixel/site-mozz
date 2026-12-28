@@ -7,7 +7,7 @@ import { createClient } from "@supabase/supabase-js";
 
 export type TentativaPagamento = {
   numeroPedido: string | null;
-  metodo: "pix" | "cartao";
+  metodo: "pix" | "cartao" | "mercado_pago";
   resultado: string;
   motivo?: string | null;
   valor?: number | null;

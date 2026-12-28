@@ -6,6 +6,7 @@ import {
   type FreteEscolhido,
   type ItemCarrinho
 } from "@/lib/mercadopago";
+import { registrarTentativaPagamento } from "@/lib/tentativasPagamento";
 
 export async function POST(request: NextRequest) {
   try {
@@ -40,6 +41,15 @@ export async function POST(request: NextRequest) {
       body.creditoSolicitado
     );
 
+    // 28/12/2026: este caminho (cliente levada pra pagina do Mercado Pago) nao era gravado -
+    // uma sacola de R$ 411 parou aqui sem deixar rastro em pagamento_tentativas.
+    await registrarTentativaPagamento({
+      numeroPedido,
+      metodo: "mercado_pago",
+      resultado: "enviada_ao_mercado_pago",
+      valor: body.itens.reduce((soma, item) => soma + item.produto.preco * item.quantidade, 0)
+    });
+
     return NextResponse.json({
       initPoint: preferencia.init_point,
       numeroPedido
@@ -49,6 +59,12 @@ export async function POST(request: NextRequest) {
     // saber (endereco incompleto, tamanho sem estoque, produto que saiu do catalogo) - mostra
     // a mensagem real. Qualquer outro erro (Mercado Pago fora do ar, bug) continua generico,
     // pra nao vazar detalhe tecnico pro cliente.
+    await registrarTentativaPagamento({
+      numeroPedido: null,
+      metodo: "mercado_pago",
+      resultado: erro instanceof ErroValidacaoPedido ? "erro_validacao" : "erro_no_servidor",
+      motivo: erro instanceof Error ? erro.message : "erro desconhecido"
+    });
     if (erro instanceof ErroValidacaoPedido) {
       return NextResponse.json({ erro: erro.message }, { status: 400 });
     }
