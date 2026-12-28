@@ -8783,8 +8783,7 @@
         "tamanhosDisponiveis": [
           "GG",
           "G",
-          "M",
-          "P"
+          "M"
         ]
       }
     ],
@@ -21200,7 +21199,6 @@
           "GG"
         ],
         "tamanhosDisponiveis": [
-          "GG",
           "P"
         ]
       }
@@ -27055,9 +27053,7 @@
           "G",
           "GG"
         ],
-        "tamanhosDisponiveis": [
-          "G"
-        ]
+        "tamanhosDisponiveis": []
       },
       {
         "cor": "Verde Oliva",
@@ -31236,7 +31232,7 @@
     "id": "16710501215",
     "nome": "Vestido Emily",
     "marca": "NV",
-    "preco": 0,
+    "preco": 789,
     "novo": true,
     "descricao": "",
     "cores": [
@@ -45561,13 +45557,11 @@
         "tamanhos": [
           "M"
         ],
-        "tamanhosDisponiveis": [
-          "M"
-        ]
+        "tamanhosDisponiveis": []
       }
     ],
     "imagem": "/produtos/16739164706--unico--0.jpg",
-    "temEstoque": true,
+    "temEstoque": false,
     "_corCodigo": "58927"
   },
   {
