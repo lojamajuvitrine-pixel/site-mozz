@@ -409,7 +409,49 @@ async function acharCandidatasAnimale() {
   console.log(`${comCandidata} de ${pecas.length} pecas com pelo menos uma pagina de preco igual`);
 }
 
+// 29/12/2026: diagnostico do formato da pagina da Animale (onde estao os tamanhos e o estoque de
+// cada um), para o robo passar a ler os tamanhos. So' imprime; nao grava nada.
+// Uso: tsx scripts/precos-oficiais.ts Animale-pagina
+async function diagnosticoPaginaAnimale() {
+  const paginas = [
+    "https://www.animale.com.br/calca-de-tricoline-listra-mostarda-com-bordado-mostarda-25-34-3698-1807/p",
+    "https://www.animale.com.br/vestido-jersey-longo-decote-costas-franzidos-preto-07-20-8395-0005/p"
+  ];
+  const trecho = (html: string, padrao: RegExp, antes = 250, depois = 450) => {
+    const m = padrao.exec(html);
+    if (!m) return "(nao tem)";
+    return html.slice(Math.max(0, m.index - antes), m.index + depois).replace(/\s+/g, " ");
+  };
+  for (const url of paginas) {
+    console.log(`\n===== ${url}`);
+    let html = "";
+    try {
+      html = await baixarTexto(url);
+    } catch (erro) {
+      console.log(`erro ao baixar: ${erro instanceof Error ? erro.message : erro}`);
+      continue;
+    }
+    console.log(`tamanho do html: ${html.length}`);
+    console.log(`view_item (deco): ${/data-dt-event="%7B%22name%22%3A%22view_item/.test(html)}`);
+    console.log(`__STATE__: ${html.includes("__STATE__")} | __NEXT_DATA__: ${html.includes("__NEXT_DATA__")} | AvailableQuantity: ${(html.match(/AvailableQuantity/g) ?? []).length} | inventoryLevel: ${(html.match(/inventoryLevel/g) ?? []).length} | additionalProperty: ${(html.match(/additionalProperty/g) ?? []).length} | "Tamanho": ${(html.match(/Tamanho/g) ?? []).length} | OutOfStock: ${(html.match(/OutOfStock/g) ?? []).length} | InStock: ${(html.match(/InStock/g) ?? []).length}`);
+    console.log(`lerPaginaDeco: ${JSON.stringify(lerPaginaDeco(html))}`);
+    console.log(`lerPrecoDaPagina: ${JSON.stringify(lerPrecoDaPagina(html))}`);
+    const blocos = Array.from(html.matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/g), (m) => m[1]);
+    console.log(`blocos JSON-LD: ${blocos.length}`);
+    for (const b of blocos) console.log(`  JSON-LD: ${b.replace(/\s+/g, " ").slice(0, 2500)}`);
+    console.log(`TRECHO avise-me: ${trecho(html, /avise-me/i)}`);
+    console.log(`TRECHO additionalProperty: ${trecho(html, /additionalProperty/, 100, 900)}`);
+    console.log(`TRECHO inventoryLevel: ${trecho(html, /inventoryLevel/, 500, 300)}`);
+    console.log(`TRECHO OutOfStock: ${trecho(html, /OutOfStock/, 700, 200)}`);
+    console.log(`TRECHO view_item: ${trecho(html, /view_item/, 50, 1500)}`);
+  }
+}
+
 async function main() {
+  if (MARCAS_PEDIDAS.includes("Animale-pagina")) {
+    await diagnosticoPaginaAnimale();
+    return;
+  }
   if (MARCAS_PEDIDAS.includes("Animale-achar")) {
     await acharCandidatasAnimale();
     return;

@@ -54,3 +54,10 @@ jobs:
       - name: Farm preco por cor
         if: ${{ !cancelled() }}
         run: npx tsx scripts/farm-preco-regra.ts
+
+      # 29/12/2026: Animale - preco por cor pela regra do Brunno (10% abaixo do que a Animale cobra
+      # na cor que ela ainda tem e que confere com a nossa peca; preco cheio no que ela nao tem;
+      # peca com preco especial ou outlet fica fora) - scripts/animale-preco-regra.ts.
+      - name: Animale preco por cor
+        if: ${{ !cancelled() }}
+        run: npx tsx scripts/animale-preco-regra.ts
