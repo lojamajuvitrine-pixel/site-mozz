@@ -352,7 +352,68 @@ async function precoPeloMapa(peca: ProdutoCatalogo, urls: string[]): Promise<Rec
 const MARCAS_PEDIDAS = process.argv.slice(2);
 const rodarMarca = (marca: string) => MARCAS_PEDIDAS.length === 0 || MARCAS_PEDIDAS.includes(marca);
 
+// 29/12/2026 (Brunno: "coloca o robo para ir trabalhando e encontrar"): pecas da Animale sem foto
+// cujo nome do cadastro nao bate com o nome comercial do site. Procura no mapa do site por paginas
+// do mesmo TIPO de peca com pelo menos uma outra palavra em comum, le o preco de ate' 10 por peca
+// e guarda so' as de preco cheio IGUAL ao nosso (ate' 1% de diferenca). NAO grava foto nem preco:
+// so' preenche fotos_candidatas.candidatos, pra uma pessoa conferir antes.
+// Uso: tsx scripts/precos-oficiais.ts Animale-achar
+async function acharCandidatasAnimale() {
+  const supabase = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, {
+    auth: { persistSession: false }
+  });
+  const { data: pecas, error } = await supabase
+    .from("fotos_candidatas")
+    .select("produto_id, nome, preco")
+    .eq("marca", "Animale")
+    .is("lido_em", null);
+  if (error) throw new Error(error.message);
+  console.log(`${pecas?.length ?? 0} pecas da Animale para procurar`);
+  if (!pecas || pecas.length === 0) return;
+  const urls = await urlsDoMapa(HOSTS_MAPA.Animale);
+  console.log(`${urls.length} paginas no mapa do site da Animale`);
+  const indice = urls.map((url) => ({ url, palavras: tokensDaUrl(url) }));
+  let comCandidata = 0;
+  for (const peca of pecas) {
+    const nossos = tokens(String(peca.nome)).filter((t) => !/^\d+$/.test(t) && t.length > 2);
+    const tipo = nossos[0];
+    const outros = nossos.slice(1);
+    const nossoPreco = Number(peca.preco ?? 0);
+    const possiveis = indice
+      .filter((i) => tipo && i.palavras.has(tipo))
+      .map((i) => ({ url: i.url, comuns: outros.filter((t) => i.palavras.has(t)).length }))
+      .filter((c) => c.comuns >= 1 || outros.length === 0)
+      .sort((x, y) => y.comuns - x.comuns)
+      .slice(0, 10);
+    const candidatos: { url: string; nome: string; de: number; por: number; palavras: number; precoIgual: boolean }[] = [];
+    for (const c of possiveis) {
+      await dormir(PAUSA_MS);
+      try {
+        const lido = lerPrecoDaPagina(await baixarTexto(c.url));
+        if (!lido) continue;
+        const precoIgual = nossoPreco > 0 && Math.abs(lido.de - nossoPreco) / nossoPreco <= 0.01;
+        candidatos.push({ url: c.url, nome: lido.nome, de: lido.de, por: lido.por, palavras: c.comuns, precoIgual });
+      } catch {
+        // pagina fora do ar: segue pra proxima
+      }
+    }
+    const iguais = candidatos.filter((c) => c.precoIgual);
+    const guardar = (iguais.length > 0 ? iguais : candidatos).slice(0, 4);
+    if (iguais.length > 0) comCandidata += 1;
+    await supabase
+      .from("fotos_candidatas")
+      .update({ candidatos: guardar, lido_em: new Date().toISOString() })
+      .eq("produto_id", peca.produto_id);
+    console.log(`  ${String(peca.nome).slice(0, 40)}: ${possiveis.length} paginas lidas, ${iguais.length} com preco igual`);
+  }
+  console.log(`${comCandidata} de ${pecas.length} pecas com pelo menos uma pagina de preco igual`);
+}
+
 async function main() {
+  if (MARCAS_PEDIDAS.includes("Animale-achar")) {
+    await acharCandidatasAnimale();
+    return;
+  }
   const supabase = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, {
     auth: { persistSession: false }
   });
