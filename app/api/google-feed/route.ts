@@ -164,8 +164,10 @@ function limparNomeParaTitulo(nome: string): string {
     .trim();
   return limpo
     .split(" ")
-    .map((palavra, i) => {
+    .map((palavra, i, todas) => {
       const minuscula = palavra.toLowerCase();
+      // "750 ML" (garrafa) e' mililitro, nao "Manga Longa"
+      if (minuscula === "ml" && /^\d+$/.test(todas[i - 1] ?? "")) return "ml";
       if (CORRECOES_NOME[minuscula]) return CORRECOES_NOME[minuscula];
       if (i > 0 && PALAVRAS_MINUSCULAS.has(minuscula)) return minuscula;
       return palavra;
@@ -429,7 +431,7 @@ function linhasDoProduto(
         gender: genero,
         age_group: "adult",
         color: corParaFeed,
-        size: tamanho === "Único" ? "" : tamanho,
+        size: tamanho === "Único" || acessorio ? "" : tamanho,
         size_system: acessorio ? "" : "BR",
         size_type: acessorio ? "" : "regular",
         additional_image_link: fotosExtras,
