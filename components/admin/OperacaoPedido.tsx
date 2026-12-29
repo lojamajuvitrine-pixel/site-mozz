@@ -248,7 +248,25 @@ export default function OperacaoPedido({ inicial }: { inicial: PedidoOperacao })
         </div>
       )}
 
-      {pedido.formaEnvio === "correios" && pedido.separadoEm && !pedido.melhorEnvioId && !pedido.postadoEm && (
+      {pedido.escolheEnvio && pedido.separadoEm && !pedido.postadoEm && !pedido.problema && (
+        <div className="flex flex-col gap-2 border-2 border-mozz-black p-3 text-sm">
+          <p className="text-base font-semibold">Coube na caixa Mini Envios?</p>
+          <p>Caixa 24 x 16 x 4 cm, até 300 g já embalado. Seguro de R$ 90.</p>
+          {pedido.acimaDoLimiteMini && (
+            <p className="border border-amber-600/50 bg-amber-50 px-2 py-1.5 text-[13px] text-amber-900">
+              Peça acima do limite do Mini Envios. Se extraviar, a indenização é de no máximo R$ 90.
+            </p>
+          )}
+          <button type="button" disabled={enviando} onClick={() => enviar({ acao: "gerar-etiqueta", envio: "mini" })} className="min-h-12 bg-mozz-black font-semibold text-white disabled:opacity-40">
+            Sim, gerar Mini Envios
+          </button>
+          <button type="button" disabled={enviando} onClick={() => enviar({ acao: "gerar-etiqueta", envio: "pac" })} className="min-h-12 border border-mozz-black font-semibold disabled:opacity-40">
+            Não, gerar PAC
+          </button>
+        </div>
+      )}
+
+      {!pedido.escolheEnvio && !pedido.codigoRastreio && pedido.formaEnvio === "correios" && pedido.separadoEm && !pedido.melhorEnvioId && !pedido.postadoEm && (
         <button type="button" disabled={enviando} onClick={() => enviar({ acao: "gerar-etiqueta" })} className="min-h-12 bg-mozz-black text-sm font-semibold text-white">
           Gerar etiqueta dos Correios
         </button>

@@ -26,6 +26,8 @@ export const SERVICO_MINI_ENVIOS = 17;
 export const PACOTE_MINI_ENVIOS = { width: 16, height: 4, length: 24 }; // cm
 export const PESO_MAXIMO_MINI_KG = 0.3;
 export const SEGURO_MINI_ENVIOS = 90;
+export const LIMITE_VALOR_MINI_ENVIOS = 116.7; // valor declarado maximo informado pelo Melhor Envio
+export const NOME_SERVICO: Record<number, string> = { 1: "PAC", 2: "SEDEX", [SERVICO_MINI_ENVIOS]: "Mini Envios" };
 
 // Exportado pra lib/melhorEnvio.ts (compra/geracao de etiqueta) reusar o mesmo switch
 // sandbox/producao em vez de duplicar essa logica - MELHOR_ENVIO_SANDBOX controla os dois.

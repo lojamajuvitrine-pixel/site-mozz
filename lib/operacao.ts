@@ -6,6 +6,7 @@
 // Etapas: separar (ler cada peca) -> embalar (ler o QR da etiqueta interna + cada peca de novo)
 // -> postar (ler a etiqueta dos Correios, que tem que ser deste pedido). Retirada na loja termina
 // em "entregue na loja" no lugar de postar.
+import { LIMITE_VALOR_MINI_ENVIOS, NOME_SERVICO } from "@/lib/frete";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import produtosData from "@/data/produtos.json";
 import { buscarProdutoDetalheBling } from "@/lib/bling";
@@ -71,6 +72,9 @@ export type PedidoOperacao = {
   // peca que volta - enquanto espera, pode separar e embalar, mas a etiqueta dos Correios nao sai.
   trocaDe: string | null;
   aguardaClientePostar: boolean;
+  // 29/12/2026: pedido de uma peca, sem SEDEX e sem etiqueta - quem separa escolhe PAC ou Mini Envios.
+  escolheEnvio: boolean;
+  acimaDoLimiteMini: boolean;
 };
 
 export type LinhaPedido = Record<string, unknown> & {
@@ -80,7 +84,7 @@ export type LinhaPedido = Record<string, unknown> & {
 };
 
 export const COLUNAS_PEDIDO =
-  "numero_pedido, nome, endereco, itens, forma_envio, servico, status_envio, problema, codigo_rastreio, link_rastreio, melhor_envio_id, criado_em, separado_em, separado_por, embalado_em, embalado_por, postado_em, conferencia, email_rastreio_enviado_em, troca_de, aguarda_cliente_postar";
+  "numero_pedido, nome, endereco, itens, forma_envio, servico, envio_servico_id, status_envio, problema, codigo_rastreio, link_rastreio, melhor_envio_id, criado_em, separado_em, separado_por, embalado_em, embalado_por, postado_em, conferencia, email_rastreio_enviado_em, troca_de, aguarda_cliente_postar";
 
 export function clienteServico(): SupabaseClient | null {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -200,13 +204,16 @@ export async function montarPedido(
       embaladas: Number(conferencia.embalar?.[indice] ?? 0)
     };
   });
+  const servico = linha.servico ? String(linha.servico) : NOME_SERVICO[Number(linha.envio_servico_id)] ?? null;
+  const sedex = Number(linha.envio_servico_id) === 2 || (servico ?? "").toUpperCase().includes("SEDEX");
+  const unidades = itens.reduce((soma, i) => soma + i.quantidade, 0);
   return {
     numero: String(linha.numero_pedido),
     nome: String(linha.nome ?? ""),
     cidade: endereco.cidade ?? null,
     uf: endereco.uf ?? null,
     formaEnvio: String(linha.forma_envio ?? ""),
-    servico: linha.servico ? String(linha.servico) : null,
+    servico,
     statusEnvio: linha.status_envio ? String(linha.status_envio) : null,
     problema: linha.problema ? String(linha.problema) : null,
     codigoRastreio: linha.codigo_rastreio ? String(linha.codigo_rastreio) : null,
@@ -221,7 +228,10 @@ export async function montarPedido(
     qrLido: Boolean(conferencia.qr),
     itens,
     trocaDe: linha.troca_de ? String(linha.troca_de) : null,
-    aguardaClientePostar: Boolean(linha.aguarda_cliente_postar)
+    aguardaClientePostar: Boolean(linha.aguarda_cliente_postar),
+    escolheEnvio:
+      linha.forma_envio === "correios" && !linha.troca_de && !sedex && unidades === 1 && !linha.melhor_envio_id && !linha.codigo_rastreio,
+    acimaDoLimiteMini: brutos.some((i) => Number((i as { valor?: number }).valor ?? 0) > LIMITE_VALOR_MINI_ENVIOS)
   };
 }
 

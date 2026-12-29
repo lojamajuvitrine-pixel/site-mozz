@@ -14,6 +14,7 @@ import {
 } from "@/lib/operacao";
 import { MOTIVOS_PROBLEMA } from "@/lib/operacao";
 import { gerarEtiquetaDoPedido } from "@/lib/etiquetaPedido";
+import { NOME_SERVICO, SERVICO_MINI_ENVIOS } from "@/lib/frete";
 import { alertarPecaNaoEncontrada } from "@/lib/alertasLoja";
 import { marcarAtendidoBlingPorNumeroLoja } from "@/lib/bling";
 
@@ -41,6 +42,7 @@ type Corpo = {
   numeros?: string[];
   codigo?: string;
   operador?: string;
+  envio?: "mini" | "pac";
 };
 
 type Resultado = { ok: boolean; mensagem: string; pedido?: PedidoOperacao; url?: string };
@@ -147,6 +149,18 @@ export async function POST(request: NextRequest) {
   // Gera (ou tenta de novo) a etiqueta de um pedido ja' separado.
   if (corpo.acao === "gerar-etiqueta") {
     if (!linha.separado_em) return resposta({ ok: false, mensagem: "Primeiro separe as peças.", pedido });
+    // 29/12/2026: PAC ou Mini Envios e' escolhido aqui, com a peca na mao.
+    if (pedido.escolheEnvio) {
+      if (corpo.envio !== "mini" && corpo.envio !== "pac") {
+        return resposta({ ok: false, mensagem: "Escolha se o pacote vai por Mini Envios ou PAC.", pedido });
+      }
+      const servicoId = corpo.envio === "mini" ? SERVICO_MINI_ENVIOS : 1;
+      const { error } = await supabase
+        .from("pedidos")
+        .update({ envio_servico_id: servicoId, servico: NOME_SERVICO[servicoId], transportadora: "Correios" })
+        .eq("numero_pedido", numero);
+      if (error) return resposta({ ok: false, mensagem: "Não consegui gravar o tipo de envio. Tente de novo.", pedido });
+    }
     const r = await gerarEtiquetaDoPedido(supabase, numero);
     return atualizar({}, r.mensagem, r.ok);
   }
@@ -204,6 +218,7 @@ export async function POST(request: NextRequest) {
       // Separacao completa: so' agora a etiqueta dos Correios e' comprada (11/12/2026).
       await supabase.from("pedidos").update({ conferencia, separado_em: agora, separado_por: operador, problema: null }).eq("numero_pedido", numero);
       if (pedido.formaEnvio !== "correios") return atualizar({}, `Peça certa: ${peca}. Separação completa.`);
+      if (pedido.escolheEnvio) return atualizar({}, `Peça certa: ${peca}. Separação completa. Agora escolha o envio.`);
       const etiqueta = await gerarEtiquetaDoPedido(supabase, numero);
       return atualizar({}, `Peça certa: ${peca}. Separação completa. ${etiqueta.mensagem}`, etiqueta.ok);
     }
