@@ -4,7 +4,9 @@ import { carregarPrecosOficiais, ganhaNoPreco, type PrecoOficialFeed } from "@/l
 import { tituloFoxton } from "@/lib/tituloFoxton";
 import { eanDoRelogio } from "@/lib/relogios";
 import { MARCA_RELOGIOS, anuncioLiberadoNaCor, listarProdutos, coresDoProduto, idVarianteProduto, produtoNaCor, type Produto } from "@/lib/produtos";
-import { textoDescricao, tipoDoProduto } from "@/lib/detalhesProduto";
+import { composicaoReal, textoDescricao, tipoDoProduto } from "@/lib/detalhesProduto";
+import { materialParaGoogle, nomeComTecido, nomeECor } from "@/lib/tituloAnimale";
+import { COR_VISTA_ANIMALE } from "@/lib/coresVistasAnimale";
 import { SITE_URL as siteUrl } from "@/lib/site";
 import { regraFretePromocionalAtiva } from "@/lib/campanha";
 import { feedComFretePagoDaBlack } from "@/lib/blackFridayDatas";
@@ -49,6 +51,7 @@ const COLUNAS = [
   "gender",
   "age_group",
   "color",
+  "material",
   "size",
   "size_system",
   "size_type",
@@ -238,8 +241,12 @@ function montarTitulo(produto: Produto, corDaVariacao: string): string {
   // Animale (29/12/2026, aprovado pelo Brunno): a marca abre o titulo, na ordem em que a cliente
   // busca ("animale vestido", "animale calca jeans"). Acessorio nao leva "Feminina".
   if (produto.marca === "Animale") {
+    // 29/12/2026 (noite): tecido da composicao real logo depois do tipo da peca e cor sem repetir
+    // nem brigar com o nome (ver lib/tituloAnimale.ts).
     const sufixo = tipoAcessorioAnimale(produto) ? "" : generoTexto;
-    return limparTexto(["Animale", nome, cor, sufixo].filter(Boolean).join(" "), 150);
+    const corCrua = corDaVariacao ? corEmTitulo(corDaVariacao) : "";
+    const ajustado = nomeECor(nomeComTecido(nome, composicaoReal(produto)), corCrua);
+    return limparTexto(["Animale", ajustado.nome, ajustado.cor, sufixo].filter(Boolean).join(" "), 150);
   }
 
   return limparTexto([nome, produto.marca, cor, generoTexto].filter(Boolean).join(" "), 150);
@@ -402,7 +409,14 @@ function linhasDoProduto(
       .map((img) => `${siteUrl}${img}`)
       .join(",");
     // cor do cadastro; se vier vazia/codigo cru, tenta ler do nome da peca
-    const corParaFeed = corValidaParaFeed(nomeDaCorParaExibir(cor.cor, produto.marca)) || corNoNomeDaPeca(produto.nome);
+    const corDoCadastro = corValidaParaFeed(nomeDaCorParaExibir(cor.cor, produto.marca)) || corNoNomeDaPeca(produto.nome);
+    // Animale sem nome de cor no cadastro: cor vista na foto (lib/coresVistasAnimale.ts)
+    const corVista =
+      !corDoCadastro && produto.marca === "Animale"
+        ? COR_VISTA_ANIMALE[`${produto.id}|${idVarianteProduto(produto.id, cor.cor, "").split("--")[1]}`]
+        : undefined;
+    const corParaFeed = corDoCadastro || corVista?.campo || "";
+    const corNoTitulo = corDoCadastro || corVista?.titulo || "";
     const disponiveisAgora = cor.disponiveis;
     const tamanhosEmEstoque = cor.tamanhos.filter((t) => disponiveisAgora.has(t)).length;
 
@@ -416,7 +430,7 @@ function linhasDoProduto(
       linhas.push({
         id,
         item_group_id: produto.id,
-        title: tituloComTamanho(montarTitulo(produto, corParaFeed), cor.tamanhos.filter((t) => disponiveisAgora.has(t))),
+        title: tituloComTamanho(montarTitulo(produto, corNoTitulo), cor.tamanhos.filter((t) => disponiveisAgora.has(t))),
         description: descricao,
         availability: "in stock",
         condition: "new",
@@ -431,6 +445,8 @@ function linhasDoProduto(
         gender: genero,
         age_group: "adult",
         color: corParaFeed,
+        // material (29/12/2026): so' Animale por enquanto, da composicao real da peca
+        material: produto.marca === "Animale" ? materialParaGoogle(composicaoReal(produto), produto.nome) : "",
         size: tamanho === "Único" || acessorio ? "" : tamanho,
         size_system: acessorio ? "" : "BR",
         size_type: acessorio ? "" : "regular",
@@ -451,7 +467,7 @@ function linhasDoProduto(
           ? "outlet"
           : produto.marca === "Farm"
             ? "farm"
-            : ganhaNoPreco(oficiais.get(String(produto.id)), naCor.preco, Number(precoCheio), corParaFeed || cor.cor)
+            : ganhaNoPreco(oficiais.get(String(produto.id)), naCor.preco, Number(precoCheio), corDoCadastro || cor.cor)
               ? "ganha-preco"
               : "nao-ganha",
         excluded_destination:
