@@ -1,5 +1,25 @@
 [
   {
+    "id": "16756243463",
+    "nome": "vestido cropper ombro - 7742",
+    "marca": "Farm",
+    "preco": 498,
+    "novo": true,
+    "descricao": "",
+    "cores": [
+      {
+        "cor": "Único",
+        "imagens": [],
+        "tamanhos": [
+          "Único"
+        ],
+        "tamanhosDisponiveis": []
+      }
+    ],
+    "imagem": null,
+    "temEstoque": false
+  },
+  {
     "id": "16754706837",
     "nome": "VESTIDO LONGO COQUEIRO",
     "marca": "Farm",
@@ -24283,7 +24303,6 @@
           "44"
         ],
         "tamanhosDisponiveis": [
-          "38",
           "42",
           "44"
         ]
@@ -24849,13 +24868,11 @@
           "P",
           "M"
         ],
-        "tamanhosDisponiveis": [
-          "P"
-        ]
+        "tamanhosDisponiveis": []
       }
     ],
     "imagem": "/produtos/16749954761--unico--0.jpg",
-    "temEstoque": true,
+    "temEstoque": false,
     "gruposBlingPorCorTamanho": {
       "57833": {
         "P": [
@@ -31229,7 +31246,7 @@
     "id": "16710501215",
     "nome": "Vestido Emily",
     "marca": "NV",
-    "preco": 0,
+    "preco": 789,
     "novo": true,
     "descricao": "",
     "cores": [
@@ -31395,8 +31412,7 @@
           "M"
         ],
         "tamanhosDisponiveis": [
-          "P",
-          "M"
+          "P"
         ]
       }
     ],
@@ -33051,7 +33067,6 @@
           "XG"
         ],
         "tamanhosDisponiveis": [
-          "M",
           "G",
           "GG"
         ]
@@ -33511,7 +33526,6 @@
           "GG"
         ],
         "tamanhosDisponiveis": [
-          "P",
           "G",
           "GG"
         ]
@@ -37538,13 +37552,11 @@
           "P",
           "M"
         ],
-        "tamanhosDisponiveis": [
-          "M"
-        ]
+        "tamanhosDisponiveis": []
       }
     ],
     "imagem": "/produtos/16706234925--unico--0.jpg",
-    "temEstoque": true,
+    "temEstoque": false,
     "gruposBlingPorCorTamanho": {
       "5784": {
         "M": [
@@ -38344,7 +38356,6 @@
           "42"
         ],
         "tamanhosDisponiveis": [
-          "38",
           "40",
           "42"
         ]
@@ -38806,7 +38817,6 @@
           "G"
         ],
         "tamanhosDisponiveis": [
-          "M",
           "G"
         ]
       }
@@ -39835,7 +39845,6 @@
         ],
         "tamanhosDisponiveis": [
           "P",
-          "M",
           "G"
         ]
       }
@@ -40461,13 +40470,11 @@
           "34",
           "42"
         ],
-        "tamanhosDisponiveis": [
-          "42"
-        ]
+        "tamanhosDisponiveis": []
       }
     ],
     "imagem": "/produtos/16747113175--unico--0.jpg",
-    "temEstoque": true,
+    "temEstoque": false,
     "gruposBlingPorTamanho": {
       "34": [
         "16751955614"
@@ -45454,13 +45461,11 @@
         "tamanhos": [
           "36"
         ],
-        "tamanhosDisponiveis": [
-          "36"
-        ]
+        "tamanhosDisponiveis": []
       }
     ],
     "imagem": null,
-    "temEstoque": true,
+    "temEstoque": false,
     "_corCodigo": "75579"
   },
   {
@@ -46776,13 +46781,11 @@
         "tamanhos": [
           "36"
         ],
-        "tamanhosDisponiveis": [
-          "36"
-        ]
+        "tamanhosDisponiveis": []
       }
     ],
     "imagem": "/produtos/16705913054--unico--0.jpg",
-    "temEstoque": true,
+    "temEstoque": false,
     "_corCodigo": "NV1305"
   },
   {
