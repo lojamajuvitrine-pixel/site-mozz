@@ -178,9 +178,74 @@ function lerPaginaDeco(html: string): PrecoPagina | null {
   return { nome, por, de: Math.max(de, por), disponivel: true, tamanhos: [...tamanhos] };
 }
 
+// Animale (29/12/2026): o site e' VTEX FastStore (Next.js) e o JSON-LD so' traz o preco de um
+// tamanho. O produto inteiro vem em __NEXT_DATA__: cada tamanho da cor e' uma variante
+// (isVariantOf.hasVariant), com "Tamanho", preco, preco cheio e estoque (availability/quantity).
+// Devolve o menor preco entre os tamanhos COM estoque, o preco cheio e a lista desses tamanhos;
+// pagina sem nenhum tamanho em estoque volta com disponivel = false.
+type VarianteFast = {
+  additionalProperty?: { name?: string; value?: string }[];
+  name?: string;
+  offers?: { offers?: { availability?: string; price?: number; listPrice?: number; quantity?: number }[] };
+};
+type ProdutoFast = { name?: string; isVariantOf?: { name?: string; hasVariant?: VarianteFast[] } };
+
+function lerPaginaFastStore(html: string): PrecoPagina | null {
+  const bruto = html.match(/<script[^>]*id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/)?.[1];
+  if (!bruto) return null;
+  let dados: unknown;
+  try {
+    dados = JSON.parse(bruto);
+  } catch {
+    return null;
+  }
+  const temVariantes = (x: unknown): x is ProdutoFast =>
+    !!x && typeof x === "object" && Array.isArray((x as ProdutoFast).isVariantOf?.hasVariant) && (x as ProdutoFast).isVariantOf!.hasVariant!.length > 0;
+  let produto: ProdutoFast | undefined;
+  const direto = (dados as { props?: { pageProps?: { data?: { product?: unknown } } } })?.props?.pageProps?.data?.product;
+  if (temVariantes(direto)) produto = direto;
+  // caminho diferente do esperado: procura o primeiro objeto com a lista de variantes
+  const fila: unknown[] = produto ? [] : [dados];
+  for (let i = 0; i < fila.length && i < 20000 && !produto; i++) {
+    const x = fila[i];
+    if (!x || typeof x !== "object") continue;
+    if (temVariantes(x)) produto = x;
+    else fila.push(...(Array.isArray(x) ? x : Object.values(x as Record<string, unknown>)).filter((v) => v && typeof v === "object"));
+  }
+  if (!produto) return null;
+  let por = Infinity;
+  let de = 0;
+  const tamanhos = new Set<string>();
+  for (const v of produto.isVariantOf!.hasVariant!) {
+    const tamanho = String(v.additionalProperty?.find((a) => a.name === "Tamanho")?.value ?? String(v.name ?? "").split(" - ").pop() ?? "")
+      .trim()
+      .toUpperCase();
+    let menor = Infinity;
+    for (const o of v.offers?.offers ?? []) {
+      const preco = Number(o.price);
+      const cheio = Number(o.listPrice ?? o.price);
+      if (cheio > de) de = cheio;
+      const temEstoque = String(o.availability ?? "").includes("InStock") && (o.quantity === undefined || Number(o.quantity) > 0);
+      if (temEstoque && preco > 0 && preco < menor) menor = preco;
+    }
+    if (!Number.isFinite(menor)) continue;
+    if (tamanho) tamanhos.add(tamanho);
+    if (menor < por) por = menor;
+  }
+  const nome = String(produto.isVariantOf?.name ?? produto.name ?? "").trim();
+  if (!(de > 0) && !Number.isFinite(por)) return null;
+  if (!Number.isFinite(por)) return { nome, por: 0, de, disponivel: false, tamanhos: [] };
+  return { nome, por, de: Math.max(de, por), disponivel: true, tamanhos: [...tamanhos] };
+}
+
 // Preco da pagina do produto: JSON-LD (Animale, Foxton) ou, sem ele, os primeiros "price"/"listPrice"
-// do HTML (Farm).
-function lerPrecoDaPagina(html: string): PrecoPagina | null {
+// do HTML (Farm). comTamanhos (Animale): tenta primeiro a leitura do FastStore, que traz o
+// estoque de cada tamanho; sem ela segue pelo JSON-LD, como antes.
+function lerPrecoDaPagina(html: string, comTamanhos = false): PrecoPagina | null {
+  if (comTamanhos) {
+    const fast = lerPaginaFastStore(html);
+    if (fast) return fast;
+  }
   const blocos = Array.from(html.matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/g), (m) => m[1]);
   for (const bloco of blocos) {
     let dados: unknown;
@@ -299,7 +364,7 @@ async function precoPeloMapa(peca: ProdutoCatalogo, urls: string[]): Promise<Rec
     let preco: PrecoPagina | null = null;
     try {
       const html = await baixarTexto(url);
-      preco = lerPrecoDaPagina(html);
+      preco = lerPrecoDaPagina(html, peca.marca === "Animale");
       if (!preco && /avise-me|indispon[ií]vel|OutOfStock/i.test(html)) esgotadaEm ??= url;
     } catch (erro) {
       if (process.env.DEBUG_PRECOS) console.log(`    ${url} -> erro ${erro instanceof Error ? erro.message : erro}`);
@@ -417,11 +482,6 @@ async function diagnosticoPaginaAnimale() {
     "https://www.animale.com.br/calca-de-tricoline-listra-mostarda-com-bordado-mostarda-25-34-3698-1807/p",
     "https://www.animale.com.br/vestido-jersey-longo-decote-costas-franzidos-preto-07-20-8395-0005/p"
   ];
-  const trecho = (html: string, padrao: RegExp, antes = 250, depois = 450) => {
-    const m = padrao.exec(html);
-    if (!m) return "(nao tem)";
-    return html.slice(Math.max(0, m.index - antes), m.index + depois).replace(/\s+/g, " ");
-  };
   for (const url of paginas) {
     console.log(`\n===== ${url}`);
     let html = "";
@@ -436,14 +496,7 @@ async function diagnosticoPaginaAnimale() {
     console.log(`__STATE__: ${html.includes("__STATE__")} | __NEXT_DATA__: ${html.includes("__NEXT_DATA__")} | AvailableQuantity: ${(html.match(/AvailableQuantity/g) ?? []).length} | inventoryLevel: ${(html.match(/inventoryLevel/g) ?? []).length} | additionalProperty: ${(html.match(/additionalProperty/g) ?? []).length} | "Tamanho": ${(html.match(/Tamanho/g) ?? []).length} | OutOfStock: ${(html.match(/OutOfStock/g) ?? []).length} | InStock: ${(html.match(/InStock/g) ?? []).length}`);
     console.log(`lerPaginaDeco: ${JSON.stringify(lerPaginaDeco(html))}`);
     console.log(`lerPrecoDaPagina: ${JSON.stringify(lerPrecoDaPagina(html))}`);
-    const blocos = Array.from(html.matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/g), (m) => m[1]);
-    console.log(`blocos JSON-LD: ${blocos.length}`);
-    for (const b of blocos) console.log(`  JSON-LD: ${b.replace(/\s+/g, " ").slice(0, 2500)}`);
-    console.log(`TRECHO avise-me: ${trecho(html, /avise-me/i)}`);
-    console.log(`TRECHO additionalProperty: ${trecho(html, /additionalProperty/, 100, 900)}`);
-    console.log(`TRECHO inventoryLevel: ${trecho(html, /inventoryLevel/, 500, 300)}`);
-    console.log(`TRECHO OutOfStock: ${trecho(html, /OutOfStock/, 700, 200)}`);
-    console.log(`TRECHO view_item: ${trecho(html, /view_item/, 50, 1500)}`);
+    console.log(`lerPaginaFastStore: ${JSON.stringify(lerPaginaFastStore(html))}`);
   }
 }
 

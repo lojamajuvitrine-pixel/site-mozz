@@ -52,6 +52,8 @@ async function main() {
   const configPorId = new Map(((configs ?? []) as Config[]).map((c) => [String(c.produto_id), c]));
 
   const gravar: { produto_id: string; preco_por_cor: Record<string, Entrada> | null; atualizado_em: string }[] = [];
+  let decididas = 0;
+  let semTamanhoLa = 0;
   for (const p of produtos) {
     const id = String(p.id);
     if (PRECO_MANUAL_IDS.has(id)) continue; // preco definido a mao pelo Brunno
@@ -65,7 +67,12 @@ async function main() {
     for (const [cor, v] of Object.entries(atual)) {
       if (!DA_REGRA.has(String(v?.regra))) novo[cor] = v; // preco "manual" por cor fica
     }
-    if (!precoAMao) Object.assign(novo, precosPelaRegraAnimale(p, oficialPorId.get(id), atualDaCor));
+    if (!precoAMao) {
+      const daRegra = precosPelaRegraAnimale(p, oficialPorId.get(id), atualDaCor);
+      decididas += Object.keys(daRegra).length;
+      semTamanhoLa += Object.values(daRegra).filter((v) => v.regra === "animale-nao-tem").length;
+      Object.assign(novo, daRegra);
+    }
     if (igual(atual, novo)) continue;
     for (const cor of new Set([...Object.keys(atual), ...Object.keys(novo)])) {
       const antes = atualDaCor(cor);
@@ -76,6 +83,9 @@ async function main() {
     }
     gravar.push({ produto_id: id, preco_por_cor: Object.keys(novo).length > 0 ? novo : null, atualizado_em: new Date().toISOString() });
   }
+  // leitura de tamanhos suspeita: a Animale "sem o nosso tamanho" em quase tudo de uma vez so'
+  // acontece se a leitura da pagina quebrou. Nesse caso nao grava, para nao subir tudo a preco cheio.
+  if (decididas >= 20 && semTamanhoLa > decididas * 0.7) throw new Error(`leitura de tamanhos suspeita: ${semTamanhoLa} de ${decididas} cores sem o nosso tamanho na Animale`);
   if (!soConferir && gravar.length) {
     const { error } = await supabase.from("produtos_site").upsert(gravar, { onConflict: "produto_id" });
     if (error) throw new Error(`Falha ao gravar: ${error.code}`);
