@@ -44,7 +44,12 @@ export const CUPONS: Cupom[] = [
 
   // 14/12/2026 (Brunno): 25% pros amigos Glauco e Fabio. Uma vez por CPF; vale tambem em peca em promocao.
   { codigo: "GLAUCO25", tipo: "percentual", valor: 25, usoUnicoPorCpf: true, valeEmPromocao: true, ativo: true },
-  { codigo: "FABIO25", tipo: "percentual", valor: 25, usoUnicoPorCpf: true, valeEmPromocao: true, ativo: true }
+  { codigo: "FABIO25", tipo: "percentual", valor: 25, usoUnicoPorCpf: true, valeEmPromocao: true, ativo: true },
+
+  // 29/12/2026 (Brunno): cliente Erica, Vestido Reto Midi de R$ 249 sai por R$ 201,69 (10% do Pix
+  // + 10% extra). Como cupom NAO soma com o Pix (vale o maior), o cupom e' fixo em R$ 47,31, que
+  // e' o desconto total combinado. Uma vez por CPF, ate' 31/12.
+  { codigo: "ERICA10", tipo: "fixo", valor: 47.31, usoUnicoPorCpf: true, validoAte: "2026-12-31", valeEmPromocao: true, ativo: true }
 
   // exemplo de cupom de promocao comum (desativado) - qualquer pessoa pode usar, quantas
   // vezes quiser, enquanto estiver ativo:
