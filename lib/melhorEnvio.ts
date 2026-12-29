@@ -17,7 +17,16 @@
 // Supabase e' a fonte unica de verdade do refresh_token atual, nunca uma variavel de ambiente
 // estatica).
 import { createClient } from "@supabase/supabase-js";
-import { hostMelhorEnvio, pesoParaQuantidade, PACOTE_PADRAO, ehRetirada } from "@/lib/frete";
+import {
+  hostMelhorEnvio,
+  pesoParaQuantidade,
+  PACOTE_PADRAO,
+  PACOTE_MINI_ENVIOS,
+  PESO_MAXIMO_MINI_KG,
+  SEGURO_MINI_ENVIOS,
+  SERVICO_MINI_ENVIOS,
+  ehRetirada
+} from "@/lib/frete";
 import { SITE_URL } from "@/lib/site";
 import type { EnderecoCheckout } from "@/lib/mercadopago";
 
@@ -202,6 +211,12 @@ export async function adicionarAoCarrinho(params: {
   const accessToken = await obterAccessToken();
   const quantidadeItens = params.itens.reduce((soma, item) => soma + item.quantidade, 0);
   const valorTotalItens = params.itens.reduce((soma, item) => soma + item.valor * item.quantidade, 0);
+  const mini = params.servicoId === SERVICO_MINI_ENVIOS;
+  const pacote = mini ? PACOTE_MINI_ENVIOS : PACOTE_PADRAO;
+  const peso = pesoParaQuantidade(quantidadeItens);
+  if (mini && peso > PESO_MAXIMO_MINI_KG) {
+    throw new Error("Mini Envios aceita no máximo 300 g: este pedido tem mais de uma peça.");
+  }
 
   const resposta = await fetch(`${hostMelhorEnvio()}/me/cart`, {
     method: "POST",
@@ -218,14 +233,14 @@ export async function adicionarAoCarrinho(params: {
       })),
       volumes: [
         {
-          height: PACOTE_PADRAO.height,
-          width: PACOTE_PADRAO.width,
-          length: PACOTE_PADRAO.length,
-          weight: pesoParaQuantidade(quantidadeItens)
+          height: pacote.height,
+          width: pacote.width,
+          length: pacote.length,
+          weight: peso
         }
       ],
       options: {
-        insurance_value: valorTotalItens,
+        insurance_value: mini ? Math.min(valorTotalItens, SEGURO_MINI_ENVIOS) : valorTotalItens,
         receipt: false,
         own_hand: false,
         reverse: false,

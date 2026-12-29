@@ -7,7 +7,7 @@ import { alertarFalhaEtiqueta } from "@/lib/alertasLoja";
 import { enviarEmailRastreioPedido } from "@/lib/emailRastreio";
 
 // Servicos dos Correios no Melhor Envio, para pedidos antigos sem o id guardado.
-const SERVICO_POR_NOME: Record<string, number> = { PAC: 1, SEDEX: 2 };
+const SERVICO_POR_NOME: Record<string, number> = { PAC: 1, SEDEX: 2, "MINI ENVIOS": 17 };
 
 export type ResultadoEtiquetaPedido = { ok: boolean; mensagem: string };
 

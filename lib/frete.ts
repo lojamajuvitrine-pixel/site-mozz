@@ -19,6 +19,14 @@ const PESO_MINIMO_KG = 0.3;
 // envelopes plasticos (mais baratos, abaixo de 6.000 cm3), e' so' trocar os numeros aqui.
 export const PACOTE_PADRAO = { width: 20, height: 15, length: 25 }; // cm
 
+// Mini Envios dos Correios (29/12/2026, decisao do Brunno): caixa propria e seguro fixo de R$ 90.
+// O valor real das pecas continua indo na etiqueta; so' o valor SEGURADO e' limitado.
+// Nao aparece para a cliente no checkout: so' vale para pedido marcado com o servico 17.
+export const SERVICO_MINI_ENVIOS = 17;
+export const PACOTE_MINI_ENVIOS = { width: 16, height: 4, length: 24 }; // cm
+export const PESO_MAXIMO_MINI_KG = 0.3;
+export const SEGURO_MINI_ENVIOS = 90;
+
 // Exportado pra lib/melhorEnvio.ts (compra/geracao de etiqueta) reusar o mesmo switch
 // sandbox/producao em vez de duplicar essa logica - MELHOR_ENVIO_SANDBOX controla os dois.
 export function hostMelhorEnvio(base: "api" | "auth" = "api"): string {
