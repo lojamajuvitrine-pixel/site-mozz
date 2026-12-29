@@ -92,6 +92,21 @@ function semGradeNoCadastro(tamanho: string): boolean {
   return /^(u|un|unico|único)$/i.test(tamanho.trim());
 }
 
+// 29/12/2026 (Brunno): acessorio da Animale (garrafa, necessaire, bolsa termica) nao tem tamanho
+// mesmo, como os relogios - a regra do "Unico" e' das roupas. Entra no anuncio pago. "garrafa
+// animale" foi a 2a busca com marca mais frequente em dezembro.
+const TIPOS_ACESSORIO_ANIMALE: Array<[RegExp, string]> = [
+  [/^garrafa\b/, "Garrafa"],
+  [/^necessaire\b/, "Necessaire"],
+  [/^bolsa termica\b/, "Bolsa Térmica"]
+];
+
+function tipoAcessorioAnimale(produto: Produto): string | null {
+  if (produto.marca !== "Animale") return null;
+  const nome = produto.nome.trim().normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  return TIPOS_ACESSORIO_ANIMALE.find(([padrao]) => padrao.test(nome))?.[1] ?? null;
+}
+
 function semAnuncioPorUmTamanho(produtoId: string, cor: string, tamanhosEmEstoque: number): boolean {
   if (tamanhosEmEstoque > 1) return false;
   const regra = SEM_ANUNCIO_1_TAMANHO[String(produtoId)];
@@ -216,6 +231,13 @@ function montarTitulo(produto: Produto, corDaVariacao: string): string {
     const tipo = tipoComposto ? tipoComposto[0] : nome.split(" ")[0];
     const resto = nome.slice(tipo.length).trim();
     return limparTexto([tipo, "NV Nati Vozza", resto, cor, generoTexto].filter(Boolean).join(" "), 150);
+  }
+
+  // Animale (29/12/2026, aprovado pelo Brunno): a marca abre o titulo, na ordem em que a cliente
+  // busca ("animale vestido", "animale calca jeans"). Acessorio nao leva "Feminina".
+  if (produto.marca === "Animale") {
+    const sufixo = tipoAcessorioAnimale(produto) ? "" : generoTexto;
+    return limparTexto(["Animale", nome, cor, sufixo].filter(Boolean).join(" "), 150);
   }
 
   return limparTexto([nome, produto.marca, cor, generoTexto].filter(Boolean).join(" "), 150);
@@ -354,7 +376,8 @@ function linhasDoProduto(
   const tipo = tipoDoProduto(produto.nome);
   const categoriaGoogle = CATEGORIA_GOOGLE_POR_TIPO[tipo] ?? "1604";
   const generoTexto = genero === "male" ? "Masculino" : genero === "female" ? "Feminino" : "Unissex";
-  const tipoProduto = `${generoTexto} > ${tipo} > ${produto.marca}`;
+  const acessorio = tipoAcessorioAnimale(produto);
+  const tipoProduto = acessorio ? `Acessórios > ${acessorio} > ${produto.marca}` : `${generoTexto} > ${tipo} > ${produto.marca}`;
   const curadoria = produto.outlet ? "outlet" : produto.destaque ? "destaque" : "normal";
   // Etiqueta de frete pro Merchant Center (07/11/2026): na Black November, peca da campanha so' tem
   // frete gratis acima de R$ 2.000 (ver limiarFreteGratis em lib/campanha.ts). No Merchant ha' uma
@@ -407,10 +430,11 @@ function linhasDoProduto(
         age_group: "adult",
         color: corParaFeed,
         size: tamanho === "Único" ? "" : tamanho,
-        size_system: "BR",
-        size_type: "regular",
+        size_system: acessorio ? "" : "BR",
+        size_type: acessorio ? "" : "regular",
         additional_image_link: fotosExtras,
-        google_product_category: categoriaGoogle,
+        // acessorio sem categoria nossa: o Google classifica sozinho (a de roupa exigiria tamanho)
+        google_product_category: acessorio ? "" : categoriaGoogle,
         product_type: tipoProduto,
         shipping_weight: PESO_ENVIO,
         shipping_label: etiquetaFrete,
@@ -430,7 +454,7 @@ function linhasDoProduto(
               : "nao-ganha",
         excluded_destination:
           // relogio nao tem tamanho mesmo - a regra do "Unico" e' so' das roupas (24/12/2026)
-          (produto.marca !== MARCA_RELOGIOS && semGradeNoCadastro(tamanho)) ||
+          (produto.marca !== MARCA_RELOGIOS && !acessorio && semGradeNoCadastro(tamanho)) ||
           (produto.marca === MARCA_RELOGIOS && !eanDoRelogio(produto.id, cor.cor)) ||
           !anuncioLiberadoNaCor(produto, cor.cor) ||
           semAnuncioPorUmTamanho(produto.id, cor.cor, tamanhosEmEstoque) ||
