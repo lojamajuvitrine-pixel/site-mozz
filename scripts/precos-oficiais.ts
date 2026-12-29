@@ -14,6 +14,7 @@ carregarEnv({ path: ".env.local" });
 
 import { readFileSync } from "fs";
 import { createClient } from "@supabase/supabase-js";
+import { chavesDeCor, lerEndereco, paginasDaCor } from "../lib/animaleEndereco";
 
 const USER_AGENT = "MozzPrecos/1.0 (+https://www.lojamozz.com.br; comparacao de precos 1x ao dia)";
 const PAUSA_MS = 1500;
@@ -474,6 +475,103 @@ async function acharCandidatasAnimale() {
   console.log(`${comCandidata} de ${pecas.length} pecas com pelo menos uma pagina de preco igual`);
 }
 
+// 29/12/2026 (dica do Brunno: "todo link da Animale contem a cor"): para cada peca da Animale com
+// estoque e sem foto, procura no mapa do site as paginas que terminam no MESMO codigo de cor (ou
+// trazem o mesmo nome de cor) e sao do mesmo tipo de peca, le o preco de ate' 8 por cor e guarda
+// as candidatas em fotos_candidatas, as de preco cheio igual ao nosso primeiro. NAO grava foto nem
+// preco: uma pessoa confere antes. Ver lib/animaleEndereco.ts.
+// Uso: tsx scripts/precos-oficiais.ts Animale-cor
+type CandidataAnimale = {
+  url: string;
+  nome: string;
+  de: number;
+  por: number;
+  palavras: number;
+  precoIgual: boolean;
+  precoProximo?: boolean;
+  mesmoTipo?: boolean;
+  chave?: string;
+  cor?: string;
+};
+type ProdutoComFoto = { id: string; nome: string; marca: string; preco?: number; temEstoque?: boolean; imagem?: string | null; cores?: { cor: string; imagens?: string[] }[] };
+
+async function acharAnimalePelaCor() {
+  const supabase = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, {
+    auth: { persistSession: false }
+  });
+  const catalogo = JSON.parse(readFileSync("data/produtos.json", "utf8")) as ProdutoComFoto[];
+  const semFoto = catalogo.filter(
+    (p) => p.marca === "Animale" && p.temEstoque && !p.imagem && (p.cores ?? []).every((c) => !(c.imagens ?? []).length)
+  );
+  console.log(`${semFoto.length} pecas da Animale com estoque e sem foto`);
+  if (semFoto.length === 0) return;
+  const urls = await urlsDoMapa(HOSTS_MAPA.Animale);
+  console.log(`${urls.length} paginas no mapa do site da Animale`);
+  const indice = urls.map(lerEndereco);
+  const { data: anteriores } = await supabase.from("fotos_candidatas").select("produto_id, candidatos").eq("marca", "Animale");
+  const antigas = new Map((anteriores ?? []).map((l) => [String(l.produto_id), (l.candidatos ?? []) as CandidataAnimale[]]));
+
+  let semChave = 0;
+  let comIgual = 0;
+  let certas = 0;
+  for (const peca of semFoto) {
+    const chaves = chavesDeCor(peca.nome, (peca.cores ?? []).map((c) => c.cor));
+    if (chaves.length === 0) {
+      semChave += 1;
+      console.log(`  ${peca.nome.slice(0, 44)}: sem codigo nem nome de cor no cadastro`);
+      continue;
+    }
+    const nossoPreco = Number(peca.preco ?? 0);
+    const achadas: CandidataAnimale[] = [];
+    const resumo: string[] = [];
+    for (const chave of chaves) {
+      const { total, paginas } = paginasDaCor(peca.nome, chave, indice);
+      let iguais = 0;
+      for (const pagina of paginas) {
+        await dormir(PAUSA_MS);
+        try {
+          const lido = lerPrecoDaPagina(await baixarTexto(pagina.url), true);
+          if (!lido) continue;
+          const diferenca = nossoPreco > 0 && lido.de > 0 ? Math.abs(lido.de - nossoPreco) / nossoPreco : 1;
+          if (diferenca <= 0.01) iguais += 1;
+          achadas.push({
+            url: pagina.url,
+            nome: lido.nome,
+            de: lido.de,
+            por: lido.por,
+            palavras: pagina.comuns,
+            precoIgual: diferenca <= 0.01,
+            precoProximo: diferenca <= 0.1,
+            mesmoTipo: pagina.mesmoTipo,
+            chave: chave.tipo,
+            cor: chave.rotulo
+          });
+        } catch {
+          // pagina fora do ar: segue pra proxima
+        }
+      }
+      resumo.push(`${chave.tipo} ${chave.rotulo}: ${total} com a cor, ${paginas.length} lidas, ${iguais} de preco igual`);
+    }
+    const nota = (c: CandidataAnimale) => (c.precoIgual ? 8 : 0) + (c.mesmoTipo ? 4 : 0) + (c.precoProximo ? 2 : 0) + Math.min(c.palavras, 1.9);
+    achadas.sort((a, b) => nota(b) - nota(a));
+    const iguaisDoTipo = achadas.filter((c) => c.precoIgual && c.mesmoTipo);
+    if (iguaisDoTipo.length > 0) comIgual += 1;
+    if (chaves.every((ch) => iguaisDoTipo.filter((c) => c.cor === ch.rotulo).length === 1)) certas += 1;
+    const antigasIguais = (antigas.get(String(peca.id)) ?? [])
+      .filter((c) => c.precoIgual && !achadas.some((a) => a.url === c.url))
+      .map((c) => ({ ...c, chave: c.chave ?? "nome" }));
+    const guardar = [...achadas.slice(0, 6), ...antigasIguais.slice(0, 2)];
+    const { error } = await supabase.from("fotos_candidatas").upsert(
+      { produto_id: String(peca.id), marca: "Animale", nome: peca.nome, preco: nossoPreco, candidatos: guardar, lido_em: new Date().toISOString() },
+      { onConflict: "produto_id" }
+    );
+    console.log(`  ${peca.nome.slice(0, 44)}: ${resumo.join(" | ")}${error ? ` | ERRO ao gravar: ${error.message}` : ""}`);
+  }
+  console.log(
+    `${comIgual} de ${semFoto.length} pecas com pagina da mesma cor, mesmo tipo e preco igual; ${certas} com uma unica pagina assim em cada cor; ${semChave} sem cor no cadastro`
+  );
+}
+
 // 29/12/2026: diagnostico do formato da pagina da Animale (onde estao os tamanhos e o estoque de
 // cada um), para o robo passar a ler os tamanhos. So' imprime; nao grava nada.
 // Uso: tsx scripts/precos-oficiais.ts Animale-pagina
@@ -507,6 +605,10 @@ async function main() {
   }
   if (MARCAS_PEDIDAS.includes("Animale-achar")) {
     await acharCandidatasAnimale();
+    return;
+  }
+  if (MARCAS_PEDIDAS.includes("Animale-cor")) {
+    await acharAnimalePelaCor();
     return;
   }
   const supabase = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, {
