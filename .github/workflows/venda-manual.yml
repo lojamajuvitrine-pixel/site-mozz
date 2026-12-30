@@ -11,7 +11,7 @@ on:
         description: "id da linha em vendas_manuais"
         required: true
       modo:
-        description: "conferir, lancar, conta-pagar-conferir, conta-pagar-lancar (id = linha em contas_pagar), holerite-teste, holerite-enviar (id = linha em holerites), corrigir-valor, rastreio-email (id = numero do pedido), estoque-conferir ou estoque-lancar (nos de estoque, id = data inicial AAAA-MM-DD), fotos-conferir ou fotos-gravar (fotos oficiais das marcas; id = limite de cores, 0 = todas)"
+        description: "conferir, lancar, conta-pagar-conferir, conta-pagar-lancar (id = linha em contas_pagar), holerite-teste, holerite-enviar (id = linha em holerites), corrigir-valor, rastreio-email (id = numero do pedido), estoque-conferir ou estoque-lancar (nos de estoque, id = data inicial AAAA-MM-DD), fotos-conferir ou fotos-gravar (fotos oficiais das marcas; id = limite de cores, 0 = todas), fotos-aprovadas-conferir ou fotos-aprovadas-gravar (so as paginas aprovadas por uma pessoa em fotos_candidatas)"
         required: true
         default: conferir
 
@@ -58,7 +58,7 @@ jobs:
             npx tsx scripts/enviar-email-rastreio.ts "$ID_VENDA"
           elif [ "$MODO" = "nv-cores" ]; then
             npx tsx scripts/nv-cores-sem-foto.ts
-          elif [ "$MODO" = "fotos-conferir" ] || [ "$MODO" = "fotos-gravar" ]; then
+          elif [ "$MODO" = "fotos-conferir" ] || [ "$MODO" = "fotos-gravar" ] || [ "$MODO" = "fotos-aprovadas-conferir" ] || [ "$MODO" = "fotos-aprovadas-gravar" ]; then
             npx tsx scripts/fotos-oficiais.ts "${MODO#fotos-}" "$ID_VENDA"
           elif [ "$MODO" = "gtin-conferir" ]; then
             npx tsx scripts/conferir-gtin.ts

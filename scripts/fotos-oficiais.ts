@@ -8,6 +8,12 @@
 // resto do cadastro nao mudam. O site recebe a foto no sync completo do Bling, como qualquer
 // foto nova. Produto que ja' tem foto no Bling nao e' tocado.
 // Uso: npx tsx scripts/fotos-oficiais.ts conferir|gravar [limite]
+//
+// 29/12/2026: modo "aprovadas-conferir|aprovadas-gravar" - so' as pecas em que uma PESSOA disse
+// Sim para a pagina achada (fotos_candidatas.candidatos com "aprovada": true). Regra adotada depois
+// de um erro: foto so' vai para o Bling depois do Sim de uma pessoa. Nesse modo o criterio
+// automatico de cima nao entra; a cor que recebe a foto e' a que bate com a cor do endereco
+// aprovado (codigo ou nome da cor) e tem estoque sem foto.
 import { config as carregarEnv } from "dotenv";
 carregarEnv({ path: ".env.local" });
 
@@ -16,12 +22,14 @@ import { createClient } from "@supabase/supabase-js";
 import { buscarProdutoDetalheBling, definirFotosProdutoBling } from "../lib/bling";
 import { extrairCor } from "../lib/blingParse";
 import { UNIFICACOES } from "../lib/unificacoes";
+import { chavesDeCor, lerEndereco } from "../lib/animaleEndereco";
 
 const USER_AGENT = "MozzPrecos/1.0 (+https://www.lojamozz.com.br; comparacao de precos 1x ao dia)";
 const HOSTS = new Set(["www.farmrio.com.br", "www.animale.com.br", "www.foxtonbrasil.com.br", "www.bynv.com.br", "www.usereserva.com"]);
 const DIFERENCA_MAXIMA_DO_CHEIO = 0.15;
 const MAXIMO_DE_FOTOS = 6;
-const modo = process.argv[2] === "gravar" ? "gravar" : "conferir";
+const soAprovadas = String(process.argv[2] ?? "").startsWith("aprovadas-");
+const modo = String(process.argv[2] ?? "").replace(/^aprovadas-/, "") === "gravar" ? "gravar" : "conferir";
 const limite = Number(process.argv[3]) > 0 ? Number(process.argv[3]) : Infinity;
 
 type Cor = { cor: string; imagens?: string[]; tamanhos?: string[]; tamanhosDisponiveis?: string[] };
@@ -95,7 +103,44 @@ async function main() {
   const oficialPorId = new Map((oficiais ?? []).map((o) => [String(o.produto_id), o as { encontrado: boolean; por_cor: CorOficial[] | null }]));
 
   const alvos: { produto: Produto; cor: string; idBling: number; url: string }[] = [];
-  for (const p of semFoto) {
+  const idBlingDaCor = (p: Produto, c: Cor) => {
+    const ids = (c.tamanhos ?? []).flatMap((t) => p.gruposBlingPorCorTamanho?.[c.cor]?.[t] ?? p.gruposBlingPorTamanho?.[t] ?? []);
+    return Number(ids[0] ?? p.id);
+  };
+  if (soAprovadas) {
+    const { data: linhas, error: erroAprovadas } = await supabase.from("fotos_candidatas").select("produto_id, candidatos");
+    if (erroAprovadas) throw new Error(`Falha ao ler fotos_candidatas: ${erroAprovadas.code}`);
+    for (const linha of linhas ?? []) {
+      const aprovada = ((linha.candidatos ?? []) as { url?: string; aprovada?: boolean }[]).find((c) => c.aprovada === true && c.url);
+      if (!aprovada?.url) continue;
+      const p = semFoto.find((x) => String(x.id) === String(linha.produto_id));
+      if (!p) {
+        console.log(`- aprovada, mas a peca ja' tem foto ou saiu do estoque: ${linha.produto_id}`);
+        continue;
+      }
+      let host = "";
+      try {
+        host = new URL(aprovada.url).host;
+      } catch {
+        continue;
+      }
+      if (!HOSTS.has(host)) continue;
+      const pagina = lerEndereco(aprovada.url);
+      const candidatas = (p.cores ?? []).filter(corSemFoto);
+      const daCor = candidatas.filter((c) => {
+        const chaves = chavesDeCor(p.nome, [c.cor]);
+        if (chaves.length === 0) return (p.cores ?? []).length === 1; // cadastro sem cor e uma cor so'
+        return chaves.some((ch) => (ch.tipo === "codigo" ? pagina.codigo === ch.codigo : (ch.palavras ?? []).every((w) => pagina.palavras.has(w))));
+      });
+      if (daCor.length !== 1) {
+        console.log(`- aprovada, mas a pagina nao e' da cor que temos em estoque: ${String(p.nome).slice(0, 40)}`);
+        continue;
+      }
+      const idBling = idBlingDaCor(p, daCor[0]);
+      if (idBling > 0) alvos.push({ produto: p, cor: daCor[0].cor, idBling, url: aprovada.url });
+    }
+  }
+  for (const p of soAprovadas ? [] : semFoto) {
     const oficial = oficialPorId.get(String(p.id));
     if (!oficial?.encontrado) continue;
     for (const c of p.cores ?? []) {
@@ -119,7 +164,11 @@ async function main() {
       alvos.push({ produto: p, cor: c.cor, idBling, url: deles.url });
     }
   }
-  console.log(`${semFoto.length} pecas com alguma cor em estoque sem foto | ${alvos.length} cores com pagina da mesma cor e mesmo preco cheio | modo ${modo}`);
+  console.log(
+    soAprovadas
+      ? `${alvos.length} cores com pagina aprovada por uma pessoa | modo ${modo}`
+      : `${semFoto.length} pecas com alguma cor em estoque sem foto | ${alvos.length} cores com pagina da mesma cor e mesmo preco cheio | modo ${modo}`
+  );
 
   let gravadas = 0;
   let jaTinham = 0;

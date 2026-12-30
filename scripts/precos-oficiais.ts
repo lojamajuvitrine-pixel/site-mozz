@@ -492,6 +492,7 @@ type CandidataAnimale = {
   mesmoTipo?: boolean;
   chave?: string;
   cor?: string;
+  aprovada?: boolean;
 };
 type ProdutoComFoto = { id: string; nome: string; marca: string; preco?: number; temEstoque?: boolean; imagem?: string | null; cores?: { cor: string; imagens?: string[] }[] };
 
@@ -560,7 +561,12 @@ async function acharAnimalePelaCor() {
     const antigasIguais = (antigas.get(String(peca.id)) ?? [])
       .filter((c) => c.precoIgual && !achadas.some((a) => a.url === c.url))
       .map((c) => ({ ...c, chave: c.chave ?? "nome" }));
-    const guardar = [...achadas.slice(0, 6), ...antigasIguais.slice(0, 2)];
+    // pagina que uma pessoa ja' aprovou continua na lista (o gravador de fotos le daqui)
+    const aprovadas = (antigas.get(String(peca.id)) ?? []).filter((c) => c.aprovada);
+    const guardar = [
+      ...aprovadas,
+      ...[...achadas.slice(0, 6), ...antigasIguais.slice(0, 2)].filter((c) => !aprovadas.some((a) => a.url === c.url))
+    ];
     const { error } = await supabase.from("fotos_candidatas").upsert(
       { produto_id: String(peca.id), marca: "Animale", nome: peca.nome, preco: nossoPreco, candidatos: guardar, lido_em: new Date().toISOString() },
       { onConflict: "produto_id" }
