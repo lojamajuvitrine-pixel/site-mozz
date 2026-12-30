@@ -183,3 +183,49 @@ export async function decidirComentario(id: number, publicar: boolean, por: stri
     .eq("id", id);
   return !error;
 }
+
+// Pedidos postados ha' mais de DIAS_SEM_CONFIRMACAO dias que o Melhor Envio nao deu como
+// entregues (etiqueta feita no aplicativo dos Correios, por exemplo). Aparecem no painel para
+// alguem conferir o rastreio e marcar quem recebeu - e' a entrega que libera o pedido de avaliacao.
+export const DIAS_SEM_CONFIRMACAO = 10;
+export type PedidoSemConfirmacao = { numero: string; nome: string; postadoEm: string; codigo: string | null; link: string | null };
+
+export async function pedidosSemConfirmacao(): Promise<PedidoSemConfirmacao[]> {
+  const supabase = clienteServico();
+  if (!supabase) return [];
+  const corte = new Date(Date.now() - DIAS_SEM_CONFIRMACAO * 24 * 60 * 60 * 1000).toISOString();
+  const { data } = await supabase
+    .from("pedidos")
+    .select("numero_pedido, nome, postado_em, criado_em, codigo_rastreio, link_rastreio")
+    .eq("forma_envio", "correios")
+    .eq("status_envio", "postado")
+    .is("entregue_em", null)
+    .order("criado_em", { ascending: true })
+    .limit(200);
+  return ((data ?? []) as Array<Record<string, unknown>>)
+    .map((l) => ({
+      numero: String(l.numero_pedido),
+      nome: String(l.nome ?? ""),
+      postadoEm: String(l.postado_em ?? l.criado_em ?? ""),
+      codigo: l.codigo_rastreio ? String(l.codigo_rastreio) : null,
+      link: l.link_rastreio
+        ? String(l.link_rastreio)
+        : l.codigo_rastreio
+          ? `https://www.melhorrastreio.com.br/rastreio/${encodeURIComponent(String(l.codigo_rastreio))}`
+          : null
+    }))
+    .filter((p) => p.postadoEm && p.postadoEm < corte);
+}
+
+export async function marcarEntregueNoPainel(numero: string): Promise<boolean> {
+  const supabase = clienteServico();
+  if (!supabase || !numero) return false;
+  const agora = new Date().toISOString();
+  const { data, error } = await supabase
+    .from("pedidos")
+    .update({ status_envio: "entregue", entregue_em: agora, atualizado_em: agora })
+    .eq("numero_pedido", numero)
+    .eq("status_envio", "postado")
+    .select("numero_pedido");
+  return !error && !!data && data.length > 0;
+}

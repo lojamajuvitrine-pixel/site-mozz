@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { AvaliacaoPainel } from "@/lib/avaliacoes";
+import type { AvaliacaoPainel, PedidoSemConfirmacao } from "@/lib/avaliacoes";
 import { notaPorExtenso } from "@/lib/avaliacoesTextos";
 
 // Avaliacoes no painel (30/12/2026) - ver lib/avaliacoes.ts e app/api/admin/avaliacoes.
-type Resposta = { ok: boolean; mensagem?: string; lista?: AvaliacaoPainel[]; total?: number; media?: number };
+type Resposta = { ok: boolean; mensagem?: string; lista?: AvaliacaoPainel[]; total?: number; media?: number; semConfirmacao?: PedidoSemConfirmacao[] };
 
 const BOTAO = "h-11 px-4 bg-mozz-black text-white text-[14px] disabled:opacity-40";
 const BOTAO_CLARO = "h-11 px-4 border border-black/20 bg-white text-[14px] disabled:opacity-40";
@@ -23,6 +23,7 @@ function dataCurta(iso: string): string {
 export default function PainelAvaliacoes() {
   const [dados, setDados] = useState<Resposta | null>(null);
   const [ocupado, setOcupado] = useState<number | null>(null);
+  const [marcando, setMarcando] = useState<string | null>(null);
   const [aviso, setAviso] = useState("");
 
   async function carregar() {
@@ -51,9 +52,27 @@ export default function PainelAvaliacoes() {
     }
   }
 
+  async function recebeu(numero: string) {
+    setMarcando(numero);
+    setAviso("");
+    try {
+      const r = await fetch("/api/admin/avaliacoes", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ entregue: numero })
+      });
+      const resposta = (await r.json().catch(() => ({ ok: false }))) as Resposta;
+      if (resposta.lista) setDados(resposta);
+      if (!resposta.ok) setAviso(resposta.mensagem ?? "Não consegui gravar. Tente de novo.");
+    } finally {
+      setMarcando(null);
+    }
+  }
+
   if (!dados) return <p className="text-[14.5px] text-mozz-gray">Carregando...</p>;
   if (!dados.ok) return <p className="text-[14.5px] text-red-700">{dados.mensagem ?? "Sem permissão."}</p>;
   const lista = dados.lista ?? [];
+  const semConfirmacao = dados.semConfirmacao ?? [];
 
   return (
     <div className="max-w-2xl">
@@ -99,6 +118,32 @@ export default function PainelAvaliacoes() {
           </div>
         );
       })}
+
+      <h2 className="font-serif text-2xl mt-10 mb-1">Entrega sem confirmação</h2>
+      <p className="text-[14px] text-mozz-gray mb-3">
+        Pedidos postados há mais de 10 dias que o Melhor Envio não confirmou como entregues. Confira o rastreio e marque quem
+        recebeu: o pedido de avaliação só sai depois da entrega.
+      </p>
+      {semConfirmacao.length === 0 && <p className="text-[14.5px]">Nenhum pedido nessa situação.</p>}
+      {semConfirmacao.map((p) => (
+        <div key={p.numero} className="border-t border-black/10 py-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+          <div className="min-w-[220px] flex-1">
+            <p className="text-[14.5px]">{p.nome}</p>
+            <p className="text-[13.5px] text-mozz-gray">
+              Pedido {p.numero} · postado em {dataCurta(p.postadoEm)}
+              {p.codigo ? ` · ${p.codigo}` : " · sem código de rastreio"}
+            </p>
+          </div>
+          {p.link && (
+            <a href={p.link} target="_blank" rel="noopener noreferrer" className="text-[14px] underline underline-offset-4">
+              Ver rastreio
+            </a>
+          )}
+          <button type="button" className={BOTAO_CLARO} disabled={marcando === p.numero} onClick={() => recebeu(p.numero)}>
+            Cliente recebeu
+          </button>
+        </div>
+      ))}
     </div>
   );
 }
