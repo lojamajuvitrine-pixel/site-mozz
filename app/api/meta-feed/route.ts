@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { MARCA_RELOGIOS, listarProdutos, coresDoProduto, idVarianteProduto, produtoNaCor, type Produto } from "@/lib/produtos";
 import { textoDescricao } from "@/lib/detalhesProduto";
 import { SITE_URL as siteUrl } from "@/lib/site";
+import { fotoQuadradaUrl } from "@/lib/fotoQuadradaUrl";
 
 // Feed de catalogo pro Meta Commerce Manager (Facebook/Instagram Shop, Dynamic Ads,
 // Advantage+ Catalog Ads) - fica publico em /api/meta-feed, sem autenticacao (a Meta precisa
@@ -168,7 +169,8 @@ function linhasDoProduto(produto: Produto): Array<Record<Coluna, string>> {
         price: `${precoCheio} BRL`,
         sale_price: temOferta ? `${precoAtual} BRL` : "",
         link: linkProduto,
-        image_link: imagemCor ? `${siteUrl}${imagemCor}` : "",
+        // 30/12/2026: foto inteira num quadrado - o carrossel do Meta cortava a foto em pe'
+        image_link: fotoQuadradaUrl(siteUrl, imagemCor),
         brand: produto.marca,
         // Bling nao guarda GTIN/EAN nem MPN por peca no sync atual - sem os dois, a Meta
         // pede identifier_exists=no em vez de deixar sem explicacao (evita o item ser
