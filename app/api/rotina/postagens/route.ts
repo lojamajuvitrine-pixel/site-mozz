@@ -193,14 +193,41 @@ async function conferirEntregas(supabase: NonNullable<ReturnType<typeof clienteS
   return resumo;
 }
 
-async function processar(soContar: boolean): Promise<{ ok: boolean; entregas?: ResumoEntregas; avaliacoesPedidas?: number }> {
+// 30/12/2026 (Brunno): codigo de rastreio registrado FORA do painel (pelo assistente, direto no
+// banco) tambem gera o e-mail "seu pedido foi enviado" - antes so' o botao do painel mandava.
+// So' pedidos postados nos ultimos 3 dias e ainda nao entregues; a funcao do e-mail nunca manda
+// duas vezes.
+async function emailsDeRastreioQueFaltam(supabase: NonNullable<ReturnType<typeof clienteServico>>): Promise<number> {
+  const desde = new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString();
+  const { data } = await supabase
+    .from("pedidos")
+    .select("numero_pedido")
+    .eq("forma_envio", "correios")
+    .eq("status_envio", "postado")
+    .not("codigo_rastreio", "is", null)
+    .not("email", "is", null)
+    .is("email_rastreio_enviado_em", null)
+    .gte("postado_em", desde)
+    .limit(10);
+  let enviados = 0;
+  for (const p of (data ?? []) as Array<{ numero_pedido: string }>) {
+    const r = await enviarEmailRastreioPedido(p.numero_pedido);
+    if (r.ok) enviados++;
+  }
+  return enviados;
+}
+
+async function processar(
+  soContar: boolean
+): Promise<{ ok: boolean; entregas?: ResumoEntregas; avaliacoesPedidas?: number; rastreiosEnviados?: number }> {
   const supabase = clienteServico();
   if (!supabase) return { ok: false };
   if (soContar) return { ok: true, entregas: await conferirEntregas(supabase, true) };
   await marcarPostados(supabase);
   const entregas = await conferirEntregas(supabase, false);
+  const rastreiosEnviados = await emailsDeRastreioQueFaltam(supabase);
   const avaliacoesPedidas = await enviarPedidosDeAvaliacao(supabase);
-  return { ok: true, entregas, avaliacoesPedidas };
+  return { ok: true, entregas, avaliacoesPedidas, rastreiosEnviados };
 }
 
 // Chamada pelo relogio do banco (pg_cron, job "postagens-e-entregas"). Devolve so' contagens,
