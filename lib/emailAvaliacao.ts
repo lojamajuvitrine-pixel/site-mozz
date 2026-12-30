@@ -4,14 +4,16 @@
 // Nunca manda duas vezes (pedidos.avaliacao_email_enviado_em), nao manda para pedido de troca
 // nem para quem ja' avaliou, e nunca derruba quem chamou.
 //
-// ENVIO AUTOMATICO: desligado enquanto AVALIACAO_AUTOMATICA_DESDE for null. O Brunno pediu para
-// ver a pagina pronta antes do primeiro envio. Para ligar, por aqui a data a partir da qual a
-// entrega conta (ex.: "2026-11-01T00:00:00-03:00" pega tambem os pedidos ja' entregues).
+// ENVIO AUTOMATICO: vale para entregas a partir de AVALIACAO_AUTOMATICA_DESDE (null = desligado).
+// Quem esta' com troca ou devolucao em andamento espera o caso terminar; devolucao concluida nao
+// recebe este e-mail (o texto fala da peca que chegou) ate' o Brunno decidir o que perguntar a
+// quem devolveu. A mesma pessoa nao recebe dois pedidos de avaliacao em 30 dias.
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { SITE_URL } from "@/lib/site";
 import { primeiroNomeDe } from "@/lib/avaliacoes";
 
-export const AVALIACAO_AUTOMATICA_DESDE: string | null = null;
+// 30/12/2026 11h28 (Brunno: "pode"): ligado, valendo tambem para os pedidos ja' entregues.
+export const AVALIACAO_AUTOMATICA_DESDE: string | null = "2026-11-01T00:00:00-03:00";
 export const DIAS_DEPOIS_DA_ENTREGA = 2;
 const MAX_POR_RODADA = 15;
 const REMETENTE = "Loja Mozz <loja@notificacoes.lojamozz.com.br>";
@@ -53,6 +55,36 @@ export async function enviarEmailAvaliacaoPedido(supabase: SupabaseClient, numer
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return false;
     const { data: feita } = await supabase.from("avaliacoes").select("id").eq("numero_pedido", numeroPedido).maybeSingle();
     if (feita) return false;
+
+    // troca ou devolucao: em andamento espera; devolucao concluida fica de fora por enquanto
+    const { data: casos } = await supabase
+      .from("trocas")
+      .select("tipo, concluida_em, cancelada_em")
+      .eq("numero_pedido", numeroPedido);
+    for (const caso of (casos ?? []) as Array<{ tipo: string | null; concluida_em: string | null; cancelada_em: string | null }>) {
+      if (caso.cancelada_em) continue;
+      if (!caso.concluida_em) return false;
+      if (String(caso.tipo ?? "").startsWith("devolucao")) return false;
+    }
+
+    // a mesma pessoa nao recebe dois pedidos de avaliacao em 30 dias: o segundo pedido fica
+    // marcado com a data do primeiro e nao gera e-mail
+    const haTrintaDias = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
+    const { data: recente } = await supabase
+      .from("pedidos")
+      .select("avaliacao_email_enviado_em")
+      .ilike("email", email)
+      .gte("avaliacao_email_enviado_em", haTrintaDias)
+      .order("avaliacao_email_enviado_em", { ascending: false })
+      .limit(1);
+    if (recente && recente.length > 0) {
+      await supabase
+        .from("pedidos")
+        .update({ avaliacao_email_enviado_em: recente[0].avaliacao_email_enviado_em })
+        .eq("numero_pedido", numeroPedido)
+        .is("avaliacao_email_enviado_em", null);
+      return false;
+    }
 
     // marca antes de mandar (so' um consegue marcar); se o envio falhar, desmarca
     const { data: marcado } = await supabase
@@ -102,9 +134,10 @@ export async function enviarPedidosDeAvaliacao(supabase: SupabaseClient): Promis
     .gte("entregue_em", new Date(AVALIACAO_AUTOMATICA_DESDE).toISOString())
     .lte("entregue_em", ate)
     .order("entregue_em", { ascending: true })
-    .limit(MAX_POR_RODADA);
+    .limit(MAX_POR_RODADA * 4);
   let enviados = 0;
   for (const p of (data ?? []) as Array<{ numero_pedido: string }>) {
+    if (enviados >= MAX_POR_RODADA) break;
     if (await enviarEmailAvaliacaoPedido(supabase, p.numero_pedido)) enviados++;
   }
   return enviados;
