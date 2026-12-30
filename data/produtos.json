@@ -14533,13 +14533,11 @@
           "G",
           "GG"
         ],
-        "tamanhosDisponiveis": [
-          "GG"
-        ]
+        "tamanhosDisponiveis": []
       }
     ],
     "imagem": "/produtos/16465501890--azul-marinho--0.jpg",
-    "temEstoque": true
+    "temEstoque": false
   },
   {
     "id": "16470631643",
@@ -14646,13 +14644,11 @@
           "G",
           "GG"
         ],
-        "tamanhosDisponiveis": [
-          "GG"
-        ]
+        "tamanhosDisponiveis": []
       }
     ],
     "imagem": "/produtos/16474494389--militar--0.jpg",
-    "temEstoque": true
+    "temEstoque": false
   },
   {
     "id": "16483503170",
@@ -15355,7 +15351,6 @@
         ],
         "tamanhosDisponiveis": [
           "GG",
-          "M",
           "P"
         ]
       },
@@ -15374,8 +15369,7 @@
           "GG"
         ],
         "tamanhosDisponiveis": [
-          "GG",
-          "M"
+          "GG"
         ]
       }
     ],
@@ -21043,7 +21037,6 @@
           "GG"
         ],
         "tamanhosDisponiveis": [
-          "GG",
           "P"
         ]
       }
@@ -21277,7 +21270,6 @@
           "GG"
         ],
         "tamanhosDisponiveis": [
-          "GG",
           "M",
           "P"
         ]
@@ -31278,7 +31270,7 @@
     "id": "16710501215",
     "nome": "Vestido Emily",
     "marca": "NV",
-    "preco": 789,
+    "preco": 0,
     "novo": true,
     "descricao": "",
     "cores": [
