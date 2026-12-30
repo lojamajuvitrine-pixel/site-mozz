@@ -2458,7 +2458,12 @@
     "cores": [
       {
         "cor": "56757",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16638623077--56757--0.jpg",
+          "/produtos/16638623077--56757--1.jpg",
+          "/produtos/16638623077--56757--2.jpg",
+          "/produtos/16638623077--56757--3.jpg"
+        ],
         "tamanhos": [
           "34",
           "36",
@@ -2470,7 +2475,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16638623077--56757--0.jpg",
     "temEstoque": true
   },
   {
@@ -2813,7 +2818,13 @@
     "cores": [
       {
         "cor": "55753",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16638745848--55753--0.jpg",
+          "/produtos/16638745848--55753--1.jpg",
+          "/produtos/16638745848--55753--2.jpg",
+          "/produtos/16638745848--55753--3.jpg",
+          "/produtos/16638745848--55753--4.jpg"
+        ],
         "tamanhos": [
           "36",
           "40"
@@ -2823,7 +2834,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16638745848--55753--0.jpg",
     "temEstoque": true
   },
   {
@@ -3459,7 +3470,12 @@
     "cores": [
       {
         "cor": "BEGE TOFU",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16630959054--bege-tofu--0.jpg",
+          "/produtos/16630959054--bege-tofu--1.jpg",
+          "/produtos/16630959054--bege-tofu--2.jpg",
+          "/produtos/16630959054--bege-tofu--3.jpg"
+        ],
         "tamanhos": [
           "38",
           "42"
@@ -3469,7 +3485,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16630959054--bege-tofu--0.jpg",
     "temEstoque": true
   },
   {
@@ -4403,7 +4419,12 @@
     "cores": [
       {
         "cor": "BEGE TOFU",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16630932887--bege-tofu--0.jpg",
+          "/produtos/16630932887--bege-tofu--1.jpg",
+          "/produtos/16630932887--bege-tofu--2.jpg",
+          "/produtos/16630932887--bege-tofu--3.jpg"
+        ],
         "tamanhos": [
           "36",
           "42"
@@ -4413,7 +4434,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16630932887--bege-tofu--0.jpg",
     "temEstoque": true
   },
   {
@@ -4614,7 +4635,12 @@
     "cores": [
       {
         "cor": "PRETO",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16637564709--preto--0.jpg",
+          "/produtos/16637564709--preto--1.jpg",
+          "/produtos/16637564709--preto--2.jpg",
+          "/produtos/16637564709--preto--3.jpg"
+        ],
         "tamanhos": [
           "PP",
           "P",
@@ -4626,7 +4652,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16637564709--preto--0.jpg",
     "temEstoque": true
   },
   {
@@ -7672,7 +7698,12 @@
     "cores": [
       {
         "cor": "Preto",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16627928437--preto--0.jpg",
+          "/produtos/16627928437--preto--1.jpg",
+          "/produtos/16627928437--preto--2.jpg",
+          "/produtos/16627928437--preto--3.jpg"
+        ],
         "tamanhos": [
           "P",
           "M"
@@ -7682,7 +7713,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16627928437--preto--0.jpg",
     "temEstoque": true
   },
   {
@@ -30983,7 +31014,12 @@
     "cores": [
       {
         "cor": "1194",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16712890458--unico--0.jpg",
+          "/produtos/16712890458--unico--1.jpg",
+          "/produtos/16712890458--unico--2.jpg",
+          "/produtos/16712890458--unico--3.jpg"
+        ],
         "tamanhos": [
           "36",
           "38"
@@ -30994,7 +31030,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16712890458--unico--0.jpg",
     "temEstoque": true,
     "gruposBlingPorCorTamanho": {
       "1194": {
@@ -31242,7 +31278,7 @@
     "id": "16710501215",
     "nome": "Vestido Emily",
     "marca": "NV",
-    "preco": 0,
+    "preco": 789,
     "novo": true,
     "descricao": "",
     "cores": [
@@ -34228,7 +34264,12 @@
     "cores": [
       {
         "cor": "57580",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16708070192--unico--0.jpg",
+          "/produtos/16708070192--unico--1.jpg",
+          "/produtos/16708070192--unico--2.jpg",
+          "/produtos/16708070192--unico--3.jpg"
+        ],
         "tamanhos": [
           "34",
           "38",
@@ -34241,7 +34282,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16708070192--unico--0.jpg",
     "temEstoque": true,
     "gruposBlingPorCorTamanho": {
       "57580": {
@@ -45839,7 +45880,12 @@
     "cores": [
       {
         "cor": "Único",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16712896045--unico--0.jpg",
+          "/produtos/16712896045--unico--1.jpg",
+          "/produtos/16712896045--unico--2.jpg",
+          "/produtos/16712896045--unico--3.jpg"
+        ],
         "tamanhos": [
           "36"
         ],
@@ -45848,7 +45894,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16712896045--unico--0.jpg",
     "temEstoque": true,
     "_corCodigo": "01036"
   },
@@ -45862,7 +45908,12 @@
     "cores": [
       {
         "cor": "Único",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16712894261--unico--0.jpg",
+          "/produtos/16712894261--unico--1.jpg",
+          "/produtos/16712894261--unico--2.jpg",
+          "/produtos/16712894261--unico--3.jpg"
+        ],
         "tamanhos": [
           "PP"
         ],
@@ -45871,7 +45922,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16712894261--unico--0.jpg",
     "temEstoque": true,
     "_corCodigo": "07713"
   },
@@ -45885,7 +45936,11 @@
     "cores": [
       {
         "cor": "Único",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16712889699--unico--0.jpg",
+          "/produtos/16712889699--unico--1.jpg",
+          "/produtos/16712889699--unico--2.jpg"
+        ],
         "tamanhos": [
           "U"
         ],
@@ -45894,7 +45949,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16712889699--unico--0.jpg",
     "temEstoque": true,
     "_corCodigo": "01036"
   },
@@ -46277,7 +46332,12 @@
     "cores": [
       {
         "cor": "Único",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16708411766--unico--0.jpg",
+          "/produtos/16708411766--unico--1.jpg",
+          "/produtos/16708411766--unico--2.jpg",
+          "/produtos/16708411766--unico--3.jpg"
+        ],
         "tamanhos": [
           "34"
         ],
@@ -46286,7 +46346,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16708411766--unico--0.jpg",
     "temEstoque": true,
     "_corCodigo": "07708"
   },
@@ -46419,7 +46479,14 @@
     "cores": [
       {
         "cor": "Único",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16707347871--unico--0.jpg",
+          "/produtos/16707347871--unico--1.jpg",
+          "/produtos/16707347871--unico--2.jpg",
+          "/produtos/16707347871--unico--3.jpg",
+          "/produtos/16707347871--unico--4.jpg",
+          "/produtos/16707347871--unico--5.jpg"
+        ],
         "tamanhos": [
           "34"
         ],
@@ -46428,7 +46495,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16707347871--unico--0.jpg",
     "temEstoque": true,
     "_corCodigo": "6223"
   },
@@ -46442,7 +46509,13 @@
     "cores": [
       {
         "cor": "Único",
-        "imagens": [],
+        "imagens": [
+          "/produtos/16707319145--unico--0.jpg",
+          "/produtos/16707319145--unico--1.jpg",
+          "/produtos/16707319145--unico--2.jpg",
+          "/produtos/16707319145--unico--3.jpg",
+          "/produtos/16707319145--unico--4.jpg"
+        ],
         "tamanhos": [
           "U"
         ],
@@ -46451,7 +46524,7 @@
         ]
       }
     ],
-    "imagem": null,
+    "imagem": "/produtos/16707319145--unico--0.jpg",
     "temEstoque": true,
     "_corCodigo": "57753"
   },
