@@ -53,4 +53,13 @@ export const COR_VISTA_ANIMALE: Record<string, { campo: string; titulo: string }
   "16649330755|unico": { campo: "Bege/Marrom", titulo: "" }, // Vestido Tule Midi Onça Feminino
   "16628454103|55860": { campo: "Amarelo", titulo: "Amarelo" }, // Vestido de Chiffon Midi Estampado Uma Manga Só Feminino
   "16706472169|unico": { campo: "Marrom/Azul", titulo: "Marrom/Azul" }, // Vestido de Tricot Midi Listra Bicolor com Lurex Feminino
+  // 30/12/2026 (sim do Brunno): pecas que ganharam foto oficial em 29/12
+  "16707347871|unico": { campo: "Verde", titulo: "Verde" }, // Jaqueta de Couro Ampla Costas Recortes
+  "16712896045|unico": { campo: "Vermelho", titulo: "Vermelho" }, // Vestido Longo Bia
+  "16708070192|57580": { campo: "Terracota/Laranja", titulo: "Terracota" }, // Bata Babado Estampada
+  "16712889699|unico": { campo: "Vermelho", titulo: "Vermelho" }, // Cinto de Couro Minibold Laser
+  "16707319145|unico": { campo: "Rosa/Roxo", titulo: "" }, // Garrafa Zebrado Terroso
+  "16638745848|55753": { campo: "Amarelo/Rosa", titulo: "" }, // Vestido de Georgette Midi Estampada Busto Franzido
+  "16638623077|56757": { campo: "Off White/Preto", titulo: "" }, // Short Clochard Onça Abby Cru
+  "16712890458|1194": { campo: "Verde/Branco", titulo: "Verde" } // Vestido Voil de Algodão Curto Listrado
 };

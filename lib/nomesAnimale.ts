@@ -95,4 +95,14 @@ export const NOMES_ANIMALE: Record<string, string> = {
   "16705628727": "Vestido De Algodao Recortes Branco",
   "16706254537": "Vestido De Tricot Midi Verde Sem Manga Com Gola Alta",
   "16706472169": "Vestido De Tricot Midi Listra Bicolor Com Lurex",
+  // 30/12/2026 (sim do Brunno): pecas que ganharam foto oficial em 29/12, achadas pelo codigo da cor
+  // no endereco da Animale (mesma cor, mesmo tipo e preco igual). Nome de fabrica -> nome do site.
+  "16630932887": "Blazer De Algodão Com Linho Reto Detalhe Bolsos Oversized Bege",
+  "16630959054": "Calça Reta De Algodão Com Linho Bege",
+  "16638745848": "Vestido De Georgette Midi Estampada Busto Franzido",
+  "16627928437": "Vestido Jersey Longo Decote Costas Franzidos",
+  "16708070192": "Bata Babado Estampada",
+  "16712890458": "Vestido Voil De Algodão Curto Listrado",
+  "16638623077": "Short Clochard Onça Abby Cru",
+  "16637564709": "Blusa De Tule Segunda Pele Gola Alta Preta"
 };
