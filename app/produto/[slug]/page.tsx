@@ -4,6 +4,7 @@ import { MARCA_RELOGIOS, buscarProduto, coresDoProduto, pecasParecidasPorTamanho
 import { notFound } from "next/navigation";
 import SeletorProduto from "@/components/SeletorProduto";
 import DetalhesProduto from "@/components/DetalhesProduto";
+import BlocoAvaliacoes from "@/components/BlocoAvaliacoes";
 import ProdutosRelacionados from "@/components/ProdutosRelacionados";
 import { textoDescricao } from "@/lib/detalhesProduto";
 import { SITE_URL as siteUrl } from "@/lib/site";
@@ -93,6 +94,8 @@ export default async function PaginaProduto({ params }: { params: { slug: string
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdBreadcrumb) }} />
       <SeletorProduto produto={produto} parecidas={await pecasParecidasPorTamanho(produto)} />
+      {/* avaliacoes de quem comprou na loja (30/12/2026) - so' aparece com 5 ou mais */}
+      <BlocoAvaliacoes className="mt-8" />
       <DetalhesProduto produto={produto} />
       <ProdutosRelacionados produto={produto} />
     </div>

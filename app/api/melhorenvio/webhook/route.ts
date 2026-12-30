@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { createHmac, timingSafeEqual } from "crypto";
 import { clientePublico } from "@/lib/supabase/publico";
 import { enviarEmailRastreioPedido } from "@/lib/emailRastreio";
+import { clienteServico } from "@/lib/operacao";
 
 // Recebe os avisos do Melhor Envio quando uma etiqueta muda de status (gerada, postada,
 // entregue etc) - pedido do Brunno em 31/08/2026, junto com a compra automatica da etiqueta
@@ -98,6 +99,18 @@ export async function POST(request: NextRequest) {
       p_status_envio: statusNovo
     });
     if (erroUpdate) throw erroUpdate;
+
+    // 30/12/2026: a data da entrega fica gravada (e' ela que libera o pedido de avaliacao)
+    if (statusNovo === "entregue") {
+      const servico = clienteServico();
+      if (servico) {
+        await servico
+          .from("pedidos")
+          .update({ entregue_em: new Date().toISOString() })
+          .eq("numero_pedido", pedido.numero_pedido)
+          .is("entregue_em", null);
+      }
+    }
 
     // E-mail "pedido enviado" com o rastreio (24/11/2026). A funcao nao manda duas vezes e
     // ignora pedido ainda sem codigo.

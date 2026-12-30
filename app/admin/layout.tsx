@@ -11,6 +11,7 @@ const ITENS: Array<{ href: string; rotulo: string; area?: AreaAdmin }> = [
   { href: "/admin/operacao", rotulo: "Separar e enviar", area: "operacao" },
   { href: "/admin/trocas", rotulo: "Trocas e devoluções", area: "operacao" },
   { href: "/admin/pedidos", rotulo: "Pedidos", area: "pedidos" },
+  { href: "/admin/avaliacoes", rotulo: "Avaliações", area: "pedidos" },
   { href: "/admin/carrinhos-abandonados", rotulo: "Carrinhos parados", area: "carrinhos" },
   { href: "/admin/produtos", rotulo: "Produtos e preços", area: "produtos" },
   { href: "/admin/black-friday", rotulo: "Campanhas", area: "campanhas" },

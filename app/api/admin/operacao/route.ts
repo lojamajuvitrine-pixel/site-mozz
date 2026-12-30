@@ -168,7 +168,7 @@ export async function POST(request: NextRequest) {
   if (corpo.acao === "entregue-retirada") {
     if (pedido.etapa !== "entregar") return resposta({ ok: false, mensagem: "Primeiro separe e embale o pedido.", pedido });
     await atendidoNoBling(numero);
-    return atualizar({ postado_em: agora, postado_por: operador, status_envio: "entregue" }, "Entregue na loja.");
+    return atualizar({ postado_em: agora, postado_por: operador, status_envio: "entregue", entregue_em: agora }, "Entregue na loja.");
   }
 
   if (corpo.acao !== "ler" || !corpo.codigo) return resposta({ ok: false, mensagem: "Leitura vazia", pedido }, 400);

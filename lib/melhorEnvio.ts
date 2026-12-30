@@ -376,6 +376,43 @@ export async function situacaoDasEtiquetas(orderIds: string[]): Promise<Record<s
   return saida;
 }
 
+// Data do Melhor Envio ("2026-12-20 14:33:00", horario de Brasilia) como Date. Invalida = null.
+export function dataDoMelhorEnvio(texto: string | null | undefined): Date | null {
+  if (!texto) return null;
+  const d = new Date(texto.replace(" ", "T") + (/[zZ]|[+-]\d\d:?\d\d$/.test(texto) ? "" : "-03:00"));
+  return isNaN(d.getTime()) ? null : d;
+}
+
+// 30/12/2026 (Brunno: "cruzar com o Melhor Envio para ver quem recebeu"): etiqueta comprada na
+// conta do Melhor Envio FORA do site - o pedido so' tem o codigo de rastreio. A busca
+// (GET /me/orders/search?q=) procura por um valor exato: id, protocolo, rastreio ou documento.
+// Devolve null quando a conta nao tem etiqueta com esse codigo (ex.: Mini Envios feito no
+// aplicativo dos Correios).
+export async function etiquetaPeloRastreio(codigo: string): Promise<(SituacaoEtiqueta & { id: string }) | null> {
+  const limpo = codigo.trim().toUpperCase();
+  if (!limpo) return null;
+  const accessToken = await obterAccessToken();
+  const resposta = await fetch(`${hostMelhorEnvio()}/me/orders/search?q=${encodeURIComponent(limpo)}`, {
+    headers: headersPadrao(accessToken)
+  });
+  if (resposta.status === 404) return null;
+  if (!resposta.ok) throw new Error(`Melhor Envio respondeu ${resposta.status} ao procurar a etiqueta pelo rastreio`);
+  const dados = (await resposta.json()) as unknown;
+  const lista = (
+    Array.isArray(dados) ? dados : Array.isArray((dados as { data?: unknown } | null)?.data) ? (dados as { data: unknown[] }).data : []
+  ) as Array<Record<string, unknown>>;
+  const alvo = lista.find((e) => String(e?.tracking ?? "").trim().toUpperCase() === limpo);
+  if (!alvo?.id) return null;
+  const texto = (v: unknown) => (typeof v === "string" && v ? v : null);
+  return {
+    id: String(alvo.id),
+    status: texto(alvo.status),
+    codigoRastreio: texto(alvo.tracking),
+    postadoEm: texto(alvo.posted_at),
+    entregueEm: texto(alvo.delivered_at)
+  };
+}
+
 // Painel de separacao (06/12/2026): PDF com as etiquetas dos Correios dos pedidos escolhidos.
 export async function linkImpressaoEtiquetas(orderIds: string[]): Promise<string> {
   const accessToken = await obterAccessToken();
