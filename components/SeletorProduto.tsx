@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import type { PecaParecida, Produto } from "@/lib/produtos";
-import { coresDoProduto, estoqueDaVariante, produtoNaCor, tamanhosDisponiveisDoColor } from "@/lib/produtos";
+import { MARCA_RELOGIOS, coresDoProduto, estoqueDaVariante, produtoNaCor, tamanhosDisponiveisDoColor } from "@/lib/produtos";
 import { calcularDescontoPix, entraNoDescontoPix, formatarParcelamento, formatarPreco, parcelasMaximasProduto, PERCENTUAL_DESCONTO_PIX } from "@/lib/formato";
 import { useCart } from "@/lib/cart-context";
 import { corAproximada } from "@/lib/cor";
@@ -13,6 +13,7 @@ import CalculoFrete from "@/components/CalculoFrete";
 import AvisoEstoque from "@/components/AvisoEstoque";
 import AvisoFreteGratis from "@/components/AvisoFreteGratis";
 import CompraSegura from "@/components/CompraSegura";
+import { LinhaCidades, LinhaLoja, LinhaPagamento, LinhaTroca } from "@/components/LinhasConfianca";
 import { rastrearVisualizarProduto } from "@/lib/tracking";
 import { mensagemNatal } from "@/lib/natal";
 import { limiarFreteGratis } from "@/lib/campanha";
@@ -68,10 +69,23 @@ function IconeCoracao({ cheio }: { cheio: boolean }) {
   );
 }
 
-export default function SeletorProduto({ produto, parecidas = [] }: { produto: Produto; parecidas?: PecaParecida[] }) {
+export default function SeletorProduto({
+  produto,
+  parecidas = [],
+  cidadesAtendidas = null
+}: {
+  produto: Produto;
+  parecidas?: PecaParecida[];
+  // 30/12/2026: "N cidades atendidas em M estados" (lib/cidadesAtendidas.ts); null = nao mostra
+  cidadesAtendidas?: { cidades: number; estados: number } | null;
+}) {
   const cores = coresDoProduto(produto);
   const [corIndex, setCorIndex] = useState(0);
   const corAtual = cores[corIndex];
+  // 30/12/2026: a linha da troca gratis so' faz sentido quando ha' tamanho para escolher
+  // (acessorio e relogio vem com "Único")
+  const temEscolhaDeTamanho =
+    produto.marca !== MARCA_RELOGIOS && corAtual.tamanhos.some((t) => !["Único", "Unico", "U", "UN"].includes(t));
   // preco por cor (19/12/2026): o preco mostrado e' o da cor escolhida
   const naCor = produtoNaCor(produto, corAtual.cor);
   const disponiveisAtual = tamanhosDisponiveisDoColor(corAtual);
@@ -427,6 +441,7 @@ export default function SeletorProduto({ produto, parecidas = [] }: { produto: P
           <p className="md:hidden text-[13px] text-mozz-gray mt-1.5">Tamanhos disponíveis: {disponiveisAtual.join(" · ")}</p>
         )}
         <AvisoFreteGratis limiar={limiarFreteGratis(freteGratisAcimaDe, !!produto.outlet)} subtotal={naCor.preco} />
+        <LinhaLoja marca={produto.marca} relogio={produto.marca === MARCA_RELOGIOS} />
 
         <div className="mt-6">
           {cores.length > 1 && (
@@ -464,7 +479,7 @@ export default function SeletorProduto({ produto, parecidas = [] }: { produto: P
               </button>
             )}
           </div>
-          <div className="flex gap-2 mb-6 flex-wrap">
+          <div className={`flex gap-2 flex-wrap ${temEscolhaDeTamanho ? "mb-3" : "mb-6"}`}>
             {corAtual.tamanhos.map((t) => {
               const disponivel = disponiveisAtual.includes(t);
               return (
@@ -502,6 +517,8 @@ export default function SeletorProduto({ produto, parecidas = [] }: { produto: P
               );
             })}
           </div>
+          {/* 30/12/2026: a troca gratis junto do tamanho, que e' onde a pessoa hesita */}
+          {temEscolhaDeTamanho && <LinhaTroca />}
           {disponiveisAtual.length === 0 && (
             <p className="text-[13.5px] text-mozz-gray mb-4">Esgotado nesta cor no momento.</p>
           )}
@@ -563,6 +580,8 @@ export default function SeletorProduto({ produto, parecidas = [] }: { produto: P
             Fale com uma vendedora da loja e pague por Pix ou link de cartão.
           </p>
 
+          <LinhaPagamento />
+
           {avisoLimite && <p className="text-[13.5px] mt-3 text-mozz-black">{avisoLimite}</p>}
 
           {adicionado && (
@@ -584,6 +603,9 @@ export default function SeletorProduto({ produto, parecidas = [] }: { produto: P
           )}
 
           <CalculoFrete quantidadeItens={1} />
+          {cidadesAtendidas && cidadesAtendidas.cidades >= 10 && (
+            <LinhaCidades cidades={cidadesAtendidas.cidades} estados={cidadesAtendidas.estados} />
+          )}
 
           <CompraSegura />
         </div>

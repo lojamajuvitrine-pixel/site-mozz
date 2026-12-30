@@ -43,8 +43,8 @@ export default function CompraSegura({
       </p>
       {/* celular (17/12/2026): 4 linhas curtas no lugar do bloco de texto */}
       <ul className="md:hidden space-y-1.5 text-mozz-gray">
-        <li>Pagamento protegido pelo Mercado Pago</li>
-        <li>Peça original, com nota fiscal</li>
+        {/* 30/12/2026: pagamento e "original com nota fiscal" subiram para perto do botao
+            (components/LinhasConfianca.tsx) e sairam daqui para nao repetir */}
         <li>Postamos em até 1 dia útil</li>
         <li>
           Troca em 30 dias, a primeira é grátis.{" "}
@@ -54,8 +54,7 @@ export default function CompraSegura({
         </li>
       </ul>
       <ul className="hidden md:block space-y-1.5 text-mozz-gray leading-relaxed">
-        <li>Pagamento protegido pelo Mercado Pago. Os dados do seu cartão não passam pelo nosso servidor.</li>
-        <li>Revenda oficial: peça original, com nota fiscal.</li>
+        <li>Os dados do seu cartão não passam pelo nosso servidor.</li>
         <li>Postamos em até 1 dia útil.</li>
         <li>
           Troca em 30 dias, com a primeira troca grátis.{" "}
