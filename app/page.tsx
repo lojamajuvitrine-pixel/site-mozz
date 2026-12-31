@@ -10,7 +10,6 @@ import Link from "next/link";
 import { MARCA_RELOGIOS, generoDaMarca, listarOutlet, listarPorMarca, listarProdutos, listarRelampago, listarReveillon, produtosComFoto } from "@/lib/produtos";
 import { tipoDoProduto } from "@/lib/detalhesProduto";
 import ProductCard from "@/components/ProductCard";
-import CadastroCupom from "@/components/CadastroCupom";
 import BlocoAvaliacoes from "@/components/BlocoAvaliacoes";
 import { avisoNatal, blackNovemberAtiva, natalAtivo, reveillonAtivo, PROMO_FOXTON_PERCENTUAL_MAIOR, promoFoxtonAtiva } from "@/lib/campanha";
 import FaixaBlackFriday from "@/components/FaixaBlackFriday";
@@ -422,7 +421,7 @@ export default async function Home() {
 
       <BlocoAvaliacoes className="mt-10 mx-auto" />
 
-      <CadastroCupom />
+      {/* 31/12/2026 (Brunno): tirado o bloco "Ganhe 15% na primeira compra" (components/CadastroCupom.tsx) */}
     </div>
   );
 }

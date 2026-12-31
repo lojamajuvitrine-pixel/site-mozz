@@ -60,7 +60,8 @@ export function parcelasMaximasCarrinho(produtos: Array<ProdutoParaRegras>): num
 
 // 22/11/2026 (Brunno): cupom fora do site durante a Black. 02/12/2026 (Brunno): campo de cupom
 // de volta no carrinho (clientes nao conseguiam usar o PRIMEIRACOMPRA). Para esconder, troque para false.
-export const CUPOM_VISIVEL = true;
+// 31/12/2026 (Brunno): "tire o cupom e informacao de primeira compra do site" - campo escondido de novo.
+export const CUPOM_VISIVEL = false;
 
 export function maxParcelas(promocao: boolean): number {
   return promocao ? MAX_PARCELAS_PROMOCAO : MAX_PARCELAS_SEM_JUROS;
