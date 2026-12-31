@@ -253,7 +253,8 @@ export default async function Home() {
     ["16706194209", "16705996197", "16706318495"], // NV: Blazer Zoe, Camisa Seda Antonia, Blazer Esther
     ["16454980335", "16454782959", "16434349114"], // Reserva: Camiseta Careca, Polo Friso Unico, Polo Friso Duplo
     ["16722870729", "16714607384", "16710513934"], // Animale: Calca Jeans Cos Desconstruido, Vestido Decote Cruzado Tricot, Blusa Gola Alta Rendinhas
-    ["16710108326", "16714545399", "16718845179"], // Foxton: Camisa ML Linho Lumiar, ML Linho Estival, MC Linho Estival
+    // 31/12 15h45 (Brunno: "tenho muita suedine"): a Suedine Pima Classic na frente (R$ 398 no site da Foxton)
+    ["16442954738", "16710108326", "16714545399"], // Foxton: Camiseta Suedine Pima Classic, Camisa ML Linho Lumiar, ML Linho Estival
     ["16705695892", "16705504126", "16739169970"] // Farm: Macaquinho Jardim de Azaleias, Maxi Kimono Coqueiro Sereno, Macacao Pantalona Luna
   ];
   const naVitrine = (id: string) =>
