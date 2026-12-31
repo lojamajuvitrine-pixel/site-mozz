@@ -241,7 +241,7 @@ export default async function Home() {
   // 24/12/2026 (Brunno aprovou): relampago de 60% assume o banner ate' 25/12 23h59 e sai sozinha.
   const pecasRelampago = await listarRelampago();
   // 31/12/2026 (Brunno aprovou): Virada Mozz, site inteiro pela metade do preco ate' 03/01 23h59.
-  const fotoRelampago = pecasRelampago.length > 0 ? (fotoReveillon ?? pecasRelampago.find((p) => p.imagem)?.imagem) : undefined;
+  const fotoRelampago = pecasRelampago.length > 0 ? "/capa-nv.jpg" : undefined;
   const heroi: { sobre: string; titulo: string; apoio?: string; botao: string; href: string; foto: string; alt: string } = fotoRelampago
     ? { sobre: "Virada Mozz · Só até domingo, 23h59", titulo: "Tudo pela metade do preço", apoio: "Farm, NV, Animale e Foxton pela metade. Reserva com 60% off. No Pix ou no cartão.", botao: "Ver peças", href: "/relampago", foto: fotoRelampago, alt: "Peça da Virada Mozz" }
     : reveillon && fotoReveillon
