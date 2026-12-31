@@ -110,7 +110,10 @@ function irParaResultado(pagina: "sucesso" | "pendente", numeroPedido: string, p
 // endereco, telefone, aparelho, 3DS). As tres clientes que foram para a pagina do Mercado Pago logo
 // depois da recusa pagaram. Entao o cartao passa a ser pago direto na pagina do Mercado Pago; o
 // Pix continua dentro do site. Para voltar o formulario, troque para true.
-const CARTAO_NO_SITE = false;
+// 31/12/2026 19h27 (Brunno: "vamos voltar ao que era, o cliente pagava no site"): voltou para true
+// depois de um cliente parar na pagina do Mercado Pago sem pagar. Se o cartao for recusado no
+// site, o quadro de recusa continua oferecendo a pagina do Mercado Pago e o Pix.
+const CARTAO_NO_SITE = true;
 
 export default function PagamentoNoSite({
   corpoPedido,
