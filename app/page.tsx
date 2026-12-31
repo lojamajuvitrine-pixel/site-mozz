@@ -269,7 +269,7 @@ export default async function Home() {
       ? { sobre: "Natal Mozz", titulo: "Presentes para quem você ama", botao: "Ver presentes", href: "/presentes", foto: "/capa-nv.jpg", alt: "Campanha NV na Mozz" }
       : { sobre: "Novidades", titulo: "O melhor de cinco marcas em um só lugar", botao: "Ver novidades", href: "/novidades", foto: "/capa-nv.jpg", alt: "Campanha NV na Mozz" };
   const ATALHOS = [
-    ...(fotoRelampago ? [{ rotulo: "Liquidação", href: "/relampago", destaque: true }] : []),
+    ...(fotoRelampago ? [{ rotulo: "Sale", href: "/relampago", destaque: true }] : []),
     ...(natal ? [{ rotulo: "Natal", href: "/presentes", destaque: true }] : []),
     ...(reveillon ? [{ rotulo: "Réveillon", href: "/reveillon", destaque: true }] : []),
     { rotulo: "Novidades", href: "/novidades", destaque: false },

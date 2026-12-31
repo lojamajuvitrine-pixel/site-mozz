@@ -30,8 +30,8 @@ export default function HeroVirada({ pecas }: { pecas: Produto[] }) {
         <div className="flex flex-col gap-2">
           <p className="text-[12px] md:text-[13px] tracking-[0.3em] uppercase text-[#E3C98C]">Só até domingo, 23h59</p>
           <h1 className="font-serif text-[44px] leading-[1.02] md:text-[58px]">
-            <span className="block">Liquidação</span>
-            <span className="block">de Virada</span>
+            {/* 31/12/2026 (Brunno): "onde estiver liquidacao vamos usar sale" */}
+            Sale de Virada
           </h1>
         </div>
 
@@ -66,7 +66,7 @@ export default function HeroVirada({ pecas }: { pecas: Produto[] }) {
 
       {pecas.length > 0 && (
         <div className="pb-8 md:pb-0 md:pr-10 flex flex-col gap-3">
-          <p className="px-5 md:px-0 text-[11.5px] tracking-[0.25em] uppercase text-white/60">Destaques da liquidação</p>
+          <p className="px-5 md:px-0 text-[11.5px] tracking-[0.25em] uppercase text-white/60">Destaques do sale</p>
           <ul className="flex md:grid md:grid-cols-3 gap-3 md:gap-4 overflow-x-auto md:overflow-visible px-5 md:px-0 snap-x scroll-pl-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {pecas.map((p, i) => (
               <li key={p.id} className={`w-[156px] md:w-auto shrink-0 snap-start ${i >= 3 ? "md:hidden" : ""}`}>

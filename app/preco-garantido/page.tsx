@@ -36,7 +36,7 @@ export default function PaginaPrecoGarantido() {
           <p className="text-mozz-black font-medium mb-2">O que não entra</p>
           <ul className="list-disc pl-5 space-y-1.5">
             <li>Cupons e códigos de desconto.</li>
-            <li>Peças de outlet e liquidação.</li>
+            <li>Peças de outlet e sale.</li>
             <li>Promoções relâmpago e Black Friday.</li>
             <li>Marketplaces e outros revendedores. Vale apenas o site oficial da própria marca.</li>
           </ul>

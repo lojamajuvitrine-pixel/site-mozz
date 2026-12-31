@@ -8,7 +8,7 @@ import { relampagoAtivo, RELAMPAGO_FIM } from "@/lib/relampago";
 
 // Relampago de 60% (24 e 25/12/2026, aprovada pelo Brunno). Depois do fim manda para o /outlet.
 export const metadata: Metadata = {
-  title: "Liquidação de Virada Mozz: 50% off e Reserva com 60% off",
+  title: "Sale de Virada Mozz: 50% off e Reserva com 60% off",
   description: "Farm, NV, Animale e Foxton pela metade do preço e Reserva com 60% off na MOZZ. Só até domingo, 23h59.",
   robots: { index: false }
 };
@@ -24,7 +24,7 @@ export default async function PaginaRelampago({ searchParams }: { searchParams?:
 
   return (
     <section className="py-8">
-      <h1 className="font-serif text-3xl mb-1">Liquidação de Virada</h1>
+      <h1 className="font-serif text-3xl mb-1">Sale de Virada</h1>
       <p className="text-[14.5px] text-mozz-gray mb-1">Farm, NV, Animale e Foxton com 50% off. Reserva com 60% off. Só até domingo, 23h59.</p>
       <p className="text-[14.5px] text-mozz-gray mb-3">Pague no Pix ou parcele no cartão: no parcelado, os juros do cartão ficam por conta de quem compra. PAC por R$ 20 para todo o Brasil.</p>
       <p className="inline-block bg-mozz-black text-white text-[14px] px-3 py-2 mb-4">
