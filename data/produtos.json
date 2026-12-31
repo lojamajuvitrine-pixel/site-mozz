@@ -16548,9 +16548,7 @@
           "48",
           "50"
         ],
-        "tamanhosDisponiveis": [
-          "46"
-        ]
+        "tamanhosDisponiveis": []
       }
     ],
     "imagem": "/produtos/16458308923--aveia--0.jpg",
@@ -31267,7 +31265,7 @@
     "id": "16710501215",
     "nome": "Vestido Emily",
     "marca": "NV",
-    "preco": 789,
+    "preco": 0,
     "novo": true,
     "descricao": "",
     "cores": [
@@ -32541,13 +32539,11 @@
           "36",
           "40"
         ],
-        "tamanhosDisponiveis": [
-          "36"
-        ]
+        "tamanhosDisponiveis": []
       }
     ],
     "imagem": null,
-    "temEstoque": true,
+    "temEstoque": false,
     "gruposBlingPorCorTamanho": {
       "0011": {
         "36": [
@@ -32580,8 +32576,7 @@
           "40"
         ],
         "tamanhosDisponiveis": [
-          "34",
-          "40"
+          "34"
         ]
       }
     ],
@@ -33911,9 +33906,8 @@
           "GG"
         ],
         "tamanhosDisponiveis": [
-          "P",
-          "G",
-          "GG"
+          "GG",
+          "P"
         ]
       },
       {
