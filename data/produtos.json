@@ -8086,9 +8086,8 @@
           "GG"
         ],
         "tamanhosDisponiveis": [
-          "GG",
           "G",
-          "M"
+          "GG"
         ]
       },
       {
@@ -15704,8 +15703,7 @@
           "GG"
         ],
         "tamanhosDisponiveis": [
-          "GG",
-          "P"
+          "GG"
         ]
       },
       {
@@ -16270,7 +16268,6 @@
           "XG"
         ],
         "tamanhosDisponiveis": [
-          "XG",
           "G"
         ]
       }
@@ -21204,9 +21201,7 @@
           "G",
           "GG"
         ],
-        "tamanhosDisponiveis": [
-          "P"
-        ]
+        "tamanhosDisponiveis": []
       },
       {
         "cor": "Khaki",
@@ -25083,8 +25078,7 @@
           "G"
         ],
         "tamanhosDisponiveis": [
-          "M",
-          "G"
+          "M"
         ]
       },
       {
@@ -27606,8 +27600,9 @@
           "G"
         ],
         "tamanhosDisponiveis": [
-          "P",
-          "G"
+          "G",
+          "M",
+          "P"
         ]
       }
     ],
@@ -37606,13 +37601,11 @@
           "M",
           "G"
         ],
-        "tamanhosDisponiveis": [
-          "M"
-        ]
+        "tamanhosDisponiveis": []
       }
     ],
     "imagem": "/produtos/16706232251--unico--0.jpg",
-    "temEstoque": true,
+    "temEstoque": false,
     "gruposBlingPorCorTamanho": {
       "57796": {
         "G": [
@@ -45523,13 +45516,11 @@
         "tamanhos": [
           "G"
         ],
-        "tamanhosDisponiveis": [
-          "G"
-        ]
+        "tamanhosDisponiveis": []
       }
     ],
     "imagem": "/produtos/16747090175--unico--0.jpg",
-    "temEstoque": true,
+    "temEstoque": false,
     "_corCodigo": "57792"
   },
   {
