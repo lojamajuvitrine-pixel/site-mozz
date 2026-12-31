@@ -20,7 +20,7 @@ export const RELAMPAGO_PERCENTUAL_POR_MARCA: Record<string, number> = { Reserva:
 export const RELAMPAGO_MARCAS_FORA = new Set(["Huawei"]);
 export const RELAMPAGO_SITE_INTEIRO = true;
 export const FRETE_PAC_CAMPANHA = 20;
-export const RELAMPAGO_FAIXA = "Roupas pela metade do preço até domingo · PAC R$ 20";
+export const RELAMPAGO_FAIXA = "50% off · Reserva 60% off · até domingo · PAC R$ 20";
 
 export function relampagoAtivo(agora: Date = new Date()): boolean {
   const t = agora.getTime();

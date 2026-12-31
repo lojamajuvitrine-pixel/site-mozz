@@ -14,6 +14,8 @@ import CadastroCupom from "@/components/CadastroCupom";
 import BlocoAvaliacoes from "@/components/BlocoAvaliacoes";
 import { avisoNatal, blackNovemberAtiva, natalAtivo, reveillonAtivo, PROMO_FOXTON_PERCENTUAL_MAIOR, promoFoxtonAtiva } from "@/lib/campanha";
 import FaixaBlackFriday from "@/components/FaixaBlackFriday";
+import HeroVirada from "@/components/HeroVirada";
+import { campanhaSiteInteiroAtiva } from "@/lib/relampago";
 import { SITE_URL as siteUrl } from "@/lib/site";
 
 export const revalidate = 30;
@@ -242,6 +244,23 @@ export default async function Home() {
   const pecasRelampago = await listarRelampago();
   // 31/12/2026 (Brunno aprovou): Virada Mozz, site inteiro pela metade do preco ate' 03/01 23h59.
   const fotoRelampago = pecasRelampago.length > 0 ? "/capa-nv.jpg" : undefined;
+  // Banner proprio da Virada (components/HeroVirada.tsx). Vitrine: as pecas mais vistas dos ultimos
+  // 14 dias (levantadas em 31/12), uma lista por posicao - se a primeira esgotar, entra a seguinte;
+  // posicao sem nenhuma disponivel some sozinha.
+  const viradaAtiva = campanhaSiteInteiroAtiva() && pecasRelampago.length > 0;
+  const VITRINE_VIRADA: string[][] = [
+    ["16706276567", "16706216612", "16708385475"], // Farm: Vestido Longo Manga Tapete de Flor, Longo Coqueiro Sereno, Longo Manga Floral Delicado
+    ["16706194209", "16705996197", "16706318495"], // NV: Blazer Zoe, Camisa Seda Antonia, Blazer Esther
+    ["16454980335", "16454782959", "16434349114"], // Reserva: Camiseta Careca, Polo Friso Unico, Polo Friso Duplo
+    ["16722870729", "16714607384", "16710513934"], // Animale: Calca Jeans Cos Desconstruido, Vestido Decote Cruzado Tricot, Blusa Gola Alta Rendinhas
+    ["16710108326", "16714545399", "16718845179"], // Foxton: Camisa ML Linho Lumiar, ML Linho Estival, MC Linho Estival
+    ["16705695892", "16705504126", "16739169970"] // Farm: Macaquinho Jardim de Azaleias, Maxi Kimono Coqueiro Sereno, Macacao Pantalona Luna
+  ];
+  const naVitrine = (id: string) =>
+    pecasRelampago.find((p) => p.id === id && !!p.imagem && !!p.precoOriginal && p.preco < p.precoOriginal && p.temEstoque !== false);
+  const vitrineVirada = viradaAtiva
+    ? VITRINE_VIRADA.map((ids) => ids.map(naVitrine).find((p) => !!p)).filter((p): p is NonNullable<typeof p> => !!p)
+    : [];
   const heroi: { sobre: string; titulo: string; apoio?: string; botao: string; href: string; foto: string; alt: string } = fotoRelampago
     ? { sobre: "Virada Mozz · Só até domingo, 23h59", titulo: "Tudo pela metade do preço", apoio: "Farm, NV, Animale e Foxton pela metade. Reserva com 60% off. No Pix ou no cartão.", botao: "Ver peças", href: "/relampago", foto: fotoRelampago, alt: "Peça da Virada Mozz" }
     : reveillon && fotoReveillon
@@ -250,7 +269,7 @@ export default async function Home() {
       ? { sobre: "Natal Mozz", titulo: "Presentes para quem você ama", botao: "Ver presentes", href: "/presentes", foto: "/capa-nv.jpg", alt: "Campanha NV na Mozz" }
       : { sobre: "Novidades", titulo: "O melhor de cinco marcas em um só lugar", botao: "Ver novidades", href: "/novidades", foto: "/capa-nv.jpg", alt: "Campanha NV na Mozz" };
   const ATALHOS = [
-    ...(fotoRelampago ? [{ rotulo: "Metade do preço", href: "/relampago", destaque: true }] : []),
+    ...(fotoRelampago ? [{ rotulo: "Liquidação", href: "/relampago", destaque: true }] : []),
     ...(natal ? [{ rotulo: "Natal", href: "/presentes", destaque: true }] : []),
     ...(reveillon ? [{ rotulo: "Réveillon", href: "/reveillon", destaque: true }] : []),
     { rotulo: "Novidades", href: "/novidades", destaque: false },
@@ -290,7 +309,10 @@ export default async function Home() {
         ))}
       </nav>
 
-      {/* banner principal: uma foto, um titulo, um botao */}
+      {/* banner principal: na Virada Mozz o banner proprio; fora dela, uma foto, um titulo, um botao */}
+      {viradaAtiva ? (
+        <HeroVirada pecas={vitrineVirada} />
+      ) : (
       <section className="-mx-6 md:mx-0 md:mt-6 grid md:grid-cols-2 bg-mozz-black text-white">
         <div className="relative h-[540px] md:h-[620px]">
           <Image src={heroi.foto} alt={heroi.alt} fill priority sizes="(min-width: 768px) 50vw, 100vw" className="object-cover object-top" />
@@ -313,6 +335,7 @@ export default async function Home() {
           </Link>
         </div>
       </section>
+      )}
 
       {/* para elas / para eles */}
       <section className="-mx-4 md:mx-0 mt-2 md:mt-6 grid grid-cols-2 gap-2 md:gap-6">
