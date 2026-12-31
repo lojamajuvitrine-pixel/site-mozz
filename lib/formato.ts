@@ -1,3 +1,4 @@
+import { campanhaSiteInteiroAtiva } from "@/lib/relampago";
 export function formatarPreco(valor: number): string {
   return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 }
@@ -45,7 +46,10 @@ export function entraNoDescontoPix(produto: ProdutoParaRegras): boolean {
   return PIX_VALE_EM_PROMOCAO || !emPromocao(produto);
 }
 
+// 31/12/2026 (Brunno): na campanha de site inteiro o cartao vai ate' o teto normal de parcelas, com
+// os juros por conta da cliente (definido no painel do Mercado Pago).
 export function parcelasMaximasProduto(produto: ProdutoParaRegras): number {
+  if (produto.relampago) return MAX_PARCELAS_SEM_JUROS;
   return produto.blackFriday ? PARCELAS_BLACK_FRIDAY : maxParcelas(emPromocao(produto));
 }
 
@@ -88,6 +92,8 @@ export function calcularParcelamento(
 }
 
 export function formatarParcelamento(preco: number, maximo: number = MAX_PARCELAS_SEM_JUROS): string | null {
+  // campanha de site inteiro: o site nao promete parcela sem juros (ver lib/relampago.ts)
+  if (campanhaSiteInteiroAtiva()) return null;
   const parcelamento = calcularParcelamento(preco, maximo);
   if (!parcelamento) return null;
   return `ou ${parcelamento.parcelas}x de ${formatarPreco(parcelamento.valorParcela)} sem juros`;

@@ -68,7 +68,10 @@ export function produtoNaCor<T extends Produto>(produto: T, cor: string): T {
   // outras cores dela - preco cheio ou 10% abaixo da marca - nao sao outlet: seguem em ate' 10x
   // e, no preco cheio, com cupom.
   const outletNaCor = !!produto.outlet && (entrada.outlet === true || entrada.regra === "piso") && !!entrada.precoOriginal;
-  return { ...produto, preco: entrada.preco, precoOriginal: entrada.precoOriginal, precoAPartirDe: false, outlet: outletNaCor };
+  // 31/12/2026: em campanha de site inteiro (lib/relampago.ts) so' a cor que recebeu o preco da
+  // campanha fica "relampago" (sem o Pix extra); a cor que ja' estava mais barata segue igual.
+  const relampagoNaCor = produto.relampago ? entrada.regra === "relampago" : produto.relampago;
+  return { ...produto, preco: entrada.preco, precoOriginal: entrada.precoOriginal, precoAPartirDe: false, outlet: outletNaCor, relampago: relampagoNaCor };
 }
 
 // false quando a regra de preco tirou aquela cor do anuncio pago (preco oficial abaixo do piso).

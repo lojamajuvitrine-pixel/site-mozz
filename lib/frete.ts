@@ -1,3 +1,4 @@
+import { campanhaSiteInteiroAtiva, FRETE_PAC_CAMPANHA } from "@/lib/relampago";
 // Calculo de frete por CEP via Melhor Envio (agregador de transportadoras - Correios,
 // Jadlog etc numa API so). Documentacao: docs.melhorenvio.com.br
 //
@@ -103,6 +104,11 @@ export function cepDeReserva(cep: string): boolean {
 // PAC real sair abaixo de R$ 19, cobra o valor real. SEDEX: R$ 19 + a diferenca entre o SEDEX e o
 // PAC reais. (Antes, de 14/11 a 15/12/2026: R$ 20 so' para Sul, Sudeste e Centro-Oeste, ate' 2 pecas.)
 export const FRETE_FIXO_REAIS = 19;
+// 31/12/2026 (Brunno): na campanha de site inteiro o PAC e' fixo em R$ 20 e o SEDEX sai pelo valor
+// cheio dos Correios (quem quiser SEDEX paga o valor integral).
+export function freteFixoAtual(agora: Date = new Date()): number {
+  return campanhaSiteInteiroAtiva(agora) ? FRETE_PAC_CAMPANHA : FRETE_FIXO_REAIS;
+}
 
 // Regiao pela faixa de CEP (5 primeiros digitos): Sudeste 01000-39999, Centro-Oeste (DF/GO
 // 70000-76799, MT 78000-78899, MS 79000-79999) e Sul 80000-99999. Desde 15/12/2026 o frete fixo
@@ -233,7 +239,7 @@ export async function calcularFrete(cepDestino: string, quantidadeItens: number)
           pac,
           {
             ...sedex,
-            preco: Math.round((pac.preco + Math.max(0, sedex.preco - escolhida.preco)) * 100) / 100,
+            preco: campanhaSiteInteiroAtiva() ? sedex.preco : Math.round((pac.preco + Math.max(0, sedex.preco - escolhida.preco)) * 100) / 100,
             precoPac: pac.preco
           }
         ]
@@ -241,7 +247,7 @@ export async function calcularFrete(cepDestino: string, quantidadeItens: number)
 
   // 15/12/2026 (Brunno): R$ 19 fixo para qualquer CEP do Brasil e qualquer quantidade de pecas
   // (na Black tambem). A diferenca para o PAC real e' bancada pela loja.
-  return comSedex({ ...escolhida, preco: Math.min(escolhida.preco, FRETE_FIXO_REAIS) });
+  return comSedex({ ...escolhida, preco: Math.min(escolhida.preco, freteFixoAtual()) });
 }
 
 export function ehSedex(opcao: { servico: string }): boolean {

@@ -10,7 +10,7 @@ import { nomeDaCorParaExibir } from "@/lib/coresFiltro";
 import { aplicarEstoqueAoVivo, carregarEstoqueAoVivo, type EstoqueAoVivo } from "@/lib/estoqueAoVivo";
 import { buscarPrecosBlackFridayCache } from "@/lib/blackFriday";
 import { VIRADA_PRECOS, viradaAtiva } from "@/lib/virada";
-import { precoRelampago, relampagoAtivo, RELAMPAGO_IDS } from "@/lib/relampago";
+import { precoRelampago, relampagoAtivo, RELAMPAGO_IDS, RELAMPAGO_MARCAS_FORA, RELAMPAGO_SITE_INTEIRO } from "@/lib/relampago";
 import { precosBlackFridayLiberados } from "@/lib/blackFridayDatas";
 import { entraNaPromoFoxton, percentualPromoFoxton, precoPromoFoxton, promoFoxtonAtiva } from "@/lib/campanha";
 
@@ -308,12 +308,46 @@ function aplicarPromoFoxton(produto: Produto, ativa: boolean): Produto {
 }
 
 // Relampago de 60% (ver lib/relampago.ts): vale por cima de tudo, so' se for menor que o preco atual.
+// 31/12/2026: com RELAMPAGO_SITE_INTEIRO vale para todas as pecas. Em peca com preco por cor o
+// preco da campanha entra cor a cor, e a cor que ja' estava mais barata fica como estava (nunca
+// sobe preco). A cor que mudou leva regra "relampago" (ver produtoNaCor: sem o Pix extra so' nela).
 function aplicarRelampago(produto: Produto, ativa: boolean): Produto {
-  if (!ativa || !RELAMPAGO_IDS.has(produto.id)) return produto;
+  if (!ativa) return produto;
+  if (RELAMPAGO_SITE_INTEIRO ? RELAMPAGO_MARCAS_FORA.has(produto.marca) : !RELAMPAGO_IDS.has(produto.id)) return produto;
   const precoCheio = produto.precoOriginal ?? produto.preco;
-  const preco = precoRelampago(precoCheio);
-  if (!(preco > 0) || preco >= produto.preco) return produto;
-  return { ...produto, preco, precoOriginal: precoCheio, relampago: true, precoPorCor: undefined, precoRegra: false, precoAPartirDe: false };
+  const preco = precoRelampago(precoCheio, RELAMPAGO_SITE_INTEIRO ? produto.marca : undefined);
+  if (!(preco > 0)) return produto;
+  if (!produto.precoPorCor) {
+    if (preco >= produto.preco) return produto;
+    return { ...produto, preco, precoOriginal: precoCheio, relampago: true, precoRegra: false, precoAPartirDe: false };
+  }
+  const precoPorCor: Record<string, PrecoDaCor> = {};
+  let mudou = false;
+  for (const [cor, atual] of Object.entries(produto.precoPorCor)) {
+    if (preco < atual.preco) {
+      precoPorCor[cor] = { preco, precoOriginal: precoCheio, regra: "relampago" };
+      mudou = true;
+    } else {
+      precoPorCor[cor] = atual;
+    }
+  }
+  if (!mudou) return produto;
+  const cores = produto.cores ?? [];
+  const comEstoque = cores.filter((c) => (c.tamanhosDisponiveis ?? c.tamanhos ?? []).length > 0);
+  const lista = (comEstoque.length > 0 ? comEstoque : cores)
+    .map((c) => precoPorCor[c.cor])
+    .filter((l): l is PrecoDaCor => !!l);
+  const menor = lista.length > 0 ? lista.reduce((a, b) => (b.preco < a.preco ? b : a)) : { preco, precoOriginal: precoCheio };
+  const todasNaCampanha = Object.values(precoPorCor).every((l) => l.regra === "relampago");
+  return {
+    ...produto,
+    preco: menor.preco,
+    precoOriginal: menor.precoOriginal ?? precoCheio,
+    relampago: true,
+    precoRegra: false,
+    precoAPartirDe: new Set(lista.map((l) => l.preco)).size > 1,
+    precoPorCor: todasNaCampanha ? undefined : precoPorCor
+  };
 }
 
 // Branco para a virada (ver lib/virada.ts): troca o preco so' da cor branca; as outras cores ficam

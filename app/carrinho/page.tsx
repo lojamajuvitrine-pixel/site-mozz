@@ -23,7 +23,8 @@ import Link from "next/link";
 import CalculoFrete, { type OpcaoFrete, type ConfigLojaFrete } from "@/components/CalculoFrete";
 import CompraSegura from "@/components/CompraSegura";
 import AvisoFreteGratis from "@/components/AvisoFreteGratis";
-import { ehEntregaExpressa, ehRetirada, ehSedex, precoSedexComFreteGratis, FRETE_FIXO_REAIS } from "@/lib/frete";
+import { ehEntregaExpressa, ehRetirada, ehSedex, precoSedexComFreteGratis, freteFixoAtual } from "@/lib/frete";
+import { campanhaSiteInteiroAtiva } from "@/lib/relampago";
 import { lerIdsGoogleAnalytics, rastrearIniciarCheckout } from "@/lib/tracking";
 import { limiarFreteGratis, nomeVitrinePromocional } from "@/lib/campanha";
 import { validarCpf, formatarCpf } from "@/lib/cpf";
@@ -353,7 +354,7 @@ export default function PaginaCarrinho() {
   // Resumo do topo da sacola (17/12/2026): a cliente ve frete e total, no Pix e no cartao, antes de
   // preencher qualquer dado. Sem frete escolhido ainda, usa o PAC fixo (o valor real nunca passa
   // dele - ver lib/frete.ts); depois da etapa de entrega, mostra o frete e os totais de verdade.
-  const freteResumo = freteSelecionado ? precoFreteEfetivo : freteGratisAtivo ? 0 : FRETE_FIXO_REAIS;
+  const freteResumo = freteSelecionado ? precoFreteEfetivo : freteGratisAtivo ? 0 : freteFixoAtual();
   const totalCartaoResumo = freteSelecionado ? totalFinal : Math.max(0, totalComDesconto + freteResumo);
   const totalPixResumo = freteSelecionado ? totalFinalPix : Math.round((subtotalPix + freteResumo) * 100) / 100;
   const mostraPixResumo = totalPixResumo < totalCartaoResumo - 0.004;
@@ -797,7 +798,7 @@ export default function PaginaCarrinho() {
           <span>{mostraPixResumo ? "Total no cartão" : "Total"}</span>
           <span>{formatarPreco(totalCartaoResumo)}</span>
         </div>
-        {parcelasResumo && <p className="text-[12.5px] text-mozz-gray -mt-1.5">em até {parcelasResumo.parcelas}x sem juros</p>}
+        {parcelasResumo && <p className="text-[12.5px] text-mozz-gray -mt-1.5">em até {parcelasResumo.parcelas}x {campanhaSiteInteiroAtiva() ? "no cartão, com juros" : "sem juros"}</p>}
         {!freteSelecionado && (
           <p className="text-[12.5px] text-mozz-gray">SEDEX e retirada na loja aparecem na etapa de entrega.</p>
         )}
@@ -1093,7 +1094,9 @@ export default function PaginaCarrinho() {
             )}
             {temPecaEmPromocao && (
               <p className="pb-3 text-[12.5px] text-mozz-gray">
-                Com peça em promoção na sacola, o cartão vai até {MAX_PARCELAS_PROMOCAO}x sem juros.
+                {campanhaSiteInteiroAtiva()
+                  ? "No cartão, as parcelas têm os juros do cartão."
+                  : `Com peça em promoção na sacola, o cartão vai até ${MAX_PARCELAS_PROMOCAO}x sem juros.`}
               </p>
             )}
             {desconto > 0 && descontoPixAplicado === 0 && (
@@ -1132,7 +1135,7 @@ export default function PaginaCarrinho() {
               </button>
               <p className="text-[12.5px] text-mozz-gray text-center mt-2">
                 Pix ou cartão
-                {parcelamentoTotal ? ` em até ${parcelamentoTotal.parcelas}x sem juros` : ""}. Você conclui no
+                {parcelamentoTotal ? ` em até ${parcelamentoTotal.parcelas}x${campanhaSiteInteiroAtiva() ? ", com os juros do cartão" : " sem juros"}` : ""}. Você conclui no
                 ambiente seguro do Mercado Pago e volta pra Mozz.
               </p>
             </>

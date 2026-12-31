@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { campanhaSiteInteiroAtiva } from "@/lib/relampago";
 import { clienteServico } from "@/lib/operacao";
 import { coresDoProduto, listarProdutos, tamanhosDisponiveisDoColor, type Produto } from "@/lib/produtos";
 
@@ -122,7 +123,7 @@ function montarEmailSacola(produtos: Produto[], nome: string | null, itens: Item
 <tr><td style="padding:20px 18px 8px;font:15px/1.5 Arial;color:#333">Oi, ${escapar(cliente)}! Aqui é o Brunno, proprietário da Mozz.<br><br>${abertura}</td></tr>
 ${destaque}
 ${blocoParecidas}
-<tr><td style="padding:8px 18px"><div style="background:#111;color:#fff;text-align:center;padding:16px;font:14px/1.6 Arial">10% off no Pix · até 10x sem juros · primeira troca grátis</div></td></tr>
+<tr><td style="padding:8px 18px"><div style="background:#111;color:#fff;text-align:center;padding:16px;font:14px/1.6 Arial">${campanhaSiteInteiroAtiva() ? "Metade do preço até domingo · Pix ou cartão · primeira troca grátis" : "10% off no Pix · até 10x sem juros · primeira troca grátis"}</div></td></tr>
 <tr><td align="center" style="padding:14px 18px"><a href="${zap}" style="display:inline-block;background:#c9a45c;color:#111;font:bold 14px Arial;padding:13px 26px;text-decoration:none">FALAR COM A LOJA NO WHATSAPP</a></td></tr>
 <tr><td style="padding:6px 18px 24px;font:14px Arial;color:#333">Um abraço,<br><b>Brunno</b> · Mozz, Reserva-PR<br><span style="font-size:11px;color:#999">Você recebeu este e-mail porque começou uma compra na loja online da Mozz (lojamozz.com.br). É um aviso único sobre a sua sacola. Se não quiser receber e-mails da Mozz, responda "sair".</span></td></tr>
 </table></td></tr></table></body></html>`;

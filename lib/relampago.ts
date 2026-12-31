@@ -3,19 +3,39 @@
 // O preco e' calculado na hora (lib/produtos.ts, aplicarRelampago): vale no site, no pagamento e nos
 // feeds, e volta sozinho ao preco de antes no fim, sem gravar nada no Supabase nem no Bling.
 // Sem os 10% extras do Pix (entraNoDescontoPix em lib/formato.ts); ate' 5x sem juros.
-export const RELAMPAGO_INICIO = "2026-12-24T12:00:00-03:00";
-export const RELAMPAGO_FIM = "2026-12-25T23:59:59-03:00";
-export const RELAMPAGO_PERCENTUAL = 60;
-export const RELAMPAGO_FAIXA = "Relâmpago: 60% off só até 25/12, 23h59 · Frete grátis";
+//
+// 31/12/2026 (Brunno aprovou "Tudo pela metade"): a mesma engrenagem vira a liquidacao de virada
+// de ano - SITE INTEIRO pela metade do preco de etiqueta (colecao atual incluida), ate' domingo
+// 03/01/2027 23h59. Peca ou cor que ja' estava abaixo do preco da campanha fica como estava. Na
+// segunda os precos voltam sozinhos. Ajustes do Brunno em 31/12 13h23: relogios FORA; Reserva a
+// 60%; preco final no Pix ou no cartao, com os juros do parcelamento por conta da cliente (o
+// "sem juros" se desliga no painel do Mercado Pago - o site so' para de prometer); sem frete
+// gratis: PAC fixo de R$ 20 e SEDEX pelo valor cheio dos Correios (lib/frete.ts).
+// A lista RELAMPAGO_IDS abaixo e' a da relampago de 24 e 25/12 e so' vale quando
+// RELAMPAGO_SITE_INTEIRO for false.
+export const RELAMPAGO_INICIO = "2026-12-31T13:00:00-03:00";
+export const RELAMPAGO_FIM = "2027-01-03T23:59:59-03:00";
+export const RELAMPAGO_PERCENTUAL = 50;
+export const RELAMPAGO_PERCENTUAL_POR_MARCA: Record<string, number> = { Reserva: 60 };
+export const RELAMPAGO_MARCAS_FORA = new Set(["Huawei"]);
+export const RELAMPAGO_SITE_INTEIRO = true;
+export const FRETE_PAC_CAMPANHA = 20;
+export const RELAMPAGO_FAIXA = "Roupas pela metade do preço até domingo · PAC R$ 20";
 
 export function relampagoAtivo(agora: Date = new Date()): boolean {
   const t = agora.getTime();
   return t >= Date.parse(RELAMPAGO_INICIO) && t <= Date.parse(RELAMPAGO_FIM);
 }
 
-// 60% abaixo do cheio, sem centavos, terminando em 9 (359 -> 139).
-export function precoRelampago(precoCheio: number): number {
-  return Math.floor((precoCheio * (100 - RELAMPAGO_PERCENTUAL) / 100 - 9) / 10) * 10 + 9;
+// RELAMPAGO_PERCENTUAL abaixo do cheio, sem centavos, terminando em 9 (a 50%: 398 -> 199, 529 -> 259).
+export function precoRelampago(precoCheio: number, marca?: string): number {
+  const percentual = (marca ? RELAMPAGO_PERCENTUAL_POR_MARCA[marca] : undefined) ?? RELAMPAGO_PERCENTUAL;
+  return Math.floor((precoCheio * (100 - percentual) / 100 - 9) / 10) * 10 + 9;
+}
+
+// Campanha de site inteiro no ar: muda frete (PAC fixo, sem frete gratis) e os textos de pagamento.
+export function campanhaSiteInteiroAtiva(agora: Date = new Date()): boolean {
+  return RELAMPAGO_SITE_INTEIRO && relampagoAtivo(agora);
 }
 
 export const RELAMPAGO_IDS = new Set([

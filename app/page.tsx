@@ -240,16 +240,17 @@ export default async function Home() {
   // 23/12/2026 (Brunno aprovou): o prazo nao alcanca mais a virada - o banner vira Verao/ferias.
   // 24/12/2026 (Brunno aprovou): relampago de 60% assume o banner ate' 25/12 23h59 e sai sozinha.
   const pecasRelampago = await listarRelampago();
-  const fotoRelampago = (pecasRelampago.find((p) => p.id === "16627921718") ?? pecasRelampago.find((p) => p.imagem))?.imagem;
+  // 31/12/2026 (Brunno aprovou): Virada Mozz, site inteiro pela metade do preco ate' 03/01 23h59.
+  const fotoRelampago = pecasRelampago.length > 0 ? (fotoReveillon ?? pecasRelampago.find((p) => p.imagem)?.imagem) : undefined;
   const heroi: { sobre: string; titulo: string; apoio?: string; botao: string; href: string; foto: string; alt: string } = fotoRelampago
-    ? { sobre: "Frete grátis para todo o Brasil", titulo: "60% off relâmpago", apoio: "Peças selecionadas de Animale, Reserva e Foxton. Só até 25/12, 23h59.", botao: "Ver peças", href: "/relampago", foto: fotoRelampago, alt: "Peça da relâmpago de 60% na Mozz" }
+    ? { sobre: "Virada Mozz · Só até domingo, 23h59", titulo: "Tudo pela metade do preço", apoio: "Farm, NV, Animale e Foxton pela metade. Reserva com 60% off. No Pix ou no cartão.", botao: "Ver peças", href: "/relampago", foto: fotoRelampago, alt: "Peça da Virada Mozz" }
     : reveillon && fotoReveillon
     ? { sobre: "Frete grátis para todo o Brasil", titulo: "Farm, NV e Animale para as férias", botao: "Ver novidades", href: "/novidades", foto: fotoReveillon, alt: "Peça de verão na Mozz" }
     : natal
       ? { sobre: "Natal Mozz", titulo: "Presentes para quem você ama", botao: "Ver presentes", href: "/presentes", foto: "/capa-nv.jpg", alt: "Campanha NV na Mozz" }
       : { sobre: "Novidades", titulo: "O melhor de cinco marcas em um só lugar", botao: "Ver novidades", href: "/novidades", foto: "/capa-nv.jpg", alt: "Campanha NV na Mozz" };
   const ATALHOS = [
-    ...(fotoRelampago ? [{ rotulo: "60% off", href: "/relampago", destaque: true }] : []),
+    ...(fotoRelampago ? [{ rotulo: "Metade do preço", href: "/relampago", destaque: true }] : []),
     ...(natal ? [{ rotulo: "Natal", href: "/presentes", destaque: true }] : []),
     ...(reveillon ? [{ rotulo: "Réveillon", href: "/reveillon", destaque: true }] : []),
     { rotulo: "Novidades", href: "/novidades", destaque: false },

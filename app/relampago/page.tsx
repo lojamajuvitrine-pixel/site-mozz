@@ -8,8 +8,8 @@ import { relampagoAtivo, RELAMPAGO_FIM } from "@/lib/relampago";
 
 // Relampago de 60% (24 e 25/12/2026, aprovada pelo Brunno). Depois do fim manda para o /outlet.
 export const metadata: Metadata = {
-  title: "60% off relâmpago",
-  description: "Peças selecionadas com 60% off na MOZZ. Só até 25/12, 23h59.",
+  title: "Virada Mozz: tudo pela metade do preço",
+  description: "Farm, NV, Animale e Foxton pela metade do preço e Reserva com 60% off na MOZZ. Só até domingo, 23h59.",
   robots: { index: false }
 };
 
@@ -18,14 +18,15 @@ export const dynamic = "force-dynamic";
 export default async function PaginaRelampago({ searchParams }: { searchParams?: { para?: string } }) {
   if (!relampagoAtivo()) redirect("/outlet");
   const para = searchParams?.para === "feminino" ? "feminino" : searchParams?.para === "masculino" ? "masculino" : null;
-  const pecas = await listarRelampago();
+  // 31/12/2026: site inteiro na campanha - as pecas de maior valor primeiro
+  const pecas = (await listarRelampago()).sort((a, b) => b.preco - a.preco);
   const mostrar = pecas.filter((p) => !para || generoDaMarca(p.marca) === (para === "feminino" ? "Feminino" : "Masculino"));
 
   return (
     <section className="py-8">
-      <h1 className="font-serif text-3xl mb-1">60% off relâmpago</h1>
-      <p className="text-[14.5px] text-mozz-gray mb-1">Peças selecionadas de Animale, Reserva e Foxton. Só até 25/12, 23h59.</p>
-      <p className="text-[14.5px] text-mozz-gray mb-3">Preço final, sem desconto extra no Pix. Até 5x sem juros.</p>
+      <h1 className="font-serif text-3xl mb-1">Tudo pela metade do preço</h1>
+      <p className="text-[14.5px] text-mozz-gray mb-1">Farm, NV, Animale e Foxton pela metade. Reserva com 60% off. Só até domingo, 23h59.</p>
+      <p className="text-[14.5px] text-mozz-gray mb-3">Preço final no Pix ou no cartão. No cartão, as parcelas têm os juros do cartão. PAC por R$ 20 para todo o Brasil.</p>
       <p className="inline-block bg-mozz-black text-white text-[14px] px-3 py-2 mb-4">
         Termina em <ContagemRegressiva alvo={RELAMPAGO_FIM} compacta />
       </p>

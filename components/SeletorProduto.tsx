@@ -429,7 +429,7 @@ export default function SeletorProduto({
           <p className="text-[13px] text-mozz-gray mt-1">Preço de Black: o valor já é o mesmo no Pix e no cartão.</p>
         )}
         {produto.relampago && (
-          <p className="text-[13px] text-mozz-gray mt-1">Relâmpago até 25/12, 23h59. Preço final, sem desconto extra no Pix.</p>
+          <p className="text-[13px] text-mozz-gray mt-1">Virada Mozz: preço válido até domingo, 23h59, no Pix ou no cartão. No cartão, as parcelas têm juros.</p>
         )}
         {entraNoDescontoPix(naCor) && (
           <p className="text-[15px] font-semibold text-[#17663a] md:text-[13.5px] md:font-normal md:text-mozz-black mt-1">

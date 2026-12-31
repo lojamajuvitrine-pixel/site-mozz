@@ -1,3 +1,4 @@
+import { campanhaSiteInteiroAtiva } from "./relampago";
 // Datas da Black Friday Mozz 2026, num arquivo separado e sem dependencias, pra poderem ser usadas
 // tambem em componentes do navegador (menu, faixa da home) sem levar o Supabase junto.
 export const BLACK_FRIDAY_ACESSO_ANTECIPADO = "2026-11-26T20:40:00-03:00"; // antecipado de 21h p/ ja' (Brunno, 26/11 20h42)
@@ -26,9 +27,10 @@ export function campanhaBlackFridayNoAr(agora: Date = new Date()): boolean {
 // Frete gratis (22/11/2026, Brunno): vale normalmente (valor do painel, hoje R$ 399) ate' a Black.
 // Do acesso antecipado ate' o fim da Black o site NAO da' frete gratis (pecas a preco de custo).
 // Depois de 30/11 volta sozinho ao valor do painel.
+// 31/12/2026 (Brunno): tambem fica suspenso durante a campanha de site inteiro (lib/relampago.ts).
 export function freteGratisSuspensoNaBlack(agora: Date = new Date()): boolean {
   const t = agora.getTime();
-  return t >= Date.parse(BLACK_FRIDAY_ACESSO_ANTECIPADO) && t <= Date.parse(BLACK_FRIDAY_FIM);
+  return (t >= Date.parse(BLACK_FRIDAY_ACESSO_ANTECIPADO) && t <= Date.parse(BLACK_FRIDAY_FIM)) || campanhaSiteInteiroAtiva(agora);
 }
 
 // No feed do Google a troca comeca antes (25/11 20h), porque o Merchant Center le o feed ~1x por
