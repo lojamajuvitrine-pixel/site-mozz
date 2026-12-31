@@ -131,6 +131,10 @@ export default function PagamentoNoSite({
 }) {
   const [aba, setAba] = useState<"pix" | "cartao">("pix");
   const [erro, setErro] = useState<string | null>(null);
+  // 31/12/2026 (Brunno aprovou): cartao recusado mostra um quadro com duas saidas grandes (pagina do
+  // Mercado Pago e Pix) no lugar de so' uma frase vermelha. De 26 a 31/12, 6 tentativas de cartao
+  // no formulario do site e nenhuma aprovada (5 pela analise de seguranca do Mercado Pago).
+  const [recusa, setRecusa] = useState<string | null>(null);
 
   // ---------- Pix ----------
   const [pix, setPix] = useState<PixGerado | null>(null);
@@ -297,6 +301,7 @@ export default function PagamentoNoSite({
             }) => {
               setErro(null);
               setErroBanco(null);
+              setRecusa(null);
               try {
                 const r = await fetch("/api/mercadopago/pagar", {
                   method: "POST",
@@ -334,7 +339,7 @@ export default function PagamentoNoSite({
                 } else if (d.status === "in_process" || d.status === "pending" || d.status === "authorized") {
                   irParaResultado("pendente", d.numeroPedido, d.pagamentoId);
                 } else {
-                  setErro(d.mensagem ?? "O pagamento não foi aprovado. Tente outro cartão ou pague com Pix.");
+                  setRecusa(d.mensagem ?? "O pagamento não foi aprovado.");
                 }
               } catch (e) {
                 setErro(e instanceof Error ? e.message : "Não foi possível processar o pagamento");
@@ -375,7 +380,7 @@ export default function PagamentoNoSite({
     let tela: { unmount: () => void } | null = null;
     const falhou = () => {
       if (parado) return;
-      setErroBanco("O pagamento não foi aprovado. Tente outro cartão ou pague com Pix.");
+      setRecusa("O pagamento não foi aprovado pelo banco.");
       setDesafio(null);
     };
     carregarSdk()
@@ -438,6 +443,7 @@ export default function PagamentoNoSite({
             onClick={() => {
               setErro(null);
               setErroBanco(null);
+              setRecusa(null);
               setDesafio(null);
               setAba(opcao);
             }}
@@ -528,16 +534,60 @@ export default function PagamentoNoSite({
         </div>
       )}
 
+      {recusa && aba === "cartao" && (
+        <div className="mt-4 border border-black/15 bg-mozz-stone p-4">
+          <p className="text-[14.5px] font-semibold leading-snug">
+            {/análise de segurança/i.test(recusa) ? "O cartão não passou na análise de segurança do Mercado Pago." : recusa}
+          </p>
+          <p className="text-[13.5px] text-mozz-gray mt-1">
+            {/análise de segurança/i.test(recusa) ? "Isso acontece e não é um problema com você. Escolha outra forma:" : "Você também pode pagar de outra forma:"}
+          </p>
+          <button
+            onClick={onPagarNoMercadoPago}
+            disabled={redirecionando}
+            className="w-full text-[14.5px] py-3 mt-3 bg-mozz-black text-white disabled:opacity-60"
+          >
+            {redirecionando ? "Abrindo o Mercado Pago..." : "Pagar pela página do Mercado Pago"}
+          </button>
+          <button
+            onClick={() => {
+              setErro(null);
+              setErroBanco(null);
+              setRecusa(null);
+              setDesafio(null);
+              setAba("pix");
+            }}
+            className="w-full text-[14.5px] py-3 mt-2 border border-mozz-black text-mozz-black"
+          >
+            Pagar com Pix
+          </button>
+          <p className="text-[13px] text-mozz-gray mt-3 text-center">
+            Ou{" "}
+            <a
+              href={`https://wa.me/5542988351888?text=${encodeURIComponent("Oi! Meu cartão foi recusado no site da Mozz e quero ajuda para finalizar a compra.")}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-2"
+            >
+              fale com a loja no WhatsApp
+            </a>
+            .
+          </p>
+        </div>
+      )}
+
       {erro && <p className="text-[13.5px] text-red-600 mt-3">{erro}</p>}
       {erroBanco && !erro && <p className="text-[13.5px] text-red-600 mt-3">{erroBanco}</p>}
 
-      <button
-        onClick={onPagarNoMercadoPago}
-        disabled={redirecionando}
-        className="block mx-auto text-[12.5px] underline text-mozz-gray mt-5 disabled:opacity-60"
-      >
-        {redirecionando ? "Abrindo o Mercado Pago..." : "Prefiro pagar pelo site do Mercado Pago"}
-      </button>
+      {!recusa && (
+        <button
+          onClick={onPagarNoMercadoPago}
+          disabled={redirecionando}
+          className="block mx-auto text-[12.5px] underline text-mozz-gray mt-5 disabled:opacity-60"
+        >
+          {redirecionando ? "Abrindo o Mercado Pago..." : "Prefiro pagar pelo site do Mercado Pago"}
+        </button>
+      )}
     </div>
   );
 }
