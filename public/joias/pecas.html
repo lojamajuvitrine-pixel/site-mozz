@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Joias | Prévia Mozz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@400;500&display=swap">
+<style>body{margin:0}</style></head><body><p style="margin:0;background:#E9D08A;color:#111;font:500 13px/1.4 Inter,Arial,sans-serif;text-align:center;padding:8px 16px">Prévia da área de joias, em construção. As peças ainda não estão à venda.</p><div id="app"></div>
+<template id="t-Joias"><div style="font-family: Inter, sans-serif; color: #111111; background: #ffffff">
+<dc-import name="Topo" mundo="joias" hint-size="100%,140px"></dc-import>
+<main>
+<section style="background: #F5F2EA; display: flex; flex-wrap: wrap-reverse; align-items: center; margin: clamp(0px, 1.7vw, 24px)">
+<div style="flex: 1 1 340px; min-width: 0; box-sizing: border-box; padding: clamp(24px, 5vw, 80px); display: flex; flex-direction: column; gap: 18px; align-items: flex-start">
+<h1 style="margin: 0; font-family: 'Playfair Display', serif; font-weight: 500; font-size: clamp(38px, 4.700vw, 68px); line-height: 1.08; text-wrap: balance">Joias em ouro com brilhantes e pedras coloridas</h1>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #4c4a45; max-width: 34ch">Anéis, brincos, colares e pulseiras, com o peso do ouro e os quilates das pedras em cada peça.</p>
+<a href="#pecas" style="min-height: 52px; display: inline-flex; align-items: center; padding: 0 32px; background: #111111; color: #ffffff; font-weight: 600; font-size: 16px; text-decoration: none">Ver as peças</a>
+</div>
+<div style="flex: 1 1 340px; min-width: 0; min-height: clamp(440px, 48vw, 700px); position: relative; overflow: hidden">
+<img src="/joias/img/coracao.webp" alt="Mulher com colar de coração, brinco e anéis de pedra verde" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%">
+</div>
+</section>
+<section style="padding: clamp(32px, 4vw, 56px) clamp(16px, 1.7vw, 24px) 0">
+<h2 style="margin: 0 0 20px; font-family: 'Playfair Display', serif; font-weight: 500; font-size: clamp(26px, 2.500vw, 36px)">Compre por tipo</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px">
+<sc-for list="{{tipos}}" as="t" hint-placeholder-count="4">
+<button type="button" onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="border: 0; outline-offset: 2px; box-shadow: 0 0 0 {{t.borda}} #9A7424; background: #F5F2EA; padding: 0 0 16px; cursor: pointer; font-family: Inter, sans-serif; color: #111111; display: flex; flex-direction: column; align-items: center; gap: 14px">
+<div style="background: #F5F2EA; overflow: hidden"><img src="{{t.foto}}" alt="" style="display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; mix-blend-mode: {{t.mistura}}"></div>
+<span style="font-size: 16px; font-weight: 600; line-height: 1.3">{{t.nome}}</span>
+</button>
+</sc-for>
+</div>
+</section>
+<section id="pecas" style="padding: clamp(40px, 5vw, 72px) clamp(16px, 1.7vw, 24px) 0">
+<h2 style="margin: 0; font-family: 'Playfair Display', serif; font-weight: 500; font-size: clamp(26px, 2.500vw, 36px)">Peças</h2>
+<div role="group" aria-label="Filtrar por pedra" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px">
+<sc-for list="{{pedras}}" as="g" hint-placeholder-count="8"><button type="button" onClick="{{g.pick}}" aria-pressed="{{g.on}}" style="min-height: 44px; padding: 0 16px; border: 1px solid {{g.linha}}; background: {{g.fundo}}; color: {{g.texto}}; font-family: Inter, sans-serif; font-size: 15px; cursor: pointer">{{g.nome}}</button></sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; min-height: 44px; margin: 4px 0 12px; font-size: 15px">
+<span aria-live="polite" style="color: #55534d">{{resumo}}</span>
+<sc-if value="{{filtrado}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{limpar}}" style="min-height: 44px; border: 0; background: none; padding: 0; font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; color: #111111">Ver todas as peças</button></sc-if>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); grid-template-columns: repeat(auto-fill, minmax(clamp(160px, 21vw, 300px), 1fr)); gap: 28px 12px">
+<sc-for list="{{pecas}}" as="p" hint-placeholder-count="8">
+<a href="/joias/peca?p={{p.id}}" style="color: #111111; text-decoration: none; display: flex; flex-direction: column; gap: 4px">
+<div style="background: #F5F2EA; overflow: hidden"><img src="{{p.foto}}" alt="" style="display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; mix-blend-mode: {{p.mistura}}"></div>
+<span style="margin-top: 8px; font-size: 13px; color: #7A5A17; font-weight: 500">{{p.resumo}}</span>
+<span style="font-size: 15px; line-height: 1.35">{{p.nome}}</span>
+<span style="font-size: 14px; color: #55534d">Preço sob consulta</span>
+<span style="margin-top: 2px; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px">Ver e cotar</span>
+</a>
+</sc-for>
+</div>
+<sc-if value="{{vazio}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 40px 0; font-size: 16px">Nenhuma peça com essa combinação. Tente outro tipo ou outra pedra.</p></sc-if>
+</section>
+<section style="margin: clamp(48px, 6vw, 88px) clamp(0px, 1.7vw, 24px) clamp(0px, 1.7vw, 24px); background: #F5F2EA; display: flex; flex-wrap: wrap">
+<div style="flex: 1 1 340px; min-width: 0; min-height: clamp(440px, 48vw, 700px); position: relative; overflow: hidden">
+<img src="/joias/img/couro.webp" alt="Mulher com jaqueta de couro, colares, brinco, anel e pulseiras" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%">
+</div>
+<div style="flex: 1 1 340px; min-width: 0; box-sizing: border-box; padding: clamp(24px, 4.500vw, 72px); display: flex; flex-direction: column; justify-content: center; gap: 18px">
+<h2 style="margin: 0; font-family: 'Playfair Display', serif; font-weight: 500; font-size: clamp(30px, 3.200vw, 46px); line-height: 1.12; text-wrap: balance">Para usar com jaqueta de couro</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{combina}}" as="p" hint-placeholder-count="3">
+<a href="/joias/peca?p={{p.id}}" style="color: #111111; text-decoration: none; display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.35">
+<div style="background: #F5F2EA; overflow: hidden"><img src="{{p.foto}}" alt="" style="display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; mix-blend-mode: {{p.mistura}}"></div>
+<span>{{p.nome}}</span>
+</a>
+</sc-for>
+</div>
+<a href="/" style="align-self: flex-start; min-height: 44px; display: inline-flex; align-items: center; color: #111111; font-weight: 600; text-underline-offset: 4px">Ver as roupas</a>
+</div>
+</section>
+</main>
+<dc-import name="Rodape" hint-size="100%,340px"></dc-import>
+</div></template>
+<template id="t-Topo"><div style="font-family: Inter, sans-serif; color: #111111; background: #ffffff">
+<div style="background: #111111; display: flex; justify-content: space-between; align-items: stretch; padding: 0 clamp(8px, 1.7vw, 24px)">
+<nav aria-label="Escolher joias ou roupas" style="display: flex">
+<a href="/joias/pecas" style="min-height: 44px; display: flex; align-items: center; padding: 0 clamp(14px, 1.8vw, 26px); font-size: 14px; font-weight: 600; text-decoration: none; background: {{fundoJoias}}; color: {{textoJoias}}">Joias</a>
+<a href="/" style="min-height: 44px; display: flex; align-items: center; padding: 0 clamp(14px, 1.8vw, 26px); font-size: 14px; font-weight: 600; text-decoration: none; background: {{fundoRoupas}}; color: {{textoRoupas}}">Roupas</a>
+</nav>
+<span style="align-self: center; color: #ffffff; font-size: clamp(12px, 0.9vw, 13px); text-align: right">Frete grátis para todo o Brasil</span>
+</div>
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 28px; padding: 14px clamp(16px, 1.7vw, 24px) 6px; border-bottom: 1px solid #e4e2dc">
+<a href="/joias" aria-label="Mozz, voltar para a entrada" style="display: flex; flex-direction: column; align-items: center; font-family: 'Playfair Display', serif; color: #111111; text-decoration: none; padding-bottom: 8px">
+<span style="font-size: 30px; line-height: 1">M</span>
+<span style="font-size: 14px; letter-spacing: 4px; margin-right: -4px">MOZZ</span>
+</a>
+<div style="order: 2; display: flex; padding-bottom: 8px">
+<a href="/produtos" aria-label="Buscar" style="width: 44px; height: 44px; border: 0; background: none; cursor: pointer; color: #111111; display: flex; align-items: center; justify-content: center"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M16.5 16.5L21 21"></path></svg></a>
+<a href="/conta" aria-label="Minha conta" style="width: 44px; height: 44px; border: 0; background: none; cursor: pointer; color: #111111; display: flex; align-items: center; justify-content: center"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1-5 4-7 8-7s7 2 8 7"></path></svg></a>
+<a href="/favoritos" aria-label="Favoritos" style="width: 44px; height: 44px; border: 0; background: none; cursor: pointer; color: #111111; display: flex; align-items: center; justify-content: center"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 20S3 14.500 3 8.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 9 1.500C21 14.500 12 20 12 20Z"></path></svg></a>
+<a href="/carrinho" aria-label="Sacola" style="width: 44px; height: 44px; border: 0; background: none; cursor: pointer; color: #111111; display: flex; align-items: center; justify-content: center"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8Z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg></a>
+</div>
+<nav aria-label="Menu" style="order: {{ordemMenu}}; flex: 999 1 560px; min-width: 0; overflow-x: auto; display: flex; gap: clamp(20px, 2vw, 28px); font-size: 15px; font-weight: 600; white-space: nowrap; scrollbar-width: none">
+<sc-for list="{{menu}}" as="m" hint-placeholder-count="6"><a href="{{m.href}}" style="min-height: 44px; display: flex; align-items: center; color: {{m.cor}}; text-decoration: none">{{m.nome}}</a></sc-for>
+</nav>
+</header>
+</div></template>
+<template id="t-Rodape"><footer style="font-family: Inter, sans-serif; background: #111111; color: #d6d4ce; font-size: 14px; line-height: 1.6; padding: clamp(36px, 4vw, 56px) clamp(20px, 3.6vw, 56px)">
+<div style="display: flex; flex-wrap: wrap; gap: 36px 56px">
+<div style="flex: 2 1 280px">
+<p style="margin: 0 0 10px; font-family: 'Playfair Display', serif; font-size: 24px; letter-spacing: 3px; color: #ffffff">MOZZ</p>
+<p style="margin: 0">Joias à venda somente pelo site.</p>
+<p style="margin: 10px 0 0">[RAZÃO SOCIAL E CNPJ DA VENDA DE JOIAS]</p>
+</div>
+<div style="flex: 1 1 180px; display: flex; flex-direction: column">
+<p style="margin: 0 0 6px; color: #ffffff; font-weight: 600">Ajuda com joias</p>
+<a href="/joias/peca" style="color: #d6d4ce; padding: 6px 0">Medida do anel</a>
+<a href="/joias/peca" style="color: #d6d4ce; padding: 6px 0">Como cuidar</a>
+</div>
+<div style="flex: 1 1 180px; display: flex; flex-direction: column">
+<p style="margin: 0 0 6px; color: #ffffff; font-weight: 600">Políticas</p>
+<a href="https://www.lojamozz.com.br/trocas" style="color: #d6d4ce; padding: 6px 0">Trocas e devoluções</a>
+<a href="https://www.lojamozz.com.br/entrega" style="color: #d6d4ce; padding: 6px 0">Formas de entrega</a>
+<a href="https://www.lojamozz.com.br/parcelamento" style="color: #d6d4ce; padding: 6px 0">Formas de parcelamento</a>
+</div>
+<div style="flex: 1 1 180px; display: flex; flex-direction: column">
+<p style="margin: 0 0 6px; color: #ffffff; font-weight: 600">Atendimento</p>
+<a href="https://wa.me/5542988351888" style="color: #d6d4ce; padding: 6px 0">WhatsApp (42) 98835-1888</a>
+<a href="https://instagram.com/mozzclothing_" style="color: #d6d4ce; padding: 6px 0">Instagram @mozzclothing_</a>
+</div>
+</div>
+</footer></template>
+<script>
+const K={};
+class DCLogic{constructor(p){this.props=p;this.state=this.state||{}}setState(s){Object.assign(this.state,s);draw()}forceUpdate(){draw()}}
+let root,rootName,insts={},vistos;
+const get=(p,s)=>p.trim().split('.').reduce((o,k)=>o==null?o:o[k],s);
+const val=(a,s)=>{const m=a.match(/^\{\{([^}]*)\}\}$/);return m?get(m[1],s):a.replace(/\{\{([^}]*)\}\}/g,(_,p)=>get(p,s)??'')};
+function comp(name,props,path){let i=insts[path];if(!i){i=insts[path]=new K[name](props);vistos.push(i)}i.props=props;return kids(document.getElementById('t-'+name).content,i.renderVals(),path)}
+function kids(n,s,path){const f=document.createDocumentFragment();[...n.childNodes].forEach((c,i)=>f.append(node(c,s,path+'/'+i)));return f}
+function node(n,s,path){
+  if(n.nodeType===3)return document.createTextNode(val(n.data.replace(/^\s+$/,' '),s)??'');
+  if(n.nodeType!==1)return '';
+  const t=n.localName;
+  if(t==='sc-if')return get(n.getAttribute('value').slice(2,-2),s)?kids(n,s,path):'';
+  if(t==='sc-for'){const f=document.createDocumentFragment(),as=n.getAttribute('as');(get(n.getAttribute('list').slice(2,-2),s)||[]).forEach((x,i)=>f.append(kids(n,{...s,[as]:x,$index:i},path+'.'+i)));return f}
+  if(t==='dc-import'){const p={};for(const a of n.attributes)if(a.name!=='name'&&!a.name.startsWith('hint'))p[a.name]=val(a.value,s);return comp(n.getAttribute('name'),p,path)}
+  const e=n.cloneNode(false);
+  for(const a of [...n.attributes]){const v=val(a.value,s);if(a.name==='onclick'){e.removeAttribute('onclick');e.onclick=v}else if(a.value.includes('{{'))e.setAttribute(a.name,v)}
+  e.append(kids(n,s,path));return e}
+function morph(o,n){const a=[...o.childNodes],b=[...n.childNodes];b.forEach((y,i)=>{const x=a[i];if(!x)return o.append(y);if(x.nodeType!==y.nodeType||x.nodeName!==y.nodeName)return x.replaceWith(y);if(x.nodeType===3){if(x.data!==y.data)x.data=y.data;return}
+  for(const t of [...x.attributes])if(!y.hasAttribute(t.name))x.removeAttribute(t.name);for(const t of y.attributes)if(x.getAttribute(t.name)!==t.value)x.setAttribute(t.name,t.value);x.onclick=y.onclick;morph(x,y)});a.slice(b.length).forEach(x=>x.remove())}
+function draw(){vistos=[];const d=document.createElement('div');d.append(comp(rootName,{},'r'));morph(root,d);vistos.forEach(i=>i.componentDidMount&&i.componentDidMount())}
+function mount(n){rootName=n;root=document.getElementById('app');draw()}
+
+K['Joias']=(()=>{const PECAS = [
+{"id": "5538", "ref": "5538", "nome": "Colar de safiras e brilhantes", "tipo": "Colares e pingentes", "ouro": "Ouro branco", "peso": "26,70 g", "pedras": "Safiras 15,11 ct; brilhantes 8,00 ct", "filtro": ["Brilhante", "Safira"], "foto": "/joias/img/c17.webp", "foto2": "/joias/img/c35.webp", "mistura": "normal", "frase": "Mais de 23 quilates de safiras e brilhantes.", "texto": "Safiras azuis e pequenas flores de brilhantes se alternam em toda a volta do pescoço. São 15,11 quilates de safiras e 8,00 de brilhantes, em 26,70 g de ouro branco.", "forma": "Safiras redondas; flores de brilhantes redondos", "conj": "riviera", "total": "23,11 ct", "resumo": "Ouro branco · 23,11 ct"},
+{"id": "2983", "ref": "2983", "nome": "Anel gota de esmeralda", "tipo": "Anéis e alianças", "ouro": "Ouro amarelo", "peso": "2,39 g", "pedras": "Esmeralda 1,87 ct", "filtro": ["Esmeralda"], "foto": "/joias/img/c23.webp", "foto2": "/joias/img/c37.webp", "mistura": "multiply", "frase": "Uma única esmeralda em gota, em ouro liso.", "texto": "Uma esmeralda em gota de 1,87 quilate, em moldura lisa de ouro amarelo sobre aro fino. A moldura contorna a pedra inteira e protege a borda.", "forma": "Esmeralda em gota, em moldura de ouro", "conj": "esmeralda", "total": "1,87 ct", "resumo": "Ouro amarelo · 1,87 ct"},
+{"id": "5385", "ref": "5385", "nome": "Pulseira de esmeraldas ovais", "tipo": "Pulseiras e tornozeleiras", "ouro": "Ouro branco", "peso": "7,75 g", "pedras": "Esmeraldas 9,82 ct; brilhantes 0,71 ct", "filtro": ["Brilhante", "Esmeralda"], "foto": "/joias/img/c14.webp", "foto2": "", "mistura": "multiply", "frase": "Esmeraldas em toda a volta do pulso.", "texto": "Esmeraldas ovais em toda a volta, com brilhantes entre uma e outra, em ouro branco. São 9,82 quilates de esmeraldas em uma única pulseira.", "forma": "Esmeraldas ovais; brilhantes redondos entre elas", "conj": "riviera", "total": "10,53 ct", "resumo": "Ouro branco · 10,53 ct"},
+{"id": "2226BRI", "ref": "2226BRI", "nome": "Anel com brilhante central e halo", "tipo": "Anéis e alianças", "ouro": "Ouro branco", "peso": "3,30 g", "pedras": "Brilhantes 0,82 ct", "filtro": ["Brilhante"], "foto": "/joias/img/c00.webp", "foto2": "/joias/img/c27.webp", "mistura": "multiply", "frase": "O brilhante central ganha um halo e parece ainda maior.", "texto": "Um brilhante redondo no centro, cercado por um halo de brilhantes menores que lembra uma flor. A fila de brilhantes continua pelos lados do aro.", "forma": "Brilhantes redondos; halo no centro e fila nas laterais", "conj": "noiva", "total": "0,82 ct", "resumo": "Ouro branco · 0,82 ct"},
+{"id": "2930", "ref": "2930", "nome": "Brincos coração de tanzanita", "tipo": "Brincos", "ouro": "Ouro branco", "peso": "3,10 g", "pedras": "Tanzanitas 1,64 ct; brilhantes 0,32 ct", "filtro": ["Brilhante", "Tanzanita"], "foto": "/joias/img/c24.webp", "foto2": "/joias/img/c38.webp", "mistura": "multiply", "frase": "Dois corações de tanzanita.", "texto": "Tanzanitas lapidadas em coração, entre o azul e o violeta, com halo de brilhantes em ouro branco.", "forma": "Tanzanitas em coração; halo de brilhantes redondos", "conj": "coracao", "total": "1,96 ct", "resumo": "Ouro branco · 1,96 ct"},
+{"id": "4061AE", "ref": "4061AE", "nome": "Anel com esmeralda e brilhantes", "tipo": "Anéis e alianças", "ouro": "Ouro amarelo", "peso": "2,10 g", "pedras": "Esmeralda 0,35 ct; brilhantes 0,22 ct", "filtro": ["Brilhante", "Esmeralda"], "foto": "/joias/img/c19.webp", "foto2": "", "mistura": "multiply", "frase": "A esmeralda oval com halo de flor, no dedo.", "texto": "Uma esmeralda oval com halo de brilhantes sobre um aro fino e liso de ouro amarelo. Faz conjunto com o colar, os brincos e a pulseira do mesmo desenho.", "forma": "Esmeralda oval; halo de brilhantes redondos", "conj": "flor", "total": "0,57 ct", "resumo": "Ouro amarelo · 0,57 ct"},
+{"id": "5582", "ref": "5582", "nome": "Brincos folha com brilhantes", "tipo": "Brincos", "ouro": "Ouro branco", "peso": "4,20 g", "pedras": "Brilhantes 2,45 ct", "filtro": ["Brilhante"], "foto": "/joias/img/c13.webp", "foto2": "/joias/img/c34.webp", "mistura": "normal", "frase": "Folhas de brilhantes que seguem a curva da orelha.", "texto": "Pequenas folhas cravejadas saem de uma linha curva e acompanham o desenho da orelha. São 2,45 quilates de brilhantes no par.", "forma": "Brilhantes redondos cravejados em folhas", "conj": "riviera", "total": "2,45 ct", "resumo": "Ouro branco · 2,45 ct"},
+{"id": "5686A", "ref": "5686A", "nome": "Anel infinito com brilhantes", "tipo": "Anéis e alianças", "ouro": "Ouro amarelo", "peso": "2,45 g", "pedras": "Brilhantes 0,30 ct", "filtro": ["Brilhante"], "foto": "/joias/img/c02.webp", "foto2": "/joias/img/c28.webp", "mistura": "multiply", "frase": "O infinito desenhado em brilhantes.", "texto": "O símbolo do infinito, todo cravejado de brilhantes, sobre um aro liso de ouro amarelo. Um anel para marcar uma data ou uma promessa.", "forma": "Brilhantes redondos cravejados lado a lado", "conj": "noiva", "total": "0,30 ct", "resumo": "Ouro amarelo · 0,30 ct"},
+{"id": "2859", "ref": "2859", "nome": "Colar riviera de brilhantes", "tipo": "Colares e pingentes", "ouro": "Ouro branco", "peso": "18,10 g", "pedras": "Brilhantes 10,00 ct", "filtro": ["Brilhante"], "foto": "/joias/img/c22.webp", "foto2": "/joias/img/c36.webp", "mistura": "normal", "frase": "Dez quilates de brilhantes em volta do pescoço.", "texto": "Riviera clássica em ouro branco: um fio contínuo de brilhantes redondos, maiores no centro. São 10,00 quilates em 18,10 g de ouro.", "forma": "Brilhantes redondos em garras, maiores no centro", "conj": "riviera", "total": "10,00 ct", "resumo": "Ouro branco · 10,00 ct"},
+{"id": "brinco-esm", "ref": "[REFERÊNCIA]", "nome": "Brincos com esmeralda e brilhantes", "tipo": "Brincos", "ouro": "Ouro amarelo", "peso": "[PESO]", "pedras": "Esmeraldas e brilhantes [QUILATES]", "filtro": ["Brilhante", "Esmeralda"], "foto": "/joias/img/c20.webp", "foto2": "", "mistura": "multiply", "frase": "O par de esmeraldas com halo de flor.", "texto": "Uma esmeralda oval em cada brinco, com halo de brilhantes em ouro amarelo. Faz conjunto com o colar, o anel e a pulseira do mesmo desenho.", "forma": "Esmeraldas ovais; halo de brilhantes redondos", "conj": "flor", "total": "[QUILATES]", "resumo": "Ouro amarelo · esmeralda e brilhantes"},
+{"id": "5688", "ref": "5688", "nome": "Anel com brilhantes espaçados", "tipo": "Anéis e alianças", "ouro": "Ouro amarelo", "peso": "2,33 g", "pedras": "Brilhantes 0,77 ct", "filtro": ["Brilhante"], "foto": "/joias/img/c12.webp", "foto2": "/joias/img/c33.webp", "mistura": "multiply", "frase": "Brilhantes soltos ao longo do aro.", "texto": "Brilhantes redondos, cada um em suas garras, com espaço entre eles sobre um aro liso de ouro amarelo. A luz entra pelos lados de cada pedra.", "forma": "Brilhantes redondos em garras, espaçados", "conj": "classico", "total": "0,77 ct", "resumo": "Ouro amarelo · 0,77 ct"},
+{"id": "5380", "ref": "5380", "nome": "Pulseira riviera com flores de brilhantes", "tipo": "Pulseiras e tornozeleiras", "ouro": "Ouro branco", "peso": "7,27 g", "pedras": "Brilhantes 3,27 ct", "filtro": ["Brilhante"], "foto": "/joias/img/c15.webp", "foto2": "", "mistura": "multiply", "frase": "Riviera de brilhantes com pequenas flores.", "texto": "Um fio contínuo de brilhantes, interrompido por flores redondas também de brilhantes. São 3,27 quilates em ouro branco.", "forma": "Brilhantes redondos em fio e em flores", "conj": "riviera", "total": "3,27 ct", "resumo": "Ouro branco · 3,27 ct"},
+{"id": "2751", "ref": "2751", "nome": "Anel de esmeraldas navete", "tipo": "Anéis e alianças", "ouro": "Ouro branco", "peso": "4,65 g", "pedras": "Esmeraldas 3,50 ct", "filtro": ["Esmeralda"], "foto": "/joias/img/c25.webp", "foto2": "", "mistura": "normal", "frase": "Uma fileira de esmeraldas navete.", "texto": "Esmeraldas navete, finas nas pontas, lado a lado e na diagonal. São 3,50 quilates de esmeraldas em ouro branco, sem outra pedra.", "forma": "Esmeraldas navete lado a lado", "conj": "esmeralda", "total": "3,50 ct", "resumo": "Ouro branco · 3,50 ct"},
+{"id": "2203", "ref": "2203", "nome": "Brincos longos de esmeralda", "tipo": "Brincos", "ouro": "Ouro amarelo", "peso": "4,90 g", "pedras": "Esmeraldas 2,08 ct; brilhantes 0,13 ct", "filtro": ["Brilhante", "Esmeralda"], "foto": "/joias/img/c03.webp", "foto2": "/joias/img/c29.webp", "mistura": "normal", "frase": "Quatro esmeraldas em cada brinco, em movimento.", "texto": "Quatro esmeraldas quadradas descem da maior para a menor, ligadas por brilhantes. O brinco é articulado e acompanha o movimento da cabeça.", "forma": "Esmeraldas quadradas em moldura de ouro; brilhantes redondos entre elas", "conj": "esmeralda", "total": "2,21 ct", "resumo": "Ouro amarelo · 2,21 ct"},
+{"id": "4138A", "ref": "4138A", "nome": "Colar com esmeralda e brilhantes", "tipo": "Colares e pingentes", "ouro": "Ouro [COR A CONFIRMAR]", "peso": "1,83 g", "pedras": "Esmeralda 0,64 ct; brilhantes 0,22 ct", "filtro": ["Brilhante", "Esmeralda"], "foto": "/joias/img/c18.webp", "foto2": "", "mistura": "multiply", "frase": "Uma esmeralda oval cercada de brilhantes.", "texto": "A esmeralda oval fica no centro de um halo de brilhantes com pontas de flor, na corrente fina. Faz conjunto com o anel, os brincos e a pulseira do mesmo desenho.", "forma": "Esmeralda oval; halo de brilhantes redondos", "conj": "flor", "total": "0,86 ct", "resumo": "Ouro [COR A CONFIRMAR] · 0,86 ct"},
+{"id": "5685A", "ref": "5685A", "nome": "Anel de três fios com brilhantes", "tipo": "Anéis e alianças", "ouro": "Ouro amarelo", "peso": "2,45 g", "pedras": "Brilhantes 0,30 ct", "filtro": ["Brilhante"], "foto": "/joias/img/c09.webp", "foto2": "/joias/img/c31.webp", "mistura": "normal", "frase": "Três fios de brilhantes em um anel só.", "texto": "Três fios cravejados se abrem na frente do dedo e se juntam atrás. Tem presença de vários anéis e o conforto de um.", "forma": "Brilhantes redondos em três fileiras", "conj": "classico", "total": "0,30 ct", "resumo": "Ouro amarelo · 0,30 ct"},
+{"id": "4476BAME", "ref": "4476BAME", "nome": "Brincos redondos de ametista", "tipo": "Brincos", "ouro": "Ouro branco", "peso": "2,55 g", "pedras": "Ametistas 0,49 ct; brilhantes 0,18 ct", "filtro": ["Brilhante", "Ametista"], "foto": "/joias/img/c10.webp", "foto2": "/joias/img/c32.webp", "mistura": "multiply", "frase": "Ametista no centro, brilhantes em volta.", "texto": "Uma ametista redonda em cada brinco, com um círculo de brilhantes e borda polida em ouro branco. Fica rente à orelha.", "forma": "Ametistas redondas; círculo de brilhantes redondos", "conj": "ametista", "total": "0,67 ct", "resumo": "Ouro branco · 0,67 ct"},
+{"id": "5381", "ref": "5381", "nome": "Pulseira de turmalinas rosa", "tipo": "Pulseiras e tornozeleiras", "ouro": "Ouro branco", "peso": "8,40 g", "pedras": "Turmalinas rosa 8,77 ct; brilhantes 0,65 ct", "filtro": ["Brilhante", "Turmalina"], "foto": "/joias/img/c16.webp", "foto2": "", "mistura": "multiply", "frase": "Turmalinas rosa em toda a volta do pulso.", "texto": "Turmalinas rosa ovais em toda a volta, separadas por brilhantes, em ouro branco. São 8,77 quilates de turmalina.", "forma": "Turmalinas ovais; brilhantes redondos entre elas", "conj": "riviera", "total": "9,42 ct", "resumo": "Ouro branco · 9,42 ct"},
+{"id": "2201", "ref": "2201", "nome": "Colar com cruz escrita Jesus", "tipo": "Colares e pingentes", "ouro": "Ouro branco", "peso": "2,80 g", "pedras": "Brilhantes 0,54 ct", "filtro": ["Brilhante"], "foto": "/joias/img/c08.webp", "foto2": "/joias/img/c30.webp", "mistura": "multiply", "frase": "O nome de Jesus escrito em forma de cruz.", "texto": "A palavra Jesus, em letra manuscrita, forma uma cruz inteira de brilhantes. O pingente é em ouro branco, na corrente fina.", "forma": "Brilhantes redondos cravejados em todo o pingente", "conj": "simbolo", "total": "0,54 ct", "resumo": "Ouro branco · 0,54 ct"},
+{"id": "1000EA", "ref": "1000EA", "nome": "Meia aliança de esmeraldas", "tipo": "Anéis e alianças", "ouro": "Ouro amarelo", "peso": "1,45 g", "pedras": "Esmeraldas 0,22 ct", "filtro": ["Esmeralda"], "foto": "/joias/img/c04.webp", "foto2": "", "mistura": "multiply", "frase": "Uma linha de esmeraldas para usar sozinha ou com a aliança.", "texto": "Uma fila de esmeraldas redondas ocupa a frente do aro fino em ouro amarelo. Fica bem sozinha e também junto de outros anéis finos.", "forma": "Esmeraldas redondas em fila", "conj": "bolinhas", "total": "0,22 ct", "resumo": "Ouro amarelo · 0,22 ct"},
+{"id": "4690A", "ref": "4690A", "nome": "Brincos de argola com brilhantes", "tipo": "Brincos", "ouro": "Ouro amarelo", "peso": "10,70 g", "pedras": "Brilhantes 0,28 ct", "filtro": ["Brilhante"], "foto": "/joias/img/c01.webp", "foto2": "", "mistura": "normal", "frase": "A argola de todo dia, em 10,70 g de ouro.", "texto": "Argolas em ouro amarelo com uma fila de brilhantes na frente, cada um em sua moldura quadrada. A parte de trás é lisa e polida.", "forma": "Brilhantes redondos em molduras quadradas", "conj": "classico", "total": "0,28 ct", "resumo": "Ouro amarelo · 0,28 ct"},
+{"id": "2761C", "ref": "2761C", "nome": "Anel de bolinhas com citrino", "tipo": "Anéis e alianças", "ouro": "Ouro amarelo", "peso": "1,79 g", "pedras": "Citrino 0,35 ct", "filtro": ["Citrino"], "foto": "/joias/img/c05.webp", "foto2": "", "mistura": "multiply", "frase": "O laranja do citrino em um aro de bolinhas de ouro.", "texto": "Um citrino redondo, preso por quatro garras, sobre um aro formado por pequenas esferas de ouro amarelo. Foi pensado para combinar com o par de peridoto.", "forma": "Citrino redondo em quatro garras", "conj": "bolinhas", "total": "0,35 ct", "resumo": "Ouro amarelo · 0,35 ct"},
+{"id": "2004PL", "ref": "2004PL", "nome": "Pulseira mão de Hamsá", "tipo": "Pulseiras e tornozeleiras", "ouro": "Ouro amarelo", "peso": "2,90 g", "pedras": "Brilhantes 0,22 ct; safira 0,008 ct", "filtro": ["Brilhante", "Safira"], "foto": "/joias/img/c07.webp", "foto2": "", "mistura": "multiply", "frase": "A mão de Hamsá com um olho de safira.", "texto": "Pulseira de corrente fina em ouro amarelo com a mão de Hamsá cravejada de brilhantes e uma safira no centro do olho. As argolas perto do fecho ajustam o tamanho.", "forma": "Brilhantes redondos; uma safira redonda no centro", "conj": "simbolo", "total": "0,228 ct", "resumo": "Ouro amarelo · 0,228 ct"},
+{"id": "2761P", "ref": "2761P", "nome": "Anel de bolinhas com peridoto", "tipo": "Anéis e alianças", "ouro": "Ouro amarelo", "peso": "1,70 g", "pedras": "Peridoto 0,49 ct", "filtro": ["Peridoto"], "foto": "/joias/img/c06.webp", "foto2": "", "mistura": "multiply", "frase": "O verde vivo do peridoto em um aro de bolinhas de ouro.", "texto": "Um peridoto redondo, preso por quatro garras, sobre um aro formado por pequenas esferas de ouro amarelo. Usado com o de citrino, forma um par de cores.", "forma": "Peridoto redondo em quatro garras", "conj": "bolinhas", "total": "0,49 ct", "resumo": "Ouro amarelo · 0,49 ct"},
+{"id": "5570", "ref": "5570", "nome": "Pulseira com esmeralda e brilhantes", "tipo": "Pulseiras e tornozeleiras", "ouro": "Ouro amarelo", "peso": "1,64 g", "pedras": "Esmeralda 0,18 ct; brilhantes 0,16 ct", "filtro": ["Brilhante", "Esmeralda"], "foto": "/joias/img/c21.webp", "foto2": "", "mistura": "multiply", "frase": "A flor de esmeralda em corrente fina.", "texto": "A esmeralda com halo de brilhantes no centro e um brilhante de cada lado, na corrente fina de ouro amarelo. As argolas perto do fecho ajustam o tamanho.", "forma": "Esmeralda oval; halo e pontos de brilhantes redondos", "conj": "flor", "total": "0,34 ct", "resumo": "Ouro amarelo · 0,34 ct"},
+{"id": "4616", "ref": "4616", "nome": "Brincos quadrados de ametista", "tipo": "Brincos", "ouro": "Ouro amarelo", "peso": "3,80 g", "pedras": "Ametistas 8,15 ct", "filtro": ["Ametista"], "foto": "/joias/img/c26.webp", "foto2": "/joias/img/c39.webp", "mistura": "normal", "frase": "Ametistas quadradas, claras e grandes.", "texto": "Uma ametista quadrada de lilás claro em cada brinco, presa por garras nos cantos em ouro amarelo. São 8,15 quilates no par.", "forma": "Ametistas quadradas em garras", "conj": "ametista", "total": "8,15 ct", "resumo": "Ouro amarelo · 8,15 ct"},
+{"id": "2713-G", "ref": "2713-G", "nome": "Colar com letra G em brilhantes", "tipo": "Colares e pingentes", "ouro": "Ouro branco", "peso": "1,48 g", "pedras": "Brilhantes 0,34 ct", "filtro": ["Brilhante"], "foto": "/joias/img/c11.webp", "foto2": "", "mistura": "normal", "frase": "A inicial em brilhantes, na altura do colo.", "texto": "A letra G cravejada de brilhantes, presa por uma argola também cravejada, em corrente fina de ouro branco.", "forma": "Brilhantes redondos cravejados na letra e na argola", "conj": "simbolo", "total": "0,34 ct", "resumo": "Ouro branco · 0,34 ct"}
+];
+const abrir = (id) => () => { try { localStorage.setItem('mozz-peca', id); } catch (e) {} };
+class Component extends DCLogic {
+  state = { tipo: { aneis: 'Anéis e alianças', brincos: 'Brincos', colares: 'Colares e pingentes', pulseiras: 'Pulseiras e tornozeleiras' }[new URLSearchParams(location.search).get('tipo')] || null, pedra: null };
+  componentDidMount() { if (location.hash === '#pecas' && !this.foi) { this.foi = true; requestAnimationFrame(() => document.getElementById('pecas').scrollIntoView()); } }
+  renderVals() {
+    const s = this.state, por = (id) => PECAS.find((p) => p.id === id);
+    const P = PECAS.map((p) => ({ ...p, abrir: abrir(p.id) }));
+    const pecas = P.filter((p) => (!s.tipo || p.tipo === s.tipo) && (!s.pedra || p.filtro.includes(s.pedra)));
+    const T = [['Anéis e alianças', '2983'], ['Brincos', '2203'], ['Colares e pingentes', '5538'], ['Pulseiras e tornozeleiras', '5385']];
+    return {
+      pecas, vazio: pecas.length === 0, filtrado: !!(s.tipo || s.pedra),
+      combina: ['2859', '5380', '5582'].map((i) => P.find((p) => p.id === i)),
+      resumo: [s.tipo, s.pedra, pecas.length === 1 ? '1 peça' : pecas.length + ' peças'].filter(Boolean).join(' · '),
+      limpar: () => this.setState({ tipo: null, pedra: null }),
+      tipos: T.map(([nome, id]) => ({ nome, foto: por(id).foto, mistura: por(id).mistura, on: s.tipo === nome, borda: s.tipo === nome ? '3px' : '0px', pick: () => this.setState({ tipo: s.tipo === nome ? null : nome }) })),
+      pedras: ["Brilhante", "Esmeralda", "Safira", "Ametista", "Tanzanita", "Turmalina", "Citrino", "Peridoto"].map((nome) => { const on = s.pedra === nome; return { nome, on, linha: on ? '#111111' : '#b9b5aa', fundo: on ? '#111111' : '#ffffff', texto: on ? '#ffffff' : '#111111', pick: () => this.setState({ pedra: on ? null : nome }) }; })
+    };
+  }
+}
+return Component})();
+K['Topo']=(()=>{class Component extends DCLogic {
+  componentDidMount() { this.f = () => this.forceUpdate(); window.addEventListener('resize', this.f); }
+  componentWillUnmount() { window.removeEventListener('resize', this.f); }
+  renderVals() {
+    const j = (this.props.mundo ?? 'joias') === 'joias';
+    const nomes = j ? ['Novidades', 'Anéis', 'Brincos', 'Colares', 'Pulseiras', 'Presentes'] : ['Novidades', 'Feminino', 'Masculino', 'Marcas', 'Réveillon', 'Presentes', 'Sale'];
+    return {
+      menu: nomes.map((nome) => ({ nome, href: '/joias/pecas' + ({ 'Anéis': '?tipo=aneis#pecas', 'Brincos': '?tipo=brincos#pecas', 'Colares': '?tipo=colares#pecas', 'Pulseiras': '?tipo=pulseiras#pecas' }[nome] || ''), cor: nome === 'Sale' ? '#b3261e' : '#111111' })),
+      ordemMenu: window.innerWidth < 760 ? 3 : 1,
+      fundoJoias: j ? '#ffffff' : '#111111', textoJoias: j ? '#111111' : '#ffffff',
+      fundoRoupas: j ? '#111111' : '#ffffff', textoRoupas: j ? '#ffffff' : '#111111'
+    };
+  }
+}
+return Component})();
+K['Rodape']=(()=>{class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+return Component})();
+mount('Joias');
+</script></body></html>

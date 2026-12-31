@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Mozz: joias ou roupas | Prévia Mozz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@400;500&display=swap">
+<style>body{margin:0}</style></head><body><p style="margin:0;background:#E9D08A;color:#111;font:500 13px/1.4 Inter,Arial,sans-serif;text-align:center;padding:8px 16px">Prévia da área de joias, em construção. As peças ainda não estão à venda.</p><div id="app"></div>
+<template id="t-Main"><div style="min-height: 100vh; display: flex; flex-direction: column; background: #ffffff; color: #111111; font-family: Inter, sans-serif">
+<div style="background: #111111; color: #ffffff; font-size: 13px; text-align: center; padding: 11px 16px">Frete grátis para todo o Brasil · Troca em 30 dias</div>
+<header style="display: flex; justify-content: center; padding: 12px 16px">
+<div style="display: flex; flex-direction: column; align-items: center; font-family: 'Playfair Display', serif">
+<span aria-hidden="true" style="font-size: 30px; line-height: 1">M</span>
+<span style="font-size: 14px; letter-spacing: 4px; margin-right: -4px">MOZZ</span>
+</div>
+</header>
+<main style="flex: 1; display: flex; flex-wrap: wrap">
+<h1 style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0">Mozz: escolha joias ou roupas</h1>
+<a href="/joias/pecas" style="flex: 1 1 360px; min-width: 0; min-height: 340px; display: flex; flex-direction: {{direcao}}; background: #F5F2EA; color: #111111; text-decoration: none">
+<div style="flex: 1 1 0; min-height: 180px; position: relative; overflow: hidden">
+<img src="/joias/img/verde.webp" alt="Mulher com colar, brinco e anéis de pedra verde" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 39%">
+</div>
+<div style="padding: clamp(14px, 2.4vw, 36px) clamp(20px, 3.6vw, 56px) clamp(20px, 3vw, 44px); display: flex; flex-direction: column; flex: {{texto}}; min-width: 0; box-sizing: border-box; justify-content: flex-end; gap: clamp(6px, 1vw, 12px); align-items: flex-start">
+<h2 style="margin: 0; font-family: 'Playfair Display', serif; font-weight: 500; font-size: clamp(34px, 5vw, 72px); line-height: 1.05">Joias</h2>
+<p style="margin: 0; font-size: clamp(14px, 1.2vw, 17px); line-height: 1.5; color: #4c4a45">Ouro com brilhantes, esmeraldas e safiras</p>
+<span style="margin-top: 6px; min-height: 44px; display: inline-flex; align-items: center; padding: 0 28px; background: #111111; color: #ffffff; font-weight: 600; font-size: 15px">Ver joias</span>
+</div>
+</a>
+<a href="/" style="flex: 1 1 360px; min-width: 0; min-height: 340px; display: flex; flex-direction: {{direcao}}; background: #111111; color: #ffffff; text-decoration: none">
+<div style="flex: 1 1 0; min-height: 180px; position: relative; overflow: hidden">
+<img src="/joias/img/animale.webp" alt="Mulher com camisa listrada e bolsa, em foto da Animale" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 8%">
+</div>
+<div style="padding: clamp(14px, 2.4vw, 36px) clamp(20px, 3.6vw, 56px) clamp(20px, 3vw, 44px); display: flex; flex-direction: column; flex: {{texto}}; min-width: 0; box-sizing: border-box; justify-content: flex-end; gap: clamp(6px, 1vw, 12px); align-items: flex-start">
+<h2 style="margin: 0; font-family: 'Playfair Display', serif; font-weight: 500; font-size: clamp(34px, 5vw, 72px); line-height: 1.05">Roupas</h2>
+<p style="margin: 0; font-size: clamp(14px, 1.2vw, 17px); line-height: 1.5; color: #d6d4ce">Animale, NV, Farm, Reserva e Foxton</p>
+<span style="margin-top: 6px; min-height: 44px; display: inline-flex; align-items: center; padding: 0 28px; background: #ffffff; color: #111111; font-weight: 600; font-size: 15px">Ver roupas</span>
+</div>
+</a>
+</main>
+</div></template>
+<script>
+const K={};
+class DCLogic{constructor(p){this.props=p;this.state=this.state||{}}setState(s){Object.assign(this.state,s);draw()}forceUpdate(){draw()}}
+let root,rootName,insts={},vistos;
+const get=(p,s)=>p.trim().split('.').reduce((o,k)=>o==null?o:o[k],s);
+const val=(a,s)=>{const m=a.match(/^\{\{([^}]*)\}\}$/);return m?get(m[1],s):a.replace(/\{\{([^}]*)\}\}/g,(_,p)=>get(p,s)??'')};
+function comp(name,props,path){let i=insts[path];if(!i){i=insts[path]=new K[name](props);vistos.push(i)}i.props=props;return kids(document.getElementById('t-'+name).content,i.renderVals(),path)}
+function kids(n,s,path){const f=document.createDocumentFragment();[...n.childNodes].forEach((c,i)=>f.append(node(c,s,path+'/'+i)));return f}
+function node(n,s,path){
+  if(n.nodeType===3)return document.createTextNode(val(n.data.replace(/^\s+$/,' '),s)??'');
+  if(n.nodeType!==1)return '';
+  const t=n.localName;
+  if(t==='sc-if')return get(n.getAttribute('value').slice(2,-2),s)?kids(n,s,path):'';
+  if(t==='sc-for'){const f=document.createDocumentFragment(),as=n.getAttribute('as');(get(n.getAttribute('list').slice(2,-2),s)||[]).forEach((x,i)=>f.append(kids(n,{...s,[as]:x,$index:i},path+'.'+i)));return f}
+  if(t==='dc-import'){const p={};for(const a of n.attributes)if(a.name!=='name'&&!a.name.startsWith('hint'))p[a.name]=val(a.value,s);return comp(n.getAttribute('name'),p,path)}
+  const e=n.cloneNode(false);
+  for(const a of [...n.attributes]){const v=val(a.value,s);if(a.name==='onclick'){e.removeAttribute('onclick');e.onclick=v}else if(a.value.includes('{{'))e.setAttribute(a.name,v)}
+  e.append(kids(n,s,path));return e}
+function morph(o,n){const a=[...o.childNodes],b=[...n.childNodes];b.forEach((y,i)=>{const x=a[i];if(!x)return o.append(y);if(x.nodeType!==y.nodeType||x.nodeName!==y.nodeName)return x.replaceWith(y);if(x.nodeType===3){if(x.data!==y.data)x.data=y.data;return}
+  for(const t of [...x.attributes])if(!y.hasAttribute(t.name))x.removeAttribute(t.name);for(const t of y.attributes)if(x.getAttribute(t.name)!==t.value)x.setAttribute(t.name,t.value);x.onclick=y.onclick;morph(x,y)});a.slice(b.length).forEach(x=>x.remove())}
+function draw(){vistos=[];const d=document.createElement('div');d.append(comp(rootName,{},'r'));morph(root,d);vistos.forEach(i=>i.componentDidMount&&i.componentDidMount())}
+function mount(n){rootName=n;root=document.getElementById('app');draw()}
+
+K['Main']=(()=>{class Component extends DCLogic {
+  componentDidMount() { this.f = () => this.forceUpdate(); window.addEventListener('resize', this.f); }
+  componentWillUnmount() { window.removeEventListener('resize', this.f); }
+  renderVals() {
+    const cel = window.innerWidth < 760;
+    return { direcao: cel ? 'row' : 'column', texto: cel ? '1 1 0' : '0 0 auto' };
+  }
+}
+return Component})();
+mount('Main');
+</script></body></html>
