@@ -11,9 +11,8 @@ import { corAproximada } from "@/lib/cor";
 import { nomeDaCorParaExibir } from "@/lib/coresFiltro";
 import CalculoFrete from "@/components/CalculoFrete";
 import AvisoEstoque from "@/components/AvisoEstoque";
-import AvisoFreteGratis from "@/components/AvisoFreteGratis";
-import CompraSegura from "@/components/CompraSegura";
-import { LinhaCidades, LinhaLoja, LinhaPagamento, LinhaTroca } from "@/components/LinhasConfianca";
+import { GarantiasCompra, LinhaFinalConfianca } from "@/components/LinhasConfianca";
+import { campanhaSiteInteiroAtiva, FRETE_PAC_CAMPANHA, RELAMPAGO_PERCENTUAL, RELAMPAGO_PERCENTUAL_POR_MARCA, RELAMPAGO_POSTAGEM } from "@/lib/relampago";
 import { rastrearVisualizarProduto } from "@/lib/tracking";
 import { mensagemNatal } from "@/lib/natal";
 import { limiarFreteGratis } from "@/lib/campanha";
@@ -157,6 +156,9 @@ export default function SeletorProduto({
       ? `Frete grátis acima de ${formatarPreco(limiarSelo)}`
       : "Enviamos para todo o Brasil";
   const parcelasSelo = parcelasMaximasProduto(naCor);
+  // 31/12/2026: terceira garantia abaixo dos botoes (GarantiasCompra). Na campanha de site inteiro,
+  // PAC fixo e a data de postagem de verdade (loja fechada ate' segunda); fora dela, o frete normal.
+  const linhaFrete = campanhaSiteInteiroAtiva() ? `PAC R$ ${FRETE_PAC_CAMPANHA} para todo o Brasil · ${RELAMPAGO_POSTAGEM}` : textoSeloFrete;
   useEffect(() => {
     setTemTabelaMedidas(!!document.getElementById("tabela-de-medidas"));
   }, []);
@@ -415,6 +417,11 @@ export default function SeletorProduto({
           <p className="mt-2">
             <span className="text-[14px] text-mozz-gray/60 line-through mr-2">{formatarPreco(naCor.precoOriginal)}</span>
             <span className="text-[20px] font-semibold md:text-[19px] md:font-normal">{formatarPreco(naCor.preco)}</span>
+            {naCor.relampago && (
+              <span className="ml-2 inline-block align-[2px] bg-mozz-black text-white text-[11px] font-semibold tracking-wide px-1.5 py-[3px]">
+                {RELAMPAGO_PERCENTUAL_POR_MARCA[produto.marca] ?? RELAMPAGO_PERCENTUAL}% OFF
+              </span>
+            )}
           </p>
         ) : (
           <p className="text-[20px] font-semibold md:text-[17px] md:font-normal mt-2">{formatarPreco(naCor.preco)}</p>
@@ -428,8 +435,8 @@ export default function SeletorProduto({
         {produto.blackFriday && (
           <p className="text-[13px] text-mozz-gray mt-1">Preço de Black: o valor já é o mesmo no Pix e no cartão.</p>
         )}
-        {produto.relampago && (
-          <p className="text-[13px] text-mozz-gray mt-1">Virada Mozz: preço válido até domingo, 23h59. Pague no Pix ou parcele no cartão, com os juros do cartão.</p>
+        {naCor.relampago && (
+          <p className="text-[13px] text-mozz-gray mt-1">Até domingo, 23h59 · no Pix ou parcelado no cartão, com juros</p>
         )}
         {entraNoDescontoPix(naCor) && (
           <p className="text-[15px] font-semibold text-[#17663a] md:text-[13.5px] md:font-normal md:text-mozz-black mt-1">
@@ -437,11 +444,8 @@ export default function SeletorProduto({
             <span className="font-normal md:text-mozz-gray">({PERCENTUAL_DESCONTO_PIX}% OFF)</span>
           </p>
         )}
-        {disponiveisAtual.length > 0 && (
-          <p className="md:hidden text-[13px] text-mozz-gray mt-1.5">Tamanhos disponíveis: {disponiveisAtual.join(" · ")}</p>
-        )}
-        <AvisoFreteGratis limiar={limiarFreteGratis(freteGratisAcimaDe, !!produto.outlet)} subtotal={naCor.preco} />
-        <LinhaLoja marca={produto.marca} relogio={produto.marca === MARCA_RELOGIOS} />
+        {/* 31/12/2026 (Brunno): saem daqui os tamanhos em texto, o aviso de frete e a linha da loja -
+            as garantias ficam juntas abaixo dos botoes (GarantiasCompra). */}
 
         <div className="mt-6">
           {cores.length > 1 && (
@@ -479,7 +483,7 @@ export default function SeletorProduto({
               </button>
             )}
           </div>
-          <div className={`flex gap-2 flex-wrap ${temEscolhaDeTamanho ? "mb-3" : "mb-6"}`}>
+          <div className="flex gap-2 flex-wrap mb-6">
             {corAtual.tamanhos.map((t) => {
               const disponivel = disponiveisAtual.includes(t);
               return (
@@ -517,8 +521,6 @@ export default function SeletorProduto({
               );
             })}
           </div>
-          {/* 30/12/2026: a troca gratis junto do tamanho, que e' onde a pessoa hesita */}
-          {temEscolhaDeTamanho && <LinhaTroca />}
           {disponiveisAtual.length === 0 && (
             <p className="text-[13.5px] text-mozz-gray mb-4">Esgotado nesta cor no momento.</p>
           )}
@@ -576,11 +578,8 @@ export default function SeletorProduto({
           >
             Comprar pelo WhatsApp
           </a>
-          <p className="text-[12.5px] text-mozz-gray mt-1 text-center">
-            Fale com uma vendedora da loja e pague por Pix ou link de cartão.
-          </p>
 
-          <LinhaPagamento />
+          <GarantiasCompra marca={produto.marca} relogio={produto.marca === MARCA_RELOGIOS} linhaFrete={linhaFrete} />
 
           {avisoLimite && <p className="text-[13.5px] mt-3 text-mozz-black">{avisoLimite}</p>}
 
@@ -603,11 +602,11 @@ export default function SeletorProduto({
           )}
 
           <CalculoFrete quantidadeItens={1} />
-          {cidadesAtendidas && cidadesAtendidas.cidades >= 10 && (
-            <LinhaCidades cidades={cidadesAtendidas.cidades} estados={cidadesAtendidas.estados} />
-          )}
-
-          <CompraSegura />
+          <LinhaFinalConfianca
+            relogio={produto.marca === MARCA_RELOGIOS}
+            cidades={cidadesAtendidas && cidadesAtendidas.cidades >= 10 ? cidadesAtendidas.cidades : undefined}
+            estados={cidadesAtendidas && cidadesAtendidas.cidades >= 10 ? cidadesAtendidas.estados : undefined}
+          />
         </div>
       </div>
 

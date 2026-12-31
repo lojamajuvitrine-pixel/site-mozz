@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { AmericanExpress, Elo, Mastercard, Pix, Visa } from "react-svg-credit-card-payment-icons/icons/flat-rounded";
 
 // Linhas de confianca na area de compra da pagina da peca (30/12/2026, textos e posicoes
@@ -95,5 +96,55 @@ export function LinhaCidades({ cidades, estados }: { cidades: number; estados: n
         {cidades} cidades atendidas em {estados} estados
       </span>
     </p>
+  );
+}
+
+// 31/12/2026 (Brunno: "muita informacao... como deixar mais sucinto, mais confiavel"; estrutura e
+// textos aprovados por ele): a pagina da peca tinha 13 linhas de texto em volta do botao, com troca
+// e pagamento repetidos. Ficam TRES garantias juntas, logo abaixo dos botoes, e uma linha final.
+function Garantia({ children }: { children: React.ReactNode }) {
+  return (
+    <li className={LINHA}>
+      <Icone>
+        <path d="M5 12.5l4.5 4.5L19 7.5" />
+      </Icone>
+      <span>{children}</span>
+    </li>
+  );
+}
+
+export function GarantiasCompra({ marca, relogio = false, linhaFrete }: { marca: string; relogio?: boolean; linhaFrete: string }) {
+  return (
+    <ul className="mt-5 space-y-2">
+      <Garantia>{relogio ? "Produto original, com nota fiscal" : `Revenda oficial ${marca}, com nota fiscal`}</Garantia>
+      <Garantia>
+        <Link href="/trocas" className="underline decoration-black/25 underline-offset-2">
+          Primeira troca grátis, em até 30 dias
+        </Link>
+      </Garantia>
+      <Garantia>{linhaFrete}</Garantia>
+    </ul>
+  );
+}
+
+// Linha final, depois do calculo de frete: quem recebe o pagamento, onde a loja fica e quantas
+// cidades ja' compraram, com as bandeiras aceitas. Relogio nao divulga a loja fisica.
+export function LinhaFinalConfianca({ relogio = false, cidades, estados }: { relogio?: boolean; cidades?: number; estados?: number }) {
+  const partes = [
+    "Pagamento pelo Mercado Pago",
+    ...(relogio ? [] : ["loja física em Reserva-PR"]),
+    ...(cidades && estados ? [`${cidades} cidades em ${estados} estados`] : [])
+  ];
+  return (
+    <div className="mt-5 pt-4 border-t border-black/10">
+      <p className="text-[12.5px] leading-snug text-mozz-gray">{partes.join(" · ")}</p>
+      <ul className="mt-2 flex flex-wrap gap-1.5" aria-label="Formas de pagamento aceitas">
+        {BANDEIRAS.map(({ nome, Marca }) => (
+          <li key={nome} className="leading-none" title={nome}>
+            <Marca width={36} height={23} role="img" aria-label={nome} />
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

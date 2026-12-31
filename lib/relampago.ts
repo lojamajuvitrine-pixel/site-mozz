@@ -20,6 +20,8 @@ export const RELAMPAGO_PERCENTUAL_POR_MARCA: Record<string, number> = { Reserva:
 export const RELAMPAGO_MARCAS_FORA = new Set(["Huawei"]);
 export const RELAMPAGO_SITE_INTEIRO = true;
 export const FRETE_PAC_CAMPANHA = 20;
+// A loja fisica fecha em 31/12 e reabre na segunda: pedido feito na campanha e' postado em 04/01.
+export const RELAMPAGO_POSTAGEM = "postagem na segunda, 04/01";
 export const RELAMPAGO_FAIXA = "50% off · Reserva 60% off · até domingo · PAC R$ 20";
 
 export function relampagoAtivo(agora: Date = new Date()): boolean {
