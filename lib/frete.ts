@@ -1,4 +1,4 @@
-import { campanhaSiteInteiroAtiva, FRETE_PAC_CAMPANHA } from "@/lib/relampago";
+import { campanhaSiteInteiroAtiva, FRETE_PAC_CAMPANHA, SEDEX_MINIMO_CAMPANHA } from "@/lib/relampago";
 // Calculo de frete por CEP via Melhor Envio (agregador de transportadoras - Correios,
 // Jadlog etc numa API so). Documentacao: docs.melhorenvio.com.br
 //
@@ -239,7 +239,11 @@ export async function calcularFrete(cepDestino: string, quantidadeItens: number)
           pac,
           {
             ...sedex,
-            preco: campanhaSiteInteiroAtiva() ? sedex.preco : Math.round((pac.preco + Math.max(0, sedex.preco - escolhida.preco)) * 100) / 100,
+            preco: campanhaSiteInteiroAtiva()
+              ? sedex.preco > FRETE_PAC_CAMPANHA
+                ? sedex.preco
+                : SEDEX_MINIMO_CAMPANHA
+              : Math.round((pac.preco + Math.max(0, sedex.preco - escolhida.preco)) * 100) / 100,
             precoPac: pac.preco
           }
         ]
@@ -247,7 +251,8 @@ export async function calcularFrete(cepDestino: string, quantidadeItens: number)
 
   // 15/12/2026 (Brunno): R$ 19 fixo para qualquer CEP do Brasil e qualquer quantidade de pecas
   // (na Black tambem). A diferenca para o PAC real e' bancada pela loja.
-  return comSedex({ ...escolhida, preco: Math.min(escolhida.preco, freteFixoAtual()) });
+  // 31/12/2026 (Brunno): na campanha de site inteiro o PAC e' SEMPRE R$ 20, mesmo com frete real menor.
+  return comSedex({ ...escolhida, preco: campanhaSiteInteiroAtiva() ? FRETE_PAC_CAMPANHA : Math.min(escolhida.preco, FRETE_FIXO_REAIS) });
 }
 
 export function ehSedex(opcao: { servico: string }): boolean {
