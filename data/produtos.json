@@ -23450,6 +23450,44 @@
     "temEstoque": false
   },
   {
+    "id": "16712949123",
+    "nome": "Vestido Longo Diana",
+    "marca": "Farm",
+    "preco": 459,
+    "novo": true,
+    "descricao": "O Vestido Longo Diana da FARM Rio destaca-se pelo diálogo perfeito entre romantismo e sensualidade velada. Confeccionado em fundo verde-militar profundo, a peça traz um arranjo floral exótico e assimétrico em tons de creme e blush, desenhando o corpo com graciosidade. O ponto focal do design fica no busto estruturado com efeito torcido e um delicado recorte cut-out logo abaixo do peito, emoldurado por alças finas reguláveis que realçam o colo e os ombros de maneira leve e ultra-feminina",
+    "cores": [
+      {
+        "cor": "57823",
+        "imagens": [
+          "/produtos/16757049287--unico--0.jpg",
+          "/produtos/16757049287--unico--1.jpg"
+        ],
+        "tamanhos": [
+          "P",
+          "M",
+          "G"
+        ],
+        "tamanhosDisponiveis": []
+      }
+    ],
+    "imagem": "/produtos/16757049287--unico--0.jpg",
+    "temEstoque": false,
+    "gruposBlingPorCorTamanho": {
+      "57823": {
+        "G": [
+          "16757049287"
+        ],
+        "M": [
+          "16712949712"
+        ],
+        "P": [
+          "16712949123"
+        ]
+      }
+    }
+  },
+  {
     "id": "16706216612",
     "nome": "Vestido Longo Coqueiro Sereno",
     "marca": "Farm",
@@ -25397,7 +25435,6 @@
         ],
         "tamanhosDisponiveis": [
           "PP",
-          "P",
           "M",
           "G"
         ]
@@ -27122,7 +27159,6 @@
         ],
         "tamanhosDisponiveis": [
           "P",
-          "M",
           "G"
         ]
       }
@@ -27572,8 +27608,8 @@
           "G"
         ],
         "tamanhosDisponiveis": [
-          "G",
-          "P"
+          "P",
+          "G"
         ]
       }
     ],
@@ -28340,7 +28376,6 @@
         "tamanhosDisponiveis": [
           "34",
           "36",
-          "38",
           "40"
         ]
       }
@@ -30076,40 +30111,6 @@
     }
   },
   {
-    "id": "16712949123",
-    "nome": "Vestido Longo Diana",
-    "marca": "Farm",
-    "preco": 459,
-    "novo": true,
-    "descricao": "O Vestido Longo Diana da FARM Rio destaca-se pelo diálogo perfeito entre romantismo e sensualidade velada. Confeccionado em fundo verde-militar profundo, a peça traz um arranjo floral exótico e assimétrico em tons de creme e blush, desenhando o corpo com graciosidade. O ponto focal do design fica no busto estruturado com efeito torcido e um delicado recorte cut-out logo abaixo do peito, emoldurado por alças finas reguláveis que realçam o colo e os ombros de maneira leve e ultra-feminina",
-    "cores": [
-      {
-        "cor": "57823",
-        "imagens": [
-          "/produtos/16712949712--unico--0.jpg",
-          "/produtos/16712949712--unico--1.jpg"
-        ],
-        "tamanhos": [
-          "P",
-          "M"
-        ],
-        "tamanhosDisponiveis": []
-      }
-    ],
-    "imagem": "/produtos/16712949712--unico--0.jpg",
-    "temEstoque": false,
-    "gruposBlingPorCorTamanho": {
-      "57823": {
-        "M": [
-          "16712949712"
-        ],
-        "P": [
-          "16712949123"
-        ]
-      }
-    }
-  },
-  {
     "id": "16707195388",
     "nome": "Vestido Longo Corselet",
     "marca": "Farm",
@@ -31266,7 +31267,7 @@
     "id": "16710501215",
     "nome": "Vestido Emily",
     "marca": "NV",
-    "preco": 0,
+    "preco": 789,
     "novo": true,
     "descricao": "",
     "cores": [
@@ -32895,8 +32896,8 @@
           "G"
         ],
         "tamanhosDisponiveis": [
-          "G",
-          "M"
+          "M",
+          "G"
         ]
       }
     ],
@@ -37161,13 +37162,11 @@
           "P",
           "M"
         ],
-        "tamanhosDisponiveis": [
-          "M"
-        ]
+        "tamanhosDisponiveis": []
       }
     ],
     "imagem": null,
-    "temEstoque": true,
+    "temEstoque": false,
     "gruposBlingPorCorTamanho": {
       "58926": {
         "M": [
@@ -46835,11 +46834,13 @@
         "tamanhos": [
           "36"
         ],
-        "tamanhosDisponiveis": []
+        "tamanhosDisponiveis": [
+          "36"
+        ]
       }
     ],
     "imagem": "/produtos/16705913054--unico--0.jpg",
-    "temEstoque": false,
+    "temEstoque": true,
     "_corCodigo": "NV1305"
   },
   {
