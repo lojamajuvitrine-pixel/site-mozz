@@ -6,6 +6,7 @@ import {
   idVarianteProduto,
   tamanhosDisponiveisDoColor
 } from "@/lib/produtos";
+import { produtoNaCor } from "@/lib/precoPorCor";
 
 // Conferencia do carrinho (07/11/2026): quando a cliente abre o carrinho, o site pergunta quantas
 // unidades tem AGORA de cada peca que esta' la' (estoque ao vivo, ver lib/estoqueAoVivo.ts) - assim
@@ -23,6 +24,10 @@ export async function POST(request: NextRequest) {
     const corpo = (await request.json()) as { itens?: ItemConferencia[] };
     const itens = Array.isArray(corpo.itens) ? corpo.itens.slice(0, 50) : [];
     const disponivel: Record<string, number | null> = {};
+    // 31/12/2026: a sacola guardava o preco do dia em que a peca entrou. Com o preco mudado depois
+    // (sale), a cliente via o valor antigo e o pagamento travava com "o total foi atualizado" -
+    // recarregar nao resolvia. Agora a conferencia devolve tambem a peca com o preco de agora.
+    const produtos: Record<string, ReturnType<typeof produtoNaCor>> = {};
 
     let primeiro = true;
     for (const item of itens) {
@@ -43,9 +48,10 @@ export async function POST(request: NextRequest) {
         continue;
       }
       disponivel[chave] = estoqueDaVariante(produto, item.cor, item.tamanho);
+      produtos[chave] = produtoNaCor(produto, item.cor);
     }
 
-    return NextResponse.json({ disponivel });
+    return NextResponse.json({ disponivel, produtos });
   } catch {
     return NextResponse.json({ disponivel: {} });
   }

@@ -104,6 +104,14 @@ function irParaResultado(pagina: "sucesso" | "pendente", numeroPedido: string, p
   )}&payment_id=${encodeURIComponent(pagamentoId)}`;
 }
 
+// 31/12/2026 (Brunno: "ache algum jeito para o Mercado Pago parar de recusar"): de 26 a 31/12 o
+// formulario de cartao DENTRO do site teve 7 tentativas e nenhuma aprovada (6 por "alto risco" da
+// analise do Mercado Pago, 1 pelo banco), com tudo o que a analise pede ja' enviado (itens,
+// endereco, telefone, aparelho, 3DS). As tres clientes que foram para a pagina do Mercado Pago logo
+// depois da recusa pagaram. Entao o cartao passa a ser pago direto na pagina do Mercado Pago; o
+// Pix continua dentro do site. Para voltar o formulario, troque para true.
+const CARTAO_NO_SITE = false;
+
 export default function PagamentoNoSite({
   corpoPedido,
   valorTotal,
@@ -259,7 +267,7 @@ export default function PagamentoNoSite({
   }, []);
 
   useEffect(() => {
-    if (aba !== "cartao" || !pronto || valorTotal <= 0 || desafio) return;
+    if (!CARTAO_NO_SITE || aba !== "cartao" || !pronto || valorTotal <= 0 || desafio) return;
     let cancelado = false;
     setCarregandoCartao(true);
     setErro(null);
@@ -514,7 +522,22 @@ export default function PagamentoNoSite({
         </div>
       )}
 
-      {aba === "cartao" && (
+      {aba === "cartao" && !CARTAO_NO_SITE && (
+        <div>
+          <p className="text-[14.5px] font-semibold">O cartão é pago na página segura do Mercado Pago.</p>
+          <p className="text-[13.5px] text-mozz-gray mt-1">Você escolhe as parcelas lá e volta para o site ao terminar.</p>
+          <button
+            onClick={onPagarNoMercadoPago}
+            disabled={redirecionando}
+            className="w-full text-[15px] font-semibold py-3.5 mt-4 bg-mozz-black text-white disabled:opacity-60"
+          >
+            {redirecionando ? "Abrindo o Mercado Pago..." : "Pagar com cartão no Mercado Pago"}
+          </button>
+          <p className="text-[12.5px] text-mozz-gray text-center mt-2">A Mozz não tem acesso aos dados do seu cartão.</p>
+        </div>
+      )}
+
+      {aba === "cartao" && CARTAO_NO_SITE && (
         <div>
           {desafio ? (
             <>
@@ -579,7 +602,7 @@ export default function PagamentoNoSite({
       {erro && <p className="text-[13.5px] text-red-600 mt-3">{erro}</p>}
       {erroBanco && !erro && <p className="text-[13.5px] text-red-600 mt-3">{erroBanco}</p>}
 
-      {!recusa && (
+      {!recusa && (CARTAO_NO_SITE || aba !== "cartao") && (
         <button
           onClick={onPagarNoMercadoPago}
           disabled={redirecionando}

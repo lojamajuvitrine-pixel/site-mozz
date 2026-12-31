@@ -167,7 +167,7 @@ export default function PaginaCarrinho() {
       .then((r) => r.json())
       .then((d) => {
         if (!d?.disponivel) return;
-        const avisos = sincronizarRef.current(d.disponivel);
+        const avisos = sincronizarRef.current(d.disponivel, d.produtos);
         if (avisos.length > 0) setAvisosEstoque(avisos);
       })
       .catch(() => {});

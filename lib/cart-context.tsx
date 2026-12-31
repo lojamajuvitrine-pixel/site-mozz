@@ -3,6 +3,7 @@
 import { createContext, useContext, useEffect, useState, ReactNode } from "react";
 import { estoqueDaVariante, idVarianteProduto, produtoNaCor, type Produto } from "@/lib/produtos";
 import { rastrearAdicionarAoCarrinho } from "@/lib/tracking";
+import { formatarPreco } from "@/lib/formato";
 
 // maximo = quantas unidades tem no estoque dessa cor/tamanho, conferido quando a cliente abre o
 // carrinho (ver sincronizarEstoque abaixo e app/api/estoque/conferir) - sem ele, vale o estoque que
@@ -29,7 +30,8 @@ type CartContextType = {
   atualizarQuantidade: (produtoId: string, cor: string, tamanho: string, quantidade: number) => void;
   limpar: () => void;
   // aplica o estoque de agora (app/api/estoque/conferir) e devolve os avisos pra mostrar
-  sincronizarEstoque: (disponivel: Record<string, number | null>) => string[];
+  // "produtos" (opcional) traz a peca com o preco de agora - a sacola troca o preco guardado
+  sincronizarEstoque: (disponivel: Record<string, number | null>, produtos?: Record<string, Produto>) => string[];
   total: number;
 };
 
@@ -122,11 +124,17 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   // Estoque de agora pra cada peca do carrinho (chave = idVarianteProduto): 0 tira a peca, numero
   // menor que a quantidade ajusta, null deixa sem limite. Devolve os avisos pra mostrar pra cliente.
-  function sincronizarEstoque(disponivel: Record<string, number | null>): string[] {
+  function sincronizarEstoque(disponivel: Record<string, number | null>, produtos?: Record<string, Produto>): string[] {
     const avisos: string[] = [];
     const novos: ItemCarrinho[] = [];
-    for (const item of itens) {
-      const chave = idVarianteProduto(item.produto.id, item.cor, item.tamanho);
+    for (const itemGuardado of itens) {
+      const chave = idVarianteProduto(itemGuardado.produto.id, itemGuardado.cor, itemGuardado.tamanho);
+      // preco de agora (31/12/2026): a sacola guardava o preco do dia em que a peca entrou
+      const atual = produtos?.[chave];
+      const item = atual ? { ...itemGuardado, produto: atual } : itemGuardado;
+      if (atual && Math.abs(atual.preco - itemGuardado.produto.preco) >= 0.01 && (disponivel[chave] ?? 1) > 0) {
+        avisos.push(`O preço de ${itemGuardado.produto.nome} foi atualizado para ${formatarPreco(atual.preco)}.`);
+      }
       if (!(chave in disponivel)) {
         novos.push(item);
         continue;
