@@ -112,6 +112,7 @@ const sairam = new Set(marcados.filter((x) => x.campanha === "sair").map((x) => 
 const configDestino = await supabase("config_privada?chave=eq.email_alertas&select=valor");
 const responderPara = configDestino?.[0]?.valor;
 
+let ultimaFalha = "";
 async function enviar(para, assunto, corpoHtml) {
   const corpo = { from: REMETENTE, to: [para], subject: assunto, html: corpoHtml };
   if (responderPara) {
@@ -123,6 +124,11 @@ async function enviar(para, assunto, corpoHtml) {
     headers: { Authorization: `Bearer ${RESEND}`, "Content-Type": "application/json" },
     body: JSON.stringify(corpo),
   });
+  if (!r.ok) {
+    // motivo da recusa do Resend (so' codigo e nome do erro, nunca o destinatario)
+    const erro = await r.json().catch(() => ({}));
+    ultimaFalha = `${r.status} ${erro?.name ?? ""}`.trim();
+  }
   return r.ok;
 }
 
@@ -144,8 +150,15 @@ for (const c of clientes) {
   if (await enviar(c.email, ASSUNTO, html(c.nome))) {
     await supabase("emails_campanha", { method: "POST", body: JSON.stringify({ email: c.email, campanha: CAMPANHA, tipo: c.fonte }), headers: { Prefer: "return=minimal" } });
     enviados++;
-  } else falhas++;
+  } else {
+    falhas++;
+    // cota do Resend estourada: nao adianta insistir - para e avisa
+    if (/quota|limit/i.test(ultimaFalha)) {
+      console.log(`Parou: o Resend recusou o envio (${ultimaFalha}).`);
+      break;
+    }
+  }
   noLote++;
   await new Promise((r) => setTimeout(r, 1500));
 }
-console.log(`Envio: ${enviados} enviados, ${pulados} pulados, ${falhas} falhas, de ${clientes.length} na base.`);
+console.log(`Envio: ${enviados} enviados, ${pulados} pulados, ${falhas} falhas, de ${clientes.length} na base.${ultimaFalha ? ` Ultima falha: ${ultimaFalha}.` : ""}`);
