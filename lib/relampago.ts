@@ -17,8 +17,8 @@ export const RELAMPAGO_INICIO = "2026-12-31T13:00:00-03:00";
 export const RELAMPAGO_FIM = "2027-01-03T23:59:59-03:00";
 export const RELAMPAGO_PERCENTUAL = 50;
 export const RELAMPAGO_PERCENTUAL_POR_MARCA: Record<string, number> = { Reserva: 60 };
-// Teste (01/01/2027, Brunno): Foxton inteira a 60% ate' sabado, 02/01, 12h. Depois volta sozinha a 50%.
-export const FOXTON_60_FIM = "2027-01-02T12:00:00-03:00";
+// Foxton inteira a 60% (01/01/2027, Brunno). Era ate' sabado, 12h; as 16h13 ele estendeu ate' o fim do sale.
+export const FOXTON_60_FIM = RELAMPAGO_FIM;
 export function foxton60Ativa(agora: Date = new Date()): boolean {
   return agora.getTime() < Date.parse(FOXTON_60_FIM);
 }
@@ -32,7 +32,7 @@ export const FRETE_PAC_CAMPANHA = 20;
 // 31/12/2026 14h07 (Brunno): PAC SEMPRE R$ 20, mesmo quando o frete real e' menor. SEDEX pelo
 // valor real quando passa de R$ 20; quando o real e' R$ 20 ou menos, cobra R$ 30.
 export const SEDEX_MINIMO_CAMPANHA = 30;
-export const RELAMPAGO_FAIXA_FOXTON = "Foxton 60% off até sábado, 12h · Reserva 60% off";
+export const RELAMPAGO_FAIXA_FOXTON = "50% off · Reserva e Foxton 60% off · até domingo";
 export const RELAMPAGO_FAIXA = "50% off · Reserva 60% off · até domingo · PAC R$ 20";
 
 export function relampagoAtivo(agora: Date = new Date()): boolean {

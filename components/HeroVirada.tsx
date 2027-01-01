@@ -18,7 +18,7 @@ export default function HeroVirada({ pecas }: { pecas: Produto[] }) {
   const foxton60 = foxton60Ativa();
   const blocos = [
     { percentual: RELAMPAGO_PERCENTUAL, marcas: foxton60 ? "Farm, NV e Animale" : "Farm, NV, Animale e Foxton", href: "/relampago" },
-    { percentual: percentualDaMarca("Reserva"), marcas: foxton60 ? "Reserva, leve 3 e ganhe mais 15%. Foxton até sábado, 12h" : "Toda a Reserva, leve 3 e ganhe mais 15%", href: foxton60 ? "/relampago?para=masculino" : "/marca/reserva" }
+    { percentual: percentualDaMarca("Reserva"), marcas: foxton60 ? "Foxton e Reserva. Na Reserva, leve 3 e ganhe mais 15%" : "Toda a Reserva, leve 3 e ganhe mais 15%", href: foxton60 ? "/relampago?para=masculino" : "/marca/reserva" }
   ];
 
   return (

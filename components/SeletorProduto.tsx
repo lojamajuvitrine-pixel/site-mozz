@@ -12,7 +12,7 @@ import { nomeDaCorParaExibir } from "@/lib/coresFiltro";
 import CalculoFrete from "@/components/CalculoFrete";
 import AvisoEstoque from "@/components/AvisoEstoque";
 import { GarantiasCompra, LinhaFinalConfianca } from "@/components/LinhasConfianca";
-import { campanhaSiteInteiroAtiva, foxton60Ativa, FRETE_PAC_CAMPANHA, percentualDaMarca } from "@/lib/relampago";
+import { campanhaSiteInteiroAtiva, FRETE_PAC_CAMPANHA, percentualDaMarca } from "@/lib/relampago";
 import { rastrearVisualizarProduto } from "@/lib/tracking";
 import { LEVE3_MINIMO, LEVE3_PERCENTUAL, participaLeve3 } from "@/lib/leve3Reserva";
 import { mensagemNatal } from "@/lib/natal";
@@ -444,7 +444,7 @@ export default function SeletorProduto({
           </p>
         )}
         {naCor.relampago && (
-          <p className="text-[13px] text-mozz-gray mt-1">{produto.marca === "Foxton" && foxton60Ativa() ? "60% off até sábado, 12h" : "Até domingo, 23h59"} · no Pix ou parcelado no cartão, com juros</p>
+          <p className="text-[13px] text-mozz-gray mt-1">Até domingo, 23h59 · no Pix ou parcelado no cartão, com juros</p>
         )}
         {entraNoDescontoPix(naCor) && (
           <p className="text-[15px] font-semibold text-[#17663a] md:text-[13.5px] md:font-normal md:text-mozz-black mt-1">

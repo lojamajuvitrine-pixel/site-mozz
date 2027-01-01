@@ -27,7 +27,7 @@ export default async function PaginaRelampago({ searchParams }: { searchParams?:
       <h1 className="font-serif text-3xl mb-1">Sale de Virada</h1>
       <p className="text-[14.5px] text-mozz-gray mb-1">
         {foxton60Ativa()
-          ? "Farm, NV e Animale com 50% off e Reserva com 60% off até domingo, 23h59. Foxton com 60% off só até sábado, 12h."
+          ? "Farm, NV e Animale com 50% off. Reserva e Foxton com 60% off. Só até domingo, 23h59."
           : "Farm, NV, Animale e Foxton com 50% off. Reserva com 60% off. Só até domingo, 23h59."}
       </p>
       <p className="text-[14.5px] text-mozz-gray mb-3">Pague no Pix ou parcele no cartão: no parcelado, os juros do cartão ficam por conta de quem compra. PAC por R$ 20 para todo o Brasil.</p>
