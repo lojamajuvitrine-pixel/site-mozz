@@ -5,25 +5,23 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 
 // Tela de entrada da pagina inicial (01/01/2027, pedido do Brunno): ao entrar no lojamozz.com.br a
-// cliente escolhe entre Roupas e Joias. Aparece uma vez por visita (aba) e so' na pagina inicial -
-// quem chega direto numa peca, pelo Google ou pelo anuncio, nao passa por ela. A pagina inicial fica
-// inteira por baixo, entao o Google continua lendo tudo.
+// cliente escolhe entre Roupas e Joias. Aparece SEMPRE que a pagina inicial e' aberta ou recarregada
+// (antes era uma vez por aba, e o Brunno nao via) e quando a cliente volta das joias pelo logo.
+// So' nao repete para quem ja' esta' navegando nas roupas (logo ou botao voltar). Quem chega direto
+// numa peca, pelo Google ou pelo anuncio, nao passa por ela. A pagina inicial fica inteira por baixo.
 const CHAVE = "mozz_entrada";
 
-function marcarVista(esconder = true) {
-  if (esconder) document.documentElement.dataset.entrada = "vista";
-  try {
-    sessionStorage.setItem(CHAVE, "1");
-  } catch {
-    /* sem armazenamento: vale so' ate' recarregar a pagina */
-  }
+function esconder() {
+  document.documentElement.dataset.entrada = "vista";
 }
 
-// Fica no layout: abriu qualquer outra pagina, a visita ja' comecou e a escolha nao aparece mais.
+// Fica no layout: navegando nas roupas a tela nao volta; na area de joias ela fica pronta de novo.
 export function MarcaEntrada() {
   const caminho = usePathname();
   useEffect(() => {
-    if (caminho !== "/") marcarVista();
+    if (!caminho || caminho === "/") return;
+    if (caminho === "/joias" || caminho.startsWith("/joias/")) delete document.documentElement.dataset.entrada;
+    else esconder();
   }, [caminho]);
   return null;
 }
@@ -31,7 +29,12 @@ export function MarcaEntrada() {
 export default function EntradaMozz({ apoioRoupas }: { apoioRoupas: string }) {
   function escolher(opcao: "roupas" | "joias") {
     (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag?.("event", "escolha_entrada", { opcao });
-    marcarVista(opcao === "roupas");
+    try {
+      sessionStorage.setItem(CHAVE, opcao);
+    } catch {
+      /* sem armazenamento: so' o botao voltar mostra a tela de novo */
+    }
+    if (opcao === "roupas") esconder();
   }
 
   const lado = "relative flex flex-row md:flex-col flex-1 min-h-0 text-left";
@@ -42,10 +45,10 @@ export default function EntradaMozz({ apoioRoupas }: { apoioRoupas: string }) {
 
   return (
     <>
-      {/* roda antes de desenhar: quem ja' escolheu nesta visita nao ve a tela piscar */}
+      {/* roda antes de desenhar: botao voltar de quem escolheu roupas nao mostra a tela de novo */}
       <script
         dangerouslySetInnerHTML={{
-          __html: `try{if(sessionStorage.getItem("${CHAVE}"))document.documentElement.dataset.entrada="vista"}catch(e){}`
+          __html: `try{if(performance.getEntriesByType("navigation")[0].type==="back_forward"&&sessionStorage.getItem("${CHAVE}")==="roupas")document.documentElement.dataset.entrada="vista"}catch(e){}`
         }}
       />
       <noscript>
