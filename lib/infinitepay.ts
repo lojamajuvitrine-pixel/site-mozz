@@ -186,6 +186,9 @@ export async function confirmarPagamentoInfinitePay(entrada: {
     return "erro";
   }
   if (!linha) return "desconhecido";
+  // Ja' confirmado e com o pedido criado: nao refaz nada. Sem isto, reabrir a pagina de volta (ou um
+  // aviso repetido) recriava no painel um pedido que a loja tivesse cancelado depois.
+  if (linha.status === "pago") return "pago";
 
   let conferencia: ConferenciaInfinitePay;
   try {
