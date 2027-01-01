@@ -598,6 +598,32 @@ export default function PaginaCarrinho() {
     }
   }
 
+  // 01/01/2027: cartao pela pagina da InfinitePay (lib/infinitepay.ts). Mesmo pedido, mesma
+  // validacao no servidor; so' muda para onde a cliente vai pagar.
+  async function finalizarNaInfinitePay() {
+    if (!podeFinalizar) {
+      setErro("Confira seus dados e o endereço de entrega antes de pagar");
+      setEtapaAberta(!dadosValidos ? "dados" : "entrega");
+      return;
+    }
+    setErro(null);
+    setCarregando(true);
+    try {
+      const resposta = await fetch("/api/infinitepay/criar-link", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(corpoPedido)
+      });
+      const dados = await resposta.json();
+      if (!resposta.ok || !dados.url) throw new Error(dados.erro ?? "Erro ao iniciar pagamento");
+      salvarEtapa("pagamento", dados.numeroPedido);
+      window.location.href = dados.url;
+    } catch (e) {
+      setErro(e instanceof Error ? e.message : "Erro ao iniciar pagamento");
+      setCarregando(false);
+    }
+  }
+
   if (itens.length === 0) {
     if (avisosEstoque.length > 0) {
       return (
@@ -1117,6 +1143,7 @@ export default function PaginaCarrinho() {
                 parcelasMaximas={parcelamentoTotal?.parcelas ?? 1}
                 onPedidoCriado={(numeroPedido) => salvarEtapa("pagamento", numeroPedido)}
                 onPagarNoMercadoPago={finalizarCompra}
+                onPagarNaInfinitePay={finalizarNaInfinitePay}
                 redirecionando={carregando}
               />
             )

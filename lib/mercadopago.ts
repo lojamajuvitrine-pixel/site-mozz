@@ -413,6 +413,19 @@ async function prepararPedido(
   return { itensPreferencia, pedidoMetadata, codigoCupomAplicado, valorTotal, parcelasMaximas };
 }
 
+// 01/01/2027: o mesmo pedido validado (estoque, preco real, frete, cupom, credito), para um meio
+// de pagamento que nao e' o Mercado Pago (lib/infinitepay.ts). Sem metodo: preco de cartao, sem
+// o desconto do Pix.
+export async function prepararPedidoValidado(
+  itens: ItemCarrinho[],
+  cliente: ClienteCheckout,
+  frete?: FreteEscolhido,
+  cupomCodigo?: string,
+  creditoSolicitado?: number
+) {
+  return prepararPedido(itens, cliente, frete, cupomCodigo, creditoSolicitado);
+}
+
 // Codigo do visitante do Google Analytics que veio do navegador - so' aceita o formato esperado
 // (numeros), pra nao guardar nada estranho no pedido.
 function gaDoCliente(cliente: ClienteCheckout): PedidoMetadata["ga"] {

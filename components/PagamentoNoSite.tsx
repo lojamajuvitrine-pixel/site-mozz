@@ -115,6 +115,13 @@ function irParaResultado(pagina: "sucesso" | "pendente", numeroPedido: string, p
 // site, o quadro de recusa continua oferecendo a pagina do Mercado Pago e o Pix.
 const CARTAO_NO_SITE = true;
 
+// 01/01/2027 (Brunno: "preciso criar urgentemente uma outra forma de pagamento com outra companhia"):
+// o cartao pode ser pago na pagina da InfinitePay (lib/infinitepay.ts), a empresa que a loja ja' usa
+// nas vendas por link. Enquanto estiver false, so' aparece para quem abre a sacola com
+// ?pagamento=infinitepay - e' o teste do Brunno antes de abrir para as clientes. Com true, vale
+// para todo mundo e o formulario de cartao do Mercado Pago deixa de aparecer.
+const CARTAO_PELA_INFINITEPAY = false;
+
 export default function PagamentoNoSite({
   corpoPedido,
   valorTotal,
@@ -125,6 +132,7 @@ export default function PagamentoNoSite({
   parcelasMaximas,
   onPedidoCriado,
   onPagarNoMercadoPago,
+  onPagarNaInfinitePay,
   redirecionando
 }: {
   corpoPedido: CorpoPedido;
@@ -138,9 +146,20 @@ export default function PagamentoNoSite({
   parcelasMaximas: number;
   onPedidoCriado: (numeroPedido: string) => void;
   onPagarNoMercadoPago: () => void;
+  onPagarNaInfinitePay: () => void;
   redirecionando: boolean;
 }) {
   const [aba, setAba] = useState<"pix" | "cartao">("pix");
+  // cartao pela InfinitePay: para todos (constante acima) ou so' no teste (?pagamento=infinitepay)
+  const [infinitepay, setInfinitepay] = useState(CARTAO_PELA_INFINITEPAY);
+  useEffect(() => {
+    if (CARTAO_PELA_INFINITEPAY) return;
+    try {
+      if (new URLSearchParams(window.location.search).get("pagamento") === "infinitepay") setInfinitepay(true);
+    } catch {
+      // sem acesso a' URL: segue no caminho normal
+    }
+  }, []);
   const [erro, setErro] = useState<string | null>(null);
   // 31/12/2026 (Brunno aprovou): cartao recusado mostra um quadro com duas saidas grandes (pagina do
   // Mercado Pago e Pix) no lugar de so' uma frase vermelha. De 26 a 31/12, 6 tentativas de cartao
@@ -270,7 +289,7 @@ export default function PagamentoNoSite({
   }, []);
 
   useEffect(() => {
-    if (!CARTAO_NO_SITE || aba !== "cartao" || !pronto || valorTotal <= 0 || desafio) return;
+    if (!CARTAO_NO_SITE || infinitepay || aba !== "cartao" || !pronto || valorTotal <= 0 || desafio) return;
     let cancelado = false;
     setCarregandoCartao(true);
     setErro(null);
@@ -381,7 +400,7 @@ export default function PagamentoNoSite({
     };
     // recria o formulario quando o valor muda (parcelas dependem do valor)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [aba, pronto, valorTotal, email, parcelasMaximas, desafio]);
+  }, [aba, pronto, valorTotal, email, parcelasMaximas, desafio, infinitepay]);
 
   // Janela do banco (3DS): o Mercado Pago rejeita se ela nao abrir em ~30s, entao cria na hora.
   // Enquanto a cliente confirma no banco, pergunta o status a cada 3s e segue sozinho.
@@ -525,7 +544,22 @@ export default function PagamentoNoSite({
         </div>
       )}
 
-      {aba === "cartao" && !CARTAO_NO_SITE && (
+      {aba === "cartao" && infinitepay && (
+        <div>
+          <p className="text-[14.5px] font-semibold">O cartão é pago na página segura da InfinitePay.</p>
+          <p className="text-[13.5px] text-mozz-gray mt-1">Você escolhe as parcelas lá e volta para o site ao terminar.</p>
+          <button
+            onClick={onPagarNaInfinitePay}
+            disabled={redirecionando || !pronto}
+            className="w-full text-[15px] font-semibold py-3.5 mt-4 bg-mozz-black text-white disabled:opacity-60"
+          >
+            {redirecionando ? "Abrindo a página de pagamento..." : "Pagar com cartão"}
+          </button>
+          <p className="text-[12.5px] text-mozz-gray text-center mt-2">A Mozz não tem acesso aos dados do seu cartão.</p>
+        </div>
+      )}
+
+      {aba === "cartao" && !infinitepay && !CARTAO_NO_SITE && (
         <div>
           <p className="text-[14.5px] font-semibold">O cartão é pago na página segura do Mercado Pago.</p>
           <p className="text-[13.5px] text-mozz-gray mt-1">Você escolhe as parcelas lá e volta para o site ao terminar.</p>
@@ -540,7 +574,7 @@ export default function PagamentoNoSite({
         </div>
       )}
 
-      {aba === "cartao" && CARTAO_NO_SITE && (
+      {aba === "cartao" && !infinitepay && CARTAO_NO_SITE && (
         <div>
           {desafio ? (
             <>
