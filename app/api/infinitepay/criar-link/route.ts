@@ -42,6 +42,8 @@ export async function POST(request: NextRequest) {
       numeroPedido,
       metodo: "infinitepay",
       resultado: "enviada_a_infinitepay",
+      // quem paga a taxa do cartao a' vista neste link (loja = com a chave e assured_installments)
+      motivo: `taxa a vista: ${link.taxaAVista}`,
       valor: link.valorTotal
     });
 

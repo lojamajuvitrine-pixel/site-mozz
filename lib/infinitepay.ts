@@ -68,7 +68,7 @@ export async function criarLinkInfinitePay(
   frete?: FreteEscolhido,
   cupomCodigo?: string,
   creditoSolicitado?: number
-): Promise<{ url: string; valorTotal: number }> {
+): Promise<{ url: string; valorTotal: number; taxaAVista: "loja" | "cliente" }> {
   const conta = handle();
   const banco = clienteServico();
   if (!conta || !banco) throw new Error("InfinitePay: conta ou banco de dados nao configurados");
@@ -99,47 +99,66 @@ export async function criarLinkInfinitePay(
   if (erroGravar) throw new Error(`InfinitePay: nao gravou o pedido a espera de pagamento (${erroGravar.message})`);
 
   const end = pedido.pedidoMetadata.endereco;
+  const corpo = {
+    handle: conta,
+    order_nsu: numeroPedido,
+    redirect_url: `${urlSite()}/checkout/infinitepay`,
+    webhook_url: `${urlSite()}/api/infinitepay/webhook`,
+    items: linhas,
+    customer: {
+      name: pedido.pedidoMetadata.nome,
+      email: pedido.pedidoMetadata.email,
+      phone_number: telefoneInternacional(pedido.pedidoMetadata.telefone)
+    },
+    address: {
+      cep: end.cep,
+      street: end.rua,
+      number: end.numero,
+      neighborhood: end.bairro,
+      city: end.cidade,
+      state: end.uf,
+      complement: end.complemento
+    }
+  };
+
+  async function pedirLink(chave: string | null): Promise<{ url: string | null; status: number; texto: string }> {
+    const resposta = await fetch(`${API}/links`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", ...(chave ? { "X-Api-Key": chave } : {}) },
+      body: JSON.stringify(
+        chave
+          ? // com a chave: a loja assume a taxa ate' 1x; do parcelado em diante, quem compra paga
+            { ...corpo, options: { assured_installments: 1, payment_methods_enabled: ["credit_card", "pix"] } }
+          : corpo
+      )
+    });
+    const texto = await resposta.text();
+    let dados: Record<string, unknown> = {};
+    try {
+      dados = texto ? JSON.parse(texto) : {};
+    } catch {
+      dados = {};
+    }
+    const achada = [dados.url, dados.link, dados.checkout_url].find((v): v is string => typeof v === "string" && /^https:\/\//.test(v));
+    return { url: resposta.ok && achada ? achada : null, status: resposta.status, texto };
+  }
+
   const chaveApi = (process.env.INFINITEPAY_API_KEY ?? "").trim();
-  const resposta = await fetch(`${API}/links`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", ...(chaveApi ? { "X-Api-Key": chaveApi } : {}) },
-    body: JSON.stringify({
-      handle: conta,
-      // so' com a chave: a loja assume a taxa ate' 1x; do parcelado em diante, quem compra paga
-      ...(chaveApi ? { options: { assured_installments: 1, payment_methods_enabled: ["credit_card", "pix"] } } : {}),
-      order_nsu: numeroPedido,
-      redirect_url: `${urlSite()}/checkout/infinitepay`,
-      webhook_url: `${urlSite()}/api/infinitepay/webhook`,
-      items: linhas,
-      customer: {
-        name: pedido.pedidoMetadata.nome,
-        email: pedido.pedidoMetadata.email,
-        phone_number: telefoneInternacional(pedido.pedidoMetadata.telefone)
-      },
-      address: {
-        cep: end.cep,
-        street: end.rua,
-        number: end.numero,
-        neighborhood: end.bairro,
-        city: end.cidade,
-        state: end.uf,
-        complement: end.complemento
-      }
-    })
-  });
-  const texto = await resposta.text();
-  let dados: Record<string, unknown> = {};
-  try {
-    dados = texto ? JSON.parse(texto) : {};
-  } catch {
-    dados = {};
+  let taxaAVista: "loja" | "cliente" = "cliente";
+  let tentativa = await pedirLink(chaveApi || null);
+  if (tentativa.url && chaveApi) taxaAVista = "loja";
+  if (!tentativa.url && chaveApi) {
+    // Chave recusada, vencida ou de outra conta: a venda nao pode parar por isso. Tenta de novo sem
+    // a chave (link normal, com a taxa do cartao por conta de quem compra) e deixa o motivo no log.
+    console.error(`InfinitePay: link com a chave foi recusado (${tentativa.status}) ${tentativa.texto.slice(0, 160)} - tentando sem a chave`);
+    tentativa = await pedirLink(null);
   }
-  const url = [dados.url, dados.link, dados.checkout_url].find((v): v is string => typeof v === "string" && /^https:\/\//.test(v));
-  if (!resposta.ok || !url) {
+  if (!tentativa.url) {
     // so' o codigo e o comeco da resposta - nunca dado de cliente no log
-    throw new Error(`InfinitePay: nao criou o link (${resposta.status}) ${texto.slice(0, 160)}`);
+    throw new Error(`InfinitePay: nao criou o link (${tentativa.status}) ${tentativa.texto.slice(0, 160)}`);
   }
-  return { url, valorTotal: pedido.valorTotal };
+  const url = tentativa.url;
+  return { url, valorTotal: pedido.valorTotal, taxaAVista };
 }
 
 type ConferenciaInfinitePay = {
