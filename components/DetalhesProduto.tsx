@@ -156,7 +156,7 @@ function ItemAcordeao({ titulo, children, id }: { titulo: string; children: Reac
     return () => window.removeEventListener("mozz:abrir-secao", abrir);
   }, [id]);
   return (
-    <div id={id} ref={caixaRef} className="border-b border-black/10 scroll-mt-32">
+    <div id={id} ref={caixaRef} className="border-b border-black/10 scroll-mt-40">
       <button
         onClick={() => setAberto((v) => !v)}
         className="w-full flex items-center justify-between py-4 text-[14.5px]"

@@ -17,7 +17,8 @@ function IconeWhatsapp() {
 }
 
 export default function BotaoWhatsapp() {
-  const link = `https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(MENSAGEM_PADRAO)}`;
+  const mensagem = usePathname()?.startsWith("/joias") ? "Oi! Vim pela página de joias da Mozz e tenho uma dúvida." : MENSAGEM_PADRAO;
+  const link = `https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(mensagem)}`;
   // Nas paginas de produto, no celular, ha' uma barra fixa embaixo com o botao "Adicionar ao
   // carrinho" - o botao verde ficava em cima dela e atrapalhava o toque (17/10/2026). So' la' ele
   // sobe (bottom-32); no resto do site e no computador continua no canto de sempre.

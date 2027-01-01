@@ -64,7 +64,7 @@ export default function PaginaJoia({ params }: { params: { slug: string } }) {
   return (
     <div className="pb-16 md:pb-0">
       <div className="md:mt-6 grid md:grid-cols-2 gap-6 md:gap-14 items-start">
-        <div className="-mx-6 md:mx-0 flex md:flex-col gap-2 overflow-x-auto snap-x md:sticky md:top-36">
+        <div className="-mx-6 md:mx-0 flex md:flex-col gap-2 overflow-x-auto snap-x md:sticky md:top-40">
           {joia.fotos.map((f, i) => (
             <div key={f} className={`snap-start shrink-0 md:w-full ${joia.fotos.length > 1 ? "w-[88%]" : "w-full"}`}>
               <FotoJoia joia={joia} indice={i} prioridade={i === 0} sizes="(min-width: 768px) 50vw, 100vw" />

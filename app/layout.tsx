@@ -7,6 +7,7 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import "./globals.css";
 import MenuTopo from "@/components/MenuTopo";
+import { RodapeMundo, TopoMundo } from "@/components/Mundos";
 import Footer from "@/components/Footer";
 import BotaoWhatsapp from "@/components/BotaoWhatsapp";
 import RastreioWhatsapp from "@/components/RastreioWhatsapp";
@@ -128,12 +129,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             {/* faixa preta do cupom + menu ficam fixos no topo ao rolar a pagina (pedido do
                 Brunno, 19/10/2026), no celular e no desktop. A faixa de beneficios (parcelamento,
                 troca...) agora so aparece na home, abaixo de "Por que comprar" (pedido do Brunno, 10/11/2026). */}
-            <div className="sticky top-0 z-50 bg-white">
-              <FaixaCupom />
-              <MenuTopo />
-            </div>
+            {/* 01/01/2027: em cima, a troca Roupas | Joias; cada ambiente com topo e rodape proprios. */}
+            <TopoMundo faixa={<FaixaCupom />} roupas={<MenuTopo />} />
             <main className="max-w-[1600px] mx-auto px-6">{children}</main>
-            <Footer />
+            <RodapeMundo roupas={<Footer />} />
             <BotaoWhatsapp />
             <RastreioWhatsapp />
             <OrigemVisita />
