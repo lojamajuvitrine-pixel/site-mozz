@@ -21,7 +21,6 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import CalculoFrete, { type OpcaoFrete, type ConfigLojaFrete } from "@/components/CalculoFrete";
-import CompraSegura from "@/components/CompraSegura";
 import AvisoFreteGratis from "@/components/AvisoFreteGratis";
 import { ehEntregaExpressa, ehRetirada, ehSedex, precoSedexComFreteGratis, freteFixoAtual } from "@/lib/frete";
 import { campanhaSiteInteiroAtiva } from "@/lib/relampago";
@@ -627,9 +626,6 @@ export default function PaginaCarrinho() {
         </span>
       </div>
       <AvisoFreteGratis limiar={configLojaEfetiva?.freteGratisAcimaDe ?? null} subtotal={totalComDesconto} />
-      {/* 17/12/2026 (Brunno): mostra o numero de parcelas que ESTA sacola alcanca (parcela minima de
-          R$ 60 e teto de promocao), nao o teto geral de 10x. */}
-      <CompraSegura compacto parcelas={parcelasResumo?.parcelas ?? 1} />
       {avisosEstoque.length > 0 && (
         <div className="mt-4">
           <AvisosEstoque avisos={avisosEstoque} />
@@ -707,6 +703,7 @@ export default function PaginaCarrinho() {
             </div>
             <div className="text-right">
               <p className="font-semibold">{formatarPreco(item.produto.preco * item.quantidade)}</p>
+              {item.precoAtualizado && <p className="text-[12.5px] text-mozz-gray">Preço atualizado</p>}
               <button
                 onClick={() => remover(item.produto.id, item.cor, item.tamanho)}
                 className="text-mozz-gray underline mt-1"

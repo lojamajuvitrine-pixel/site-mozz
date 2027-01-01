@@ -3,12 +3,12 @@
 import { createContext, useContext, useEffect, useState, ReactNode } from "react";
 import { estoqueDaVariante, idVarianteProduto, produtoNaCor, type Produto } from "@/lib/produtos";
 import { rastrearAdicionarAoCarrinho } from "@/lib/tracking";
-import { formatarPreco } from "@/lib/formato";
 
 // maximo = quantas unidades tem no estoque dessa cor/tamanho, conferido quando a cliente abre o
 // carrinho (ver sincronizarEstoque abaixo e app/api/estoque/conferir) - sem ele, vale o estoque que
 // veio junto com o produto quando ela adicionou.
-export type ItemCarrinho = { produto: Produto; cor: string; tamanho: string; quantidade: number; maximo?: number };
+// precoAtualizado (01/01/2027) = o preco mudou desde a ultima visita: a sacola mostra "Preço atualizado" embaixo do preco.
+export type ItemCarrinho = { produto: Produto; cor: string; tamanho: string; quantidade: number; maximo?: number; precoAtualizado?: boolean };
 
 // Limite de quantidade de um item do carrinho (07/11/2026, pedido do Brunno: nao deixar colocar
 // mais unidades do que tem em estoque). null = sem informacao de estoque - nao limita.
@@ -131,10 +131,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
       const chave = idVarianteProduto(itemGuardado.produto.id, itemGuardado.cor, itemGuardado.tamanho);
       // preco de agora (31/12/2026): a sacola guardava o preco do dia em que a peca entrou
       const atual = produtos?.[chave];
-      const item = atual ? { ...itemGuardado, produto: atual } : itemGuardado;
-      if (atual && Math.abs(atual.preco - itemGuardado.produto.preco) >= 0.01 && (disponivel[chave] ?? 1) > 0) {
-        avisos.push(`O preço de ${itemGuardado.produto.nome} foi atualizado para ${formatarPreco(atual.preco)}.`);
-      }
+      const precoAtualizado = Boolean(atual) && Math.abs(atual!.preco - itemGuardado.produto.preco) >= 0.01;
+      const item: ItemCarrinho = { ...itemGuardado, produto: atual ?? itemGuardado.produto, precoAtualizado };
       if (!(chave in disponivel)) {
         novos.push(item);
         continue;
