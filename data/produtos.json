@@ -13767,9 +13767,7 @@
           "46",
           "48"
         ],
-        "tamanhosDisponiveis": [
-          "40"
-        ]
+        "tamanhosDisponiveis": []
       },
       {
         "cor": "Bordeaux",
@@ -13832,7 +13830,7 @@
       }
     ],
     "imagem": "/produtos/16434344595--militar--0.jpg",
-    "temEstoque": true
+    "temEstoque": false
   },
   {
     "id": "16472542408",
