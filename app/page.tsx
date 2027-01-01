@@ -13,6 +13,7 @@ import ProductCard from "@/components/ProductCard";
 import BlocoAvaliacoes from "@/components/BlocoAvaliacoes";
 import { avisoNatal, blackNovemberAtiva, natalAtivo, reveillonAtivo, PROMO_FOXTON_PERCENTUAL_MAIOR, promoFoxtonAtiva } from "@/lib/campanha";
 import FaixaBlackFriday from "@/components/FaixaBlackFriday";
+import EntradaMozz from "@/components/EntradaMozz";
 import HeroVirada from "@/components/HeroVirada";
 import { campanhaSiteInteiroAtiva } from "@/lib/relampago";
 import { SITE_URL as siteUrl } from "@/lib/site";
@@ -283,6 +284,7 @@ export default async function Home() {
 
   return (
     <div>
+      <EntradaMozz apoioRoupas={viradaAtiva ? "Sale de Virada até 60% off" : "Animale, NV, Farm, Reserva e Foxton"} />
       <FaixaBlackFriday />
       {temBlackNovember && (
         <Link

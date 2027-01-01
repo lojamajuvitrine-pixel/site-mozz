@@ -1,4 +1,5 @@
 import OrigemVisita from "@/components/OrigemVisita";
+import { MarcaEntrada } from "@/components/EntradaMozz";
 import RastreioVisitas from "@/components/RastreioVisitas";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -46,7 +47,7 @@ const clarityId = process.env.NEXT_PUBLIC_CLARITY_ID;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR">
+    <html lang="pt-BR" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -137,6 +138,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <RastreioWhatsapp />
             <OrigemVisita />
             <RastreioVisitas />
+            <MarcaEntrada />
             <Analytics />
             <SpeedInsights />
           </FavoritosProvider>

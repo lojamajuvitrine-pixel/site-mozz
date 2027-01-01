@@ -25,3 +25,11 @@ body {
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
 }
+
+/* Tela de entrada "Roupas ou Joias" (components/EntradaMozz.tsx) */
+html[data-entrada="vista"] .entrada-mozz {
+  display: none;
+}
+html:not([data-entrada="vista"]):has(.entrada-mozz) {
+  overflow: hidden;
+}
