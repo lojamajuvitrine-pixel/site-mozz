@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import InstagramJoias from "@/components/InstagramJoias";
 import VitrineJoias from "@/components/VitrineJoias";
 import { SITE_URL } from "@/lib/site";
 
@@ -39,6 +40,7 @@ export default function PaginaJoias() {
         </div>
       </section>
       <VitrineJoias />
+      <InstagramJoias />
     </div>
   );
 }

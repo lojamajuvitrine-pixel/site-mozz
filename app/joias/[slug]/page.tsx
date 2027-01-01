@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import CartaoJoia, { FotoJoia } from "@/components/CartaoJoia";
+import InstagramJoias from "@/components/InstagramJoias";
 import CotarJoia from "@/components/CotarJoia";
 import { acharJoia, combinaCom, JOIAS, SOBRE_PEDRAS } from "@/lib/joias";
 import { SITE_URL } from "@/lib/site";
@@ -184,6 +185,8 @@ export default function PaginaJoia({ params }: { params: { slug: string } }) {
           ))}
         </div>
       </section>
+
+      <InstagramJoias />
     </div>
   );
 }

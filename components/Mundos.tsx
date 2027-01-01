@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { IconeInstagram, INSTAGRAM_JOIAS, LINK_INSTAGRAM_JOIAS } from "@/components/InstagramJoias";
 import { TIPOS_JOIA } from "@/lib/joias";
 
 // 01/01/2027 (Brunno): cada ambiente tem a sua cara. Em cima, a troca "Joias | Roupas" (desenho do
@@ -65,7 +66,7 @@ function TopoJoias() {
   }
   return (
     <header className="bg-[#F5F2EA] border-b border-[#9A7424]/40">
-      <div className="max-w-[1600px] mx-auto px-4 md:px-6 flex flex-wrap md:flex-nowrap items-center justify-center md:justify-between md:gap-10">
+      <div className="relative max-w-[1600px] mx-auto px-4 md:px-6 flex flex-wrap md:flex-nowrap items-center justify-center md:justify-between md:gap-10">
         <Link href="/joias" aria-label="Mozz Joias, página inicial das joias" className="w-full md:w-auto text-center pt-3 md:pb-3">
           <div className="font-serif text-3xl leading-none">M</div>
           <div className="font-serif text-[14.5px] tracking-widest2 -mr-[0.25em]">MOZZ</div>
@@ -78,8 +79,16 @@ function TopoJoias() {
             </a>
           ))}
         </nav>
-        <a href={LINK_WHATSAPP} target="_blank" rel="noopener noreferrer" className="hidden md:flex items-center min-h-[44px] text-[14.5px] font-semibold underline underline-offset-4">
-          Falar no WhatsApp
+        {/* celular: @mozzjoias no canto do topo, ao lado do logo; computador: a direita, com o nome */}
+        <a
+          href={LINK_INSTAGRAM_JOIAS}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Instagram ${INSTAGRAM_JOIAS}`}
+          className="absolute right-3 top-4 flex flex-col items-center gap-1 min-w-[44px] text-[11.5px] font-semibold text-[#7A5A17] md:static md:flex-row md:gap-2 md:min-h-[44px] md:text-[15px] hover:underline underline-offset-4"
+        >
+          <IconeInstagram />
+          {INSTAGRAM_JOIAS}
         </a>
       </div>
     </header>
@@ -149,6 +158,9 @@ function RodapeJoias() {
           <p className={titulo}>Atendimento</p>
           <a href={LINK_WHATSAPP} target="_blank" rel="noopener noreferrer" className={link}>
             WhatsApp (42) 98835-1888
+          </a>
+          <a href={LINK_INSTAGRAM_JOIAS} target="_blank" rel="noopener noreferrer" className={link}>
+            Instagram {INSTAGRAM_JOIAS}
           </a>
           <p className="py-1">Avenida Coronel Rogério Borba, nº 480, Reserva, PR</p>
           <p className="py-1">Seg a sex 9h às 18h · Sáb 9h às 12h</p>
