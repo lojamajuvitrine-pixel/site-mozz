@@ -17,6 +17,15 @@ export const RELAMPAGO_INICIO = "2026-12-31T13:00:00-03:00";
 export const RELAMPAGO_FIM = "2027-01-03T23:59:59-03:00";
 export const RELAMPAGO_PERCENTUAL = 50;
 export const RELAMPAGO_PERCENTUAL_POR_MARCA: Record<string, number> = { Reserva: 60 };
+// Teste (01/01/2027, Brunno): Foxton inteira a 60% ate' sabado, 02/01, 12h. Depois volta sozinha a 50%.
+export const FOXTON_60_FIM = "2027-01-02T12:00:00-03:00";
+export function foxton60Ativa(agora: Date = new Date()): boolean {
+  return agora.getTime() < Date.parse(FOXTON_60_FIM);
+}
+export function percentualDaMarca(marca?: string, agora: Date = new Date()): number {
+  if (marca === "Foxton" && foxton60Ativa(agora)) return 60;
+  return (marca ? RELAMPAGO_PERCENTUAL_POR_MARCA[marca] : undefined) ?? RELAMPAGO_PERCENTUAL;
+}
 export const RELAMPAGO_MARCAS_FORA = new Set(["Huawei"]);
 export const RELAMPAGO_SITE_INTEIRO = true;
 export const FRETE_PAC_CAMPANHA = 20;
@@ -25,6 +34,7 @@ export const FRETE_PAC_CAMPANHA = 20;
 export const SEDEX_MINIMO_CAMPANHA = 30;
 // A loja fisica fecha em 31/12 e reabre na segunda: pedido feito na campanha e' postado em 04/01.
 export const RELAMPAGO_POSTAGEM = "postagem na segunda, 04/01";
+export const RELAMPAGO_FAIXA_FOXTON = "Foxton 60% off até sábado, 12h · Reserva 60% off";
 export const RELAMPAGO_FAIXA = "50% off · Reserva 60% off · até domingo · PAC R$ 20";
 
 export function relampagoAtivo(agora: Date = new Date()): boolean {
@@ -34,7 +44,7 @@ export function relampagoAtivo(agora: Date = new Date()): boolean {
 
 // RELAMPAGO_PERCENTUAL abaixo do cheio, sem centavos, terminando em 9 (a 50%: 398 -> 199, 529 -> 259).
 export function precoRelampago(precoCheio: number, marca?: string): number {
-  const percentual = (marca ? RELAMPAGO_PERCENTUAL_POR_MARCA[marca] : undefined) ?? RELAMPAGO_PERCENTUAL;
+  const percentual = percentualDaMarca(marca);
   return Math.floor((precoCheio * (100 - percentual) / 100 - 9) / 10) * 10 + 9;
 }
 

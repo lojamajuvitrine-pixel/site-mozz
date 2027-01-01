@@ -3,25 +3,22 @@ import Link from "next/link";
 import ContagemRegressiva from "@/components/black-friday/ContagemRegressiva";
 import { formatarPreco } from "@/lib/formato";
 import type { Produto } from "@/lib/produtos";
-import { RELAMPAGO_FIM, RELAMPAGO_PERCENTUAL, RELAMPAGO_PERCENTUAL_POR_MARCA } from "@/lib/relampago";
+import { foxton60Ativa, percentualDaMarca, RELAMPAGO_FIM, RELAMPAGO_PERCENTUAL } from "@/lib/relampago";
 
 // 31/12/2026 (Brunno: "melhore bem esse banner" e "a Reserva esta' com 60%, ali esta' tudo pela
 // metade"): banner proprio da Virada Mozz na pagina inicial. Mostra os DOIS descontos com o mesmo
 // peso (50% nas quatro marcas, 60% na Reserva), a contagem ate' o fim e pecas de verdade com o
 // de/por. So' aparece enquanto a campanha de site inteiro estiver no ar (app/page.tsx).
-function percentualDaMarca(marca: string): number {
-  return RELAMPAGO_PERCENTUAL_POR_MARCA[marca] ?? RELAMPAGO_PERCENTUAL;
-}
-
 // Preco sem centavos quando o valor e' inteiro (Brunno: "nao quero centavos") - cabe no cartao estreito.
 function precoCurto(valor: number): string {
   return Number.isInteger(valor) ? `R$ ${valor.toLocaleString("pt-BR")}` : formatarPreco(valor);
 }
 
 export default function HeroVirada({ pecas }: { pecas: Produto[] }) {
+  const foxton60 = foxton60Ativa();
   const blocos = [
-    { percentual: RELAMPAGO_PERCENTUAL, marcas: "Farm, NV, Animale e Foxton", href: "/relampago" },
-    { percentual: percentualDaMarca("Reserva"), marcas: "Toda a Reserva", href: "/marca/reserva" }
+    { percentual: RELAMPAGO_PERCENTUAL, marcas: foxton60 ? "Farm, NV e Animale" : "Farm, NV, Animale e Foxton", href: "/relampago" },
+    { percentual: percentualDaMarca("Reserva"), marcas: foxton60 ? "Reserva. Foxton até sábado, 12h" : "Toda a Reserva", href: foxton60 ? "/relampago?para=masculino" : "/marca/reserva" }
   ];
 
   return (

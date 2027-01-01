@@ -12,7 +12,7 @@ import { nomeDaCorParaExibir } from "@/lib/coresFiltro";
 import CalculoFrete from "@/components/CalculoFrete";
 import AvisoEstoque from "@/components/AvisoEstoque";
 import { GarantiasCompra, LinhaFinalConfianca } from "@/components/LinhasConfianca";
-import { campanhaSiteInteiroAtiva, FRETE_PAC_CAMPANHA, RELAMPAGO_PERCENTUAL, RELAMPAGO_PERCENTUAL_POR_MARCA, RELAMPAGO_POSTAGEM } from "@/lib/relampago";
+import { campanhaSiteInteiroAtiva, FRETE_PAC_CAMPANHA, percentualDaMarca, RELAMPAGO_POSTAGEM } from "@/lib/relampago";
 import { rastrearVisualizarProduto } from "@/lib/tracking";
 import { mensagemNatal } from "@/lib/natal";
 import { limiarFreteGratis } from "@/lib/campanha";
@@ -419,7 +419,7 @@ export default function SeletorProduto({
             <span className="text-[20px] font-semibold md:text-[19px] md:font-normal">{formatarPreco(naCor.preco)}</span>
             {naCor.relampago && (
               <span className="ml-2 inline-block align-[2px] bg-mozz-black text-white text-[11px] font-semibold tracking-wide px-1.5 py-[3px]">
-                {RELAMPAGO_PERCENTUAL_POR_MARCA[produto.marca] ?? RELAMPAGO_PERCENTUAL}% OFF
+                {percentualDaMarca(produto.marca)}% OFF
               </span>
             )}
           </p>
