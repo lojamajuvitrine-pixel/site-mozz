@@ -275,6 +275,7 @@ export default async function Home() {
     { rotulo: "Novidades", href: "/novidades", destaque: false },
     { rotulo: "Feminino", href: "/feminino", destaque: false },
     { rotulo: "Masculino", href: "/masculino", destaque: false },
+    { rotulo: "Joias", href: "/joias", destaque: false },
     { rotulo: "Marcas", href: "#marcas", destaque: false },
     { rotulo: "Outlet", href: "/outlet", destaque: false }
   ];
@@ -350,6 +351,20 @@ export default async function Home() {
             </span>
           </Link>
         ))}
+      </section>
+
+      {/* joias (01/01/2027, pedido do Brunno: no ar junto com as roupas) */}
+      <section className="-mx-4 md:mx-0 mt-2 md:mt-6 grid grid-cols-2 bg-[#F5F2EA]">
+        <div className="relative min-h-[250px] md:min-h-[420px]">
+          <Image src="/joias/img/capa-joias.webp" alt="Colar de safiras e brilhantes no pescoço" fill sizes="50vw" className="object-cover object-bottom" />
+        </div>
+        <div className="flex flex-col items-start justify-center gap-2.5 px-4 md:px-14 py-7">
+          <h2 className="font-serif text-[28px] md:text-[44px] leading-[1.1]">Joias</h2>
+          <p className="text-[14px] md:text-[16px] leading-relaxed text-[#4c4a45]">Ouro com brilhantes, esmeraldas e safiras</p>
+          <Link href="/joias" className="mt-1 bg-mozz-black text-white text-[14px] font-semibold px-5 md:px-8 py-3.5">
+            Ver joias
+          </Link>
+        </div>
       </section>
 
       {/* categorias com foto */}

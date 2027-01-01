@@ -25,7 +25,7 @@ export default function BotaoWhatsapp() {
   // a barra fixa de compra ja' tem o WhatsApp (ver SeletorProduto.tsx).
   const pathname = usePathname();
   // 17/12/2026: na sacola tambem (cobria o campo do WhatsApp; la' ja' tem "Finalizar pelo WhatsApp").
-  const naPaginaDeProduto = (pathname?.startsWith("/produto/") || pathname === "/carrinho") ?? false;
+  const naPaginaDeProduto = (pathname?.startsWith("/produto/") || pathname?.startsWith("/joias/") || pathname === "/carrinho") ?? false;
 
   return (
     <a

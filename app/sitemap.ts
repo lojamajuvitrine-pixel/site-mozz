@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { listarProdutos, marcasDisponiveis } from "@/lib/produtos";
 import { SITE_URL as siteUrl } from "@/lib/site";
+import { JOIAS } from "@/lib/joias";
 import { caminhoVitrinePromocional } from "@/lib/campanha";
 
 // Sitemap gerado automaticamente com TODO produto do catalogo - e' o que ajuda o Google a
@@ -15,6 +16,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${siteUrl}/produtos`, changeFrequency: "daily", priority: 0.9 },
     { url: `${siteUrl}/novidades`, changeFrequency: "daily", priority: 0.9 },
     { url: `${siteUrl}/presentes`, changeFrequency: "weekly", priority: 0.7 },
+    { url: `${siteUrl}/joias`, changeFrequency: "weekly", priority: 0.7 },
     { url: `${siteUrl}/acessorios`, changeFrequency: "weekly", priority: 0.6 },
     { url: `${siteUrl}${caminhoVitrinePromocional()}`, changeFrequency: "daily", priority: 0.8 },
     { url: `${siteUrl}/trocas`, changeFrequency: "monthly", priority: 0.3 },
@@ -38,5 +40,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6
   }));
 
-  return [...paginasEstaticas, ...paginasMarca, ...paginasProduto];
+  const paginasJoia: MetadataRoute.Sitemap = JOIAS.map((joia) => ({
+    url: `${siteUrl}/joias/${joia.slug}`,
+    changeFrequency: "monthly",
+    priority: 0.5
+  }));
+
+  return [...paginasEstaticas, ...paginasMarca, ...paginasJoia, ...paginasProduto];
 }

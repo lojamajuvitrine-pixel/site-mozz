@@ -345,6 +345,10 @@ export default function Nav({
             />
           </div>
 
+          <Link href="/joias" className="py-1 hover:opacity-70 transition-opacity">
+            Joias
+          </Link>
+
           <div className="relative group">
             <span className="block py-1 cursor-default">Marcas</span>
             <PainelMarcas />
@@ -477,6 +481,9 @@ export default function Nav({
                 aoEscolher={fecharMenu}
                 classeTitulo={classeItemMenu}
               />
+              <Link href="/joias" onClick={fecharMenu} className={classeItemMenu}>
+                Joias
+              </Link>
               <SecaoMenuCelular
                 titulo="Marcas"
                 aberta={secaoAberta === "marcas"}
