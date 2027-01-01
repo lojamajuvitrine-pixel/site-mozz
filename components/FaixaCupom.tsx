@@ -24,6 +24,8 @@ export default function FaixaCupom() {
   }, []);
 
   if (pathname?.startsWith("/admin")) return null;
+  // 01/01/2027 (Brunno): a faixa fala do sale das roupas, entao nao aparece na area de joias.
+  if (pathname === "/joias" || pathname?.startsWith("/joias/")) return null;
 
   const naBlack = freteGratisSuspensoNaBlack();
   const frete = naBlack
