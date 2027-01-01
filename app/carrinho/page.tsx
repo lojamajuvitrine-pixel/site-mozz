@@ -185,7 +185,7 @@ export default function PaginaCarrinho() {
   const [codigoCupom, setCodigoCupom] = useState("");
   const [cupomAplicado, setCupomAplicado] = useState<ResultadoCupom | null>(null);
   const [validandoCupom, setValidandoCupom] = useState(false);
-  // Cupom de primeira compra exige CPF, mas o CPF so' aparece na etapa 2 (depois deste campo).
+  // Cupom de primeira compra exige CPF, mas o CPF so' aparece na etapa 1 (depois deste campo).
   // Em vez de travar com um aviso, o codigo fica "guardado" e e' aplicado sozinho assim que o
   // CPF for preenchido (19/10/2026).
   const [cupomPendente, setCupomPendente] = useState<string | null>(null);
@@ -390,8 +390,8 @@ export default function PaginaCarrinho() {
   const enderecoCompleto =
     rua.trim().length > 2 && numero.trim().length > 0 && bairro.trim().length > 1 &&
     cidade.trim().length > 1 && uf.trim().length === 2;
-  const dadosValidos = nomeValido && emailValido && telefoneValido;
-  const entregaValida = cpfValido && freteSelecionado !== null && enderecoCompleto;
+  const dadosValidos = nomeValido && emailValido && telefoneValido && cpfValido;
+  const entregaValida = freteSelecionado !== null && enderecoCompleto;
   const podeFinalizar = dadosValidos && entregaValida;
 
   // Grava a etapa no Supabase - nunca trava a compra: se der erro, a cliente segue normal.
@@ -406,7 +406,7 @@ export default function PaginaCarrinho() {
       whatsapp: telefone,
       email,
       aceitaMarketing,
-      cpf: etapa === "dados" ? undefined : cpf,
+      cpf,
       endereco:
         etapa === "dados"
           ? undefined
@@ -461,7 +461,9 @@ export default function PaginaCarrinho() {
           ? "Preencha seu nome completo (nome e sobrenome)"
           : !telefoneValido
             ? "Preencha o WhatsApp com DDD"
-            : "Preencha um e-mail válido"
+            : !emailValido
+              ? "Preencha um e-mail válido"
+              : "Preencha um CPF válido (vai na nota fiscal)"
       );
       return;
     }
@@ -488,11 +490,9 @@ export default function PaginaCarrinho() {
   function continuarEntrega() {
     if (!entregaValida) {
       setErro(
-        !cpfValido
-          ? "Preencha um CPF válido (vai na nota fiscal)"
-          : freteSelecionado === null
-            ? "Calcule o frete pelo CEP e escolha uma opção de entrega"
-            : "Preencha o endereço completo (rua, número, bairro, cidade e UF)"
+        freteSelecionado === null
+          ? "Calcule o frete pelo CEP e escolha uma opção de entrega"
+          : "Preencha o endereço completo (rua, número, bairro, cidade e UF)"
       );
       return;
     }
@@ -749,7 +749,7 @@ export default function PaginaCarrinho() {
         </div>
         {cupomPendente && !cupomAplicado?.valido && (
           <p className="text-[13.5px] text-mozz-gray mt-2">
-            Cupom {cupomPendente} guardado. Ele entra assim que você informar o CPF (etapa 2).
+            Cupom {cupomPendente} guardado. Ele entra assim que você informar o CPF (etapa 1).
           </p>
         )}
         {cupomAplicado && !cupomAplicado.valido && (
@@ -875,6 +875,19 @@ export default function PaginaCarrinho() {
             autoComplete="email"
             className={classeCampo}
           />
+          <label htmlFor="checkout-cpf" className="sr-only">
+            CPF
+          </label>
+          <input
+            id="checkout-cpf"
+            value={cpf}
+            inputMode="numeric"
+            onChange={(e) => setCpf(formatarCpf(e.target.value))}
+            placeholder="CPF (para a nota fiscal)"
+            maxLength={14}
+            className={classeCampo}
+          />
+          {cpf.length === 14 && !cpfValido && <p className="text-[13px] text-red-600">CPF inválido</p>}
           <label className="flex items-start gap-2 text-[13.5px] text-mozz-gray mt-1 cursor-pointer">
             <input
               type="checkbox"
@@ -908,20 +921,6 @@ export default function PaginaCarrinho() {
           }}
         />
         <div className={etapaAberta === "entrega" ? "mt-4" : "hidden"}>
-          <label htmlFor="checkout-cpf" className="sr-only">
-            CPF
-          </label>
-          <input
-            id="checkout-cpf"
-            value={cpf}
-            inputMode="numeric"
-            onChange={(e) => setCpf(formatarCpf(e.target.value))}
-            placeholder="CPF (para a nota fiscal)"
-            maxLength={14}
-            className={`w-full ${classeCampo}`}
-          />
-          {cpf.length === 14 && !cpfValido && <p className="text-[13px] text-red-600 mt-1">CPF inválido</p>}
-
           <CalculoFrete
             quantidadeItens={quantidadeTotal}
             selecionavel

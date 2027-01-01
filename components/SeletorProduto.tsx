@@ -12,7 +12,7 @@ import { nomeDaCorParaExibir } from "@/lib/coresFiltro";
 import CalculoFrete from "@/components/CalculoFrete";
 import AvisoEstoque from "@/components/AvisoEstoque";
 import { GarantiasCompra, LinhaFinalConfianca } from "@/components/LinhasConfianca";
-import { campanhaSiteInteiroAtiva, FRETE_PAC_CAMPANHA, percentualDaMarca, RELAMPAGO_POSTAGEM } from "@/lib/relampago";
+import { campanhaSiteInteiroAtiva, FRETE_PAC_CAMPANHA, percentualDaMarca } from "@/lib/relampago";
 import { rastrearVisualizarProduto } from "@/lib/tracking";
 import { mensagemNatal } from "@/lib/natal";
 import { limiarFreteGratis } from "@/lib/campanha";
@@ -157,8 +157,8 @@ export default function SeletorProduto({
       : "Enviamos para todo o Brasil";
   const parcelasSelo = parcelasMaximasProduto(naCor);
   // 31/12/2026: terceira garantia abaixo dos botoes (GarantiasCompra). Na campanha de site inteiro,
-  // PAC fixo e a data de postagem de verdade (loja fechada ate' segunda); fora dela, o frete normal.
-  const linhaFrete = campanhaSiteInteiroAtiva() ? `PAC R$ ${FRETE_PAC_CAMPANHA} para todo o Brasil · ${RELAMPAGO_POSTAGEM}` : textoSeloFrete;
+  // PAC fixo; fora dela, o frete normal. 01/01/2027 (Brunno): sem a data de postagem.
+  const linhaFrete = campanhaSiteInteiroAtiva() ? `PAC R$ ${FRETE_PAC_CAMPANHA} para todo o Brasil` : textoSeloFrete;
   useEffect(() => {
     setTemTabelaMedidas(!!document.getElementById("tabela-de-medidas"));
   }, []);

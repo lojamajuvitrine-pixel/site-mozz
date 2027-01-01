@@ -32,8 +32,6 @@ export const FRETE_PAC_CAMPANHA = 20;
 // 31/12/2026 14h07 (Brunno): PAC SEMPRE R$ 20, mesmo quando o frete real e' menor. SEDEX pelo
 // valor real quando passa de R$ 20; quando o real e' R$ 20 ou menos, cobra R$ 30.
 export const SEDEX_MINIMO_CAMPANHA = 30;
-// A loja fisica fecha em 31/12 e reabre na segunda: pedido feito na campanha e' postado em 04/01.
-export const RELAMPAGO_POSTAGEM = "postagem na segunda, 04/01";
 export const RELAMPAGO_FAIXA_FOXTON = "Foxton 60% off até sábado, 12h · Reserva 60% off";
 export const RELAMPAGO_FAIXA = "50% off · Reserva 60% off · até domingo · PAC R$ 20";
 
