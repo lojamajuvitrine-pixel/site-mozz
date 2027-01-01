@@ -259,13 +259,13 @@ export async function calcularFrete(cepDestino: string, quantidadeItens: number)
   return comSedex({ ...escolhida, preco: campanhaSiteInteiroAtiva() ? FRETE_PAC_CAMPANHA : Math.min(escolhida.preco, FRETE_FIXO_REAIS) });
 }
 
-// Texto do prazo (01/01/2027, Brunno: destacar o minimo). "ate'" so' vale com o prazo maximo, por
-// isso o minimo entra como "a partir de" e o maximo continua ao lado.
+// Texto do prazo (01/01/2027, Brunno: destacar o minimo). Entra como "a partir de", nunca "ate'",
+// porque os Correios podem levar mais. O maximo saiu da tela a pedido do Brunno.
 export function textoPrazo(opcao: { prazoDias: number; prazoMinimoDias?: number }): string {
   const max = opcao.prazoDias;
   const min = opcao.prazoMinimoDias ?? 0;
   const dias = (n: number) => `${n} ${n === 1 ? "dia útil" : "dias úteis"}`;
-  return min > 0 && min < max ? `a partir de ${dias(min)} (até ${max})` : `até ${dias(max)}`;
+  return min > 0 && min < max ? `a partir de ${dias(min)}` : `prazo de ${dias(max)}`;
 }
 
 export function ehSedex(opcao: { servico: string }): boolean {
