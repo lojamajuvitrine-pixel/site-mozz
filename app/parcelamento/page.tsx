@@ -1,15 +1,43 @@
 import type { Metadata } from "next";
+import { campanhaSiteInteiroAtiva, PARCELAS_CAMPANHA } from "@/lib/relampago";
 
 // Pagina de formas de parcelamento - conteudo baseado no que ja aparecia (resumido) no
 // rodape (ver components/Footer.tsx), agora com uma pagina propria linkada em Politicas -
 // parte da reestruturacao do rodape em colunas pedida pelo Brunno em 31/08/2026, inspirada
 // no rodape da Foxton.
-export const metadata: Metadata = {
-  title: "Formas de parcelamento",
-  description: "Como pagar na MOZZ: cartão de crédito em até 10x sem juros (peças em promoção: até 5x) ou Pix."
-};
+// A pagina muda sozinha quando o sale acaba (01/01/2027, 19h, aprovado pelo Brunno).
+export const revalidate = 300;
+
+export function generateMetadata(): Metadata {
+  return {
+    title: "Formas de parcelamento",
+    description: campanhaSiteInteiroAtiva()
+      ? `Como pagar na MOZZ: cartão de crédito em até ${PARCELAS_CAMPANHA}x ou Pix.`
+      : "Como pagar na MOZZ: cartão de crédito em até 10x sem juros (peças em promoção: até 5x) ou Pix."
+  };
+}
 
 export default function PaginaParcelamento() {
+  if (campanhaSiteInteiroAtiva()) {
+    return (
+      <section className="py-8 max-w-2xl">
+        <p className="font-serif text-3xl mb-6">Formas de parcelamento</p>
+        <div className="space-y-5 text-[14.5px] text-mozz-black/80 leading-relaxed">
+          <div>
+            <p className="text-mozz-black font-medium mb-1">Cartão de crédito</p>
+            <p>
+              Em até {PARCELAS_CAMPANHA}x, com os juros do cartão a partir de 2x. À vista, sem acréscimo. O pagamento
+              é feito na página segura da InfinitePay.
+            </p>
+          </div>
+          <div>
+            <p className="text-mozz-black font-medium mb-1">Pix</p>
+            <p>Pagamento à vista, com confirmação normalmente imediata.</p>
+          </div>
+        </div>
+      </section>
+    );
+  }
   return (
     <section className="py-8 max-w-2xl">
       <p className="font-serif text-3xl mb-6">Formas de parcelamento</p>
