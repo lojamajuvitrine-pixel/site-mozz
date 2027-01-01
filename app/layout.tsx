@@ -15,21 +15,25 @@ import FaixaCupom from "@/components/FaixaCupom";
 import { CartProvider } from "@/lib/cart-context";
 import { FavoritosProvider } from "@/lib/favoritos-context";
 import { SITE_URL } from "@/lib/site";
+import { campanhaSiteInteiroAtiva, DESCRICAO_SALE } from "@/lib/relampago";
 
-export const metadata: Metadata = {
+export function generateMetadata(): Metadata {
+  const sale = campanhaSiteInteiroAtiva();
+  return {
   metadataBase: new URL(SITE_URL),
   title: {
     default: "MOZZ — Animale, NV, Farm, Reserva e Foxton em um só lugar",
     template: "%s | MOZZ"
   },
-  description:
-    "Revenda oficial de Animale, NV, Farm, Reserva e Foxton. Até 10x sem juros, troca em 30 dias e frete para todo o Brasil.",
+  description: sale
+    ? DESCRICAO_SALE
+    : "Revenda oficial de Animale, NV, Farm, Reserva e Foxton. Até 10x sem juros, troca em 30 dias e frete para todo o Brasil.",
   openGraph: {
     type: "website",
     locale: "pt_BR",
     siteName: "MOZZ",
     title: "MOZZ — Animale, NV, Farm, Reserva e Foxton em um só lugar",
-    description: "Loja multimarcas com peças da Animale, NV, Farm, Reserva e Foxton."
+    description: sale ? DESCRICAO_SALE : "Loja multimarcas com peças da Animale, NV, Farm, Reserva e Foxton."
   },
   robots: { index: true, follow: true },
   verification: {
@@ -38,7 +42,8 @@ export const metadata: Metadata = {
       "msvalidate.01": "049633D0464FBABF78460A7D6239ED4C",
     },
   }
-};
+  };
+}
 
 const metaPixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID;
 const googleAnalyticsId = process.env.NEXT_PUBLIC_GA_ID;

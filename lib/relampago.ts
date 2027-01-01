@@ -30,6 +30,9 @@ export const RELAMPAGO_MARCAS_FORA = new Set(["Huawei"]);
 export const RELAMPAGO_SITE_INTEIRO = true;
 // 01/01/2027, 19h (Brunno): no sale o cartao e' pela InfinitePay, com juros, em ate' 12x.
 export const PARCELAS_CAMPANHA = 12;
+// Descricao do site no Google e no link do WhatsApp (01/01/2027, 19h08, aprovada pelo Brunno).
+export const DESCRICAO_SALE =
+  "Sale de Virada até domingo: 50% off, com Reserva e Foxton a 60% off. Revenda oficial, PAC por R$ 20 e primeira troca grátis em até 30 dias.";
 export const FRETE_PAC_CAMPANHA = 20;
 // 31/12/2026 14h07 (Brunno): PAC SEMPRE R$ 20, mesmo quando o frete real e' menor. SEDEX pelo
 // valor real quando passa de R$ 20; quando o real e' R$ 20 ou menos, cobra R$ 30.

@@ -15,7 +15,7 @@ import { avisoNatal, blackNovemberAtiva, natalAtivo, reveillonAtivo, PROMO_FOXTO
 import FaixaBlackFriday from "@/components/FaixaBlackFriday";
 import EntradaMozz from "@/components/EntradaMozz";
 import HeroVirada from "@/components/HeroVirada";
-import { campanhaSiteInteiroAtiva } from "@/lib/relampago";
+import { campanhaSiteInteiroAtiva, DESCRICAO_SALE } from "@/lib/relampago";
 import { SITE_URL as siteUrl } from "@/lib/site";
 
 export const revalidate = 30;
@@ -31,7 +31,7 @@ export async function generateMetadata(): Promise<Metadata> {
       locale: "pt_BR",
       siteName: "MOZZ",
       title: "MOZZ — Animale, NV, Farm, Reserva e Foxton em um só lugar",
-      description: "Loja multimarcas com peças da Animale, NV, Farm, Reserva e Foxton.",
+      description: campanhaSiteInteiroAtiva() ? DESCRICAO_SALE : "Loja multimarcas com peças da Animale, NV, Farm, Reserva e Foxton.",
       images: imagemDestaque ? [`${siteUrl}${imagemDestaque}`] : undefined
     }
   };
