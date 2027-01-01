@@ -1,12 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import CartaoJoia, { FotoJoia } from "@/components/CartaoJoia";
-import { JOIAS, PEDRAS_JOIA, TIPOS_JOIA, type Joia } from "@/lib/joias";
+import CartaoJoia from "@/components/CartaoJoia";
+import { JOIAS, PEDRAS_JOIA, TIPOS_JOIA } from "@/lib/joias";
 
-// foto de cada tipo: a primeira joia do tipo na ordem da vitrine
-const CAPA_DO_TIPO: [string, Joia | undefined][] = TIPOS_JOIA.map((tipo) => [tipo, JOIAS.find((j) => j.tipo === tipo)]);
-
+// 01/01/2027 (Brunno): sem o bloco "Compre por tipo" - o tipo ja' se escolhe no menu do topo.
 export default function VitrineJoias() {
   const [tipo, setTipo] = useState<string | null>(null);
   const [pedra, setPedra] = useState<string | null>(null);
@@ -17,7 +15,7 @@ export default function VitrineJoias() {
     if (pedido && TIPOS_JOIA.includes(pedido)) setTipo(pedido);
     // menu do topo das joias (components/Mundos.tsx), com a vitrine ja' aberta
     const aoEscolher = (evento: Event) => {
-      setTipo((evento as CustomEvent<string>).detail);
+      setTipo((evento as CustomEvent<string | null>).detail);
       setPedra(null);
     };
     window.addEventListener("joias-tipo", aoEscolher);
@@ -29,24 +27,6 @@ export default function VitrineJoias() {
 
   return (
     <>
-      <section className="mt-10 md:mt-14">
-        <h2 className="font-serif text-2xl md:text-3xl mb-5">Compre por tipo</h2>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-          {CAPA_DO_TIPO.map(([nome, capa]) => (
-            <button
-              key={nome}
-              type="button"
-              aria-pressed={tipo === nome}
-              onClick={() => setTipo(tipo === nome ? null : nome)}
-              className={`bg-[#F5F2EA] pb-4 ${tipo === nome ? "ring-2 ring-[#9A7424]" : ""}`}
-            >
-              {capa && <FotoJoia joia={capa} sizes="(min-width: 768px) 25vw, 50vw" />}
-              <span className="block mt-3.5 px-2 text-[15px] font-semibold leading-snug">{nome}</span>
-            </button>
-          ))}
-        </div>
-      </section>
-
       <section id="pecas" className="mt-10 md:mt-16 scroll-mt-48">
         <h2 className="font-serif text-2xl md:text-3xl">Peças</h2>
         <div role="group" aria-label="Filtrar por pedra" className="flex flex-wrap gap-2 mt-4">
@@ -72,8 +52,9 @@ export default function VitrineJoias() {
             <button
               type="button"
               onClick={() => {
-                setTipo(null);
-                setPedra(null);
+                window.history.replaceState(null, "", "/joias");
+                // avisa a vitrine e o menu do topo ao mesmo tempo
+                window.dispatchEvent(new CustomEvent("joias-tipo", { detail: null }));
               }}
               className="min-h-[44px] font-semibold underline underline-offset-4"
             >

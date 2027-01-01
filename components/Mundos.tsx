@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { TIPOS_JOIA } from "@/lib/joias";
@@ -46,6 +47,14 @@ function TrocaMundo({ joias }: { joias: boolean }) {
 
 function TopoJoias() {
   const caminho = usePathname();
+  const [ativo, setAtivo] = useState<string | null>(null);
+  // marca no menu o tipo que a vitrine esta' mostrando
+  useEffect(() => {
+    setAtivo(caminho === "/joias" ? new URLSearchParams(window.location.search).get("tipo") : null);
+    const aoEscolher = (evento: Event) => setAtivo((evento as CustomEvent<string | null>).detail);
+    window.addEventListener("joias-tipo", aoEscolher);
+    return () => window.removeEventListener("joias-tipo", aoEscolher);
+  }, [caminho]);
   // ja' na vitrine: filtra na hora, sem recarregar a pagina
   function escolher(evento: React.MouseEvent, tipo: string) {
     if (caminho !== "/joias") return;
@@ -64,7 +73,7 @@ function TopoJoias() {
         </Link>
         <nav aria-label="Menu de joias" className="flex justify-center gap-6 md:gap-9 text-[15px] font-semibold">
           {MENU_JOIAS.map((m) => (
-            <a key={m.rotulo} href={linkTipo(m.tipo)} onClick={(e) => escolher(e, m.tipo)} className="min-h-[44px] flex items-center hover:text-[#7A5A17]">
+            <a key={m.rotulo} href={linkTipo(m.tipo)} onClick={(e) => escolher(e, m.tipo)} aria-current={ativo === m.tipo ? "true" : undefined} className={`min-h-[44px] flex items-center border-b-2 hover:text-[#7A5A17] ${ativo === m.tipo ? "border-[#9A7424] text-[#7A5A17]" : "border-transparent"}`}>
               {m.rotulo}
             </a>
           ))}
