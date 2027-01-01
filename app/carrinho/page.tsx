@@ -145,6 +145,19 @@ export default function PaginaCarrinho() {
   const [carregando, setCarregando] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
 
+  // 01/01/2027: teste do pagamento pela InfinitePay. Abrir a sacola uma vez com
+  // ?pagamento=infinitepay liga o teste NESTE navegador (fica guardado, mesmo saindo da pagina);
+  // ?pagamento=normal desliga. Quem nunca abriu esse endereco nao ve nada diferente.
+  useEffect(() => {
+    try {
+      const valor = new URLSearchParams(window.location.search).get("pagamento");
+      if (valor === "infinitepay") window.localStorage.setItem("mozz_teste_pagamento", "infinitepay");
+      if (valor === "normal") window.localStorage.removeItem("mozz_teste_pagamento");
+    } catch {
+      // sem acesso ao armazenamento do navegador: o teste so' vale com o endereco aberto
+    }
+  }, []);
+
   // Estoque de agora (07/11/2026): ao abrir o carrinho, confere quantas unidades tem de cada peca
   // (app/api/estoque/conferir) - peca que esgotou sai, quantidade acima do estoque e' ajustada, e a
   // cliente ve o aviso. Roda uma vez por visita ao carrinho.

@@ -155,7 +155,10 @@ export default function PagamentoNoSite({
   useEffect(() => {
     if (CARTAO_PELA_INFINITEPAY) return;
     try {
-      if (new URLSearchParams(window.location.search).get("pagamento") === "infinitepay") setInfinitepay(true);
+      const naUrl = new URLSearchParams(window.location.search).get("pagamento");
+      // guardado pela sacola (app/carrinho/page.tsx) quando o endereco de teste foi aberto antes
+      const guardado = window.localStorage.getItem("mozz_teste_pagamento");
+      if (naUrl === "infinitepay" || (naUrl !== "normal" && guardado === "infinitepay")) setInfinitepay(true);
     } catch {
       // sem acesso a' URL: segue no caminho normal
     }
