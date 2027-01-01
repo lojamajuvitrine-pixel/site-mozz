@@ -4,6 +4,7 @@ import { lerOrigemVisita } from "@/lib/origemVisita";
 import { limiteDoItem, useCart } from "@/lib/cart-context";
 import { nomeDaCorParaExibir } from "@/lib/coresFiltro";
 import { idVarianteProduto } from "@/lib/produtos";
+import { LEVE3_MINIMO, LEVE3_PERCENTUAL } from "@/lib/leve3Reserva";
 import {
   formatarPreco,
   calcularParcelamento,
@@ -141,7 +142,7 @@ function CabecalhoEtapa({
 }
 
 export default function PaginaCarrinho() {
-  const { itens, remover, atualizarQuantidade, sincronizarEstoque, total } = useCart();
+  const { itens, remover, atualizarQuantidade, sincronizarEstoque, total, leve3 } = useCart();
   const [carregando, setCarregando] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
 
@@ -668,6 +669,24 @@ export default function PaginaCarrinho() {
       {avisosEstoque.length > 0 && (
         <div className="mt-4">
           <AvisosEstoque avisos={avisosEstoque} />
+        </div>
+      )}
+      {leve3.pecas > 0 && (
+        <div className="mt-4 border border-black/15 bg-mozz-stone px-4 py-3 text-[14.5px]">
+          {leve3.pecas >= LEVE3_MINIMO ? (
+            <p className="font-semibold">
+              Mais {LEVE3_PERCENTUAL}% nas peças Reserva: -R$ {leve3.economia.toLocaleString("pt-BR")}{" "}
+              <span className="font-normal text-mozz-gray">(já descontado)</span>
+            </p>
+          ) : (
+            <p>
+              {leve3.pecas === LEVE3_MINIMO - 1 ? "Falta 1 peça" : `Faltam ${LEVE3_MINIMO - leve3.pecas} peças`} Reserva para ganhar mais{" "}
+              {LEVE3_PERCENTUAL}%.{" "}
+              <Link href="/marca/reserva" className="font-semibold underline underline-offset-2">
+                Ver peças Reserva
+              </Link>
+            </p>
+          )}
         </div>
       )}
       <div className="divide-y divide-black/10 mt-6">

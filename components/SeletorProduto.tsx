@@ -14,6 +14,7 @@ import AvisoEstoque from "@/components/AvisoEstoque";
 import { GarantiasCompra, LinhaFinalConfianca } from "@/components/LinhasConfianca";
 import { campanhaSiteInteiroAtiva, foxton60Ativa, FRETE_PAC_CAMPANHA, percentualDaMarca } from "@/lib/relampago";
 import { rastrearVisualizarProduto } from "@/lib/tracking";
+import { LEVE3_MINIMO, LEVE3_PERCENTUAL, participaLeve3 } from "@/lib/leve3Reserva";
 import { mensagemNatal } from "@/lib/natal";
 import { limiarFreteGratis } from "@/lib/campanha";
 import { freteGratisSuspensoNaBlack } from "@/lib/blackFridayDatas";
@@ -434,6 +435,13 @@ export default function SeletorProduto({
         )}
         {produto.blackFriday && (
           <p className="text-[13px] text-mozz-gray mt-1">Preço de Black: o valor já é o mesmo no Pix e no cartão.</p>
+        )}
+        {participaLeve3(produto) && (
+          <p className="text-[14px] font-semibold mt-1.5">
+            <Link href="/marca/reserva" className="underline underline-offset-2">
+              Leve {LEVE3_MINIMO} peças Reserva e ganhe mais {LEVE3_PERCENTUAL}%
+            </Link>
+          </p>
         )}
         {naCor.relampago && (
           <p className="text-[13px] text-mozz-gray mt-1">{produto.marca === "Foxton" && foxton60Ativa() ? "60% off até sábado, 12h" : "Até domingo, 23h59"} · no Pix ou parcelado no cartão, com juros</p>

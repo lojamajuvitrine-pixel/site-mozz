@@ -24,6 +24,7 @@ import {
 } from "@/lib/produtos";
 import { carregarEstoqueAoVivo } from "@/lib/estoqueAoVivo";
 import { validarCupom } from "@/lib/cupom";
+import { aplicarLeve3 } from "@/lib/leve3Reserva";
 import { limiarFreteGratis } from "@/lib/campanha";
 import { validarCpf } from "@/lib/cpf";
 import { calcularFrete, cepDeReserva, ehEntregaExpressa, ehRetirada, ehSedex, FRETE_ENTREGA_EXPRESSA, precoSedexComFreteGratis } from "@/lib/frete";
@@ -225,7 +226,7 @@ async function prepararPedido(
   await carregarEstoqueAoVivo(true);
   // Acesso antecipado da Black Friday: quem abriu o link paga o preco Black ja' as 21h de 26/11.
   const acessoVip = temAcessoVipBlackFriday();
-  const itensValidados = await Promise.all(
+  const itensNoPrecoDoSite = await Promise.all(
     itens.map(async (item) => {
       // preco por cor (19/12/2026): o preco cobrado e' o da COR escolhida, lido agora do catalogo
       const produtoDoCatalogo = await buscarProduto(item.produto.id, { acessoVip });
@@ -251,6 +252,12 @@ async function prepararPedido(
       }
       return { item, produtoReal };
     })
+  );
+  // "Leve 3 peças Reserva e ganhe mais 15%": mesma conta da sacola (lib/leve3Reserva.ts)
+  const { linhas: itensValidados } = aplicarLeve3(
+    itensNoPrecoDoSite,
+    ({ item, produtoReal }) => ({ produto: produtoReal, quantidade: item.quantidade }),
+    (linha, produtoReal) => ({ ...linha, produtoReal })
   );
 
   // O desconto do cupom (se houver) e' revalidado aqui no servidor - nunca confia no valor

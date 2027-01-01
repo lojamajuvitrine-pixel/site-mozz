@@ -3,6 +3,7 @@
 import { createContext, useContext, useEffect, useState, ReactNode } from "react";
 import { estoqueDaVariante, idVarianteProduto, produtoNaCor, type Produto } from "@/lib/produtos";
 import { rastrearAdicionarAoCarrinho } from "@/lib/tracking";
+import { aplicarLeve3 } from "@/lib/leve3Reserva";
 
 // maximo = quantas unidades tem no estoque dessa cor/tamanho, conferido quando a cliente abre o
 // carrinho (ver sincronizarEstoque abaixo e app/api/estoque/conferir) - sem ele, vale o estoque que
@@ -33,6 +34,8 @@ type CartContextType = {
   // "produtos" (opcional) traz a peca com o preco de agora - a sacola troca o preco guardado
   sincronizarEstoque: (disponivel: Record<string, number | null>, produtos?: Record<string, Produto>) => string[];
   total: number;
+  // "Leve 3 peças Reserva": quantas pecas participam e quanto ja' saiu do preco (lib/leve3Reserva.ts)
+  leve3: { pecas: number; economia: number };
 };
 
 const CartContext = createContext<CartContextType | null>(null);
@@ -159,10 +162,16 @@ export function CartProvider({ children }: { children: ReactNode }) {
     setItens([]);
   }
 
-  const total = itens.reduce((soma, i) => soma + i.produto.preco * i.quantidade, 0);
+  // O estado guarda o preco do site; quem usa a sacola recebe ja' com a oferta "leve 3" aplicada.
+  const { linhas: itensComOferta, pecas, economia } = aplicarLeve3(
+    itens,
+    (i) => i,
+    (i, produto) => ({ ...i, produto })
+  );
+  const total = itensComOferta.reduce((soma, i) => soma + i.produto.preco * i.quantidade, 0);
 
   return (
-    <CartContext.Provider value={{ itens, adicionar, remover, atualizarQuantidade, limpar, sincronizarEstoque, total }}>
+    <CartContext.Provider value={{ itens: itensComOferta, adicionar, remover, atualizarQuantidade, limpar, sincronizarEstoque, total, leve3: { pecas, economia } }}>
       {children}
     </CartContext.Provider>
   );
