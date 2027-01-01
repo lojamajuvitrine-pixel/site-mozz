@@ -31254,7 +31254,7 @@
     "id": "16710501215",
     "nome": "Vestido Emily",
     "marca": "NV",
-    "preco": 789,
+    "preco": 0,
     "novo": true,
     "descricao": "",
     "cores": [
@@ -34165,10 +34165,9 @@
           "GG"
         ],
         "tamanhosDisponiveis": [
-          "P",
-          "M",
+          "GG",
           "G",
-          "GG"
+          "P"
         ]
       },
       {
@@ -37487,7 +37486,6 @@
           "M"
         ],
         "tamanhosDisponiveis": [
-          "P",
           "M"
         ]
       }
@@ -38360,8 +38358,7 @@
           "42"
         ],
         "tamanhosDisponiveis": [
-          "40",
-          "42"
+          "40"
         ]
       }
     ],
