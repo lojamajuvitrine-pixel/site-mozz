@@ -675,15 +675,15 @@ export default function PaginaCarrinho() {
         <div className="mt-4 border border-black/15 bg-mozz-stone px-4 py-3 text-[14.5px]">
           {leve3.pecas >= LEVE3_MINIMO ? (
             <p className="font-semibold">
-              Mais {LEVE3_PERCENTUAL}% nas peças Reserva: -R$ {leve3.economia.toLocaleString("pt-BR")}{" "}
+              Mais {LEVE3_PERCENTUAL}% nas peças Foxton e Reserva: -R$ {leve3.economia.toLocaleString("pt-BR")}{" "}
               <span className="font-normal text-mozz-gray">(já descontado)</span>
             </p>
           ) : (
             <p>
-              {leve3.pecas === LEVE3_MINIMO - 1 ? "Falta 1 peça" : `Faltam ${LEVE3_MINIMO - leve3.pecas} peças`} Reserva para ganhar mais{" "}
+              {leve3.pecas === LEVE3_MINIMO - 1 ? "Falta 1 peça" : `Faltam ${LEVE3_MINIMO - leve3.pecas} peças`} Foxton ou Reserva para ganhar mais{" "}
               {LEVE3_PERCENTUAL}%.{" "}
-              <Link href="/marca/reserva" className="font-semibold underline underline-offset-2">
-                Ver peças Reserva
+              <Link href="/relampago?para=masculino" className="font-semibold underline underline-offset-2">
+                Ver as peças
               </Link>
             </p>
           )}

@@ -8,10 +8,11 @@ import { campanhaSiteInteiroAtiva } from "@/lib/relampago";
 
 export const LEVE3_MINIMO = 3;
 export const LEVE3_PERCENTUAL = 15;
-const LEVE3_MARCA = "Reserva";
+// 01/01/2027, 16h14 (Brunno): a Foxton entrou. As duas marcas somam juntas para chegar a 3.
+const LEVE3_MARCAS = new Set<string>(["Reserva", "Foxton"]);
 
 export function participaLeve3(produto: Pick<Produto, "marca">): boolean {
-  return campanhaSiteInteiroAtiva() && produto.marca === LEVE3_MARCA;
+  return campanhaSiteInteiroAtiva() && LEVE3_MARCAS.has(produto.marca);
 }
 
 export function precoLeve3(preco: number): number {

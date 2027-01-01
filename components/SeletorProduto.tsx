@@ -438,8 +438,8 @@ export default function SeletorProduto({
         )}
         {participaLeve3(produto) && (
           <p className="text-[14px] font-semibold mt-1.5">
-            <Link href="/marca/reserva" className="underline underline-offset-2">
-              Leve {LEVE3_MINIMO} peças Reserva e ganhe mais {LEVE3_PERCENTUAL}%
+            <Link href="/relampago?para=masculino" className="underline underline-offset-2">
+              Leve {LEVE3_MINIMO} peças Foxton ou Reserva e ganhe mais {LEVE3_PERCENTUAL}%
             </Link>
           </p>
         )}
