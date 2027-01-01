@@ -120,7 +120,10 @@ const CARTAO_NO_SITE = true;
 // nas vendas por link. Enquanto estiver false, so' aparece para quem abre a sacola com
 // ?pagamento=infinitepay - e' o teste do Brunno antes de abrir para as clientes. Com true, vale
 // para todo mundo e o formulario de cartao do Mercado Pago deixa de aparecer.
-const CARTAO_PELA_INFINITEPAY = false;
+// 01/01/2027 11h21 (Brunno: "pode ligar para todos os clientes"): ligado. No teste dele, o cartao
+// foi recusado no formulario do Mercado Pago as 11h14 (12a recusa em 12 tentativas desde 26/12) e
+// aprovado pela InfinitePay as 11h17, com pedido criado no Bling e no painel.
+const CARTAO_PELA_INFINITEPAY = true;
 
 export default function PagamentoNoSite({
   corpoPedido,
@@ -550,7 +553,10 @@ export default function PagamentoNoSite({
       {aba === "cartao" && infinitepay && (
         <div>
           <p className="text-[14.5px] font-semibold">O cartão é pago na página segura da InfinitePay.</p>
-          <p className="text-[13.5px] text-mozz-gray mt-1">Você escolhe as parcelas lá e volta para o site ao terminar.</p>
+          <p className="text-[13.5px] text-mozz-gray mt-1">
+            À vista ou em até 12x. O valor final, com a taxa do cartão quando houver, aparece lá antes de você
+            confirmar. No Pix não tem acréscimo.
+          </p>
           <button
             onClick={onPagarNaInfinitePay}
             disabled={redirecionando || !pronto}

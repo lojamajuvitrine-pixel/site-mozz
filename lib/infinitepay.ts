@@ -15,7 +15,15 @@
 //     'pedidos', e-mail. A pagina de volta da cliente chama a mesma conferencia
 //     (/api/infinitepay/conferir), para o pedido sair mesmo se o aviso atrasar.
 //
-// Nao usa chave nem senha: so' a InfiniteTag da conta (identificador publico, sem o "$").
+// Sem chave, so' com a InfiniteTag da conta (identificador publico, sem o "$"), o link ja' funciona
+// e a taxa do cartao vai toda para quem compra (teste de 01/01/2027: pedido de R$ 79 pago a R$ 82,47
+// no credito a' vista).
+//
+// 01/01/2027 (Brunno, seguindo a orientacao da InfinitePay): a loja assume a taxa do cartao A' VISTA
+// e quem parcela paga a diferenca. Isso e' o campo options.assured_installments = 1, que a
+// InfinitePay so' aceita com a chave da conta (cabecalho X-Api-Key). A chave NUNCA fica no codigo:
+// o Brunno cadastra a variavel INFINITEPAY_API_KEY na Vercel. Enquanto ela nao existir, o link sai
+// sem options, como no teste.
 import { createClient } from "@supabase/supabase-js";
 import {
   ErroValidacaoPedido,
@@ -91,11 +99,14 @@ export async function criarLinkInfinitePay(
   if (erroGravar) throw new Error(`InfinitePay: nao gravou o pedido a espera de pagamento (${erroGravar.message})`);
 
   const end = pedido.pedidoMetadata.endereco;
+  const chaveApi = (process.env.INFINITEPAY_API_KEY ?? "").trim();
   const resposta = await fetch(`${API}/links`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", ...(chaveApi ? { "X-Api-Key": chaveApi } : {}) },
     body: JSON.stringify({
       handle: conta,
+      // so' com a chave: a loja assume a taxa ate' 1x; do parcelado em diante, quem compra paga
+      ...(chaveApi ? { options: { assured_installments: 1, payment_methods_enabled: ["credit_card", "pix"] } } : {}),
       order_nsu: numeroPedido,
       redirect_url: `${urlSite()}/checkout/infinitepay`,
       webhook_url: `${urlSite()}/api/infinitepay/webhook`,
