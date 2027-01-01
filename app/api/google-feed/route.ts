@@ -72,6 +72,11 @@ const COLUNAS = [
 // anuncios do Shopping (continua no Google gratis e no site). "null" = qualquer cor da peca.
 // So' vale enquanto a cor tiver 1 tamanho: se repor e passar de 2, volta sozinha pros anuncios.
 const SEM_ANUNCIO_1_TAMANHO: Record<string, string[] | null> = {
+  // 01/01/2027 (Brunno aprovou 13h44): Farm com um tamanho so', muito clique e nenhuma venda no sale
+  "16749305291": null, // Vestido Alcinha Tule Floral Maite (so' G)
+  "16747064583": null, // Vestido Cropped Luz do Luar (so' P)
+  "16707610483": null, // Macaquinho Jardim Real E (so' M)
+  "16754636899": null, // Vestido Longo Ombro So Listras Nana (so' M)
   "16454787788": ["vinho", "esmeralda", "marinho", "militar", "preto"],
   "16705680653": null,
   "16739164706": null,
