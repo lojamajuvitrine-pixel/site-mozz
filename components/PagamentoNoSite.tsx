@@ -648,7 +648,8 @@ export default function PagamentoNoSite({
       {erro && <p className="text-[13.5px] text-red-600 mt-3">{erro}</p>}
       {erroBanco && !erro && <p className="text-[13.5px] text-red-600 mt-3">{erroBanco}</p>}
 
-      {!recusa && (CARTAO_NO_SITE || aba !== "cartao") && (
+      {/* 01/01/2027, 19h (Brunno): sem este atalho enquanto o cartao e' pela InfinitePay. */}
+      {!CARTAO_PELA_INFINITEPAY && !recusa && (CARTAO_NO_SITE || aba !== "cartao") && (
         <button
           onClick={onPagarNoMercadoPago}
           disabled={redirecionando}

@@ -28,6 +28,8 @@ export function percentualDaMarca(marca?: string, agora: Date = new Date()): num
 }
 export const RELAMPAGO_MARCAS_FORA = new Set(["Huawei"]);
 export const RELAMPAGO_SITE_INTEIRO = true;
+// 01/01/2027, 19h (Brunno): no sale o cartao e' pela InfinitePay, com juros, em ate' 12x.
+export const PARCELAS_CAMPANHA = 12;
 export const FRETE_PAC_CAMPANHA = 20;
 // 31/12/2026 14h07 (Brunno): PAC SEMPRE R$ 20, mesmo quando o frete real e' menor. SEDEX pelo
 // valor real quando passa de R$ 20; quando o real e' R$ 20 ou menos, cobra R$ 30.

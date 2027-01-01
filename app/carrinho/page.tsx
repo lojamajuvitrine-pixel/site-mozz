@@ -24,7 +24,7 @@ import Link from "next/link";
 import CalculoFrete, { type OpcaoFrete, type ConfigLojaFrete } from "@/components/CalculoFrete";
 import AvisoFreteGratis from "@/components/AvisoFreteGratis";
 import { ehEntregaExpressa, ehRetirada, ehSedex, precoSedexComFreteGratis, freteFixoAtual } from "@/lib/frete";
-import { campanhaSiteInteiroAtiva } from "@/lib/relampago";
+import { campanhaSiteInteiroAtiva, PARCELAS_CAMPANHA } from "@/lib/relampago";
 import { lerIdsGoogleAnalytics, rastrearIniciarCheckout } from "@/lib/tracking";
 import { limiarFreteGratis, nomeVitrinePromocional } from "@/lib/campanha";
 import { validarCpf, formatarCpf } from "@/lib/cpf";
@@ -853,7 +853,11 @@ export default function PaginaCarrinho() {
           <span>{mostraPixResumo ? "Total no cartão" : "Total"}</span>
           <span>{formatarPreco(totalCartaoResumo)}</span>
         </div>
-        {parcelasResumo && <p className="text-[12.5px] text-mozz-gray -mt-1.5">em até {parcelasResumo.parcelas}x {campanhaSiteInteiroAtiva() ? "no cartão, com juros" : "sem juros"}</p>}
+        {campanhaSiteInteiroAtiva() ? (
+          <p className="text-[12.5px] text-mozz-gray -mt-1.5">em até {PARCELAS_CAMPANHA}x no cartão, com juros</p>
+        ) : (
+          parcelasResumo && <p className="text-[12.5px] text-mozz-gray -mt-1.5">em até {parcelasResumo.parcelas}x sem juros</p>
+        )}
         {!freteSelecionado && (
           <p className="text-[12.5px] text-mozz-gray">SEDEX e retirada na loja aparecem na etapa de entrega.</p>
         )}
