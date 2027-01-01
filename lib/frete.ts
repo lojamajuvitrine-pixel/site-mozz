@@ -52,6 +52,8 @@ export type OpcaoFrete = {
   transportadora: string;
   preco: number;
   prazoDias: number;
+  // menor prazo da faixa informada pelo Melhor Envio para o CEP (01/01/2027) - so' quando existe
+  prazoMinimoDias?: number;
   // id numerico do SERVICO no Melhor Envio (ex: 1 = PAC, 2 = SEDEX) - undefined pra retirada
   // na loja (FRETE_RETIRADA, nao vem do Melhor Envio). Necessario pra comprar a etiqueta
   // depois (POST /me/cart usa esse id, nao o nome) - ver lib/melhorEnvio.ts.
@@ -164,6 +166,7 @@ type RespostaMelhorEnvio = Array<{
   name?: string;
   price?: string;
   delivery_time?: number;
+  delivery_range?: { min?: number; max?: number };
   company?: { name?: string };
   error?: string;
 }>;
@@ -223,6 +226,7 @@ export async function calcularFrete(cepDestino: string, quantidadeItens: number)
       transportadora: opcao.company?.name ?? "",
       preco: Number(opcao.price),
       prazoDias: opcao.delivery_time ?? 0,
+      prazoMinimoDias: opcao.delivery_range?.min,
       servicoId: opcao.id
     }));
 
@@ -253,6 +257,15 @@ export async function calcularFrete(cepDestino: string, quantidadeItens: number)
   // (na Black tambem). A diferenca para o PAC real e' bancada pela loja.
   // 31/12/2026 (Brunno): na campanha de site inteiro o PAC e' SEMPRE R$ 20, mesmo com frete real menor.
   return comSedex({ ...escolhida, preco: campanhaSiteInteiroAtiva() ? FRETE_PAC_CAMPANHA : Math.min(escolhida.preco, FRETE_FIXO_REAIS) });
+}
+
+// Texto do prazo (01/01/2027, Brunno: destacar o minimo). "ate'" so' vale com o prazo maximo, por
+// isso o minimo entra como "a partir de" e o maximo continua ao lado.
+export function textoPrazo(opcao: { prazoDias: number; prazoMinimoDias?: number }): string {
+  const max = opcao.prazoDias;
+  const min = opcao.prazoMinimoDias ?? 0;
+  const dias = (n: number) => `${n} ${n === 1 ? "dia útil" : "dias úteis"}`;
+  return min > 0 && min < max ? `a partir de ${dias(min)} (até ${max})` : `até ${dias(max)}`;
 }
 
 export function ehSedex(opcao: { servico: string }): boolean {

@@ -11,11 +11,12 @@ import {
   ehRetirada,
   ehSedex,
   precoSedexComFreteGratis,
-  previsaoEntregaExpressa
+  previsaoEntregaExpressa,
+  textoPrazo
 } from "@/lib/frete";
 import { chegaAntesDoNatal, chegaAntesDoReveillon, chegaEmJaneiro } from "@/lib/natal";
 
-export type OpcaoFrete = { servico: string; transportadora: string; preco: number; prazoDias: number; precoPac?: number; precoCheio?: number };
+export type OpcaoFrete = { servico: string; transportadora: string; preco: number; prazoDias: number; prazoMinimoDias?: number; precoPac?: number; precoCheio?: number };
 
 export type ConfigLojaFrete = {
   freteGratisAcimaDe: number | null;
@@ -217,7 +218,8 @@ export default function CalculoFrete({
         <fieldset className="mt-3">
           <legend className="text-[14px] font-medium mb-2">Precisa receber antes?</legend>
           <div className="divide-y divide-black/10 border border-black/10">
-            {opcoes.map((opcao) => {
+            {/* 01/01/2027 (Brunno): SEDEX primeiro na lista; o PAC continua pre-selecionado */}
+            {[...opcoes].sort((a, b) => Number(ehSedex(b)) - Number(ehSedex(a))).map((opcao) => {
               const selecionada =
                 opcaoSelecionada?.transportadora === opcao.transportadora && opcaoSelecionada?.servico === opcao.servico;
               const sedex = ehSedex(opcao);
@@ -239,9 +241,9 @@ export default function CalculoFrete({
                       }`}
                     />
                     <span>
-                      {sedex ? "Sim, quero receber mais rápido" : "Não, pode ser no prazo normal"}
+                      {sedex ? "Receba mais rápido" : "Econômico"}
                       <span className="block text-[12.5px] text-mozz-gray">
-                        {sedex ? "SEDEX" : "PAC"}, chega em até {opcao.prazoDias} dia(s) úteis
+                        {sedex ? "SEDEX" : "PAC"}, {textoPrazo(opcao)}
                       </span>
                       {/* Natal 2026: selo so' quando o prazo para esse CEP cabe ate' 23/12 */}
                       {sedex && chegaAntesDoNatal(opcao.prazoDias) && (
@@ -295,8 +297,8 @@ export default function CalculoFrete({
                     />
                   )}
                   {selecionavel
-                    ? `${opcao.transportadora} ${opcao.servico} · até ${opcao.prazoDias} dia(s) úteis`
-                    : `${ehSedex(opcao) ? "SEDEX" : "PAC"}: chega em até ${opcao.prazoDias} dia(s) úteis${chegaEmJaneiro(opcao.prazoDias) ? " · chega em janeiro, a tempo das férias" : ""}`}
+                    ? `${opcao.transportadora} ${opcao.servico} · ${textoPrazo(opcao)}`
+                    : `${ehSedex(opcao) ? "SEDEX" : "PAC"}: ${textoPrazo(opcao)}${chegaEmJaneiro(opcao.prazoDias) ? " · chega em janeiro, a tempo das férias" : ""}`}
                 </span>
                 {/* Na pagina do produto so' o prazo; o preco do PAC e do SEDEX aparece no carrinho (06/12/2026). */}
                 {selecionavel && <span>{freteGratisConquistado ? "Grátis" : formatarPreco(opcao.preco)}</span>}
