@@ -15400,9 +15400,8 @@
           "48"
         ],
         "tamanhosDisponiveis": [
-          "46",
-          "40",
-          "38"
+          "38",
+          "46"
         ]
       },
       {
@@ -16801,13 +16800,11 @@
           "44",
           "48"
         ],
-        "tamanhosDisponiveis": [
-          "38"
-        ]
+        "tamanhosDisponiveis": []
       }
     ],
     "imagem": "/produtos/16565853924--preto--0.jpg",
-    "temEstoque": true
+    "temEstoque": false
   },
   {
     "id": "16565848757",
@@ -16956,10 +16953,9 @@
           "48"
         ],
         "tamanhosDisponiveis": [
-          "46",
+          "38",
           "44",
-          "40",
-          "38"
+          "46"
         ]
       }
     ],
@@ -18437,9 +18433,7 @@
           "G",
           "GG"
         ],
-        "tamanhosDisponiveis": [
-          "P"
-        ]
+        "tamanhosDisponiveis": []
       },
       {
         "cor": "Esmeralda",
@@ -18546,9 +18540,7 @@
           "G",
           "GG"
         ],
-        "tamanhosDisponiveis": [
-          "P"
-        ]
+        "tamanhosDisponiveis": []
       },
       {
         "cor": "Cinza Lua",
@@ -18813,13 +18805,11 @@
           "42",
           "44"
         ],
-        "tamanhosDisponiveis": [
-          "44"
-        ]
+        "tamanhosDisponiveis": []
       }
     ],
     "imagem": "/produtos/16478886836--cinza-mescla--0.jpg",
-    "temEstoque": true
+    "temEstoque": false
   },
   {
     "id": "16475857636",
@@ -21103,7 +21093,6 @@
         ],
         "tamanhosDisponiveis": [
           "GG",
-          "M",
           "P"
         ]
       },
