@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import BannerLeve3 from "@/components/BannerLeve3";
 import GradeProdutos from "@/components/GradeProdutos";
 import { listarPorMarca } from "@/lib/produtos";
 import { notFound } from "next/navigation";
@@ -52,6 +53,7 @@ export default async function PaginaMarca({ params }: { params: { slug: string }
           {PROMO_FOXTON_PERCENTUAL}% off em toda a Foxton até 24/12, e {PROMO_FOXTON_PERCENTUAL_MAIOR}% nas camisetas M/M Logo e Suedine Pima Classic.
         </p>
       )}
+      <BannerLeve3 marca={nomeMarca} />
       <GradeProdutos produtos={produtos} />
     </section>
   );
