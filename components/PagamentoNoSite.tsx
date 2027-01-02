@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Elo, Mastercard, Pix as MarcaPix, Visa } from "react-svg-credit-card-payment-icons/icons/flat-rounded";
 import { formatarPreco } from "@/lib/formato";
 
 // Pagamento DENTRO do site (16/10/2026, pedido do Brunno - a suspeita era que a cliente
@@ -125,6 +126,11 @@ const CARTAO_NO_SITE = true;
 // aprovado pela InfinitePay as 11h17, com pedido criado no Bling e no painel.
 const CARTAO_PELA_INFINITEPAY = true;
 
+// 02/01/2027: linha "Apple Pay / Google Pay" na lista de pagamento. Ligada depois que o Brunno
+// conferiu no iPhone dele que o Apple Pay aparece na pagina da InfinitePay. Se ela deixar de
+// oferecer, troque para false e a linha some.
+const CARTEIRA_DIGITAL_CONFIRMADA = true;
+
 export default function PagamentoNoSite({
   corpoPedido,
   valorTotal,
@@ -152,7 +158,7 @@ export default function PagamentoNoSite({
   onPagarNaInfinitePay: () => void;
   redirecionando: boolean;
 }) {
-  const [aba, setAba] = useState<"pix" | "cartao">("pix");
+  const [aba, setAba] = useState<"pix" | "carteira" | "cartao">("pix");
   // cartao pela InfinitePay: para todos (constante acima) ou so' no teste (?pagamento=infinitepay)
   const [infinitepay, setInfinitepay] = useState(CARTAO_PELA_INFINITEPAY);
   useEffect(() => {
@@ -467,141 +473,179 @@ export default function PagamentoNoSite({
     };
   }, [desafio]);
 
+  function escolherAba(opcao: "pix" | "carteira" | "cartao") {
+    if (opcao === aba) return;
+    setErro(null);
+    setErroBanco(null);
+    setRecusa(null);
+    setDesafio(null);
+    setAba(opcao);
+  }
+
   const minutos = String(Math.floor(segundosRestantes / 60)).padStart(2, "0");
   const segundos = String(segundosRestantes % 60).padStart(2, "0");
 
   return (
     <div>
-      <div className="grid grid-cols-2 border border-black/20 mb-4">
-        {(["pix", "cartao"] as const).map((opcao) => (
-          <button
-            key={opcao}
-            onClick={() => {
-              setErro(null);
-              setErroBanco(null);
-              setRecusa(null);
-              setDesafio(null);
-              setAba(opcao);
-            }}
-            className={`py-2.5 text-[14px] ${aba === opcao ? "bg-mozz-black text-white" : "text-mozz-black"}`}
-          >
-            {opcao === "pix" ? (economiaPix > 0 ? "Pix · 10% OFF" : "Pix") : "Cartão de crédito"}
-          </button>
-        ))}
-      </div>
+      {/* 02/01/2027 (Brunno: "algo mais proximo a isso", com a foto de outra loja): as formas de
+          pagamento viram uma lista com a carteira digital em linha propria. Carteira e cartao levam
+          para a mesma pagina da InfinitePay - e' la' que o botao do Apple Pay / Google Pay aparece e
+          que as parcelas sao escolhidas (a InfinitePay nao aceita receber a parcela pronta). */}
+      <div className="border border-black/20 divide-y divide-black/15 mb-4" role="radiogroup" aria-label="Forma de pagamento">
+        <OpcaoPagamento
+          titulo={economiaPix > 0 ? "Pix · 10% OFF" : "Pix"}
+          selos={<MarcaPix width={29} height={19} role="img" aria-label="Pix" />}
+          escolhida={aba === "pix"}
+          onEscolher={() => escolherAba("pix")}
+        >
+            {aba === "pix" && (
+              <div>
+                {!pix || pixExpirado ? (
+                  <>
+                    {pixExpirado && (
+                      <p className="text-[13.5px] text-mozz-gray mb-2">Esse Pix expirou. Gere um novo para pagar.</p>
+                    )}
+                    <button
+                      onClick={gerarPix}
+                      disabled={gerandoPix}
+                      className="w-full text-[14.5px] py-3 bg-mozz-black text-white disabled:opacity-60"
+                    >
+                      {gerandoPix ? "Gerando o Pix..." : `Gerar Pix de ${formatarPreco(valorTotalPix)}`}
+                    </button>
+                    {economiaPix > 0 && (
+                      <p className="text-[13.5px] text-green-700 text-center mt-2">
+                        Você economiza {formatarPreco(economiaPix)} pagando com Pix
+                      </p>
+                    )}
+                    <p className="text-[12.5px] text-mozz-gray text-center mt-2">
+                      Aprovação na hora. O QR Code aparece aqui mesmo.
+                    </p>
+                  </>
+                ) : (
+                  <div className="text-center">
+                    <p className="text-[14.5px]">
+                      Pague {formatarPreco(pix.valorTotal)} com Pix
+                    </p>
+                    <p className="text-[13px] text-mozz-gray mb-3">
+                      Expira em {minutos}:{segundos}
+                    </p>
+                    {pix.qrCodeBase64 && (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={`data:image/png;base64,${pix.qrCodeBase64}`}
+                        alt="QR Code do Pix"
+                        className="w-52 h-52 mx-auto border border-black/10"
+                      />
+                    )}
+                    <p className="text-[13px] text-mozz-gray mt-3 mb-2">
+                      No celular? Copie o código e cole no app do seu banco, em Pix Copia e Cola.
+                    </p>
+                    <textarea
+                      id="pix-copia-cola"
+                      readOnly
+                      value={pix.qrCode}
+                      rows={2}
+                      className="w-full text-[12px] border border-black/15 p-2 resize-none text-mozz-gray"
+                    />
+                    <button onClick={copiarCodigo} className="w-full text-[14.5px] py-3 mt-1 bg-mozz-black text-white">
+                      {copiado ? "Código copiado ✓" : "Copiar código Pix"}
+                    </button>
+                    <p className="text-[13px] text-mozz-gray mt-3">
+                      Aguardando o pagamento… assim que cair, esta página confirma o pedido sozinha.
+                    </p>
+                  </div>
+                )}
+              </div>
+            )}
+        </OpcaoPagamento>
 
-      {aba === "pix" && (
-        <div>
-          {!pix || pixExpirado ? (
+        {infinitepay && CARTEIRA_DIGITAL_CONFIRMADA && (
+          <OpcaoPagamento
+            titulo="Apple Pay / Google Pay"
+            escolhida={aba === "carteira"}
+            onEscolher={() => escolherAba("carteira")}
+          >
+            <p className="text-[13.5px] text-mozz-gray">
+              Pague com o cartão salvo no seu celular, sem digitar o número. O botão aparece na página segura da
+              InfinitePay, em aparelhos com Apple Pay ou Google Pay.
+            </p>
+            <button
+              onClick={onPagarNaInfinitePay}
+              disabled={redirecionando || !pronto}
+              className="w-full text-[15px] font-semibold py-3.5 mt-4 bg-mozz-black text-white disabled:opacity-60"
+            >
+              {redirecionando ? "Abrindo a página de pagamento..." : "Continuar para o pagamento"}
+            </button>
+          </OpcaoPagamento>
+        )}
+
+        <OpcaoPagamento
+          titulo="Cartão de crédito"
+          selos={
             <>
-              {pixExpirado && (
-                <p className="text-[13.5px] text-mozz-gray mb-2">Esse Pix expirou. Gere um novo para pagar.</p>
-              )}
-              <button
-                onClick={gerarPix}
-                disabled={gerandoPix}
-                className="w-full text-[14.5px] py-3 bg-mozz-black text-white disabled:opacity-60"
-              >
-                {gerandoPix ? "Gerando o Pix..." : `Gerar Pix de ${formatarPreco(valorTotalPix)}`}
-              </button>
-              {economiaPix > 0 && (
-                <p className="text-[13.5px] text-green-700 text-center mt-2">
-                  Você economiza {formatarPreco(economiaPix)} pagando com Pix
-                </p>
-              )}
-              <p className="text-[12.5px] text-mozz-gray text-center mt-2">
-                Aprovação na hora. O QR Code aparece aqui mesmo.
-              </p>
+              <Visa width={29} height={19} role="img" aria-label="Visa" />
+              <Mastercard width={29} height={19} role="img" aria-label="Mastercard" />
+              <Elo width={29} height={19} role="img" aria-label="Elo" />
             </>
-          ) : (
-            <div className="text-center">
-              <p className="text-[14.5px]">
-                Pague {formatarPreco(pix.valorTotal)} com Pix
+          }
+          escolhida={aba === "cartao"}
+          onEscolher={() => escolherAba("cartao")}
+        >
+          {infinitepay && (
+            <div>
+              <p className="text-[13.5px] text-mozz-gray">
+                À vista ou em até 12x, com juros. Você escolhe as parcelas na página segura da InfinitePay e vê o valor
+                final antes de confirmar.
               </p>
-              <p className="text-[13px] text-mozz-gray mb-3">
-                Expira em {minutos}:{segundos}
-              </p>
-              {pix.qrCodeBase64 && (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={`data:image/png;base64,${pix.qrCodeBase64}`}
-                  alt="QR Code do Pix"
-                  className="w-52 h-52 mx-auto border border-black/10"
-                />
-              )}
-              <p className="text-[13px] text-mozz-gray mt-3 mb-2">
-                No celular? Copie o código e cole no app do seu banco, em Pix Copia e Cola.
-              </p>
-              <textarea
-                id="pix-copia-cola"
-                readOnly
-                value={pix.qrCode}
-                rows={2}
-                className="w-full text-[12px] border border-black/15 p-2 resize-none text-mozz-gray"
-              />
-              <button onClick={copiarCodigo} className="w-full text-[14.5px] py-3 mt-1 bg-mozz-black text-white">
-                {copiado ? "Código copiado ✓" : "Copiar código Pix"}
+              <button
+                onClick={onPagarNaInfinitePay}
+                disabled={redirecionando || !pronto}
+                className="w-full text-[15px] font-semibold py-3.5 mt-4 bg-mozz-black text-white disabled:opacity-60"
+              >
+                {redirecionando ? "Abrindo a página de pagamento..." : "Pagar com cartão"}
               </button>
-              <p className="text-[13px] text-mozz-gray mt-3">
-                Aguardando o pagamento… assim que cair, esta página confirma o pedido sozinha.
+              <p className="text-[12.5px] text-mozz-gray text-center mt-2">
+                A Mozz não tem acesso aos dados do seu cartão.
               </p>
             </div>
           )}
-        </div>
-      )}
 
-      {aba === "cartao" && infinitepay && (
-        <div>
-          <p className="text-[14.5px] font-semibold">O cartão é pago na página segura da InfinitePay.</p>
-          <p className="text-[13.5px] text-mozz-gray mt-1">
-            À vista ou em até 12x. O valor final, com a taxa do cartão quando houver, aparece lá antes de você
-            confirmar. No Pix não tem acréscimo.
-          </p>
-          <button
-            onClick={onPagarNaInfinitePay}
-            disabled={redirecionando || !pronto}
-            className="w-full text-[15px] font-semibold py-3.5 mt-4 bg-mozz-black text-white disabled:opacity-60"
-          >
-            {redirecionando ? "Abrindo a página de pagamento..." : "Pagar com cartão"}
-          </button>
-          <p className="text-[12.5px] text-mozz-gray text-center mt-2">A Mozz não tem acesso aos dados do seu cartão.</p>
-        </div>
-      )}
+            {aba === "cartao" && !infinitepay && !CARTAO_NO_SITE && (
+              <div>
+                <p className="text-[14.5px] font-semibold">O cartão é pago na página segura do Mercado Pago.</p>
+                <p className="text-[13.5px] text-mozz-gray mt-1">Você escolhe as parcelas lá e volta para o site ao terminar.</p>
+                <button
+                  onClick={onPagarNoMercadoPago}
+                  disabled={redirecionando}
+                  className="w-full text-[15px] font-semibold py-3.5 mt-4 bg-mozz-black text-white disabled:opacity-60"
+                >
+                  {redirecionando ? "Abrindo o Mercado Pago..." : "Pagar com cartão no Mercado Pago"}
+                </button>
+                <p className="text-[12.5px] text-mozz-gray text-center mt-2">A Mozz não tem acesso aos dados do seu cartão.</p>
+              </div>
+            )}
 
-      {aba === "cartao" && !infinitepay && !CARTAO_NO_SITE && (
-        <div>
-          <p className="text-[14.5px] font-semibold">O cartão é pago na página segura do Mercado Pago.</p>
-          <p className="text-[13.5px] text-mozz-gray mt-1">Você escolhe as parcelas lá e volta para o site ao terminar.</p>
-          <button
-            onClick={onPagarNoMercadoPago}
-            disabled={redirecionando}
-            className="w-full text-[15px] font-semibold py-3.5 mt-4 bg-mozz-black text-white disabled:opacity-60"
-          >
-            {redirecionando ? "Abrindo o Mercado Pago..." : "Pagar com cartão no Mercado Pago"}
-          </button>
-          <p className="text-[12.5px] text-mozz-gray text-center mt-2">A Mozz não tem acesso aos dados do seu cartão.</p>
-        </div>
-      )}
-
-      {aba === "cartao" && !infinitepay && CARTAO_NO_SITE && (
-        <div>
-          {desafio ? (
-            <>
-              <p className="text-[14.5px] font-semibold">Seu banco pediu uma confirmação.</p>
-              <p className="text-[13.5px] text-mozz-gray mb-3">Siga as instruções abaixo para aprovar a compra.</p>
-              <div id="mozz-3ds-brick" />
-            </>
-          ) : (
-            <>
-              {carregandoCartao && <p className="text-[13.5px] text-mozz-gray py-6 text-center">Carregando…</p>}
-              <div id="mozz-cartao-brick" />
-              <p className="text-[12.5px] text-mozz-gray text-center mt-1">
-                Pagamento processado com segurança pelo Mercado Pago. A Mozz não tem acesso aos dados do seu cartão.
-              </p>
-            </>
-          )}
-        </div>
-      )}
+            {aba === "cartao" && !infinitepay && CARTAO_NO_SITE && (
+              <div>
+                {desafio ? (
+                  <>
+                    <p className="text-[14.5px] font-semibold">Seu banco pediu uma confirmação.</p>
+                    <p className="text-[13.5px] text-mozz-gray mb-3">Siga as instruções abaixo para aprovar a compra.</p>
+                    <div id="mozz-3ds-brick" />
+                  </>
+                ) : (
+                  <>
+                    {carregandoCartao && <p className="text-[13.5px] text-mozz-gray py-6 text-center">Carregando…</p>}
+                    <div id="mozz-cartao-brick" />
+                    <p className="text-[12.5px] text-mozz-gray text-center mt-1">
+                      Pagamento processado com segurança pelo Mercado Pago. A Mozz não tem acesso aos dados do seu cartão.
+                    </p>
+                  </>
+                )}
+              </div>
+            )}
+        </OpcaoPagamento>
+      </div>
 
       {recusa && aba === "cartao" && (
         <div className="mt-4 border border-black/15 bg-mozz-stone p-4">
@@ -658,6 +702,40 @@ export default function PagamentoNoSite({
           {redirecionando ? "Abrindo o Mercado Pago..." : "Prefiro pagar pelo site do Mercado Pago"}
         </button>
       )}
+    </div>
+  );
+}
+
+// Uma linha da lista de formas de pagamento: bolinha, nome e, quando escolhida, o conteudo embaixo.
+function OpcaoPagamento({
+  titulo,
+  selos,
+  escolhida,
+  onEscolher,
+  children
+}: {
+  titulo: string;
+  selos?: ReactNode;
+  escolhida: boolean;
+  onEscolher: () => void;
+  children: ReactNode;
+}) {
+  return (
+    <div>
+      <button
+        type="button"
+        role="radio"
+        aria-checked={escolhida}
+        onClick={onEscolher}
+        className="w-full flex items-center gap-3 px-4 py-4 text-left"
+      >
+        <span
+          className={`w-[18px] h-[18px] shrink-0 rounded-full ${escolhida ? "border-[5px] border-mozz-black" : "border border-black/30"}`}
+        />
+        <span className={`text-[15px] flex-1 whitespace-nowrap ${escolhida ? "font-semibold" : ""}`}>{titulo}</span>
+        {selos && <span className="flex items-center gap-1 shrink-0">{selos}</span>}
+      </button>
+      {escolhida && <div className="px-4 pt-1 pb-5">{children}</div>}
     </div>
   );
 }
