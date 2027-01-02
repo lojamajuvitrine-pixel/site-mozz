@@ -35,7 +35,7 @@ export function generateMetadata(): Metadata {
     title: "MOZZ — Animale, NV, Farm, Reserva e Foxton em um só lugar",
     description: sale ? DESCRICAO_SALE : "Loja multimarcas com peças da Animale, NV, Farm, Reserva e Foxton."
   },
-  robots: { index: true, follow: true },
+  robots: { index: true, follow: true, "max-image-preview": "large" },
   verification: {
     google: "A69GTCztgZTHdFELF65m0LHVAFPLN3slT-6u5koLaeA",
     other: {

@@ -70,6 +70,17 @@ export default async function PaginaProduto({ params }: { params: { slug: string
     }
   };
 
+  // Foto que queremos ao lado do resultado no Google (01/01/2027): a da propria peca.
+  const jsonLdPagina = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    url: `${siteUrl}/produto/${produto.id}`,
+    name: `${produto.nome} — ${produto.marca}`,
+    primaryImageOfPage: produto.imagem
+      ? { "@type": "ImageObject", contentUrl: `${siteUrl}${produto.imagem}`, url: `${siteUrl}${produto.imagem}` }
+      : undefined
+  };
+
   // Trilha de navegacao (Home > Marca > Nome do produto) - mostra esse caminho direto no
   // resultado de busca do Google em vez do link cru da URL. O slug da marca usa a mesma
   // conversao (toLowerCase) que o Nav.tsx ja usa pros links /marca/[slug].
@@ -93,6 +104,7 @@ export default async function PaginaProduto({ params }: { params: { slug: string
     // o final da pagina (relacionados/rodape) enquanto rola
     <div className="pb-20 md:pb-0">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdPagina) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdBreadcrumb) }} />
       <SeletorProduto produto={produto} parecidas={await pecasParecidasPorTamanho(produto)} cidadesAtendidas={await cidadesAtendidas()} />
       {/* avaliacoes de quem comprou na loja (30/12/2026) - so' aparece com 5 ou mais */}

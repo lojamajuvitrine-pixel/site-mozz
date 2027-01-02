@@ -96,6 +96,10 @@ export default function ProductCard({
   // Carrossel direto no card do mosaico, com setinha - pra rodar as fotos da peca sem precisar
   // abrir a pagina do produto (pedido do Brunno em 24/08/2026).
   const [fotoIndex, setFotoIndex] = useState(0);
+  // 01/01/2027 (Brunno: "aparece uma foto errada ao lado" na busca do Google): o card entrega so' a
+  // primeira foto; as outras entram quando o cliente encosta no card (dedo ou mouse). Antes a pagina
+  // de uma peca levava dezenas de fotos de outras pecas, e o Google podia escolher uma delas.
+  const [todasAsFotos, setTodasAsFotos] = useState(false);
   // Sem fallback pra produto.imagem aqui: isso mostrava a foto de OUTRA cor quando a
   // selecionada nao tinha foto propria (ex: "Azul Claro" sem foto mostrava a camisa Militar) -
   // bug reportado pelo Brunno em 24/08/2026. Cor sem foto agora cai no aviso honesto "foto do
@@ -206,7 +210,11 @@ export default function ProductCard({
       <Link href={`/produto/${produto.id}`} className="block" onClick={aoClicarNoCard}>
         <div
           className={`relative aspect-[3/4] bg-mozz-stone flex items-center justify-center overflow-hidden ${trocaPorDedo ? "touch-pan-y" : ""}`}
-          onTouchStart={aoTocarNaFoto}
+          onTouchStart={(evento) => {
+            setTodasAsFotos(true);
+            aoTocarNaFoto(evento);
+          }}
+          onMouseEnter={() => setTodasAsFotos(true)}
           onTouchEnd={aoSoltarNaFoto}
         >
           <div className="absolute top-2 left-2 z-10 flex flex-col gap-1 items-start">
@@ -231,7 +239,7 @@ export default function ProductCard({
           )}
 
           {corAtual.imagens.length > 0 ? (
-            corAtual.imagens.map((imagem, i) => (
+            (todasAsFotos || fotoIndex > 0 ? corAtual.imagens : corAtual.imagens.slice(0, 1)).map((imagem, i) => (
               <Image
                 key={imagem}
                 src={imagem}
@@ -240,7 +248,8 @@ export default function ProductCard({
                 sizes="(max-width: 768px) 50vw, 25vw"
                 quality={60}
                 className={`object-cover transition-all duration-300 ${
-                  i === fotoIndex ? "opacity-100 group-hover:scale-105" : "opacity-0 pointer-events-none"
+                  // a primeira fica por baixo, para o card nao piscar enquanto a proxima carrega
+                  i === fotoIndex ? "opacity-100 group-hover:scale-105" : i === 0 ? "opacity-100" : "opacity-0 pointer-events-none"
                 }`}
               />
             ))
